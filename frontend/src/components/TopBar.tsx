@@ -1,0 +1,90 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { useTheme } from 'next-themes';
+import { useAppStore } from '@/stores/appStore';
+import { getTranslation } from '@/localization/translations';
+import {
+  Globe,
+  Sun,
+  Moon,
+  MapPin,
+  Sparkles,
+  User as UserIcon,
+} from 'lucide-react';
+
+export const TopBar: React.FC = () => {
+  const { theme, setTheme } = useTheme();
+  const { language, setLanguage, selectedLocation, user } = useAppStore();
+  const t = getTranslation(language);
+
+  const languages = [
+    { code: 'en', label: 'English' },
+    { code: 'ar', label: 'العربية (RTL)' },
+    { code: 'es', label: 'Español' },
+    { code: 'fr', label: 'Français' },
+    { code: 'de', label: 'Deutsch' },
+    { code: 'zh', label: '简体中文' },
+    { code: 'hi', label: 'हिन्दी' },
+    { code: 'pt', label: 'Português' },
+  ];
+
+  return (
+    <header className="sticky top-0 z-30 flex items-center justify-between h-16 px-6 bg-white/80 dark:bg-dark-card/80 backdrop-blur-md border-b border-slate-200 dark:border-dark-border">
+      {/* Location Status Pill */}
+      <div className="flex items-center gap-3">
+        <Link
+          href="/map"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900 transition-colors"
+          title="Click to change location on Global Map"
+        >
+          <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <span className="font-semibold truncate max-w-[200px] sm:max-w-[320px]">
+            {selectedLocation ? selectedLocation.display_name : 'No location selected'}
+          </span>
+          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 underline">
+            Change
+          </span>
+        </Link>
+      </div>
+
+      {/* Controls: Language, Theme, Auth */}
+      <div className="flex items-center gap-3">
+        {/* Language selector */}
+        <div className="relative flex items-center">
+          <Globe className="w-4 h-4 text-slate-500 mr-1.5" />
+          <select
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+            className="text-xs bg-slate-100 dark:bg-dark-surface text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+          >
+            {languages.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Theme toggle */}
+        <button
+          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          className="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-dark-surface transition-colors"
+          title="Toggle appearance theme"
+        >
+          {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+        </button>
+
+        {/* User Account / Auth link */}
+        <Link
+          href="/login"
+          className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors"
+        >
+          <UserIcon className="w-3.5 h-3.5" />
+          <span>{user ? user.username : t.nav.signIn}</span>
+        </Link>
+      </div>
+    </header>
+  );
+};
