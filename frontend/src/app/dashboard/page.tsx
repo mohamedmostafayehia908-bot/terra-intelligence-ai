@@ -22,6 +22,8 @@ import {
   Sparkles,
   Bot,
   Loader2,
+  Sprout,
+  Droplets,
 } from 'lucide-react';
 import {
   AreaChart,
