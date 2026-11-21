@@ -106,6 +106,42 @@ npm run dev
 
 ---
 
+## 🗄️ Database Migrations (Alembic)
+
+```bash
+cd backend
+alembic upgrade head
+```
+
+---
+
+## 🛰️ Geospatial & Multispectral Engine
+
+Terra Intelligence AI includes high-precision mathematical models for:
+- **Multispectral Indices:** NDVI, EVI, NDWI, SAVI, NDRE, and pixel zonal statistics.
+- **Geodesic Vector Math:** Haversine distance, perimeter, and WGS84 ellipsoidal polygon area calculations.
+
+---
+
+## 🚢 Kubernetes & Production Deployment
+
+Production-ready Kubernetes manifests and Nginx reverse proxy configs are in `deploy/`:
+```bash
+kubectl apply -f deploy/k8s/namespace.yaml
+kubectl apply -f deploy/k8s/
+```
+
+---
+
+## 📚 Technical Documentation Directory
+
+- **[System Architecture & Design](docs/architecture/system_design.md):** Architectural patterns, Mermaid flowcharts, and physical equations.
+- **[Database Schema Reference](docs/database/schema_reference.md):** Complete PostGIS tables, ER diagram, and constraints.
+- **[REST API Reference](docs/api/api_reference.md):** 22 API endpoint groups, parameters, and payloads.
+- **[User & Operator Manual](docs/user_manual/user_guide.md):** End-to-end user journeys for farmers, renewable engineers, and planners.
+
+---
+
 ## 🔒 Scientific Reliability & Data Quality Standards
 
 Terra Intelligence AI adheres to strict data transparency:
