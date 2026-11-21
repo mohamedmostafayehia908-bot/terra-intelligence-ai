@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: terra-postgis
+  namespace: terra-intelligence
+spec:
+  serviceName: terra-postgis
+  replicas: 1
+  selector:
+    matchLabels:
+      app: terra-postgis
+  template:
+    metadata:
+      labels:
+        app: terra-postgis
+    spec:
+      containers:
+        - name: postgis
+          image: postgis/postgis:15-3.3
+          ports:
+            - containerPort: 5432
+              name: postgres
+          env:
+            - name: POSTGRES_DB
+              value: terra_db
+            - name: POSTGRES_USER
+              value: terra_user
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: terra-secrets
+                  key: database-password
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "500m"
+            limits:
+              memory: "4Gi"
+              cpu: "2000m"
+          volumeMounts:
+            - name: postgis-data
+              mountPath: /var/lib/postgresql/data
+  volumeClaimTemplates:
+    - metadata:
+        name: postgis-data
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:
+            storage: 20Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: terra-postgis
+  namespace: terra-intelligence
+spec:
+  ports:
+    - port: 5432
+      targetPort: 5432
+  selector:
+    app: terra-postgis

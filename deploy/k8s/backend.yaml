@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: terra-backend
+  namespace: terra-intelligence
+  labels:
+    app: terra-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: terra-backend
+  template:
+    metadata:
+      labels:
+        app: terra-backend
+    spec:
+      containers:
+        - name: backend
+          image: terra-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: ENVIRONMENT
+              value: "production"
+            - name: DATABASE_URL
+              value: "postgresql+asyncpg://terra_user:terra_secret_password_2026@terra-postgis:5432/terra_db"
+            - name: REDIS_URL
+              value: "redis://terra-redis:6379/0"
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: terra-secrets
+                  key: secret-key
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "300m"
+            limits:
+              memory: "2Gi"
+              cpu: "1500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: terra-backend
+  namespace: terra-intelligence
+spec:
+  ports:
+    - port: 8000
+      targetPort: 8000
+  selector:
+    app: terra-backend

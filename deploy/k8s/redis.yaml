@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: terra-redis
+  namespace: terra-intelligence
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: terra-redis
+  template:
+    metadata:
+      labels:
+        app: terra-redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: terra-redis
+  namespace: terra-intelligence
+spec:
+  ports:
+    - port: 6379
+      targetPort: 6379
+  selector:
+    app: terra-redis

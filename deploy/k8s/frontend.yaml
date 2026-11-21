@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: terra-frontend
+  namespace: terra-intelligence
+  labels:
+    app: terra-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: terra-frontend
+  template:
+    metadata:
+      labels:
+        app: terra-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: terra-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: NEXT_PUBLIC_API_URL
+              value: "/api/v1"
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: terra-frontend
+  namespace: terra-intelligence
+spec:
+  ports:
+    - port: 3000
+      targetPort: 3000
+  selector:
+    app: terra-frontend
