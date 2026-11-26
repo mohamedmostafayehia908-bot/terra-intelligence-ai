@@ -17,6 +17,7 @@ export default function SettingsPage() {
   const languages = [
     { code: 'en', name: 'English (US)' },
     { code: 'ar', name: 'العربية (Arabic - RTL)' },
+    { code: 'tr', name: 'Türkçe (Turkish)' },
     { code: 'es', name: 'Español (Spanish)' },
     { code: 'fr', name: 'Français (French)' },
     { code: 'de', name: 'Deutsch (German)' },

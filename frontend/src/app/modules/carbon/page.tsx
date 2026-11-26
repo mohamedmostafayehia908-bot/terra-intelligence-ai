@@ -5,11 +5,16 @@ import { Sidebar } from '@/components/Sidebar';
 import { TopBar } from '@/components/TopBar';
 import { StatCard } from '@/components/StatCard';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
+import { useAppStore } from '@/stores/appStore';
 import { carbonApi } from '@/services/api';
+import { getTranslation } from '@/localization/translations';
 import { Flame, Leaf, Zap, CheckCircle2, TrendingDown } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function CarbonModulePage() {
+  const { language } = useAppStore();
+  const t = getTranslation(language);
+  const carb = t.carbonModule;
   const [electricityKwh, setElectricityKwh] = useState(60000);
   const [solarOffsetKwh, setSolarOffsetKwh] = useState(40000);
   const [dieselLiters, setDieselLiters] = useState(2500);
@@ -28,7 +33,7 @@ export default function CarbonModulePage() {
       });
       setData(res.data);
     } catch {
-      toast.error('Carbon accounting calculation failed');
+      toast.error(t.common.error);
     }
   };
 
@@ -46,44 +51,44 @@ export default function CarbonModulePage() {
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Flame className="w-5 h-5 text-red-500" />
-              Carbon Footprint Intelligence (IPCC AR6 & GHG Protocol)
+              {carb?.title || 'Carbon Footprint Intelligence (IPCC AR6 & GHG Protocol)'}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Scope 1 and Scope 2 greenhouse gas emissions accounting and clean renewable displacement modeling.
+              {carb?.subtitle || 'Scope 1 and Scope 2 greenhouse gas emissions accounting and clean renewable displacement modeling.'}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <StatCard
-              label="Net GHG Emissions"
+              label={carb?.netGhg || 'Net GHG Emissions'}
               value={data?.total_emissions_tco2e || '24.2'}
               unit="t CO2e/yr"
               icon={Flame}
               color="amber"
-              subtext="Scope 1 & Scope 2 Combined"
+              subtext="Scope 1 & Scope 2"
             />
             <StatCard
-              label="Carbon Intensity"
+              label={carb?.carbonIntensity || 'Carbon Intensity'}
               value={data?.carbon_intensity_per_hectare || '1.21'}
               unit="t CO2e / ha"
               icon={TrendingDown}
               color="emerald"
-              subtext="Normalized agricultural footprint"
+              subtext="GHG Protocol"
             />
             <StatCard
-              label="Primary Renewable Offset"
+              label={carb?.renewableOffset || 'Primary Renewable Offset'}
               value={data?.reduction_opportunities?.[0]?.annual_avoidance_tco2e || '26.0'}
-              unit="t CO2e Abated"
+              unit="t CO2e"
               icon={Leaf}
               color="emerald"
-              subtext="Grid electricity displacement via solar PV"
+              subtext="Solar PV"
             />
           </div>
 
           {/* Abatement Opportunities List */}
           <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 shadow-sm">
             <h3 className="font-bold text-sm text-slate-900 dark:text-white mb-4">
-              Identified Carbon Abatement Interventions
+              {carb?.interventionsTitle || 'Identified Carbon Abatement Interventions'}
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -92,7 +97,7 @@ export default function CarbonModulePage() {
                   <span className="font-extrabold text-xs text-emerald-600 dark:text-emerald-400 block">
                     {opp.intervention}
                   </span>
-                  <span className="text-xl font-black text-slate-900 dark:text-white block font-mono">
+                  <span className="text-xl font-black text-slate-900 dark:text-white block font-mono" dir="ltr">
                     -{opp.annual_avoidance_tco2e} t CO2e/yr
                   </span>
                   <p className="text-xs text-slate-500 leading-relaxed">

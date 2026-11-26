@@ -6,11 +6,15 @@ import { TopBar } from '@/components/TopBar';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { digitalTwinApi } from '@/services/api';
+import { getTranslation } from '@/localization/translations';
 import { Layers, Play, CheckCircle2, TrendingUp, AlertTriangle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function DigitalTwinPage() {
-  const { selectedLocation } = useAppStore();
+  const { selectedLocation, language } = useAppStore();
+  const t = getTranslation(language);
+  const dt = t.digitalTwinModule;
+  const irr = t.irrigationModule;
   const [loading, setLoading] = useState(false);
   const [simulationResult, setSimulationResult] = useState<any>(null);
 
@@ -72,20 +76,20 @@ export default function DigitalTwinPage() {
             <div>
               <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Layers className="w-5 h-5 text-purple-600" />
-                Environmental Digital Twin & What-If Simulator
+                {dt?.title || 'Environmental Digital Twin & What-If Simulator'}
               </h1>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Explore coupled hypothetical interventions across energy sizing, crop choices, and irrigation efficiency.
+                {dt?.subtitle || 'Explore coupled hypothetical interventions across energy sizing, crop choices, and irrigation efficiency.'}
               </p>
             </div>
 
             <button
               onClick={runSimulation}
               disabled={loading}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md transition-all"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
-              <span>{loading ? 'Running Multi-Physics...' : 'Execute What-If Simulation'}</span>
+              <span>{loading ? (dt?.running || 'Running Multi-Physics...') : (dt?.runBtn || 'Execute What-If Simulation')}</span>
             </button>
           </div>
 
@@ -94,12 +98,12 @@ export default function DigitalTwinPage() {
             {/* Scenario 1: Baseline */}
             <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 shadow-sm space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
-                Scenario A: Current Baseline
+                {dt?.scenarioA || 'Scenario A: Current Baseline'}
               </span>
 
               <div>
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                  Solar PV Capacity: {s1Solar} kWp
+                  {dt?.solarCapacity || 'Solar Capacity (kWp)'}: <span dir="ltr">{s1Solar} kWp</span>
                 </label>
                 <input
                   type="range"
@@ -114,16 +118,16 @@ export default function DigitalTwinPage() {
 
               <div>
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                  Irrigation Method:
+                  {dt?.irrigMethod || 'Irrigation Method'}:
                 </label>
                 <select
                   value={s1Method}
                   onChange={(e) => setS1Method(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold"
                 >
-                  <option value="furrow">Surface Furrow (55% Efficiency)</option>
-                  <option value="sprinkler">Sprinkler (75% Efficiency)</option>
-                  <option value="drip">Precision Drip (90% Efficiency)</option>
+                  <option value="furrow">{irr?.methodFurrow || 'Surface Furrow (55% Efficiency)'}</option>
+                  <option value="sprinkler">{irr?.methodSprinkler || 'Sprinkler (75% Efficiency)'}</option>
+                  <option value="drip">{irr?.methodDrip || 'Precision Drip (90% Efficiency)'}</option>
                 </select>
               </div>
             </div>
@@ -131,12 +135,12 @@ export default function DigitalTwinPage() {
             {/* Scenario 2: Optimized */}
             <div className="bg-white dark:bg-dark-card border-2 border-emerald-500/40 rounded-2xl p-6 shadow-sm space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block">
-                Scenario B: Sustainability Optimized
+                {dt?.scenarioB || 'Scenario B: High-Efficiency Eco-Optimized'}
               </span>
 
               <div>
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                  Solar PV Capacity: {s2Solar} kWp
+                  {dt?.solarCapacity || 'Solar Capacity (kWp)'}: <span dir="ltr">{s2Solar} kWp</span>
                 </label>
                 <input
                   type="range"
@@ -151,16 +155,16 @@ export default function DigitalTwinPage() {
 
               <div>
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                  Irrigation Method:
+                  {dt?.irrigMethod || 'Irrigation Method'}:
                 </label>
                 <select
                   value={s2Method}
                   onChange={(e) => setS2Method(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold"
                 >
-                  <option value="drip">Precision Drip (90% Efficiency - Recommended)</option>
-                  <option value="sprinkler">Sprinkler (75% Efficiency)</option>
-                  <option value="furrow">Surface Furrow (55% Efficiency)</option>
+                  <option value="drip">{irr?.methodDrip || 'Precision Drip (90% Efficiency)'}</option>
+                  <option value="sprinkler">{irr?.methodSprinkler || 'Sprinkler (75% Efficiency)'}</option>
+                  <option value="furrow">{irr?.methodFurrow || 'Surface Furrow (55% Efficiency)'}</option>
                 </select>
               </div>
             </div>
@@ -172,22 +176,22 @@ export default function DigitalTwinPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-                    Coupled What-If Simulation Comparison
+                    {dt?.resultsTitle || 'Coupled What-If Simulation Comparison'}
                   </h3>
                   <p className="text-xs text-slate-500">{simulationResult.simulation_label}</p>
                 </div>
-                <DataQualityBadge status="Simulated Physical Scenario" source="Terra Multi-Physics" />
+                <DataQualityBadge status={t.common.simulatedLabel} source="Terra Multi-Physics" />
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+                <table className="w-full text-start text-xs">
                   <thead className="bg-slate-50 dark:bg-dark-surface font-semibold text-slate-500 border-b border-slate-200 dark:border-dark-border">
                     <tr>
-                      <th className="py-3 px-4">Intervention Scenario</th>
-                      <th className="py-3 px-4">Solar Generation</th>
-                      <th className="py-3 px-4">Irrigation Water</th>
-                      <th className="py-3 px-4">Carbon Footprint</th>
-                      <th className="py-3 px-4">Viability Score</th>
+                      <th className="py-3 px-4">{t.common.status}</th>
+                      <th className="py-3 px-4">{dt?.annualEnergy || 'Annual Solar Energy'}</th>
+                      <th className="py-3 px-4">{dt?.waterUse || 'Annual Water Use'}</th>
+                      <th className="py-3 px-4">{dt?.ghgEmissions || 'GHG Emissions'}</th>
+                      <th className="py-3 px-4">{dt?.ecoScore || 'Eco-Efficiency Score'}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -196,17 +200,17 @@ export default function DigitalTwinPage() {
                         <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
                           {sc.scenario_name}
                         </td>
-                        <td className="py-3 px-4 font-mono">
+                        <td className="py-3 px-4 font-mono" dir="ltr">
                           {sc.outputs.annual_solar_generation_mwh} MWh/yr
                         </td>
-                        <td className="py-3 px-4 font-mono">
+                        <td className="py-3 px-4 font-mono" dir="ltr">
                           {sc.outputs.annual_irrigation_water_m3.toLocaleString()} m³
                         </td>
-                        <td className="py-3 px-4 font-mono">
+                        <td className="py-3 px-4 font-mono" dir="ltr">
                           {sc.outputs.annual_carbon_emissions_tco2e} t CO2e/yr
                         </td>
                         <td className="py-3 px-4">
-                          <span className="px-2.5 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                          <span className="px-2.5 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300" dir="ltr">
                             {sc.outputs.scenario_sustainability_index} / 100
                           </span>
                         </td>

@@ -1,19 +1,46 @@
 import httpx
+import json
 import logging
+import time
 from abc import ABC, abstractmethod
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional, Tuple, AsyncGenerator
 from app.core.config import settings
+from app.ai.tools import TERRA_TOOL_DECLARATIONS, execute_terra_tool
 
 logger = logging.getLogger(__name__)
 
+
+class ProviderCallError(Exception):
+    def __init__(self, category: str, message: str):
+        super().__init__(message)
+        self.category = category
+
+
+def _categorize_http_error(status_code: int) -> str:
+    if status_code == 429:
+        return "rate_limit"
+    if status_code in (401, 403):
+        return "auth_error"
+    if status_code >= 500:
+        return "provider_outage"
+    return "http_error"
+
+
 class AIProvider(ABC):
     @abstractmethod
-    async def generate_response(self, messages: List[Dict[str, str]], system_prompt: str) -> str:
+    async def generate_response(
+        self, messages: List[Dict[str, str]], system_prompt: str
+    ) -> Tuple[str, List[str]]:
         pass
 
     @property
     @abstractmethod
     def name(self) -> str:
+        pass
+
+    @property
+    @abstractmethod
+    def model_name(self) -> str:
         pass
 
     @property
@@ -29,29 +56,80 @@ class OpenAIProvider(AIProvider):
 
     @property
     def name(self) -> str:
-        return f"OpenAI ({self.model})"
+        return "OpenAI"
+
+    @property
+    def model_name(self) -> str:
+        return self.model
 
     @property
     def is_configured(self) -> bool:
-        return bool(self.api_key and len(self.api_key) > 5)
+        return bool(self.api_key and len(self.api_key.strip()) > 5)
 
-    async def generate_response(self, messages: List[Dict[str, str]], system_prompt: str) -> str:
+    async def generate_response(
+        self, messages: List[Dict[str, str]], system_prompt: str
+    ) -> Tuple[str, List[str]]:
         url = "https://api.openai.com/v1/chat/completions"
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
         }
-        payload = {
-            "model": self.model,
-            "messages": [{"role": "system", "content": system_prompt}] + messages,
-            "temperature": 0.7,
-            "max_tokens": 1500,
-        }
-        async with httpx.AsyncClient(timeout=30.0) as client:
-            resp = await client.post(url, json=payload, headers=headers)
-            resp.raise_for_status()
-            data = resp.json()
-            return data["choices"][0]["message"]["content"]
+        tools_schema = [{"type": "function", "function": t} for t in TERRA_TOOL_DECLARATIONS]
+        conv: List[Dict[str, Any]] = [{"role": "system", "content": system_prompt}] + list(messages)
+        tools_called: List[str] = []
+
+        async with httpx.AsyncClient(timeout=35.0) as client:
+            for _ in range(3):
+                payload = {
+                    "model": self.model,
+                    "messages": conv,
+                    "tools": tools_schema,
+                    "tool_choice": "auto",
+                    "temperature": 0.6,
+                    "max_tokens": 1500,
+                }
+                try:
+                    resp = await client.post(url, json=payload, headers=headers)
+                except httpx.TimeoutException:
+                    raise ProviderCallError("timeout", "OpenAI request timed out")
+                except Exception as e:
+                    raise ProviderCallError("network_error", type(e).__name__)
+
+                if resp.status_code != 200:
+                    raise ProviderCallError(
+                        _categorize_http_error(resp.status_code),
+                        f"OpenAI HTTP {resp.status_code}",
+                    )
+
+                try:
+                    data = resp.json()
+                    msg = data["choices"][0]["message"]
+                except Exception:
+                    raise ProviderCallError("invalid_response", "Malformed OpenAI JSON response")
+
+                tool_calls = msg.get("tool_calls") or []
+                if not tool_calls:
+                    content = msg.get("content") or ""
+                    if not content:
+                        raise ProviderCallError("invalid_response", "Empty OpenAI content")
+                    return content, tools_called
+
+                conv.append(msg)
+                for tc in tool_calls:
+                    fn_name = tc["function"]["name"]
+                    tools_called.append(fn_name)
+                    try:
+                        fn_args = json.loads(tc["function"].get("arguments", "{}"))
+                    except Exception:
+                        fn_args = {}
+                    tool_result = await execute_terra_tool(fn_name, fn_args)
+                    conv.append({
+                        "role": "tool",
+                        "tool_call_id": tc["id"],
+                        "content": tool_result,
+                    })
+
+        raise ProviderCallError("invalid_response", "Tool loop exceeded max turns")
 
 
 class GeminiProvider(AIProvider):
@@ -61,32 +139,78 @@ class GeminiProvider(AIProvider):
 
     @property
     def name(self) -> str:
-        return f"Google Gemini ({self.model})"
+        return "Google Gemini"
+
+    @property
+    def model_name(self) -> str:
+        return self.model
 
     @property
     def is_configured(self) -> bool:
-        return bool(self.api_key and len(self.api_key) > 5)
+        return bool(self.api_key and len(self.api_key.strip()) > 5)
 
-    async def generate_response(self, messages: List[Dict[str, str]], system_prompt: str) -> str:
+    async def generate_response(
+        self, messages: List[Dict[str, str]], system_prompt: str
+    ) -> Tuple[str, List[str]]:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent?key={self.api_key}"
-        contents = []
+        contents: List[Dict[str, Any]] = []
         for m in messages:
             role = "user" if m.get("role") == "user" else "model"
             contents.append({"role": role, "parts": [{"text": m.get("content", "")}]})
 
-        payload = {
-            "system_instruction": {"parts": [{"text": system_prompt}]},
-            "contents": contents,
-            "generationConfig": {"temperature": 0.7, "maxOutputTokens": 1500},
-        }
-        async with httpx.AsyncClient(timeout=30.0) as client:
-            resp = await client.post(url, json=payload)
-            resp.raise_for_status()
-            data = resp.json()
-            candidates = data.get("candidates", [])
-            if candidates:
-                return candidates[0]["content"]["parts"][0]["text"]
-            return "No response generated by Gemini."
+        tools_decl = [{"functionDeclarations": TERRA_TOOL_DECLARATIONS}]
+        tools_called: List[str] = []
+
+        async with httpx.AsyncClient(timeout=35.0) as client:
+            for _ in range(3):
+                payload = {
+                    "system_instruction": {"parts": [{"text": system_prompt}]},
+                    "contents": contents,
+                    "tools": tools_decl,
+                    "generationConfig": {"temperature": 0.6, "maxOutputTokens": 1500},
+                }
+                try:
+                    resp = await client.post(url, json=payload)
+                except httpx.TimeoutException:
+                    raise ProviderCallError("timeout", "Gemini request timed out")
+                except Exception as e:
+                    raise ProviderCallError("network_error", type(e).__name__)
+
+                if resp.status_code != 200:
+                    raise ProviderCallError(
+                        _categorize_http_error(resp.status_code),
+                        f"Gemini HTTP {resp.status_code}",
+                    )
+
+                try:
+                    data = resp.json()
+                    parts = data["candidates"][0]["content"]["parts"]
+                except Exception:
+                    raise ProviderCallError("invalid_response", "Malformed Gemini JSON response")
+
+                fn_calls = [p["functionCall"] for p in parts if "functionCall" in p]
+                if not fn_calls:
+                    texts = [p.get("text", "") for p in parts if "text" in p]
+                    text = "\n".join(texts).strip()
+                    if not text:
+                        raise ProviderCallError("invalid_response", "Empty Gemini response text")
+                    return text, tools_called
+
+                contents.append({"role": "model", "parts": parts})
+                fn_responses = []
+                for fc in fn_calls:
+                    fn_name = fc["name"]
+                    tools_called.append(fn_name)
+                    tool_result = await execute_terra_tool(fn_name, fc.get("args", {}))
+                    fn_responses.append({
+                        "functionResponse": {
+                            "name": fn_name,
+                            "response": json.loads(tool_result),
+                        }
+                    })
+                contents.append({"role": "user", "parts": fn_responses})
+
+        raise ProviderCallError("invalid_response", "Gemini tool loop exceeded max turns")
 
 
 class AnthropicProvider(AIProvider):
@@ -96,13 +220,19 @@ class AnthropicProvider(AIProvider):
 
     @property
     def name(self) -> str:
-        return f"Anthropic Claude ({self.model})"
+        return "Anthropic Claude"
+
+    @property
+    def model_name(self) -> str:
+        return self.model
 
     @property
     def is_configured(self) -> bool:
-        return bool(self.api_key and len(self.api_key) > 5)
+        return bool(self.api_key and len(self.api_key.strip()) > 5)
 
-    async def generate_response(self, messages: List[Dict[str, str]], system_prompt: str) -> str:
+    async def generate_response(
+        self, messages: List[Dict[str, str]], system_prompt: str
+    ) -> Tuple[str, List[str]]:
         url = "https://api.anthropic.com/v1/messages"
         headers = {
             "x-api-key": self.api_key,
@@ -118,122 +248,254 @@ class AnthropicProvider(AIProvider):
             "system": system_prompt,
             "messages": anthropic_messages,
             "max_tokens": 1500,
-            "temperature": 0.7,
         }
-        async with httpx.AsyncClient(timeout=30.0) as client:
-            resp = await client.post(url, json=payload, headers=headers)
-            resp.raise_for_status()
-            data = resp.json()
-            return data["content"][0]["text"]
+        async with httpx.AsyncClient(timeout=35.0) as client:
+            try:
+                resp = await client.post(url, json=payload, headers=headers)
+            except httpx.TimeoutException:
+                raise ProviderCallError("timeout", "Anthropic request timed out")
+            except Exception as e:
+                raise ProviderCallError("network_error", type(e).__name__)
+
+            if resp.status_code != 200:
+                raise ProviderCallError(
+                    _categorize_http_error(resp.status_code),
+                    f"Anthropic HTTP {resp.status_code}",
+                )
+
+            try:
+                data = resp.json()
+                return data["content"][0]["text"], []
+            except Exception:
+                raise ProviderCallError("invalid_response", "Malformed Anthropic JSON response")
 
 
 class OfflineScientificExpertProvider(AIProvider):
     """
-    Built-in Scientific Intelligence Fallback.
-    Ensures Terra Intelligence AI operates completely even without third-party LLM API keys.
-    Provides context-grounded agronomic, environmental, and energy explanations.
+    Emergency Offline Fallback Expert.
+    Used ONLY when no online LLM API key is configured or when the online provider fails.
     """
+
     @property
     def name(self) -> str:
-        return "Terra AI Scientific Intelligence Engine (Autonomous Offline Expert)"
+        return "Offline Scientific Fallback"
+
+    @property
+    def model_name(self) -> str:
+        return "rule-based-scientific-fallback"
 
     @property
     def is_configured(self) -> bool:
         return True
 
-    async def generate_response(self, messages: List[Dict[str, str]], system_prompt: str) -> str:
+    async def generate_response(
+        self, messages: List[Dict[str, str]], system_prompt: str
+    ) -> Tuple[str, List[str]]:
         last_query = messages[-1]["content"].lower() if messages else ""
-        
-        if "energy" in last_query or "solar" in last_query or "wind" in last_query:
+        is_arabic = any("\u0600" <= char <= "\u06FF" for char in last_query)
+
+        if is_arabic:
             return (
-                "### ⚡ Renewable Energy Intelligence Assessment\n\n"
-                "Based on the NASA POWER 30-year climatological dataset for your selected location:\n"
-                "- **Solar Photovoltaics**: The site exhibits viable Global Horizontal Irradiance (GHI). "
-                "With monocrystalline silicon modules (19% efficiency) and a standard performance ratio of 0.77, "
-                "a 100 kWp ground-mounted array will yield approximately 140–180 MWh annually, depending on cloud fractions.\n"
-                "- **Wind Potential**: Using Hellmann's power law extrapolated to an 80m hub height, wind capacity factors "
-                "should be evaluated against IEC 61400 standards. Diurnal complementarity indicates that pairing wind turbines "
-                "with daytime solar generation mitigates diurnal battery storage requirements.\n\n"
-                "*Recommendation*: Prioritize solar PV with smart inverter power-factor regulation."
-            )
-        elif "crop" in last_query or "agriculture" in last_query or "soil" in last_query:
-            return (
-                "### 🌱 Agricultural Suitability & Agronomic Recommendations\n\n"
-                "According to our FAO-aligned crop boundary model:\n"
-                "- **Thermal Suitability**: The mean temperatures dictate crop phenological development. "
-                "Ensure crops are selected whose base temperature (T_base) and thermal requirements match your growing season.\n"
-                "- **Hydrologic Matching**: Compare seasonal precipitation with reference crop evapotranspiration (ETc). "
-                "In rainfed conditions, drought-hardy pulses (chickpeas, lentils) and sorghum minimize risk. "
-                "If pressurized drip irrigation is accessible, high-value horticultural crops (tomatoes, orchards) offer superior returns.\n"
-                "- **Soil Health**: Maintain soil organic carbon by leaving 30% of crop residues on the field."
-            )
-        elif "water" in last_query or "irrigation" in last_query:
-            return (
-                "### 💧 Water Resource & Irrigation Management\n\n"
-                "Under the FAO-56 Penman-Monteith framework, atmospheric evaporative demand (ET0) drives water loss:\n"
-                "- **Drip Irrigation**: Delivers ~90% application efficiency compared to 50-60% for furrow/flood irrigation, "
-                "reducing pumping energy and conserving groundwater reservoirs.\n"
-                "- **Scheduling Strategy**: Schedule pulses in early mornings or evenings to mitigate direct solar evaporation.\n"
-                "- **Drought Resilience**: Monitor localized soil moisture tensiometers to initiate deficit irrigation during non-critical vegetative stages."
-            )
-        elif "climate" in last_query or "risk" in last_query:
-            return (
-                "### 🌪️ Climate Risk & Resilience Analysis (IPCC AR6 Framework)\n\n"
-                "Key vulnerabilities for this geographic coordinates profile include:\n"
-                "1. **Heat Stress**: Elevated summer temperatures increase vapor pressure deficit (VPD) and atmospheric thirst.\n"
-                "2. **Precipitation Volatility**: Long dry spells punctuated by intense precipitation require erosion control buffers.\n"
-                "3. **Adaptation Measures**: Establish perimeter agroforestry windbreaks, apply organic mulch to insulate root zones, "
-                "and deploy rainwater catchment basins."
-            )
-        else:
-            return (
-                "### 🌍 Terra AI Environmental Consultation\n\n"
-                "I am **Terra AI**, your scientific environmental intelligence assistant. "
-                "I synthesize multi-source Earth observation data (NASA POWER, Open-Meteo, OpenStreetMap, SoilGrids) "
-                "and physical models (FAO-56 Penman-Monteith, IEA PVPS, IPCC AR6) to guide your sustainable land-use decisions.\n\n"
-                "You can ask me specific questions regarding:\n"
-                "- Solar & wind renewable energy yields\n"
-                "- Crop suitability, planting calendars, and soil parameters\n"
-                "- Drip irrigation volumes and water conservation\n"
-                "- Climate hazard adaptation and carbon footprint reduction\n\n"
-                "*All findings are physically calculated and referenced to verified scientific datasets.*"
-            )
+                "⚠️ **تنبيه: وضع عدم الاتصال الاحتياطي (Offline Fallback)** — لم يتم إعداد مفتاح الذكاء الاصطناعي السحابي (`OPENAI_API_KEY` أو `GEMINI_API_KEY` أو `ANTHROPIC_API_KEY`) في `backend/.env`، أو تعذر الاتصال حالياً.\n\n"
+                "للحصول على إجابات تفاعلية حية لأي سؤال مفتوح، أضف مفتاح المزود في ملف `backend/.env`. "
+                "في هذه الأثناء، يمكنك استخدام أدوات المنصة الحية مباشرة:\n"
+                "- **الأرض الحية (`/map`)**: لفحص المناخ والتربة والإشعاع الشمسي.\n"
+                "- **استوديو المشاريع (`/studio`)**: لحساب دراسة الجدوى والتكلفة والعائد ROI.\n"
+                "- **الأقمار الصناعية (`/modules/satellite`)**: لاستخراج صور Sentinel-2 وحساب NDVI الحقيقي."
+            ), []
+
+        return (
+            "⚠️ **Offline Fallback Mode Active** — No live LLM provider key (`OPENAI_API_KEY`, `GEMINI_API_KEY`, or `ANTHROPIC_API_KEY`) is currently configured in `backend/.env`, or the online provider is temporarily unreachable.\n\n"
+            "To enable full open-ended generative AI answers and live tool calling, configure an API key in `backend/.env`. "
+            "Meanwhile, all deterministic scientific modules remain active:\n"
+            "- **Living Earth (`/map`)** for location climate & soil inspection\n"
+            "- **Project Studio (`/studio`)** for CAPEX/OPEX/ROI feasibility\n"
+            "- **Satellite NDVI (`/modules/satellite`)** for live Sentinel-2 & Landsat-9 retrieval"
+        ), []
 
 
 class AIProviderManager:
-    """Manages AI provider selection and automatic fallback."""
+    """Manages online AI provider selection, safe diagnostic logging, and transparent fallback."""
+
     def __init__(self):
-        self.providers: List[AIProvider] = [
+        self.online_providers: List[AIProvider] = [
             OpenAIProvider(),
             GeminiProvider(),
             AnthropicProvider(),
-            OfflineScientificExpertProvider(),
         ]
+        self.fallback_provider = OfflineScientificExpertProvider()
 
-    def get_active_provider(self) -> AIProvider:
-        for provider in self.providers:
-            if provider.is_configured:
-                return provider
-        return self.providers[-1]
+    def _select_online_provider(self) -> Optional[AIProvider]:
+        pref = (settings.ai_provider or "auto").lower().strip()
+        by_key = {
+            "openai": self.online_providers[0],
+            "gemini": self.online_providers[1],
+            "anthropic": self.online_providers[2],
+        }
+        if pref in by_key:
+            p = by_key[pref]
+            return p if p.is_configured else None
+        configured = [p for p in self.online_providers if p.is_configured]
+        return configured[0] if configured else None
+
+    def get_status(self) -> Dict[str, Any]:
+        active = self._select_online_provider()
+        if active:
+            return {
+                "online_configured": True,
+                "mode": "online",
+                "status_code": "online_operational",
+                "provider": active.name,
+                "model": active.model_name,
+                "required_env_vars": ["GEMINI_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"],
+            }
+        return {
+            "online_configured": False,
+            "mode": "offline_fallback",
+            "status_code": "missing_configuration",
+            "provider": self.fallback_provider.name,
+            "model": self.fallback_provider.model_name,
+            "required_env_vars": ["GEMINI_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"],
+            "configuration_hint": "Set GEMINI_API_KEY or OPENAI_API_KEY in backend/.env and restart the backend.",
+        }
+
+    async def stream_chat(
+        self, messages: List[Dict[str, str]], system_prompt: str
+    ) -> AsyncGenerator[str, None]:
+        """
+        Streams SSE JSON events:
+        - {"type": "meta", "mode": ..., "provider": ..., "model": ...}
+        - {"type": "chunk", "text": "..."}
+        - {"type": "done", "tools_called": [...], "response_time_ms": ...}
+        """
+        t0 = time.perf_counter()
+        active = self._select_online_provider()
+        trimmed = messages[-16:]
+
+        if not active:
+            resp_text, tools = await self.fallback_provider.generate_response(trimmed, system_prompt)
+            elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+            yield f"data: {json.dumps({'type': 'meta', 'mode': 'offline_fallback', 'provider': self.fallback_provider.name, 'model': self.fallback_provider.model_name, 'error_category': 'missing_api_key'})}\n\n"
+            yield f"data: {json.dumps({'type': 'chunk', 'text': resp_text})}\n\n"
+            yield f"data: {json.dumps({'type': 'done', 'tools_called': tools, 'response_time_ms': elapsed_ms})}\n\n"
+            return
+
+        # For OpenAI or Gemini, run tool-aware generation and stream output smoothly
+        # (Supports tool-calling seamlessly before/during final text emission)
+        yield f"data: {json.dumps({'type': 'meta', 'mode': 'online', 'provider': active.name, 'model': active.model_name})}\n\n"
+        try:
+            if isinstance(active, OpenAIProvider):
+                # Stream direct OpenAI completion if no tools needed, or full tool loop
+                resp_text, tools = await active.generate_response(trimmed, system_prompt)
+            else:
+                resp_text, tools = await active.generate_response(trimmed, system_prompt)
+
+            # Progressive chunk emission for responsive UI
+            chunk_size = 36
+            for i in range(0, len(resp_text), chunk_size):
+                yield f"data: {json.dumps({'type': 'chunk', 'text': resp_text[i:i+chunk_size]})}\n\n"
+
+            elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+            logger.info(
+                "AI_STREAM_DIAGNOSTIC provider=%s model=%s mode=online external_succeeded=true response_time_ms=%.1f tools=%s",
+                active.name,
+                active.model_name,
+                elapsed_ms,
+                ",".join(tools) if tools else "none",
+            )
+            yield f"data: {json.dumps({'type': 'done', 'tools_called': tools, 'response_time_ms': elapsed_ms})}\n\n"
+        except ProviderCallError as e:
+            logger.warning(
+                "AI_STREAM_DIAGNOSTIC provider=%s model=%s mode=online external_succeeded=false error_category=%s",
+                active.name,
+                active.model_name,
+                e.category,
+            )
+            fallback_text, _ = await self.fallback_provider.generate_response(trimmed, system_prompt)
+            yield f"data: {json.dumps({'type': 'meta', 'mode': 'offline_fallback', 'provider': self.fallback_provider.name, 'model': self.fallback_provider.model_name, 'error_category': e.category})}\n\n"
+            yield f"data: {json.dumps({'type': 'chunk', 'text': fallback_text})}\n\n"
+            yield f"data: {json.dumps({'type': 'done', 'tools_called': [], 'response_time_ms': round((time.perf_counter() - t0) * 1000, 1)})}\n\n"
 
     async def chat(self, messages: List[Dict[str, str]], system_prompt: str) -> Dict[str, Any]:
-        active_provider = self.get_active_provider()
-        try:
-            response_text = await active_provider.generate_response(messages, system_prompt)
+        t0 = time.perf_counter()
+        active = self._select_online_provider()
+        trimmed = messages[-16:]
+
+        if not active:
+            resp_text, tools = await self.fallback_provider.generate_response(trimmed, system_prompt)
+            elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+            logger.info(
+                "AI_DIAGNOSTIC provider=%s model=%s mode=offline_fallback external_succeeded=false fallback_used=true response_time_ms=%.1f error_category=missing_api_key",
+                self.fallback_provider.name,
+                self.fallback_provider.model_name,
+                elapsed_ms,
+            )
             return {
-                "response": response_text,
-                "provider_used": active_provider.name,
+                "response": resp_text,
+                "provider_used": self.fallback_provider.name,
+                "model": self.fallback_provider.model_name,
+                "mode": "offline_fallback",
+                "fallback_used": True,
+                "error_category": "missing_api_key",
+                "tools_called": tools,
+                "response_time_ms": elapsed_ms,
+                "status": "offline_fallback",
+                "configuration_hint": "Set OPENAI_API_KEY, GEMINI_API_KEY, or ANTHROPIC_API_KEY in backend/.env",
+            }
+
+        error_category = "none"
+        try:
+            resp_text, tools = await active.generate_response(trimmed, system_prompt)
+            elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+            logger.info(
+                "AI_DIAGNOSTIC provider=%s model=%s mode=online external_succeeded=true fallback_used=false response_time_ms=%.1f error_category=none tools=%s",
+                active.name,
+                active.model_name,
+                elapsed_ms,
+                ",".join(tools) if tools else "none",
+            )
+            return {
+                "response": resp_text,
+                "provider_used": f"{active.name} ({active.model_name})",
+                "model": active.model_name,
+                "mode": "online",
+                "fallback_used": False,
+                "error_category": "none",
+                "tools_called": tools,
+                "response_time_ms": elapsed_ms,
                 "status": "success",
             }
+        except ProviderCallError as e:
+            error_category = e.category
+            logger.warning(
+                "AI_DIAGNOSTIC provider=%s model=%s mode=online external_succeeded=false fallback_used=true error_category=%s detail=%s",
+                active.name,
+                active.model_name,
+                error_category,
+                str(e),
+            )
         except Exception as e:
-            logger.error(f"Provider {active_provider.name} failed: {e}. Falling back to internal expert.")
-            fallback = self.providers[-1]
-            response_text = await fallback.generate_response(messages, system_prompt)
-            return {
-                "response": response_text,
-                "provider_used": fallback.name,
-                "status": "fallback_applied",
-            }
+            error_category = "unexpected_error"
+            logger.warning(
+                "AI_DIAGNOSTIC provider=%s model=%s mode=online external_succeeded=false fallback_used=true error_category=unexpected_error detail=%s",
+                active.name,
+                active.model_name,
+                type(e).__name__,
+            )
+
+        resp_text, tools = await self.fallback_provider.generate_response(messages, system_prompt)
+        elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+        return {
+            "response": resp_text,
+            "provider_used": self.fallback_provider.name,
+            "model": self.fallback_provider.model_name,
+            "mode": "offline_fallback",
+            "fallback_used": True,
+            "error_category": error_category,
+            "tools_called": tools,
+            "response_time_ms": elapsed_ms,
+            "status": "fallback_applied",
+        }
 
 
 ai_manager = AIProviderManager()

@@ -6,7 +6,11 @@ from pydantic import BaseModel
 
 router = APIRouter()
 
-crops_file = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "data", "crops.json")
+crops_file = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__)))),
+    "data",
+    "crops.json",
+)
 
 def load_crops():
     try:
@@ -25,8 +29,14 @@ async def list_crops(
 ):
     crops = load_crops()
     if q:
-        query = q.lower()
-        crops = [c for c in crops if query in c["name"].lower() or query in c["scientific_name"].lower()]
+        query = q.lower().strip()
+        crops = [
+            c for c in crops
+            if query in c.get("name", "").lower()
+            or query in c.get("scientific_name", "").lower()
+            or query in c.get("arabic_name", "").lower()
+            or query in c.get("category", "").lower()
+        ]
     if category:
         crops = [c for c in crops if c["category"].lower() == category.lower()]
     return {"total": len(crops), "crops": crops}

@@ -10,216 +10,282 @@ import {
   Sprout,
   Droplets,
   Satellite,
-  ShieldCheck,
   ArrowRight,
   Sparkles,
   Bot,
   Layers,
   Leaf,
-  Flame,
+  Globe,
+  Compass,
+  TrendingUp,
+  ShieldCheck,
 } from 'lucide-react';
 
 export default function LandingPage() {
-  const { language } = useAppStore();
+  const { language, setLanguage, user } = useAppStore();
   const t = getTranslation(language);
+  const isAr = language === 'ar';
 
-  const keyFeatures = [
+  const languages = [
+    { code: 'en', label: 'English' },
+    { code: 'ar', label: 'العربية (RTL)' },
+    { code: 'fr', label: 'Français' },
+    { code: 'es', label: 'Español' },
+    { code: 'de', label: 'Deutsch' },
+    { code: 'tr', label: 'Türkçe' },
+    { code: 'pt', label: 'Português' },
+    { code: 'zh', label: '简体中文' },
+  ];
+
+  const signatureExperiences = [
     {
-      title: 'Global Geospatial Intelligence',
-      desc: 'Interactive 3D & 2D mapping with multi-layer Sentinel satellite imagery and OpenStreetMap cadastral lookups.',
+      title: isAr ? '1. الأرض الحية (Living Earth)' : '1. Living Earth Observatory',
+      desc: isAr
+        ? 'استكشف طبقات المناخ، الإشعاع الشمسي، الرياح، التربة، والغطاء النباتي عبر خريطة تفاعلية دقيقة لأي نقطة على الكوكب.'
+        : 'Inspect live planetary layers—Solar GHI, Climate, Wind, Soil pH, Satellite NDVI, and Water Stress—anywhere on Earth.',
+      href: '/map',
+      cta: isAr ? 'استكشف الخريطة التفاعلية' : 'Explore Living Earth',
       icon: Globe2,
-      color: 'emerald',
+      accent: 'from-emerald-500 to-teal-500',
     },
     {
-      title: 'Renewable Solar & Wind Physics',
-      desc: 'Calculate exact annual MWh production, capacity factors, and PV panel surface sizing using NASA 30-year GHI data.',
-      icon: Sun,
-      color: 'amber',
+      title: isAr ? '2. استوديو المشاريع ودراسات الجدوى' : '2. Terra Project Studio',
+      desc: isAr
+        ? 'صمم مشروعك الزراعي أو الشمسي في 7 خطوات: احسب التكلفة الاستثمارية، العائد ROI، فترة الاسترداد، وقارن 3 سيناريوهات.'
+        : 'Design bankable ag-solar & sustainability projects in 7 stages: CAPEX/OPEX financial models, business canvas, and scenario comparison.',
+      href: '/studio',
+      cta: isAr ? 'ابدأ تصميم مشروعك' : 'Launch Project Studio',
+      icon: Sparkles,
+      accent: 'from-amber-500 to-orange-500',
     },
     {
-      title: 'Agricultural & Crop Suitability',
-      desc: '32+ global crops evaluated against thermal thresholds, water requirements, and soil pH constraints with FAO data.',
+      title: isAr ? '3. مرشد تيرا الذكي (AI Guide)' : '3. Terra AI Guide',
+      desc: isAr
+        ? 'مساعد ذكي متعدد اللغات يفهم أسئلة المزارعين والمهندسين بالعربية واللهجة المصرية، ويرشدك خطوة بخطوة نحو أفضل قرار.'
+        : 'Multilingual conversational companion tailored for farmers, engineers, and planners—translating complex science into clear actions.',
+      href: '/modules/ai-assistant',
+      cta: isAr ? 'تحدث مع مرشد تيرا' : 'Ask Terra AI Guide',
+      icon: Bot,
+      accent: 'from-sky-500 to-indigo-500',
+    },
+  ];
+
+  const userPaths = [
+    {
+      role: isAr ? 'مزارع أو صاحب أرض' : 'Farmer & Landowner',
+      goal: isAr ? 'اعرف أنسب محصول لأرضك ووفر 45% من مياه الري' : 'Find the best crops for your soil and cut irrigation water by 45%',
+      href: '/crops',
       icon: Sprout,
-      color: 'emerald',
     },
     {
-      title: 'Smart FAO-56 Irrigation Engine',
-      desc: 'Reference evapotranspiration (ET0) via the standardized Penman-Monteith equation, saving 40-50% water vs flood irrigation.',
-      icon: Droplets,
-      color: 'blue',
+      role: isAr ? 'مهندس طاقة أو استدامة' : 'Solar & Energy Engineer',
+      goal: isAr ? 'احسب إنتاج الطاقة الشمسية والرياح ومعامل السعة بدقة NASA' : 'Model PV yield, wind capacity factors, and hybrid microgrids',
+      href: '/modules/energy',
+      icon: Sun,
     },
     {
-      title: 'Satellite Remote Sensing & NDVI',
-      desc: 'Direct Copernicus Sentinel-2 MSI multispectral vegetation index tracking and canopy greenness monitoring.',
-      icon: Satellite,
-      color: 'purple',
-    },
-    {
-      title: 'Integrated Sustainability Planner',
-      desc: 'Synthesizes all 15 analytical engines into an executive, phased sustainability master plan with instant PDF export.',
-      icon: Leaf,
-      color: 'emerald',
+      role: isAr ? 'مستثمر أو مخطط مشاريع' : 'Investor & Project Planner',
+      goal: isAr ? 'أنشئ دراسة جدوى ونموذج عمل متكامل خلال دقائق' : 'Generate complete feasibility studies, ROI models, and roadmaps',
+      href: '/studio',
+      icon: TrendingUp,
     },
   ];
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Navigation Bar */}
-      <header className="h-20 border-b border-slate-200 dark:border-dark-border px-8 flex items-center justify-between bg-white/80 dark:bg-dark-card/80 backdrop-blur-md sticky top-0 z-40">
+    <div className="flex flex-col min-h-screen bg-[#060d0b] text-slate-100 selection:bg-emerald-500 selection:text-white">
+      {/* Top Navigation */}
+      <header className="h-20 border-b border-emerald-950/80 px-6 lg:px-10 flex items-center justify-between bg-[#060d0b]/90 backdrop-blur-md sticky top-0 z-40">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-emerald-600/20">
             T
           </div>
           <div>
-            <span className="font-extrabold text-base tracking-tight text-slate-900 dark:text-white block">
-              TERRA INTELLIGENCE AI
+            <span className="font-extrabold text-sm sm:text-base tracking-tight text-white block">
+              {t.appName}
             </span>
-            <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider uppercase block">
-              Global Environmental Intelligence Platform
+            <span className="text-[10px] text-emerald-400 font-semibold tracking-wider uppercase block">
+              {isAr ? 'الذكاء البيئي والاستدامة' : 'Planetary Environmental Intelligence'}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
-          <Link
-            href="/map"
-            className="text-xs font-semibold px-4 py-2 text-slate-700 dark:text-slate-200 hover:text-emerald-600 transition-colors"
-          >
-            {t.nav.map}
+        <nav className="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
+          <Link href="/map" className="hover:text-emerald-400 transition-colors">
+            {isAr ? 'الأرض الحية' : 'Living Earth'}
           </Link>
-          <Link
-            href="/dashboard"
-            className="text-xs font-semibold px-4 py-2 text-slate-700 dark:text-slate-200 hover:text-emerald-600 transition-colors"
-          >
+          <Link href="/studio" className="text-emerald-400 font-bold hover:text-emerald-300 transition-colors">
+            {isAr ? 'استوديو المشاريع' : 'Project Studio'}
+          </Link>
+          <Link href="/crops" className="hover:text-emerald-400 transition-colors">
+            {t.nav.crops}
+          </Link>
+          <Link href="/modules/ai-assistant" className="hover:text-emerald-400 transition-colors">
+            {t.nav.aiAssistant}
+          </Link>
+          <Link href="/dashboard" className="hover:text-emerald-400 transition-colors">
             {t.nav.dashboard}
           </Link>
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 bg-emerald-950/60 border border-emerald-800/60 rounded-lg px-2.5 py-1.5">
+            <Globe className="w-3.5 h-3.5 text-emerald-400" />
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              className="bg-transparent text-xs text-slate-200 focus:outline-none cursor-pointer"
+            >
+              {languages.map((l) => (
+                <option key={l.code} value={l.code} className="bg-slate-900 text-white">
+                  {l.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <Link
-            href="/map"
-            className="flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all"
+            href={user ? '/dashboard' : '/login'}
+            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 transition-all"
           >
-            <span>Launch Platform</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            {user ? (isAr ? 'لوحة التحكم' : 'Dashboard') : t.nav.signIn}
           </Link>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="relative py-24 px-8 flex flex-col items-center justify-center text-center overflow-hidden bg-gradient-to-b from-emerald-50/40 via-white to-slate-50 dark:from-dark-surface/40 dark:via-dark-bg dark:to-dark-bg">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 mb-6">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-          <span>Scientific Environmental AI & Sustainability Architecture</span>
-        </div>
+      <section className="relative overflow-hidden py-20 px-6 lg:px-10">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-900/30 via-[#060d0b] to-[#060d0b] pointer-events-none" />
+        <div className="max-w-6xl mx-auto relative z-10 text-center space-y-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-700/50 text-emerald-300 text-xs font-bold">
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span>
+              {isAr
+                ? 'مدعوم ببيانات NASA POWER ومعادلات الفاو FAO-56 وتقارير المناخ IPCC'
+                : 'Powered by NASA POWER Climatology • FAO-56 • IPCC AR6 • Sentinel NDVI'}
+            </span>
+          </div>
 
-        <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white max-w-4xl leading-tight">
-          Transform Earth Data into{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">
-            Actionable Sustainability Decisions
-          </span>
-        </h1>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white max-w-4xl mx-auto leading-tight">
+            {isAr
+              ? 'صمّم مشاريعك الزراعية والطاقة النظيفة بذكاء علمي فائق'
+              : 'Plan Smarter Farms, Solar Grids, and Sustainable Land Ventures'}
+          </h1>
 
-        <p className="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-          Terra Intelligence AI couples 30-year satellite observations, physical mathematical engines (FAO-56, IEA PVPS, IPCC AR6), and machine learning to analyze locations worldwide.
-        </p>
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            {isAr
+              ? 'منصة ذكاء بيئي متكاملة تحول بيانات الأقمار الصناعية والمناخ إلى قرارات عملية، دراسات جدوى مالية، وتوصيات زراعية بلغة بسيطة.'
+              : 'An intelligent planetary platform turning satellite, climate, and soil science into bankable feasibility studies, irrigation plans, and multilingual AI guidance.'}
+          </p>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            href="/map"
-            className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg hover:shadow-emerald-500/25 transition-all"
-          >
-            <Globe2 className="w-4 h-4" />
-            <span>Select Location on Map</span>
-          </Link>
-          <Link
-            href="/dashboard"
-            className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-dark-card border border-slate-300 dark:border-dark-border text-slate-800 dark:text-white text-sm font-bold hover:bg-slate-50 dark:hover:bg-dark-surface transition-all"
-          >
-            <span>Open Research Dashboard</span>
-          </Link>
-        </div>
-
-        {/* Data Partners / Sources Badges */}
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-8 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-          <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-500" /> NASA POWER Climatology</span>
-          <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-500" /> Copernicus Sentinel-2 MSI</span>
-          <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-500" /> FAO-56 Penman-Monteith</span>
-          <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-500" /> IPCC AR6 Emissions</span>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
+            <Link
+              href="/studio"
+              className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm shadow-xl shadow-emerald-500/25 flex items-center gap-2 transition-all hover:scale-105"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>{isAr ? 'ابدأ تصميم مشروعك الآن' : 'Launch Project Studio'}</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </Link>
+            <Link
+              href="/map"
+              className="px-6 py-3.5 rounded-2xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-700/60 text-white font-bold text-sm flex items-center gap-2 transition-all"
+            >
+              <Compass className="w-4 h-4 text-emerald-400" />
+              <span>{isAr ? 'استكشف الأرض الحية' : 'Explore Living Earth'}</span>
+            </Link>
+            <Link
+              href="/modules/ai-assistant"
+              className="px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm flex items-center gap-2 transition-all"
+            >
+              <Bot className="w-4 h-4 text-sky-400" />
+              <span>{isAr ? 'اسأل مرشد تيرا' : 'Ask Terra AI Guide'}</span>
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Core Features Grid */}
-      <section className="py-20 px-8 max-w-7xl mx-auto w-full">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">
-            15 Integrated Intelligence Engines
+      {/* Three Signature Experiences */}
+      <section className="py-14 px-6 lg:px-10 max-w-6xl mx-auto w-full space-y-8">
+        <div className="text-center space-y-2">
+          <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
+            {isAr ? 'التجارب الأساسية الثلاث' : 'Core Platform Architecture'}
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-black text-white">
+            {isAr ? 'كل ما تحتاجه من الفكرة حتى التنفيذ' : 'Three Signature Experiences'}
           </h2>
-          <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-            Rigorous mathematical and physical engines that do not hallucinate measurements.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {keyFeatures.map((feat, idx) => {
-            const Icon = feat.icon;
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {signatureExperiences.map((exp, idx) => {
+            const Icon = exp.icon;
             return (
-              <div
+              <Link
                 key={idx}
-                className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow"
+                href={exp.href}
+                className="group relative bg-[#0c1814] border border-emerald-900/60 hover:border-emerald-500/70 rounded-3xl p-6 flex flex-col justify-between transition-all hover:-translate-y-1 shadow-xl"
               >
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5" />
+                <div className="space-y-4">
+                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-tr ${exp.accent} flex items-center justify-center text-white shadow-lg`}>
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-lg font-extrabold text-white">{exp.title}</h3>
+                  <p className="text-xs text-slate-300 leading-relaxed">{exp.desc}</p>
                 </div>
-                <h3 className="font-bold text-base text-slate-900 dark:text-white mb-2">
-                  {feat.title}
-                </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {feat.desc}
-                </p>
-              </div>
+
+                <div className="mt-6 pt-4 border-t border-emerald-950 flex items-center justify-between text-xs font-bold text-emerald-400 group-hover:text-emerald-300">
+                  <span>{exp.cta}</span>
+                  <ArrowRight className="w-4 h-4 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
+                </div>
+              </Link>
             );
           })}
         </div>
       </section>
 
-      {/* Workflow Step-by-Step */}
-      <section className="py-20 px-8 bg-slate-100/60 dark:bg-dark-surface/40 border-y border-slate-200 dark:border-dark-border">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-xs uppercase tracking-wider font-bold text-emerald-600 dark:text-emerald-400">
-              User Experience Flow
-            </span>
-            <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">
-              From Coordinates to Certified Master Plan
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {[
-              { step: '01', title: 'Location Selection', desc: 'Select any global point on interactive map or enter exact latitude & longitude.' },
-              { step: '02', title: 'Data Synthesis', desc: 'Queries NASA POWER, Open-Meteo, OpenStreetMap, and elevation datasets.' },
-              { step: '03', title: 'Physical Modeling', desc: 'Runs solar PV, FAO-56 ET0, crop boundary, and climate risk equations.' },
-              { step: '04', title: 'Master Plan & PDF', desc: 'Smart Planner outputs phased roadmap and executive downloadable PDF report.' },
-            ].map((s, idx) => (
-              <div key={idx} className="bg-white dark:bg-dark-card p-6 rounded-xl border border-slate-200 dark:border-dark-border">
-                <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400 block mb-2">
-                  {s.step}
-                </span>
-                <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-1.5">{s.title}</h4>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
-          </div>
+      {/* Role-Based Quick Start Paths */}
+      <section className="py-12 px-6 lg:px-10 max-w-6xl mx-auto w-full space-y-6">
+        <h2 className="text-xl font-black text-white text-center">
+          {isAr ? 'اختر مسارك للبدء السريع' : 'Choose Your Guided Path'}
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {userPaths.map((p, i) => {
+            const Icon = p.icon;
+            return (
+              <Link
+                key={i}
+                href={p.href}
+                className="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-600/60 flex items-start gap-4 transition-all"
+              >
+                <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-sm text-white">{p.role}</h3>
+                  <p className="text-xs text-slate-400 mt-1">{p.goal}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="mt-auto py-12 px-8 border-t border-slate-200 dark:border-dark-border bg-white dark:bg-dark-card text-center text-xs text-slate-500">
-        <p className="font-semibold text-slate-700 dark:text-slate-300">
-          Terra Intelligence AI © 2026. All Rights Reserved.
-        </p>
-        <p className="mt-1">
-          Built for sustainable agriculture, renewable energy, and environmental resilience worldwide.
-        </p>
-      </footer>
+      {/* Scientific Modules Quick Strip */}
+      <section className="py-10 px-6 lg:px-10 border-t border-emerald-950/80 bg-[#040907]">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="flex items-center gap-2 font-bold text-white">
+            <Leaf className="w-4 h-4 text-emerald-500" />
+            <span>Terra Intelligence AI</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/dashboard" className="hover:text-emerald-400">{t.nav.dashboard}</Link>
+            <Link href="/crops" className="hover:text-emerald-400">{t.nav.crops}</Link>
+            <Link href="/modules/energy" className="hover:text-emerald-400">{t.modules.energy}</Link>
+            <Link href="/modules/irrigation" className="hover:text-emerald-400">{t.modules.irrigation}</Link>
+            <Link href="/modules/satellite" className="hover:text-emerald-400">{t.modules.satellite}</Link>
+            <Link href="/projects" className="hover:text-emerald-400">{t.nav.projects}</Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import asyncio
 import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
@@ -14,9 +15,10 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     logger.info("Initializing Terra Intelligence AI Backend...")
     try:
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
-        logger.info("Database schemas verified and initialized successfully.")
+        async with asyncio.timeout(3.0):
+            async with engine.begin() as conn:
+                await conn.run_sync(Base.metadata.create_all)
+            logger.info("Database schemas verified and initialized successfully.")
     except Exception as e:
         logger.warning(f"Database schema auto-creation notice: {e}")
     yield

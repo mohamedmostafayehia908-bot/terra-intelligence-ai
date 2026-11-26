@@ -7,18 +7,24 @@ import { TopBar } from '@/components/TopBar';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { agricultureApi } from '@/services/api';
+import { getTranslation } from '@/localization/translations';
 import { Sprout, CheckCircle2, AlertCircle, Droplets, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function AgricultureModulePage() {
-  const { selectedLocation } = useAppStore();
+  const { selectedLocation, language } = useAppStore();
+  const t = getTranslation(language);
+  const agri = t.agricultureModule;
   const [loading, setLoading] = useState(true);
   const [soilPh, setSoilPh] = useState<number>(6.8);
   const [hasIrrigation, setHasIrrigation] = useState<boolean>(true);
   const [results, setResults] = useState<any>(null);
 
   const evaluateCrops = async () => {
-    if (!selectedLocation) return;
+    if (!selectedLocation) {
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     try {
       const res = await agricultureApi.analyze({
@@ -29,7 +35,7 @@ export default function AgricultureModulePage() {
       });
       setResults(res.data);
     } catch {
-      toast.error('Agricultural suitability calculation failed');
+      toast.error(t.common.error);
     } finally {
       setLoading(false);
     }
@@ -51,10 +57,10 @@ export default function AgricultureModulePage() {
             <div>
               <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Sprout className="w-5 h-5 text-emerald-600" />
-                Agricultural Intelligence & Crop Suitability
+                {agri?.title || 'Agricultural Intelligence & Crop Suitability'}
               </h1>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Scientific boundary evaluation of 32+ global crops against localized thermal, hydrologic, and soil pH constraints.
+                {agri?.subtitle || 'Scientific boundary evaluation of 40 global crops against localized thermal, hydrologic, and soil pH constraints.'}
               </p>
             </div>
 
@@ -62,15 +68,15 @@ export default function AgricultureModulePage() {
               href="/crops"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition-colors"
             >
-              <span>Open Global Crop Explorer</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>{agri?.openCropExplorer || 'Open Global Crop Explorer'}</span>
+              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
             </Link>
           </div>
 
           {/* User Agronomic Inputs Bar */}
           <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-4 shadow-sm flex flex-wrap items-center gap-6">
             <div className="flex items-center gap-2 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-slate-300">Soil pH:</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-300">{agri?.soilPh || 'Soil pH'}:</span>
               <input
                 type="number"
                 step="0.1"
@@ -90,12 +96,12 @@ export default function AgricultureModulePage() {
                   onChange={(e) => setHasIrrigation(e.target.checked)}
                   className="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4"
                 />
-                <span>Irrigation Infrastructure Available (Relieves Rainfed Deficit)</span>
+                <span>{agri?.irrigationAvail || 'Irrigation Infrastructure Available'}</span>
               </label>
             </div>
 
-            <div className="ml-auto">
-              <DataQualityBadge status="Rule-Based Agronomic Model" source="FAO Ecocrop / NASA Climatology" />
+            <div className="ml-auto rtl:ml-0 rtl:mr-auto">
+              <DataQualityBadge status={t.common.observedLabel} source="FAO Ecocrop / NASA Climatology" />
             </div>
           </div>
 
@@ -103,23 +109,23 @@ export default function AgricultureModulePage() {
           <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl overflow-hidden shadow-sm">
             <div className="p-4 border-b border-slate-200 dark:border-dark-border flex items-center justify-between">
               <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-                Crop Suitability Rankings for Location
+                {agri?.rankingsTitle || 'Crop Suitability Rankings for Location'}
               </h3>
               <span className="text-xs text-slate-500">
-                Sorted by Composite Viability Index
+                FAO Ecocrop ({results?.all_evaluated_crops?.length || 0})
               </span>
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-start text-xs">
                 <thead className="bg-slate-50 dark:bg-dark-surface text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-dark-border">
                   <tr>
-                    <th className="py-3 px-4">Crop & Scientific Name</th>
-                    <th className="py-3 px-4">Category</th>
-                    <th className="py-3 px-4">Suitability Score</th>
-                    <th className="py-3 px-4">Classification</th>
-                    <th className="py-3 px-4">Growing Season</th>
-                    <th className="py-3 px-4">Key Limiting / Favorable Factors</th>
+                    <th className="py-3 px-4">{t.crops.category} / {t.nav.crops}</th>
+                    <th className="py-3 px-4">{t.crops.category}</th>
+                    <th className="py-3 px-4">{agri?.score || 'Score'}</th>
+                    <th className="py-3 px-4">{t.crops.suitability}</th>
+                    <th className="py-3 px-4">{t.crops.growthDays}</th>
+                    <th className="py-3 px-4">{t.crops.whyExplanation}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">

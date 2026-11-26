@@ -83,13 +83,13 @@ export default function DashboardPage() {
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
                 <Sparkles className="w-4 h-4" />
-                <span>Environmental Intelligence Command Hub</span>
+                <span>{t.dashboard?.commandHub || 'Environmental Intelligence Command Hub'}</span>
               </div>
               <h1 className="text-xl sm:text-2xl font-black mt-1">
-                {selectedLocation?.display_name || 'Global Overview'}
+                {selectedLocation?.display_name || t.dashboard?.globalOverview || 'Global Overview'}
               </h1>
               <p className="text-xs text-slate-300 mt-1 max-w-xl">
-                Location Climate Classification:{' '}
+                {t.dashboard?.climateClassification || 'Location Climate Classification'}:{' '}
                 <span className="font-bold text-white">
                   {envData?.climate_classification?.code || 'Csa'} ({envData?.climate_classification?.description || 'Mediterranean / Subtropical'})
                 </span>
@@ -98,12 +98,12 @@ export default function DashboardPage() {
 
             <div className="flex items-center gap-3">
               <Link
-                href="/modules/sustainability"
+                href="/planner"
                 className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs shadow-sm transition-all"
               >
                 <Leaf className="w-4 h-4" />
-                <span>Generate Master Plan</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>{t.dashboard?.launchPlanner || 'Launch Smart Decision Planner'}</span>
+                <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
               </Link>
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function DashboardPage() {
           {/* Key Meteorological Stats Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
-              label="Annual Mean Temp"
+              label={t.dashboard?.annualMeanTemp || 'Annual Mean Temp'}
               value={envData?.metrics?.annual_mean_temperature_c?.toFixed(1) || '21.5'}
               unit="°C"
               icon={Thermometer}
@@ -119,7 +119,7 @@ export default function DashboardPage() {
               subtext="30-yr NASA MERRA-2 Climatology"
             />
             <StatCard
-              label="Annual Precipitation"
+              label={t.dashboard?.annualPrecipitation || 'Annual Precipitation'}
               value={envData?.metrics?.annual_precipitation_mm?.toFixed(0) || '350'}
               unit="mm/yr"
               icon={CloudRain}
@@ -127,7 +127,7 @@ export default function DashboardPage() {
               subtext="Hydrological Aridity Index Factor"
             />
             <StatCard
-              label="Solar Irradiance (GHI)"
+              label={t.dashboard?.solarIrradiance || 'Solar Irradiance (GHI)'}
               value={envData?.metrics?.annual_solar_radiation_kwh_m2?.toFixed(0) || '1950'}
               unit="kWh/m²"
               icon={Sun}
@@ -135,7 +135,7 @@ export default function DashboardPage() {
               subtext="High Commercial PV Viability"
             />
             <StatCard
-              label="Mean Wind Velocity"
+              label={t.dashboard?.meanWindVelocity || 'Mean Wind Velocity'}
               value={envData?.metrics?.annual_mean_wind_speed_ms?.toFixed(1) || '4.2'}
               unit="m/s (10m)"
               icon={Wind}
@@ -151,13 +151,13 @@ export default function DashboardPage() {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-                    Monthly Climatological Profile
+                    {t.dashboard?.monthlyProfile || 'Monthly Climatological Profile'}
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Solar Radiation (GHI) and Mean Air Temperature seasonality
+                    {t.dashboard?.monthlyProfileSub || 'Solar Radiation (GHI) and Mean Air Temperature seasonality'}
                   </p>
                 </div>
-                <DataQualityBadge status="Observed Data" source="NASA POWER" />
+                <DataQualityBadge status={t.common.observedLabel || 'Observed Data'} source="NASA POWER" />
               </div>
 
               <div className="h-64 w-full">
@@ -201,24 +201,24 @@ export default function DashboardPage() {
             <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 shadow-sm flex flex-col justify-between">
               <div>
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-                  Environmental Quality Score
+                  {t.dashboard?.envQualityScore || 'Environmental Quality Score'}
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Multi-criteria thermal & hydrological balance index
+                  {t.dashboard?.envQualitySub || 'Multi-criteria thermal & hydrological balance index'}
                 </p>
               </div>
 
               <GaugeChart
                 value={envData?.environmental_score || 82.5}
-                title="Location Eco-Resilience"
-                subtitle="Favorable for Solar PV & Precision Irrigation"
+                title={t.dashboard?.ecoResilience || 'Location Eco-Resilience'}
+                subtitle={t.dashboard?.ecoResilienceSub || 'Favorable for Solar PV & Precision Irrigation'}
               />
 
               <div className="mt-4 pt-4 border-t border-slate-100 dark:border-dark-border text-xs text-slate-500 dark:text-slate-400">
                 <span className="font-semibold block text-slate-700 dark:text-slate-300">
-                  Elevation: {envData?.location?.elevation_m || '120'} m a.s.l.
+                  {t.dashboard?.elevation || 'Elevation'}: {envData?.location?.elevation_m || '120'} m a.s.l.
                 </span>
-                Soil: {envData?.soil_profile?.texture_class || 'Sandy Loam'} (pH {envData?.soil_profile?.soil_ph || '6.8'})
+                {t.dashboard?.soil || 'Soil'}: {envData?.soil_profile?.texture_class || 'Sandy Loam'} (pH {envData?.soil_profile?.soil_ph || '6.8'})
               </div>
             </div>
           </div>
@@ -227,21 +227,21 @@ export default function DashboardPage() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
-                Intelligence Modules & Diagnostic Suites
+                {t.dashboard?.modulesTitle || 'Intelligence Modules & Diagnostic Suites'}
               </h2>
               <Link href="/modules" className="text-xs font-bold text-emerald-600 hover:underline">
-                View All 15 Modules →
+                {t.dashboard?.viewAllModules || 'View All 15 Modules'} →
               </Link>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               {[
-                { name: 'Renewable Energy', href: '/modules/energy', icon: Sun, color: 'text-amber-500' },
-                { name: 'Crop Suitability', href: '/modules/agriculture', icon: Sprout, color: 'text-emerald-500' },
-                { name: 'Plant Diagnostic', href: '/modules/plant-health', icon: Leaf, color: 'text-green-500' },
-                { name: 'Smart Irrigation', href: '/modules/irrigation', icon: Droplets, color: 'text-blue-500' },
-                { name: 'Satellite NDVI', href: '/modules/satellite', icon: Globe2, color: 'text-purple-500' },
-                { name: 'Digital Twin', href: '/modules/digital-twin', icon: Layers, color: 'text-teal-500' },
+                { name: t.modules.energy, href: '/modules/energy', icon: Sun, color: 'text-amber-500' },
+                { name: t.modules.agriculture, href: '/modules/agriculture', icon: Sprout, color: 'text-emerald-500' },
+                { name: t.modules.plantHealth, href: '/modules/plant-health', icon: Leaf, color: 'text-green-500' },
+                { name: t.modules.irrigation, href: '/modules/irrigation', icon: Droplets, color: 'text-blue-500' },
+                { name: t.modules.satellite, href: '/modules/satellite', icon: Globe2, color: 'text-purple-500' },
+                { name: t.modules.digitalTwin, href: '/modules/digital-twin', icon: Layers, color: 'text-teal-500' },
               ].map((m, idx) => {
                 const Icon = m.icon;
                 return (

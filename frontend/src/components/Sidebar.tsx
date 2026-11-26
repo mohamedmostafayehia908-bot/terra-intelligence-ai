@@ -23,6 +23,7 @@ import {
   Recycle,
   BarChart3,
   Flame,
+  Sparkles,
 } from 'lucide-react';
 
 export const Sidebar: React.FC = () => {
@@ -32,11 +33,12 @@ export const Sidebar: React.FC = () => {
 
   const mainLinks = [
     { href: '/dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
-    { href: '/map', label: t.nav.map, icon: Globe2 },
-    { href: '/modules', label: t.nav.modules, icon: Cpu },
+    { href: '/map', label: language === 'ar' ? 'الأرض الحية' : t.nav.map, icon: Globe2 },
+    { href: '/studio', label: language === 'ar' ? 'استوديو المشاريع' : 'Project Studio', icon: Sparkles, highlight: true },
+    { href: '/planner', label: t.nav.planner || 'Smart Planner', icon: Leaf },
     { href: '/crops', label: t.nav.crops, icon: Sprout },
-    { href: '/modules/ai-assistant', label: t.nav.aiAssistant, icon: Bot, highlight: true },
-    { href: '/modules/sustainability', label: t.modules.sustainability, icon: Leaf },
+    { href: '/modules', label: t.nav.modules, icon: Cpu },
+    { href: '/modules/ai-assistant', label: t.nav.aiAssistant, icon: Bot },
     { href: '/reports', label: t.nav.reports, icon: FileText },
     { href: '/projects', label: t.nav.projects, icon: FolderGit2 },
     { href: '/settings', label: t.nav.settings, icon: Settings },
@@ -54,7 +56,7 @@ export const Sidebar: React.FC = () => {
   ];
 
   return (
-    <aside className="w-64 flex-shrink-0 bg-white dark:bg-dark-card border-r border-slate-200 dark:border-dark-border flex flex-col justify-between overflow-y-auto">
+    <aside className="w-64 flex-shrink-0 bg-white dark:bg-dark-card border-r rtl:border-r-0 rtl:border-l border-slate-200 dark:border-dark-border flex flex-col justify-between overflow-y-auto">
       <div>
         {/* Brand Header */}
         <div className="h-16 flex items-center px-6 border-b border-slate-200 dark:border-dark-border">
@@ -67,7 +69,7 @@ export const Sidebar: React.FC = () => {
                 TERRA INTELLIGENCE
               </span>
               <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider uppercase block">
-                AI Planetary Platform
+                {language === 'ar' ? 'منصة الذكاء الكوكبي' : 'AI Planetary Platform'}
               </span>
             </div>
           </Link>
@@ -76,7 +78,7 @@ export const Sidebar: React.FC = () => {
         {/* Primary Navigation */}
         <nav className="p-4 space-y-1">
           <div className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-3 mb-2">
-            Platform Navigation
+            {language === 'ar' ? 'التنقل في المنصة' : 'Platform Navigation'}
           </div>
           {mainLinks.map((item) => {
             const Icon = item.icon;
@@ -110,7 +112,7 @@ export const Sidebar: React.FC = () => {
         {/* Quick Analytical Modules */}
         <div className="p-4 pt-2 space-y-1 border-t border-slate-200 dark:border-dark-border">
           <div className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-3 mb-2">
-            Core Engines
+            {language === 'ar' ? 'المحركات العلمية' : 'Core Engines'}
           </div>
           {quickModules.map((item) => {
             const Icon = item.icon;

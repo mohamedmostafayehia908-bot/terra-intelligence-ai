@@ -7,6 +7,7 @@ import { StatCard } from '@/components/StatCard';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { environmentApi } from '@/services/api';
+import { getTranslation } from '@/localization/translations';
 import {
   Thermometer,
   CloudRain,
@@ -18,25 +19,30 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import {
-  LineChart,
+  ComposedChart,
   Line,
+  Bar,
   XAxis,
   YAxis,
   Tooltip,
   ResponsiveContainer,
-  BarChart,
-  Bar,
+  LineChart,
   CartesianGrid,
 } from 'recharts';
 import toast from 'react-hot-toast';
 
 export default function EnvironmentModulePage() {
-  const { selectedLocation } = useAppStore();
+  const { selectedLocation, language } = useAppStore();
+  const t = getTranslation(language);
+  const env = t.environmentModule;
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<any>(null);
 
   const fetchData = async () => {
-    if (!selectedLocation) return;
+    if (!selectedLocation) {
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     try {
       const res = await environmentApi.analyze(
@@ -45,7 +51,7 @@ export default function EnvironmentModulePage() {
       );
       setData(res.data);
     } catch {
-      toast.error('Failed to load environmental analysis');
+      toast.error(t.common.error);
     } finally {
       setLoading(false);
     }
@@ -77,13 +83,13 @@ export default function EnvironmentModulePage() {
               <div className="flex items-center gap-2">
                 <Globe2 className="w-5 h-5 text-emerald-600" />
                 <h1 className="text-xl font-bold text-slate-900 dark:text-white">
-                  Environmental Intelligence & Climatology
+                  {env?.title || 'Environmental Intelligence & Climatology'}
                 </h1>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Multi-year meteorological synthesis and Köppen-Geiger classification for{' '}
-                <span className="font-semibold text-slate-800 dark:text-slate-200">
-                  {selectedLocation?.display_name || 'Selected Site'}
+                {env?.subtitle || 'Multi-year meteorological synthesis and Köppen-Geiger classification'}{' '}
+                — <span className="font-semibold text-slate-800 dark:text-slate-200">
+                  {selectedLocation?.display_name || t.common.selectedLocation}
                 </span>
               </p>
             </div>
@@ -91,42 +97,42 @@ export default function EnvironmentModulePage() {
             <button
               onClick={fetchData}
               disabled={loading}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-dark-surface hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-dark-surface hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-              <span>Refresh Data</span>
+              <span>{env?.refreshBtn || 'Refresh Data'}</span>
             </button>
           </div>
 
           {/* Metrics Overview */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
-              label="Annual Mean Temp"
-              value={data?.metrics?.annual_mean_temperature_c?.toFixed(1) || '20.5'}
+              label={env?.annualMeanTemp || 'Annual Mean Temp'}
+              value={data?.metrics?.annual_mean_temperature_c?.toFixed(1) || '—'}
               unit="°C"
               icon={Thermometer}
               color="amber"
               subtext="30-yr NASA POWER Baseline"
             />
             <StatCard
-              label="Annual Precipitation"
-              value={data?.metrics?.annual_precipitation_mm?.toFixed(0) || '420'}
+              label={env?.annualPrecip || 'Annual Precipitation'}
+              value={data?.metrics?.annual_precipitation_mm?.toFixed(0) || '—'}
               unit="mm"
               icon={CloudRain}
               color="blue"
               subtext="Hydrological Infiltration Base"
             />
             <StatCard
-              label="Solar Irradiance (GHI)"
-              value={data?.metrics?.annual_solar_radiation_kwh_m2?.toFixed(0) || '1950'}
+              label={env?.solarGhi || 'Solar Irradiance (GHI)'}
+              value={data?.metrics?.annual_solar_radiation_kwh_m2?.toFixed(0) || '—'}
               unit="kWh/m²"
               icon={Sun}
               color="amber"
               subtext="Global Horizontal Irradiance"
             />
             <StatCard
-              label="Elevation"
-              value={data?.location?.elevation_m?.toFixed(0) || '140'}
+              label={env?.elevation || 'Elevation'}
+              value={data?.location?.elevation_m?.toFixed(0) || '—'}
               unit="m a.s.l."
               icon={Mountain}
               color="emerald"
@@ -141,24 +147,24 @@ export default function EnvironmentModulePage() {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-                    Temperature & Precipitation Seasonality
+                    {env?.tempPrecipTitle || 'Temperature & Precipitation Seasonality'}
                   </h3>
-                  <p className="text-xs text-slate-500">Monthly Mean Temperature and Daily Precipitation Rate</p>
+                  <p className="text-xs text-slate-500">{env?.tempPrecipSub || 'Monthly Mean Temperature and Daily Precipitation Rate'}</p>
                 </div>
-                <DataQualityBadge status="Observed Data" source="NASA POWER" />
+                <DataQualityBadge status={t.common.observedLabel} source="NASA POWER" />
               </div>
 
-              <div className="h-64 w-full">
+              <div className="h-64 w-full" dir="ltr">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={chartData}>
+                  <ComposedChart data={chartData}>
                     <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
                     <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                    <YAxis yAxisId="left" tick={{ fontSize: 11 }} />
-                    <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11 }} />
+                    <YAxis yAxisId="left" tick={{ fontSize: 11 }} label={{ value: '°C', angle: -90, position: 'insideLeft', fontSize: 10, fill: '#94a3b8' }} />
+                    <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11 }} label={{ value: 'mm/d', angle: 90, position: 'insideRight', fontSize: 10, fill: '#94a3b8' }} />
                     <Tooltip />
                     <Bar yAxisId="right" dataKey="precip" name="Precipitation (mm/day)" fill="#3b82f6" opacity={0.6} />
-                    <Line yAxisId="left" type="monotone" dataKey="temperature" name="Temp (°C)" stroke="#f59e0b" strokeWidth={2.5} />
-                  </BarChart>
+                    <Line yAxisId="left" type="monotone" dataKey="temperature" name="Temp (°C)" stroke="#f59e0b" strokeWidth={2.5} dot={false} />
+                  </ComposedChart>
                 </ResponsiveContainer>
               </div>
             </div>
@@ -168,14 +174,14 @@ export default function EnvironmentModulePage() {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-                    Solar Radiation & Wind Resource
+                    {env?.solarWindTitle || 'Solar Radiation & Wind Resource'}
                   </h3>
-                  <p className="text-xs text-slate-500">Global Horizontal Irradiance vs Wind Velocity (10m)</p>
+                  <p className="text-xs text-slate-500">{env?.solarWindSub || 'Global Horizontal Irradiance vs Wind Velocity (10m)'}</p>
                 </div>
-                <DataQualityBadge status="Observed Data" source="NASA POWER" />
+                <DataQualityBadge status={t.common.observedLabel} source="NASA POWER" />
               </div>
 
-              <div className="h-64 w-full">
+              <div className="h-64 w-full" dir="ltr">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={chartData}>
                     <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
@@ -193,10 +199,10 @@ export default function EnvironmentModulePage() {
           {/* Köppen Climate Classification Card */}
           <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 shadow-sm">
             <h3 className="font-bold text-sm text-slate-900 dark:text-white mb-2">
-              Köppen-Geiger Climate Classification
+              {env?.koeppenTitle || 'Köppen-Geiger Climate Classification'}
             </h3>
             <div className="flex items-center gap-4">
-              <div className="px-4 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-extrabold text-xl">
+              <div className="px-4 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-extrabold text-xl" dir="ltr">
                 {data?.climate_classification?.code || 'Csa'}
               </div>
               <div>
@@ -204,7 +210,7 @@ export default function EnvironmentModulePage() {
                   {data?.climate_classification?.description || 'Mediterranean / Subtropical Dry Summer'}
                 </p>
                 <p className="text-xs text-slate-500">
-                  Determined using standardized thermal and precipitation thresholds from 30-year monthly observations.
+                  {env?.koeppenSub || 'Determined using standardized thermal and precipitation thresholds from 30-year monthly observations.'}
                 </p>
               </div>
             </div>

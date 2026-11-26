@@ -6,13 +6,14 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.core.database import AsyncSessionLocal, engine, Base
+import app.models
 from app.models.user import User, UserProfile, UserPreference
 from app.models.data_source import DataSource
 from app.models.location import Location
 from app.core.security import get_password_hash
 
 async def seed():
-    print("Initializing database tables...")
+    print("Initializing database tables...", flush=True)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
@@ -23,7 +24,7 @@ async def seed():
         stmt = select(User).where(User.email == admin_email)
         res = await session.execute(stmt)
         if not res.scalar_one_or_none():
-            print("Creating Admin User: admin@terra-intelligence.ai")
+            print("Creating Admin User: admin@terra-intelligence.ai", flush=True)
             admin = User(
                 email=admin_email,
                 username="terra_admin",
@@ -77,7 +78,11 @@ async def seed():
             session.add(demo_loc)
 
         await session.commit()
-        print("Database seeding completed successfully.")
+        print("Database seeding completed successfully.", flush=True)
 
 if __name__ == "__main__":
-    asyncio.run(seed())
+    import traceback
+    try:
+        asyncio.run(seed())
+    except Exception:
+        traceback.print_exc()

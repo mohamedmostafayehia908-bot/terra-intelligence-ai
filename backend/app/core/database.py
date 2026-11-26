@@ -10,6 +10,8 @@ logger = logging.getLogger(__name__)
 connect_args = {}
 if "sqlite" in settings.database_url:
     connect_args = {"check_same_thread": False}
+elif "postgresql" in settings.database_url or "asyncpg" in settings.database_url:
+    connect_args = {"timeout": 5.0, "command_timeout": 15.0}
 
 engine = create_async_engine(
     settings.database_url,

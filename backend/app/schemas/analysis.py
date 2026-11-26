@@ -6,6 +6,12 @@ class AnalysisLocationRequest(BaseModel):
     longitude: float = Field(..., ge=-180.0, le=180.0)
     project_id: Optional[str] = None
 
+class SatelliteAnalysisRequest(AnalysisLocationRequest):
+    collection: str = "sentinel-2-l2a"
+    start_date: Optional[str] = None
+    end_date: Optional[str] = None
+    max_cloud_cover: float = Field(40.0, ge=0.0, le=100.0)
+
 class SolarAnalysisRequest(AnalysisLocationRequest):
     available_area_m2: Optional[float] = 1000.0
     required_capacity_kw: Optional[float] = None
@@ -56,6 +62,16 @@ class SustainabilityPlanRequest(BaseModel):
     energy_demand_kwh_yr: float = 75000.0
     preferred_crops: Optional[List[str]] = None
 
+class StudioBlueprintRequest(BaseModel):
+    latitude: float
+    longitude: float
+    project_type: str = "hybrid_agrisolar"
+    area_hectares: float = 5.0
+    budget_usd: float = 45000.0
+    water_source: str = "drip_well"
+    language: str = "en"
+    preferred_crops: Optional[List[str]] = None
+
 class AIChatRequest(BaseModel):
     message: str
     conversation_id: Optional[str] = None
@@ -63,3 +79,5 @@ class AIChatRequest(BaseModel):
     latitude: Optional[float] = None
     longitude: Optional[float] = None
     language: str = "en"
+    history: Optional[List[Dict[str, str]]] = None
+    page_context: Optional[str] = None

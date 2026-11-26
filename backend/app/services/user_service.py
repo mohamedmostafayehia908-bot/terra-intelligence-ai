@@ -124,3 +124,21 @@ class UserService:
         await db.commit()
         await db.refresh(pref)
         return pref
+
+    @staticmethod
+    async def reset_password(db: AsyncSession, email: str, new_password: str) -> bool:
+        user = await UserService.get_by_email(db, email)
+        if not user:
+            return False
+        user.hashed_password = get_password_hash(new_password)
+        await db.commit()
+        return True
+
+    @staticmethod
+    async def verify_user_email(db: AsyncSession, email: str) -> bool:
+        user = await UserService.get_by_email(db, email)
+        if not user:
+            return False
+        user.is_verified = True
+        await db.commit()
+        return True

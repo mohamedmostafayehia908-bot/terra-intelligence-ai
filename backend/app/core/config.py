@@ -37,10 +37,11 @@ class Settings(BaseSettings):
     copernicus_password: Optional[str] = None
 
     # LLM Providers (Optional)
+    ai_provider: str = "auto"  # auto | gemini | openai | anthropic
     openai_api_key: Optional[str] = None
-    openai_model: str = "gpt-4o"
+    openai_model: str = "gpt-4o-mini"
     gemini_api_key: Optional[str] = None
-    gemini_model: str = "gemini-1.5-pro"
+    gemini_model: str = "gemini-2.5-flash"
     anthropic_api_key: Optional[str] = None
     anthropic_model: str = "claude-3-5-sonnet-20241022"
 

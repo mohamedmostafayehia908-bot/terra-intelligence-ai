@@ -2,6 +2,10 @@ import { create } from 'zustand';
 import { User, Project, LocationProfile } from '@/types';
 
 interface AppState {
+  // Hydration status
+  hydrated: boolean;
+  hydrateFromStorage: () => void;
+
   // Authentication & User
   user: User | null;
   token: string | null;
@@ -31,13 +35,36 @@ interface AppState {
 }
 
 export const useAppStore = create<AppState>((set) => ({
+  // Always initialize deterministically so SSR and initial client render match 100%
+  hydrated: false,
+  hydrateFromStorage: () => {
+    if (typeof window === 'undefined') return;
+    try {
+      const savedLang = localStorage.getItem('terra_lang') || 'en';
+      const savedTheme = localStorage.getItem('terra_theme') || 'dark';
+      const savedToken = localStorage.getItem('terra_token');
+      document.documentElement.setAttribute('lang', savedLang);
+      document.documentElement.setAttribute('dir', savedLang === 'ar' ? 'rtl' : 'ltr');
+      set({
+        language: savedLang,
+        theme: savedTheme,
+        token: savedToken,
+        hydrated: true,
+      });
+    } catch {
+      set({ hydrated: true });
+    }
+  },
+
   user: null,
-  token: typeof window !== 'undefined' ? localStorage.getItem('terra_token') : null,
+  token: null,
   setUser: (user) => set({ user }),
   setToken: (token) => {
     if (typeof window !== 'undefined') {
-      if (token) localStorage.setItem('terra_token', token);
-      else localStorage.removeItem('terra_token');
+      try {
+        if (token) localStorage.setItem('terra_token', token);
+        else localStorage.removeItem('terra_token');
+      } catch {}
     }
     set({ token });
   },
@@ -55,11 +82,13 @@ export const useAppStore = create<AppState>((set) => ({
   currentProject: null,
   setCurrentProject: (currentProject) => set({ currentProject }),
 
-  language: typeof window !== 'undefined' ? localStorage.getItem('terra_lang') || 'en' : 'en',
-  theme: typeof window !== 'undefined' ? localStorage.getItem('terra_theme') || 'dark' : 'dark',
+  language: 'en',
+  theme: 'dark',
   setLanguage: (language) => {
     if (typeof window !== 'undefined') {
-      localStorage.setItem('terra_lang', language);
+      try {
+        localStorage.setItem('terra_lang', language);
+      } catch {}
       document.documentElement.setAttribute('lang', language);
       document.documentElement.setAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
     }
@@ -67,7 +96,9 @@ export const useAppStore = create<AppState>((set) => ({
   },
   setTheme: (theme) => {
     if (typeof window !== 'undefined') {
-      localStorage.setItem('terra_theme', theme);
+      try {
+        localStorage.setItem('terra_theme', theme);
+      } catch {}
       if (theme === 'dark') {
         document.documentElement.classList.add('dark');
       } else if (theme === 'light') {

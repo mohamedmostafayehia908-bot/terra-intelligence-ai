@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { useAppStore } from '@/stores/appStore';
@@ -10,7 +10,6 @@ import {
   Sun,
   Moon,
   MapPin,
-  Sparkles,
   User as UserIcon,
 } from 'lucide-react';
 
@@ -18,10 +17,14 @@ export const TopBar: React.FC = () => {
   const { theme, setTheme } = useTheme();
   const { language, setLanguage, selectedLocation, user } = useAppStore();
   const t = getTranslation(language);
+  // Avoid hydration mismatch: only render theme-dependent icon on client
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
 
   const languages = [
     { code: 'en', label: 'English' },
     { code: 'ar', label: 'العربية (RTL)' },
+    { code: 'tr', label: 'Türkçe' },
     { code: 'es', label: 'Español' },
     { code: 'fr', label: 'Français' },
     { code: 'de', label: 'Deutsch' },
@@ -41,10 +44,10 @@ export const TopBar: React.FC = () => {
         >
           <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
           <span className="font-semibold truncate max-w-[200px] sm:max-w-[320px]">
-            {selectedLocation ? selectedLocation.display_name : 'No location selected'}
+            {selectedLocation ? selectedLocation.display_name : (language === 'ar' ? 'لم يتم تحديد موقع' : 'No location selected')}
           </span>
           <span className="text-[10px] text-emerald-600 dark:text-emerald-400 underline">
-            Change
+            {language === 'ar' ? 'تغيير' : 'Change'}
           </span>
         </Link>
       </div>
@@ -67,22 +70,27 @@ export const TopBar: React.FC = () => {
           </select>
         </div>
 
-        {/* Theme toggle */}
+        {/* Theme toggle — only rendered after hydration to avoid SSR mismatch */}
         <button
           onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           className="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-dark-surface transition-colors"
           title="Toggle appearance theme"
+          suppressHydrationWarning
         >
-          {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+          {mounted ? (
+            theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />
+          ) : (
+            <span className="w-4 h-4 block" />
+          )}
         </button>
 
         {/* User Account / Auth link */}
         <Link
-          href="/login"
-          className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors"
+          href={user ? '/profile' : '/login'}
+          className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-sm"
         >
           <UserIcon className="w-3.5 h-3.5" />
-          <span>{user ? user.username : t.nav.signIn}</span>
+          <span>{user ? (user.full_name || user.username) : t.nav.signIn}</span>
         </Link>
       </div>
     </header>

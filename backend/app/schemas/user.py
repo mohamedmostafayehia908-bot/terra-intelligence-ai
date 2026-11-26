@@ -12,6 +12,16 @@ class UserLogin(BaseModel):
     email_or_username: str
     password: str
 
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str
+
+class VerifyEmailRequest(BaseModel):
+    token: str
+
 class TokenResponse(BaseModel):
     access_token: str
     refresh_token: str

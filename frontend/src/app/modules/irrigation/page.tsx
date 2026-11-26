@@ -7,6 +7,7 @@ import { StatCard } from '@/components/StatCard';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { irrigationApi } from '@/services/api';
+import { getTranslation } from '@/localization/translations';
 import { Droplets, CheckCircle2, TrendingDown, Layers } from 'lucide-react';
 import {
   BarChart,
@@ -20,7 +21,9 @@ import {
 import toast from 'react-hot-toast';
 
 export default function IrrigationModulePage() {
-  const { selectedLocation } = useAppStore();
+  const { selectedLocation, language } = useAppStore();
+  const t = getTranslation(language);
+  const irr = t.irrigationModule;
   const [method, setMethod] = useState<'drip' | 'sprinkler' | 'furrow'>('drip');
   const [crop, setCrop] = useState<string>('Wheat');
   const [areaHa, setAreaHa] = useState<number>(15.0);
@@ -39,7 +42,7 @@ export default function IrrigationModulePage() {
       });
       setScheduleData(res.data);
     } catch {
-      toast.error('Irrigation calculation failed');
+      toast.error(t.common.error);
     } finally {
       setLoading(false);
     }
@@ -59,17 +62,17 @@ export default function IrrigationModulePage() {
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Droplets className="w-5 h-5 text-blue-500" />
-              Smart Irrigation Intelligence (FAO-56 Penman-Monteith)
+              {irr?.title || 'Smart Irrigation Intelligence (FAO-56 Penman-Monteith)'}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Standardized reference evapotranspiration ($ET_0$) and crop coefficient ($K_c$) scheduling to eliminate over-irrigation.
+              {irr?.subtitle || 'Standardized reference evapotranspiration (ET₀) and crop coefficient (Kc) scheduling to eliminate over-irrigation.'}
             </p>
           </div>
 
           {/* Controls Bar */}
           <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-4 shadow-sm flex flex-wrap items-center gap-6">
             <div className="flex items-center gap-2 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-slate-300">Target Crop:</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-300">{irr?.targetCrop || 'Target Crop'}:</span>
               <select
                 value={crop}
                 onChange={(e) => setCrop(e.target.value)}
@@ -85,20 +88,20 @@ export default function IrrigationModulePage() {
             </div>
 
             <div className="flex items-center gap-2 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-slate-300">Method:</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-300">{irr?.method || 'Method'}:</span>
               <select
                 value={method}
                 onChange={(e) => setMethod(e.target.value as any)}
                 className="px-2.5 py-1.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold"
               >
-                <option value="drip">Precision Drip (90% Efficiency)</option>
-                <option value="sprinkler">Sprinkler / Pivot (75% Efficiency)</option>
-                <option value="furrow">Surface Furrow (55% Efficiency)</option>
+                <option value="drip">{irr?.methodDrip || 'Precision Drip (90% Efficiency)'}</option>
+                <option value="sprinkler">{irr?.methodSprinkler || 'Sprinkler / Pivot (75% Efficiency)'}</option>
+                <option value="furrow">{irr?.methodFurrow || 'Surface Furrow (55% Efficiency)'}</option>
               </select>
             </div>
 
             <div className="flex items-center gap-2 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-slate-300">Field Size:</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-300">{irr?.fieldSize || 'Field Size'}:</span>
               <input
                 type="number"
                 min="1"
@@ -107,48 +110,48 @@ export default function IrrigationModulePage() {
                 onChange={(e) => setAreaHa(Number(e.target.value))}
                 className="w-16 px-2 py-1 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-md font-mono text-xs font-bold"
               />
-              <span className="text-slate-500">Hectares</span>
+              <span className="text-slate-500">{irr?.hectares || 'Hectares'}</span>
             </div>
 
-            <div className="ml-auto">
-              <DataQualityBadge status="Standardized Physical Equation" source="FAO-56 Irrigation Paper" />
+            <div className="ml-auto rtl:ml-0 rtl:mr-auto">
+              <DataQualityBadge status={t.common.simulatedLabel} source="FAO-56 Irrigation Paper" />
             </div>
           </div>
 
           {/* Key Metric Highlights */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <StatCard
-              label="Application Efficiency"
+              label={irr?.efficiency || 'Application Efficiency'}
               value={scheduleData?.system_application_efficiency_pct || '90'}
               unit="%"
               icon={CheckCircle2}
               color="emerald"
-              subtext={`${method.toUpperCase()} Pressurized Distribution`}
+              subtext={`${method.toUpperCase()}`}
             />
             <StatCard
-              label="Annual Gross Water"
+              label={irr?.annualWater || 'Annual Gross Water'}
               value={scheduleData?.total_annual_gross_water_m3?.toLocaleString() || '65,000'}
               unit="m³"
               icon={Droplets}
               color="blue"
-              subtext={`Across ${areaHa} ha for ${crop}`}
+              subtext={`${areaHa} ha • ${crop}`}
             />
             <StatCard
-              label="Water Conserved"
+              label={irr?.waterSaved || 'Water Conserved'}
               value={scheduleData?.water_savings_vs_traditional_flood_pct || '44.4'}
-              unit="% Saved"
+              unit="%"
               icon={TrendingDown}
               color="emerald"
-              subtext="Relative to traditional surface flood irrigation"
+              subtext="FAO-56 Baseline"
             />
           </div>
 
           {/* Monthly Schedule Chart */}
           <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 shadow-sm">
             <h3 className="font-bold text-sm text-slate-900 dark:text-white mb-4">
-              Monthly Gross Irrigation Volume Demand (m³)
+              {irr?.chartTitle || 'Monthly Gross Irrigation Volume Demand (m³)'}
             </h3>
-            <div className="h-64 w-full">
+            <div className="h-64 w-full" dir="ltr">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={scheduleData?.monthly_schedule || []}>
                   <CartesianGrid strokeDasharray="3 3" opacity={0.15} />

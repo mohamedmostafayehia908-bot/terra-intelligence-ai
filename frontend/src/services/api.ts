@@ -27,6 +27,11 @@ export const authApi = {
   login: (data: any) => apiClient.post('/auth/login', data),
   getMe: () => apiClient.get('/auth/me'),
   logout: () => apiClient.post('/auth/logout'),
+  forgotPassword: (email: string) => apiClient.post('/auth/forgot-password', { email }),
+  resetPassword: (token: string, new_password: string) =>
+    apiClient.post('/auth/reset-password', { token, new_password }),
+  verifyEmail: (token: string) => apiClient.post('/auth/verify-email', { token }),
+  sendVerification: () => apiClient.post('/auth/send-verification'),
 };
 
 // Users API
@@ -107,8 +112,21 @@ export const waterApi = {
 
 // Satellite API
 export const satelliteApi = {
-  analyze: (latitude: number, longitude: number) =>
-    apiClient.post('/satellite/analyze', { latitude, longitude }),
+  analyze: (
+    latitude: number,
+    longitude: number,
+    options?: {
+      collection?: string;
+      start_date?: string;
+      end_date?: string;
+      max_cloud_cover?: number;
+    }
+  ) =>
+    apiClient.post('/satellite/analyze', {
+      latitude,
+      longitude,
+      ...options,
+    }),
 };
 
 // Climate Risk API
@@ -146,13 +164,29 @@ export const marketApi = {
 
 // Terra AI Assistant API
 export const aiApi = {
-  chat: (message: string, latitude?: number, longitude?: number, language: string = 'en') =>
-    apiClient.post('/ai/chat', { message, latitude, longitude, language }),
+  status: () => apiClient.get('/ai/status'),
+  chat: (
+    message: string,
+    latitude?: number,
+    longitude?: number,
+    language: string = 'en',
+    history?: Array<{ role: string; content: string }>,
+    page_context?: string
+  ) =>
+    apiClient.post('/ai/chat', {
+      message,
+      latitude,
+      longitude,
+      language,
+      history,
+      page_context,
+    }),
 };
 
 // Sustainability Planner API
 export const sustainabilityApi = {
   generate: (data: any) => apiClient.post('/sustainability/generate', data),
+  studioBlueprint: (data: any) => apiClient.post('/sustainability/studio-blueprint', data),
 };
 
 // Reports API
