@@ -88,11 +88,11 @@ export default function WaterModulePage() {
               unit="P/PET"
               icon={AlertTriangle}
               color="amber"
-              subtext={data?.unep_climate_zone || 'Semi-Arid Zone'}
+              subtext={data?.unep_climate_zone || t.modulesExtra.semiAridZone}
             />
             <StatCard
               label={em.waterStressLevel}
-              value={data?.water_stress_level?.split(' ')[0] || 'Medium'}
+              value={data?.water_stress_level?.split(' ')[0] || t.modulesExtra.mediumLevel}
               unit="/ 4.0"
               icon={ShieldCheck}
               color="emerald"

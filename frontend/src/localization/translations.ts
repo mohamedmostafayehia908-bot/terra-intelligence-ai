@@ -23,6 +23,7 @@ import {
   StudioPageStrings,
   ExtraModulesStrings,
 } from './pages_translations';
+import { EXTRA_TRANSLATIONS, ExtraTranslations } from './extra_translations';
 
 export interface TranslationDictionary {
   appName: string;
@@ -1522,13 +1523,15 @@ function deepMerge(target: Record<string, any>, source: Record<string, any>): Re
   return output;
 }
 
-export function getTranslation(lang: string = "en"): TranslationDictionary {
+export function getTranslation(lang: string = "en"): TranslationDictionary & ExtraTranslations {
   const baseMod = MODULE_TRANSLATIONS.en;
   const langMod = MODULE_TRANSLATIONS[lang] || baseMod;
   const baseShell = SHELL_AND_HOME_TRANSLATIONS.en;
   const langShell = SHELL_AND_HOME_TRANSLATIONS[lang] || baseShell;
   const basePages = PAGES_TRANSLATIONS.en;
   const langPages = PAGES_TRANSLATIONS[lang] || basePages;
+  const baseExtra = EXTRA_TRANSLATIONS.en;
+  const langExtra = EXTRA_TRANSLATIONS[lang] || baseExtra;
   const chosen = translations[lang];
   const merged = !chosen || lang === "en" ? translations.en : deepMerge(translations.en, chosen);
   return {
@@ -1549,5 +1552,12 @@ export function getTranslation(lang: string = "en"): TranslationDictionary {
     profilePage: langPages.profilePage || basePages.profilePage,
     studioPage: langPages.studioPage || basePages.studioPage,
     extraModules: langPages.extraModules || basePages.extraModules,
-  } as TranslationDictionary;
+    dashboardExtra: langExtra.dashboardExtra || baseExtra.dashboardExtra,
+    mapExtra: langExtra.mapExtra || baseExtra.mapExtra,
+    authExtra: langExtra.authExtra || baseExtra.authExtra,
+    plannerPage: langExtra.plannerPage || baseExtra.plannerPage,
+    projectsPage: langExtra.projectsPage || baseExtra.projectsPage,
+    cropsPage: langExtra.cropsPage || baseExtra.cropsPage,
+    modulesExtra: langExtra.modulesExtra || baseExtra.modulesExtra,
+  } as TranslationDictionary & ExtraTranslations;
 }

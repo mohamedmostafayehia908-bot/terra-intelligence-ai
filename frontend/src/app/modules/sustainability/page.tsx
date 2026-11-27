@@ -129,7 +129,7 @@ export default function SustainabilityPlannerPage() {
           {loading ? (
             <div className="flex flex-col items-center justify-center p-20 text-slate-400">
               <Loader2 className="w-8 h-8 animate-spin text-emerald-600 mb-2" />
-              <p className="text-xs font-semibold">Synthesizing multi-engine physical models...</p>
+              <p className="text-xs font-semibold">{t.modulesExtra.synthesizingModels}</p>
             </div>
           ) : (
             <>
@@ -137,10 +137,10 @@ export default function SustainabilityPlannerPage() {
               <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 shadow-sm space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                    Executive Strategy Synthesis
+                    {t.modules.sustainability}
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-500">Plan Viability Index:</span>
+                    <span className="text-xs font-semibold text-slate-500">{t.modulesExtra.planViabilityIndex}</span>
                     <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                       {plan?.sustainability_index || '86.4'} / 100
                     </span>
@@ -156,46 +156,46 @@ export default function SustainabilityPlannerPage() {
                 <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-2">
                   <div className="flex items-center gap-2 text-amber-500 font-bold text-xs uppercase">
                     <Sun className="w-4 h-4" />
-                    <span>Clean Energy</span>
+                    <span>{t.modulesExtra.cleanEnergyLabel}</span>
                   </div>
                   <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">
                     {plan?.pillars?.renewable_energy?.recommended_system}
                   </h4>
                   <p className="text-xs text-slate-500">
-                    Annual Yield: {plan?.pillars?.renewable_energy?.annual_generation_mwh} MWh/yr
+                    {t.energy.annualYield}: {plan?.pillars?.renewable_energy?.annual_generation_mwh} MWh/yr
                   </p>
                 </div>
 
                 <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-2">
                   <div className="flex items-center gap-2 text-emerald-500 font-bold text-xs uppercase">
                     <Sprout className="w-4 h-4" />
-                    <span>Agriculture</span>
+                    <span>{t.modulesExtra.agricultureLabel}</span>
                   </div>
                   <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">
-                    Primary: {plan?.pillars?.agriculture?.primary_crop}
+                    {plan?.pillars?.agriculture?.primary_crop}
                   </h4>
                   <p className="text-xs text-slate-500">
-                    Suitability Score: {plan?.pillars?.agriculture?.crop_suitability_score}/100
+                    {t.crops.suitability}: {plan?.pillars?.agriculture?.crop_suitability_score}/100
                   </p>
                 </div>
 
                 <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-2">
                   <div className="flex items-center gap-2 text-blue-500 font-bold text-xs uppercase">
                     <Droplets className="w-4 h-4" />
-                    <span>Water Conservation</span>
+                    <span>{t.modulesExtra.waterConservationLabel}</span>
                   </div>
                   <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">
                     {plan?.pillars?.water_and_irrigation?.method}
                   </h4>
                   <p className="text-xs text-slate-500">
-                    {plan?.pillars?.water_and_irrigation?.water_conserved_vs_flood_pct} Water Saved vs Flood
+                    {plan?.pillars?.water_and_irrigation?.water_conserved_vs_flood_pct}
                   </p>
                 </div>
 
                 <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-2">
                   <div className="flex items-center gap-2 text-red-500 font-bold text-xs uppercase">
                     <Flame className="w-4 h-4" />
-                    <span>Carbon Abatement</span>
+                    <span>{t.modulesExtra.carbonAbatementLabel}</span>
                   </div>
                   <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">
                     {plan?.pillars?.carbon_footprint?.offset_potential_tco2e} t CO2e/yr

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
+import { getLocalizedLocationName } from '@/localization/helpers';
 import {
   Globe,
   Sun,
@@ -43,7 +44,7 @@ export const TopBar: React.FC = () => {
         >
           <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
           <span className="font-semibold truncate max-w-[200px] sm:max-w-[320px]">
-            {selectedLocation ? selectedLocation.display_name : t.shell.noLocation}
+            {getLocalizedLocationName(selectedLocation?.display_name, language, t.shell.noLocation)}
           </span>
           <span className="text-[10px] text-emerald-600 dark:text-emerald-400 underline">
             {t.shell.changeLocation}

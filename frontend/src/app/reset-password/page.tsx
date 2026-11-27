@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { authApi } from '@/services/api';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
+import { getAuthRecoveryTranslation } from '@/localization/auth_recovery_translations';
+import { translateApiError } from '@/localization/helpers';
 import {
   Lock,
   Loader2,
@@ -25,6 +27,7 @@ function ResetPasswordForm() {
 
   const { language } = useAppStore();
   const t = getTranslation(language);
+  const rp = getAuthRecoveryTranslation(language).reset;
 
   const [token, setToken] = useState(tokenParam);
   const [password, setPassword] = useState('');
@@ -55,12 +58,12 @@ function ResetPasswordForm() {
     }
 
     if (!hasMinLength) {
-      setErrorMessage(language === 'ar' ? 'يجب ألا تقل كلمة المرور عن 8 أحرف' : 'Password must be at least 8 characters long');
+      setErrorMessage(rp.minLenErr);
       return;
     }
 
     if (!passwordsMatch) {
-      setErrorMessage(language === 'ar' ? 'كلمات المرور غير متطابقة' : 'Passwords do not match');
+      setErrorMessage(rp.mismatchErr);
       return;
     }
 
@@ -68,9 +71,9 @@ function ResetPasswordForm() {
     try {
       await authApi.resetPassword(token.trim(), password);
       setSuccess(true);
-      toast.success(language === 'ar' ? 'تم تحديث كلمة المرور بنجاح!' : 'Password updated successfully!');
+      toast.success(rp.updatedToast);
     } catch (err: any) {
-      const detail = err.response?.data?.detail || 'Invalid or expired token. Please request a new link.';
+      const detail = translateApiError(err, t.authExtra.invalidResetToken, language);
       setErrorMessage(detail);
       toast.error(detail);
     } finally {
@@ -86,12 +89,10 @@ function ResetPasswordForm() {
           <Lock className="w-7 h-7" />
         </div>
         <h2 className="text-2xl font-black text-slate-900 dark:text-white mt-4">
-          {language === 'ar' ? 'إنشاء كلمة مرور جديدة' : 'Set New Password'}
+          {rp.title}
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">
-          {language === 'ar'
-            ? 'يرجى اختيار كلمة مرور قوية لحماية حسابك ومشاريعك'
-            : 'Choose a strong password to protect your analytical projects and models.'}
+          {rp.subtitle}
         </p>
       </div>
 
@@ -108,12 +109,10 @@ function ResetPasswordForm() {
           <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl space-y-2">
             <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400 mx-auto" />
             <h3 className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
-              {language === 'ar' ? 'تم تحديث كلمة المرور بنجاح' : 'Password Successfully Reset'}
+              {rp.successTitle}
             </h3>
             <p className="text-xs text-emerald-700 dark:text-emerald-300">
-              {language === 'ar'
-                ? 'يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة الخاصة بك.'
-                : 'You can now sign in using your new credentials.'}
+              {rp.successDesc}
             </p>
           </div>
 
@@ -121,7 +120,7 @@ function ResetPasswordForm() {
             href="/login"
             className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2"
           >
-            <span>{language === 'ar' ? 'الانتقال لتسجيل الدخول' : 'Proceed to Sign In'}</span>
+            <span>{rp.proceedSignIn}</span>
             <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           </Link>
         </div>
@@ -130,14 +129,14 @@ function ResetPasswordForm() {
           {!tokenParam && (
             <div>
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                {language === 'ar' ? 'رمز الاستعادة (Token)' : 'Reset Token'}
+                {rp.tokenLabel}
               </label>
               <input
                 type="text"
                 required
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
-                placeholder="Paste your reset token"
+                placeholder={t.authExtra.resetTokenPlaceholder}
                 className="w-full px-4 py-2.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all font-mono"
               />
             </div>
@@ -146,7 +145,7 @@ function ResetPasswordForm() {
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                {language === 'ar' ? 'كلمة المرور الجديدة' : 'New Password'}
+                {rp.newPasswordLabel}
               </label>
               <button
                 type="button"
@@ -154,7 +153,7 @@ function ResetPasswordForm() {
                 className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
               >
                 {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                <span>{showPassword ? (language === 'ar' ? 'إخفاء' : 'Hide') : (language === 'ar' ? 'إظهار' : 'Show')}</span>
+                <span>{showPassword ? t.auth.hide : t.auth.show}</span>
               </button>
             </div>
             <input
@@ -169,7 +168,7 @@ function ResetPasswordForm() {
 
           <div>
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-              {language === 'ar' ? 'تأكيد كلمة المرور' : 'Confirm New Password'}
+              {rp.confirmPasswordLabel}
             </label>
             <input
               type={showPassword ? 'text' : 'password'}
@@ -185,15 +184,15 @@ function ResetPasswordForm() {
           <div className="p-3 bg-slate-50 dark:bg-dark-surface/60 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1.5 text-[11px]">
             <div className={`flex items-center gap-2 ${hasMinLength ? 'text-emerald-600 dark:text-emerald-400 font-medium' : 'text-slate-400'}`}>
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>{language === 'ar' ? '8 أحرف على الأقل' : 'At least 8 characters'}</span>
+              <span>{rp.reqMinLen}</span>
             </div>
             <div className={`flex items-center gap-2 ${hasNumber ? 'text-emerald-600 dark:text-emerald-400 font-medium' : 'text-slate-400'}`}>
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>{language === 'ar' ? 'يتضمن رقماً واحداً على الأقل' : 'Contains at least one number'}</span>
+              <span>{rp.reqOneNum}</span>
             </div>
             <div className={`flex items-center gap-2 ${passwordsMatch ? 'text-emerald-600 dark:text-emerald-400 font-medium' : 'text-slate-400'}`}>
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>{language === 'ar' ? 'كلمات المرور متطابقة' : 'Passwords match'}</span>
+              <span>{rp.reqMatch}</span>
             </div>
           </div>
 
@@ -203,7 +202,7 @@ function ResetPasswordForm() {
             className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
-            <span>{loading ? (language === 'ar' ? 'جاري الحفظ...' : 'Saving Password...') : (language === 'ar' ? 'تحديث كلمة المرور' : 'Update Password')}</span>
+            <span>{loading ? rp.savingBtn : rp.updateBtn}</span>
           </button>
         </form>
       )}

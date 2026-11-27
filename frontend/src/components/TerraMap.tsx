@@ -4,6 +4,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useAppStore } from '@/stores/appStore';
 import { locationApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
+import { getLocalizedLocationName } from '@/localization/helpers';
 import { Search, MapPin, Layers, Crosshair, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -80,7 +81,7 @@ export const TerraMap: React.FC = () => {
       });
 
       const marker = L.marker([initialLat, initialLon], { icon: customIcon }).addTo(map);
-      marker.bindPopup(`<b>Selected Site</b><br>${selectedLocation?.display_name || ''}`).openPopup();
+      marker.bindPopup(`<b>${mp.selectedSite}</b><br>${getLocalizedLocationName(selectedLocation?.display_name, language)}`).openPopup();
       markerRef.current = marker;
 
       // Click to select location anywhere
@@ -92,20 +93,20 @@ export const TerraMap: React.FC = () => {
 
         try {
           const res = await locationApi.reverseGeocode(lat, lng);
-          const name = res.data.display_name || `Location (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
-          marker.setPopupContent(`<b>Selected Site</b><br>${name}`).openPopup();
+          const name = res.data.display_name || `${t.mapExtra.locationPrefix} (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+          marker.setPopupContent(`<b>${mp.selectedSite}</b><br>${name}`).openPopup();
           setSelectedLocation({
             latitude: lat,
             longitude: lng,
             display_name: name,
             country: res.data.country,
           });
-          toast.success(`Location updated: ${res.data.country || 'Target Site'}`);
+          toast.success(`${mp.locationUpdated}: ${res.data.country || t.mapExtra.targetSite}`);
         } catch {
           setSelectedLocation({
             latitude: lat,
             longitude: lng,
-            display_name: `Location (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
+            display_name: `${t.mapExtra.locationPrefix} (${lat.toFixed(4)}, ${lng.toFixed(4)})`,
           });
         }
       });
@@ -158,7 +159,7 @@ export const TerraMap: React.FC = () => {
       const res = await locationApi.geocode(searchQuery);
       setSearchResults(res.data.results || []);
     } catch {
-      toast.error('Location search failed');
+      toast.error(t.mapExtra.searchFailed);
     } finally {
       setIsSearching(false);
     }
@@ -172,12 +173,12 @@ export const TerraMap: React.FC = () => {
     leafletMap.current.flyTo([latitude, longitude], 11);
     if (markerRef.current) {
       markerRef.current.setLatLng([latitude, longitude]);
-      markerRef.current.setPopupContent(`<b>Selected Site</b><br>${display_name}`).openPopup();
+      markerRef.current.setPopupContent(`<b>${mp.selectedSite}</b><br>${display_name}`).openPopup();
     }
     setSelectedLocation({ latitude, longitude, display_name, country });
     setSearchResults([]);
     setSearchQuery('');
-    toast.success(`Centered on ${display_name.split(',')[0]}`);
+    toast.success(`${t.mapExtra.centeredOn} ${display_name.split(',')[0]}`);
   };
 
   // Handle Manual Coordinates
@@ -185,16 +186,16 @@ export const TerraMap: React.FC = () => {
     const lat = parseFloat(manualLat);
     const lon = parseFloat(manualLon);
     if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
-      toast.error('Invalid coordinates range');
+      toast.error(t.mapExtra.invalidCoords);
       return;
     }
     if (leafletMap.current && markerRef.current) {
       leafletMap.current.flyTo([lat, lon], 10);
       markerRef.current.setLatLng([lat, lon]);
-      const name = `Coordinates (${lat.toFixed(4)}, ${lon.toFixed(4)})`;
-      markerRef.current.setPopupContent(`<b>Selected Site</b><br>${name}`).openPopup();
+      const name = `${t.mapExtra.coordsPrefix} (${lat.toFixed(4)}, ${lon.toFixed(4)})`;
+      markerRef.current.setPopupContent(`<b>${mp.selectedSite}</b><br>${name}`).openPopup();
       setSelectedLocation({ latitude: lat, longitude: lon, display_name: name });
-      toast.success('Location updated');
+      toast.success(mp.locationUpdated);
     }
   };
 

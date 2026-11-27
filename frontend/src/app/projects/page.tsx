@@ -67,16 +67,23 @@ export default function ProjectsPage() {
   const [wizardTimeline, setWizardTimeline] = useState(12);
   const [wizardGoal, setWizardGoal] = useState('');
 
+  const pr = t.projectsPage;
   const projectCategories = [
-    { id: 'agriculture', label: 'Sustainable Farm & Crop Production', icon: Leaf },
-    { id: 'greenhouse', label: 'Climate-Controlled Precision Greenhouse', icon: Sparkles },
-    { id: 'solar', label: 'Commercial Solar PV Installation', icon: Sun },
-    { id: 'wind', label: 'Wind Turbine Energy Development', icon: TrendingUp },
-    { id: 'irrigation', label: 'FAO-56 Smart Drip Irrigation Retrofit', icon: Droplets },
-    { id: 'carbon', label: 'Organizational Carbon Reduction & Offsetting', icon: Target },
-    { id: 'waste', label: 'Circular Waste-to-Resource & Biochar', icon: Layers },
-    { id: 'restoration', label: 'Arid Land Restoration & Agroforestry', icon: FolderGit2 },
+    { id: 'agriculture', label: pr.categories.agriculture, icon: Leaf },
+    { id: 'greenhouse', label: pr.categories.greenhouse, icon: Sparkles },
+    { id: 'solar', label: pr.categories.solar, icon: Sun },
+    { id: 'wind', label: pr.categories.wind, icon: TrendingUp },
+    { id: 'irrigation', label: pr.categories.irrigation, icon: Droplets },
+    { id: 'carbon', label: pr.categories.carbon, icon: Target },
+    { id: 'waste', label: pr.categories.waste, icon: Layers },
+    { id: 'restoration', label: pr.categories.restoration, icon: FolderGit2 },
   ];
+
+  const getStatusLabel = (status: string) =>
+    (pr.statusLabels as Record<string, string>)[status] || status.replace('_', ' ');
+
+  const getCategoryLabel = (cat: string) =>
+    (pr.categories as Record<string, string>)[cat] || cat;
 
   const defaultProjects: ComprehensiveProject[] = [
     {
@@ -279,13 +286,13 @@ export default function ProjectsPage() {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-2">
                 <FolderGit2 className="w-3.5 h-3.5" />
-                <span>Decision & Project Workspace</span>
+                <span>{pr.badge}</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-                {t.projects.title || 'Projects & Implementation Workspace'}
+                {t.projects.title}
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl">
-                {t.projects.subtitle || 'Manage, simulate, and track commercial farms, solar installations, and environmental restoration projects.'}
+                {t.projects.subtitle}
               </p>
             </div>
 
@@ -294,7 +301,7 @@ export default function ProjectsPage() {
               className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/30 transition-all shrink-0 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
-              <span>{t.projects.newProject || 'Create New Project'}</span>
+              <span>{t.projects.newProject}</span>
             </button>
           </div>
 
@@ -303,7 +310,7 @@ export default function ProjectsPage() {
             {/* Left: Project List Column */}
             <div className="space-y-3">
               <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 px-1">
-                Active Projects ({projects.length})
+                {pr.activeProjectsCount.replace('{count}', String(projects.length))}
               </h2>
 
               <div className="space-y-3">
@@ -320,11 +327,11 @@ export default function ProjectsPage() {
                       }`}
                     >
                       <div className="flex items-center justify-between text-[11px] mb-1.5">
-                        <span className="font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                          {p.category}
+                        <span className="font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate max-w-[160px]">
+                          {getCategoryLabel(p.category)}
                         </span>
-                        <span className="capitalize px-2 py-0.5 rounded-full bg-slate-100 dark:bg-dark-surface text-slate-600 dark:text-slate-300 font-semibold text-[10px]">
-                          {p.status.replace('_', ' ')}
+                        <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-dark-surface text-slate-600 dark:text-slate-300 font-semibold text-[10px]">
+                          {getStatusLabel(p.status)}
                         </span>
                       </div>
 
@@ -339,7 +346,7 @@ export default function ProjectsPage() {
                       {/* Progress bar */}
                       <div className="mt-3 space-y-1">
                         <div className="flex justify-between text-[10px] font-bold text-slate-500">
-                          <span>Progress</span>
+                          <span>{pr.progressLabel}</span>
                           <span>{p.progress_pct}%</span>
                         </div>
                         <div className="w-full h-1.5 bg-slate-100 dark:bg-dark-surface rounded-full overflow-hidden">
@@ -365,7 +372,7 @@ export default function ProjectsPage() {
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                          {selectedProject.category}
+                          {getCategoryLabel(selectedProject.category)}
                         </span>
                         <span className="text-xs text-slate-400 flex items-center gap-1">
                           <MapPin className="w-3.5 h-3.5 text-emerald-600" />
@@ -384,15 +391,15 @@ export default function ProjectsPage() {
                       <button
                         onClick={() => handleExportPdf(selectedProject)}
                         className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 dark:bg-dark-surface hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all"
-                        title="Download Executive PDF"
+                        title={pr.downloadPdfTitle}
                       >
                         <FileText className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>PDF Report</span>
+                        <span>{pr.pdfReportBtn}</span>
                       </button>
                       <button
                         onClick={() => handleDelete(selectedProject.id)}
                         className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
-                        title="Delete project"
+                        title={pr.deleteProjectTitle}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -402,27 +409,27 @@ export default function ProjectsPage() {
                   {/* Key Metrics Grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div className="p-3.5 bg-slate-50 dark:bg-dark-surface rounded-2xl">
-                      <span className="text-[11px] text-slate-400 font-semibold block">Estimated Budget</span>
-                      <span className="text-base font-black text-slate-900 dark:text-white mt-0.5 block">
+                      <span className="text-[11px] text-slate-400 font-semibold block">{pr.estimatedBudget}</span>
+                      <span className="text-base font-black text-slate-900 dark:text-white mt-0.5 block" dir="ltr">
                         ${selectedProject.budget_usd.toLocaleString()}
                       </span>
                     </div>
                     <div className="p-3.5 bg-slate-50 dark:bg-dark-surface rounded-2xl">
-                      <span className="text-[11px] text-slate-400 font-semibold block">Execution Timeline</span>
+                      <span className="text-[11px] text-slate-400 font-semibold block">{pr.executionTimeline}</span>
                       <span className="text-base font-black text-slate-900 dark:text-white mt-0.5 block">
-                        {selectedProject.timeline_months} Months
+                        {selectedProject.timeline_months} {pr.monthsUnit}
                       </span>
                     </div>
                     <div className="p-3.5 bg-slate-50 dark:bg-dark-surface rounded-2xl">
-                      <span className="text-[11px] text-slate-400 font-semibold block">Milestone Progress</span>
+                      <span className="text-[11px] text-slate-400 font-semibold block">{pr.milestoneProgress}</span>
                       <span className="text-base font-black text-emerald-600 mt-0.5 block">
-                        {selectedProject.progress_pct}% Completed
+                        {selectedProject.progress_pct}% {pr.completedSuffix}
                       </span>
                     </div>
                     <div className="p-3.5 bg-slate-50 dark:bg-dark-surface rounded-2xl">
-                      <span className="text-[11px] text-slate-400 font-semibold block">Lifecycle Status</span>
-                      <span className="text-base font-black text-amber-500 capitalize mt-0.5 block">
-                        {selectedProject.status.replace('_', ' ')}
+                      <span className="text-[11px] text-slate-400 font-semibold block">{pr.lifecycleStatus}</span>
+                      <span className="text-base font-black text-amber-500 mt-0.5 block">
+                        {getStatusLabel(selectedProject.status)}
                       </span>
                     </div>
                   </div>
@@ -430,7 +437,7 @@ export default function ProjectsPage() {
                   {/* Strategic Goals & Impact */}
                   <div className="space-y-3">
                     <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                      Strategic Goals & Impact Objectives
+                      {pr.strategicGoalsTitle}
                     </h4>
                     <ul className="space-y-2">
                       {selectedProject.goals.map((goal, idx) => (
@@ -446,7 +453,7 @@ export default function ProjectsPage() {
                   <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-dark-border">
                     <div className="flex items-center justify-between">
                       <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                        Interactive Action Items & Milestones ({selectedProject.tasks.filter((t) => t.completed).length} / {selectedProject.tasks.length})
+                        {pr.actionItemsTitle} ({selectedProject.tasks.filter((t) => t.completed).length} / {selectedProject.tasks.length})
                       </h4>
                     </div>
 
@@ -484,7 +491,7 @@ export default function ProjectsPage() {
                     <div className="p-4 bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 rounded-2xl space-y-1 text-xs">
                       <span className="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
                         <Leaf className="w-3.5 h-3.5" />
-                        <span>Environmental & Carbon Impact</span>
+                        <span>{pr.envImpactTitle}</span>
                       </span>
                       <p className="text-slate-600 dark:text-slate-300 text-[11px] leading-relaxed">
                         {selectedProject.environmental_impact}
@@ -494,7 +501,7 @@ export default function ProjectsPage() {
                     <div className="p-4 bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-2xl space-y-1 text-xs">
                       <span className="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
                         <AlertTriangle className="w-3.5 h-3.5" />
-                        <span>Identified Environmental Risks</span>
+                        <span>{pr.risksTitle}</span>
                       </span>
                       <ul className="text-slate-600 dark:text-slate-300 text-[11px] space-y-0.5 list-disc list-inside">
                         {selectedProject.risks.map((risk, i) => (
@@ -509,7 +516,7 @@ export default function ProjectsPage() {
               <div className="lg:col-span-2 bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-3xl p-12 text-center text-slate-400 space-y-3">
                 <FolderGit2 className="w-12 h-12 mx-auto text-slate-300" />
                 <h3 className="font-bold text-sm text-slate-700 dark:text-slate-300">
-                  Select a project to view implementation workspace
+                  {pr.emptySelectTitle}
                 </h3>
               </div>
             )}
@@ -524,10 +531,10 @@ export default function ProjectsPage() {
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-dark-border">
               <div>
                 <h3 className="text-lg font-black text-slate-900 dark:text-white">
-                  Project Creation Wizard
+                  {pr.wizardTitle}
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Configure goals, budget, and milestones for your new initiative
+                  {pr.wizardSubtitle}
                 </p>
               </div>
               <button
@@ -541,21 +548,21 @@ export default function ProjectsPage() {
             <form onSubmit={handleCreateProject} className="space-y-4">
               <div>
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                  Project Title
+                  {pr.projectTitleLabel}
                 </label>
                 <input
                   type="text"
                   required
                   value={wizardName}
                   onChange={(e) => setWizardName(e.target.value)}
-                  placeholder="e.g. Sinai Oasis Solar Microgrid & Date Palm Farm"
+                  placeholder={pr.projectTitlePlaceholder}
                   className="w-full px-4 py-2.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
               <div>
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                  Category
+                  {pr.categoryLabel}
                 </label>
                 <select
                   value={wizardCategory}
@@ -573,7 +580,7 @@ export default function ProjectsPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    Estimated Budget ($ USD)
+                    {pr.budgetLabel}
                   </label>
                   <input
                     type="number"
@@ -586,7 +593,7 @@ export default function ProjectsPage() {
                 </div>
                 <div>
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    Timeline (Months)
+                    {pr.timelineLabel}
                   </label>
                   <input
                     type="number"
@@ -601,26 +608,26 @@ export default function ProjectsPage() {
 
               <div>
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                  Primary Objective / Goal
+                  {pr.goalLabel}
                 </label>
                 <input
                   type="text"
                   value={wizardGoal}
                   onChange={(e) => setWizardGoal(e.target.value)}
-                  placeholder="e.g. Cut pumping diesel by 100% and generate 450 MWh annual clean energy"
+                  placeholder={pr.goalPlaceholder}
                   className="w-full px-4 py-2.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
               <div>
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                  Description & Context
+                  {pr.descLabel}
                 </label>
                 <textarea
                   rows={3}
                   value={wizardDesc}
                   onChange={(e) => setWizardDesc(e.target.value)}
-                  placeholder="Explain location context, soil characteristics, and expected community benefit..."
+                  placeholder={pr.descPlaceholder}
                   className="w-full px-4 py-2.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
@@ -631,13 +638,13 @@ export default function ProjectsPage() {
                   onClick={() => setShowWizard(false)}
                   className="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-800 dark:hover:text-white"
                 >
-                  Cancel
+                  {t.common.cancel}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-md transition-all cursor-pointer"
                 >
-                  Create & Launch Project
+                  {pr.createBtn}
                 </button>
               </div>
             </form>

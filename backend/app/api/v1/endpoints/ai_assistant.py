@@ -23,35 +23,67 @@ class ConversationCreateRequest(BaseModel):
     project_id: Optional[str] = None
 
 
+_ACTION_LABELS: Dict[str, Dict[str, str]] = {
+    "studio": {
+        "en": "Open Project Studio",
+        "ar": "فتح استوديو المشاريع",
+        "fr": "Ouvrir Project Studio",
+        "es": "Abrir Project Studio",
+        "de": "Project Studio öffnen",
+        "tr": "Proje Stüdyosunu Aç",
+        "pt": "Abrir Project Studio",
+        "zh": "打开项目工作室",
+    },
+    "crops": {
+        "en": "Open Crop Explorer",
+        "ar": "مستكشف المحاصيل",
+        "fr": "Explorateur de cultures",
+        "es": "Explorador de cultivos",
+        "de": "Pflanzen-Explorer öffnen",
+        "tr": "Bitki Gezginini Aç",
+        "pt": "Explorador de Culturas",
+        "zh": "打开作物浏览器",
+    },
+    "energy": {
+        "en": "Solar & Wind Analyzer",
+        "ar": "تحليل الطاقة المتجددة",
+        "fr": "Analyseur Solaire & Éolien",
+        "es": "Analizador Solar y Eólico",
+        "de": "Solar- & Windanalyse",
+        "tr": "Güneş ve Rüzgar Analizörü",
+        "pt": "Analisador Solar e Eólico",
+        "zh": "太阳能与风能分析器",
+    },
+    "map": {
+        "en": "Explore Living Earth",
+        "ar": "استكشاف الأرض الحية",
+        "fr": "Explorer Living Earth",
+        "es": "Explorar Living Earth",
+        "de": "Living Earth erkunden",
+        "tr": "Living Earth’ü Keşfet",
+        "pt": "Explorar Living Earth",
+        "zh": "探索地球实景",
+    },
+}
+
+
 def _infer_suggested_actions(message: str, language: str) -> List[Dict[str, str]]:
     text = (message or "").lower()
-    is_ar = language == "ar" or any("\u0600" <= ch <= "\u06FF" for ch in text)
+    lang = "ar" if (language == "ar" or any("\u0600" <= ch <= "\u06FF" for ch in text)) else (language if language in _ACTION_LABELS["studio"] else "en")
 
     actions: List[Dict[str, str]] = []
     if any(k in text for k in ["project", "plan", "feasibility", "budget", "roi", "مشروع", "جدوى", "دراسة", "تكلفة", "فدان"]):
-        actions.append({
-            "label": "فتح استوديو المشاريع" if is_ar else "Open Project Studio",
-            "href": "/studio",
-        })
+        actions.append({"label": _ACTION_LABELS["studio"][lang], "href": "/studio"})
     if any(k in text for k in ["crop", "wheat", "tomato", "olive", "palm", "soil", "محصول", "قمح", "زيتون", "نخيل", "تربة", "زراعة"]):
-        actions.append({
-            "label": "مستكشف المحاصيل" if is_ar else "Open Crop Explorer",
-            "href": "/crops",
-        })
+        actions.append({"label": _ACTION_LABELS["crops"][lang], "href": "/crops"})
     if any(k in text for k in ["solar", "wind", "energy", "pv", "طاقة", "شمسية", "رياح", "كهرباء"]):
-        actions.append({
-            "label": "تحليل الطاقة المتجددة" if is_ar else "Solar & Wind Analyzer",
-            "href": "/modules/energy",
-        })
+        actions.append({"label": _ACTION_LABELS["energy"][lang], "href": "/modules/energy"})
     if any(k in text for k in ["map", "location", "earth", "satellite", "خريطة", "موقع", "أرض", "قمر"]):
-        actions.append({
-            "label": "استكشاف الأرض الحية" if is_ar else "Explore Living Earth",
-            "href": "/map",
-        })
+        actions.append({"label": _ACTION_LABELS["map"][lang], "href": "/map"})
     if not actions:
         actions = [
-            {"label": "تصميم مشروع جديد" if is_ar else "Launch Project Studio", "href": "/studio"},
-            {"label": "تحليل الموقع على الخريطة" if is_ar else "Open Living Earth", "href": "/map"},
+            {"label": _ACTION_LABELS["studio"][lang], "href": "/studio"},
+            {"label": _ACTION_LABELS["map"][lang], "href": "/map"},
         ]
     return actions[:3]
 

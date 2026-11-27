@@ -1,5 +1,9 @@
+'use client';
+
 import React from 'react';
-import { ShieldCheck, Info, AlertTriangle, Cpu } from 'lucide-react';
+import { ShieldCheck, Info, Cpu } from 'lucide-react';
+import { useAppStore } from '@/stores/appStore';
+import { getTranslation } from '@/localization/translations';
 
 interface DataQualityBadgeProps {
   status?: string;
@@ -7,12 +11,29 @@ interface DataQualityBadgeProps {
 }
 
 export const DataQualityBadge: React.FC<DataQualityBadgeProps> = ({
-  status = 'Observed Data',
+  status,
   source,
 }) => {
-  const isObserved = status.toLowerCase().includes('observed');
-  const isModel = status.toLowerCase().includes('model') || status.toLowerCase().includes('estimate');
-  const isSimulated = status.toLowerCase().includes('simulat');
+  const { language } = useAppStore();
+  const t = getTranslation(language);
+  const displayStatus = status || t.common.observedLabel;
+  const lower = displayStatus.toLowerCase();
+
+  const isModel =
+    lower.includes('model') ||
+    lower.includes('estimate') ||
+    lower.includes('نموذج') ||
+    lower.includes('modèle') ||
+    lower.includes('modelo') ||
+    lower.includes('modell') ||
+    lower.includes('tahmin') ||
+    lower.includes('模型');
+  const isSimulated =
+    lower.includes('simulat') ||
+    lower.includes('محاكاة') ||
+    lower.includes('simul') ||
+    lower.includes('simül') ||
+    lower.includes('模拟');
 
   let badgeColor = 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800';
   let Icon = ShieldCheck;
@@ -28,7 +49,7 @@ export const DataQualityBadge: React.FC<DataQualityBadgeProps> = ({
   return (
     <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${badgeColor}`}>
       <Icon className="w-3.5 h-3.5" />
-      <span>{status}</span>
+      <span>{displayStatus}</span>
       {source && <span className="opacity-75 font-normal">| {source}</span>}
     </div>
   );

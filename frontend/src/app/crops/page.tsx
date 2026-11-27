@@ -6,6 +6,7 @@ import { TopBar } from '@/components/TopBar';
 import { cropsApi, environmentApi } from '@/services/api';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
+import { getLocalizedLocationName } from '@/localization/helpers';
 import {
   Sprout,
   Search,
@@ -275,15 +276,17 @@ export default function GlobalCropExplorerPage() {
     loadEnv();
   }, [selectedLocation]);
 
+  const cp = t.cropsPage;
+
   // Compute Suitability Score & Scientific Rationale
   const evaluateSuitability = (crop: CropProfile) => {
     if (!envData) {
       return {
         level: 'neutral',
-        label: 'Awaiting Location',
+        label: cp.awaitingLocation,
         badgeColor: 'bg-slate-100 text-slate-700 dark:bg-dark-surface dark:text-slate-300',
         score: null,
-        reasons: ['Select a location on the Global Map to calculate suitability.'],
+        reasons: [cp.selectLocationHint],
       };
     }
 
@@ -296,31 +299,31 @@ export default function GlobalCropExplorerPage() {
 
     // 1. Temperature Analysis
     if (meanTemp >= crop.temp_optimal_min && meanTemp <= crop.temp_optimal_max) {
-      reasons.push(`Temperature: Mean annual temp (${meanTemp.toFixed(1)}°C) falls within optimal range (${crop.temp_optimal_min}–${crop.temp_optimal_max}°C).`);
+      reasons.push(cp.reasonTempOptimal.replace('{temp}', meanTemp.toFixed(1)).replace('{min}', String(crop.temp_optimal_min)).replace('{max}', String(crop.temp_optimal_max)));
     } else if (meanTemp >= crop.temp_min && meanTemp <= crop.temp_max) {
-      reasons.push(`Temperature: Mean annual temp (${meanTemp.toFixed(1)}°C) is viable but outside optimal peak (${crop.temp_optimal_min}–${crop.temp_optimal_max}°C).`);
+      reasons.push(cp.reasonTempViable.replace('{temp}', meanTemp.toFixed(1)).replace('{min}', String(crop.temp_optimal_min)).replace('{max}', String(crop.temp_optimal_max)));
       penalties += 15;
     } else {
-      reasons.push(`Temperature Constraint: Local temp (${meanTemp.toFixed(1)}°C) exceeds thermal thresholds (${crop.temp_min}–${crop.temp_max}°C).`);
+      reasons.push(cp.reasonTempConstraint.replace('{temp}', meanTemp.toFixed(1)).replace('{min}', String(crop.temp_min)).replace('{max}', String(crop.temp_max)));
       penalties += 40;
     }
 
     // 2. Hydrologic Precipitation Analysis
     if (annualPrecip >= crop.water_optimal_min_mm) {
-      reasons.push(`Precipitation: Natural rainfall (${annualPrecip.toFixed(0)} mm) covers crop water demand (${crop.water_optimal_min_mm}–${crop.water_optimal_max_mm} mm).`);
+      reasons.push(cp.reasonPrecipOk.replace('{precip}', annualPrecip.toFixed(0)).replace('{min}', String(crop.water_optimal_min_mm)).replace('{max}', String(crop.water_optimal_max_mm)));
     } else if (annualPrecip >= crop.water_min_mm) {
-      reasons.push(`Deficit Rainfall: Natural rainfall (${annualPrecip.toFixed(0)} mm) requires ~${(crop.water_optimal_min_mm - annualPrecip).toFixed(0)} mm supplemental irrigation.`);
+      reasons.push(cp.reasonPrecipDeficit.replace('{precip}', annualPrecip.toFixed(0)).replace('{need}', (crop.water_optimal_min_mm - annualPrecip).toFixed(0)));
       penalties += 10;
     } else {
-      reasons.push(`High Water Deficit: Natural rainfall (${annualPrecip.toFixed(0)} mm) requires active drip/sprinkler irrigation (minimum ${crop.water_min_mm} mm needed).`);
+      reasons.push(cp.reasonPrecipHighDeficit.replace('{precip}', annualPrecip.toFixed(0)).replace('{min}', String(crop.water_min_mm)));
       penalties += 25;
     }
 
     // 3. Soil pH Compatibility
     if (soilPh >= crop.soil_ph_min && soilPh <= crop.soil_ph_max) {
-      reasons.push(`Soil pH: Local soil pH (${soilPh.toFixed(1)}) is well within agronomic limits (${crop.soil_ph_min}–${crop.soil_ph_max}).`);
+      reasons.push(cp.reasonSoilOk.replace('{ph}', soilPh.toFixed(1)).replace('{min}', String(crop.soil_ph_min)).replace('{max}', String(crop.soil_ph_max)));
     } else {
-      reasons.push(`Soil Adjustment: Local soil pH (${soilPh.toFixed(1)}) may require amendment to achieve ideal range (${crop.soil_ph_min}–${crop.soil_ph_max}).`);
+      reasons.push(cp.reasonSoilAdjust.replace('{ph}', soilPh.toFixed(1)).replace('{min}', String(crop.soil_ph_min)).replace('{max}', String(crop.soil_ph_max)));
       penalties += 10;
     }
 
@@ -381,13 +384,13 @@ export default function GlobalCropExplorerPage() {
             <div className="relative z-10 space-y-2 max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>FAO-56 & Agronomic Knowledge Engine</span>
+                <span>{cp.badge}</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-                {t.crops.title || 'Global Crop Explorer & Agronomic Database'}
+                {t.crops.title}
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                {t.crops.subtitle || 'Search, compare, and inspect agronomic environmental parameters, thermal limits, soil pH ranges, and seasonal water requirements across global staple and commercial crops.'}
+                {t.crops.subtitle}
               </p>
             </div>
 
@@ -395,13 +398,13 @@ export default function GlobalCropExplorerPage() {
               <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center gap-4 text-xs text-slate-300">
                 <div className="flex items-center gap-1.5 font-bold text-white">
                   <MapPin className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Evaluating for: {selectedLocation.display_name}</span>
+                  <span>{cp.evaluatingFor} {getLocalizedLocationName(selectedLocation.display_name, language)}</span>
                 </div>
                 {envData && (
                   <>
-                    <span>• Temp: {envData.metrics?.annual_mean_temperature_c?.toFixed(1)}°C</span>
-                    <span>• Precip: {envData.metrics?.annual_precipitation_mm?.toFixed(0)} mm/yr</span>
-                    <span>• Soil: {envData.soil_profile?.texture_class || 'Loam'} (pH {envData.soil_profile?.soil_ph || '7.0'})</span>
+                    <span>• {cp.tempShort} {envData.metrics?.annual_mean_temperature_c?.toFixed(1)}°C</span>
+                    <span>• {cp.precipShort} {envData.metrics?.annual_precipitation_mm?.toFixed(0)} {t.dashboardExtra.unitMmYr}</span>
+                    <span>• {cp.soilShort} {envData.soil_profile?.texture_class || t.dashboardExtra.sandyLoamFallback} (pH {envData.soil_profile?.soil_ph || '7.0'})</span>
                   </>
                 )}
               </div>
@@ -470,10 +473,10 @@ export default function GlobalCropExplorerPage() {
             <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border p-12 rounded-2xl text-center space-y-3">
               <HelpCircle className="w-10 h-10 mx-auto text-slate-400" />
               <h3 className="font-extrabold text-sm text-slate-800 dark:text-slate-200">
-                No crops matched your search criteria
+                {cp.noMatchesTitle}
               </h3>
               <p className="text-xs text-slate-500 max-w-md mx-auto">
-                Try searching by common name (e.g. Olive, Maize, Rice), Arabic name (e.g. قمح، زيتون), or select &quot;All Categories&quot;.
+                {cp.noMatchesDesc}
               </p>
               <button
                 onClick={() => {
@@ -482,7 +485,7 @@ export default function GlobalCropExplorerPage() {
                 }}
                 className="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-500 transition-colors"
               >
-                Reset Search Filters
+                {cp.resetFiltersBtn}
               </button>
             </div>
           ) : (
@@ -592,7 +595,7 @@ export default function GlobalCropExplorerPage() {
                   </span>
                   {selectedCrop.drought_tolerance && (
                     <span className="text-xs font-bold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-dark-surface text-slate-600 dark:text-slate-300">
-                      Drought Tolerance: {selectedCrop.drought_tolerance}
+                      {cp.droughtTolerance} {selectedCrop.drought_tolerance}
                     </span>
                   )}
                 </div>
@@ -605,7 +608,7 @@ export default function GlobalCropExplorerPage() {
                   )}
                 </h2>
                 <p className="text-xs italic text-slate-500 font-serif mt-0.5">
-                  {selectedCrop.scientific_name} • Family: {selectedCrop.family || 'Botanical Species'}
+                  {selectedCrop.scientific_name} • {cp.familyLabel} {selectedCrop.family || cp.botanicalSpecies}
                 </p>
               </div>
 
@@ -625,7 +628,7 @@ export default function GlobalCropExplorerPage() {
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>{t.crops.whyExplanation || 'Scientific Suitability Evaluation'}</span>
+                      <span>{t.crops.whyExplanation}</span>
                     </span>
                     {evalRes.score !== null && (
                       <span className={`text-xs font-black px-2.5 py-1 rounded-lg border ${evalRes.badgeColor}`}>
@@ -645,54 +648,54 @@ export default function GlobalCropExplorerPage() {
             {/* Agronomic Technical Parameters Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div className="p-3 bg-slate-50 dark:bg-dark-surface rounded-xl">
-                <span className="text-slate-400 block font-semibold">Thermal Range</span>
-                <span className="font-bold text-slate-900 dark:text-white mt-1 block">
+                <span className="text-slate-400 block font-semibold">{cp.thermalRange}</span>
+                <span className="font-bold text-slate-900 dark:text-white mt-1 block" dir="ltr">
                   {selectedCrop.temp_optimal_min}–{selectedCrop.temp_optimal_max}°C
                 </span>
-                <span className="text-[10px] text-slate-400">Abs: {selectedCrop.temp_min}–{selectedCrop.temp_max}°C</span>
+                <span className="text-[10px] text-slate-400" dir="ltr">{cp.absPrefix} {selectedCrop.temp_min}–{selectedCrop.temp_max}°C</span>
               </div>
 
               <div className="p-3 bg-slate-50 dark:bg-dark-surface rounded-xl">
-                <span className="text-slate-400 block font-semibold">Water Demand</span>
-                <span className="font-bold text-slate-900 dark:text-white mt-1 block">
+                <span className="text-slate-400 block font-semibold">{cp.waterDemand}</span>
+                <span className="font-bold text-slate-900 dark:text-white mt-1 block" dir="ltr">
                   {selectedCrop.water_optimal_min_mm}–{selectedCrop.water_optimal_max_mm} mm
                 </span>
-                <span className="text-[10px] text-slate-400">Min: {selectedCrop.water_min_mm} mm</span>
+                <span className="text-[10px] text-slate-400" dir="ltr">{cp.minPrefix} {selectedCrop.water_min_mm} mm</span>
               </div>
 
               <div className="p-3 bg-slate-50 dark:bg-dark-surface rounded-xl">
-                <span className="text-slate-400 block font-semibold">Soil pH Range</span>
-                <span className="font-bold text-slate-900 dark:text-white mt-1 block">
+                <span className="text-slate-400 block font-semibold">{cp.soilPhRange}</span>
+                <span className="font-bold text-slate-900 dark:text-white mt-1 block" dir="ltr">
                   {selectedCrop.soil_ph_min} – {selectedCrop.soil_ph_max}
                 </span>
-                <span className="text-[10px] text-slate-400">ECe &lt; {selectedCrop.salinity_tolerance_ds_m || 3.0} dS/m</span>
+                <span className="text-[10px] text-slate-400" dir="ltr">ECe &lt; {selectedCrop.salinity_tolerance_ds_m || 3.0} dS/m</span>
               </div>
 
               <div className="p-3 bg-slate-50 dark:bg-dark-surface rounded-xl">
-                <span className="text-slate-400 block font-semibold">Growth Cycle</span>
+                <span className="text-slate-400 block font-semibold">{cp.growthCycle}</span>
                 <span className="font-bold text-slate-900 dark:text-white mt-1 block">
-                  {selectedCrop.growing_days_min}–{selectedCrop.growing_days_max} days
+                  {selectedCrop.growing_days_min}–{selectedCrop.growing_days_max} {cp.daysUnit}
                 </span>
-                <span className="text-[10px] text-slate-400">Yield: {selectedCrop.expected_yield_ton_ha || 'N/A'} t/ha</span>
+                <span className="text-[10px] text-slate-400">{cp.yieldPrefix} {selectedCrop.expected_yield_ton_ha || 'N/A'} t/ha</span>
               </div>
             </div>
 
             {/* FAO-56 Crop Coefficients */}
             <div className="p-4 bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 rounded-2xl space-y-1.5 text-xs">
               <span className="font-bold text-emerald-800 dark:text-emerald-300 block">
-                FAO-56 Dual Crop Coefficients (Kc) for Precision Irrigation:
+                {cp.kcTitle}
               </span>
               <div className="grid grid-cols-3 gap-2 text-center pt-1 font-semibold text-slate-700 dark:text-slate-300">
                 <div className="bg-white/80 dark:bg-dark-card p-2 rounded-lg">
-                  <span className="block text-[10px] text-slate-400">Initial (Kc-ini)</span>
+                  <span className="block text-[10px] text-slate-400">{cp.kcInitial}</span>
                   <span className="font-bold text-emerald-600">{selectedCrop.kc_initial ?? 0.35}</span>
                 </div>
                 <div className="bg-white/80 dark:bg-dark-card p-2 rounded-lg">
-                  <span className="block text-[10px] text-slate-400">Mid-Season (Kc-mid)</span>
+                  <span className="block text-[10px] text-slate-400">{cp.kcMid}</span>
                   <span className="font-bold text-emerald-600">{selectedCrop.kc_mid ?? 1.15}</span>
                 </div>
                 <div className="bg-white/80 dark:bg-dark-card p-2 rounded-lg">
-                  <span className="block text-[10px] text-slate-400">End (Kc-end)</span>
+                  <span className="block text-[10px] text-slate-400">{cp.kcEnd}</span>
                   <span className="font-bold text-emerald-600">{selectedCrop.kc_end ?? 0.45}</span>
                 </div>
               </div>
@@ -702,30 +705,30 @@ export default function GlobalCropExplorerPage() {
             <div className="space-y-3 text-xs">
               {selectedCrop.planting_period && (
                 <div>
-                  <span className="font-bold text-slate-700 dark:text-slate-300 block">Planting & Harvesting Calendar:</span>
+                  <span className="font-bold text-slate-700 dark:text-slate-300 block">{cp.calendarTitle}</span>
                   <p className="text-slate-600 dark:text-slate-400 mt-0.5">
-                    Planting: <span className="font-semibold text-slate-900 dark:text-white">{selectedCrop.planting_period}</span> | Harvest: <span className="font-semibold text-slate-900 dark:text-white">{selectedCrop.harvest_period}</span>
+                    {cp.plantingPrefix} <span className="font-semibold text-slate-900 dark:text-white">{selectedCrop.planting_period}</span> | {cp.harvestPrefix} <span className="font-semibold text-slate-900 dark:text-white">{selectedCrop.harvest_period}</span>
                   </p>
                 </div>
               )}
 
               {selectedCrop.common_diseases_pests && (
                 <div>
-                  <span className="font-bold text-slate-700 dark:text-slate-300 block">Pathology, Common Diseases & Pests:</span>
+                  <span className="font-bold text-slate-700 dark:text-slate-300 block">{cp.diseasesTitle}</span>
                   <p className="text-slate-600 dark:text-slate-400 mt-0.5">{selectedCrop.common_diseases_pests}</p>
                 </div>
               )}
 
               {selectedCrop.storage_requirements && (
                 <div>
-                  <span className="font-bold text-slate-700 dark:text-slate-300 block">Post-Harvest & Storage Handling:</span>
+                  <span className="font-bold text-slate-700 dark:text-slate-300 block">{cp.storageTitle}</span>
                   <p className="text-slate-600 dark:text-slate-400 mt-0.5">{selectedCrop.storage_requirements}</p>
                 </div>
               )}
 
               {selectedCrop.economic_uses && (
                 <div>
-                  <span className="font-bold text-slate-700 dark:text-slate-300 block">Economic Valorization & Commercial Products:</span>
+                  <span className="font-bold text-slate-700 dark:text-slate-300 block">{cp.economicTitle}</span>
                   <p className="text-slate-600 dark:text-slate-400 mt-0.5">{selectedCrop.economic_uses}</p>
                 </div>
               )}
@@ -737,7 +740,7 @@ export default function GlobalCropExplorerPage() {
                 onClick={() => setSelectedCrop(null)}
                 className="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-dark-surface hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold transition-colors"
               >
-                Close Profile
+                {cp.closeProfileBtn}
               </button>
             </div>
           </div>

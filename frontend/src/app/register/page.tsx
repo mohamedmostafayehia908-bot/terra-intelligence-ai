@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { authApi } from '@/services/api';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
+import { translateApiError } from '@/localization/helpers';
 import {
   UserPlus,
   Loader2,
@@ -68,7 +69,7 @@ export default function RegisterPage() {
       toast.success(t?.auth?.registerSuccess || 'Account registered successfully! Please sign in.');
       router.push('/login');
     } catch (err: any) {
-      const detail = err.response?.data?.detail || 'Registration failed. Please check your information.';
+      const detail = translateApiError(err, t.common.error, language);
       setErrorMessage(detail);
       toast.error(detail);
     } finally {
@@ -77,11 +78,11 @@ export default function RegisterPage() {
   };
 
   const roles = [
-    { id: 'farmer', label: 'Farmer / Ag Specialist' },
-    { id: 'energy_engineer', label: 'Renewable Energy Engineer' },
-    { id: 'researcher', label: 'Environmental Researcher' },
-    { id: 'investor_planner', label: 'Sustainability Planner / Investor' },
-    { id: 'individual', label: 'Student / Individual' },
+    { id: 'farmer', label: t.authExtra.roleFarmer },
+    { id: 'energy_engineer', label: t.authExtra.roleEnergy },
+    { id: 'researcher', label: t.authExtra.roleResearcher },
+    { id: 'investor_planner', label: t.authExtra.roleInvestor },
+    { id: 'individual', label: t.authExtra.roleStudent },
   ];
 
   if (!mounted) {
@@ -132,7 +133,7 @@ export default function RegisterPage() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              placeholder="e.g. Dr. Alexander Green"
+              placeholder={t.authExtra.regNamePlaceholder}
               className="w-full px-4 py-2.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
             />
           </div>
@@ -147,7 +148,7 @@ export default function RegisterPage() {
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="e.g. alexgreen"
+              placeholder={t.authExtra.regUserPlaceholder}
               className="w-full px-4 py-2.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
             />
           </div>
@@ -162,7 +163,7 @@ export default function RegisterPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="e.g. alex@institute.org"
+              placeholder={t.authExtra.regEmailPlaceholder}
               className="w-full px-4 py-2.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
             />
           </div>
@@ -242,19 +243,19 @@ export default function RegisterPage() {
               <div className="grid grid-cols-2 gap-1.5">
                 <div className={`flex items-center gap-1 ${hasMinLength ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
                   <CheckCircle2 className="w-3 h-3" />
-                  <span>8+ characters</span>
+                  <span>{t.authExtra.req8Chars}</span>
                 </div>
                 <div className={`flex items-center gap-1 ${hasNumber ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
                   <CheckCircle2 className="w-3 h-3" />
-                  <span>Numbers included</span>
+                  <span>{t.authExtra.reqNumbers}</span>
                 </div>
                 <div className={`flex items-center gap-1 ${hasSpecial ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
                   <CheckCircle2 className="w-3 h-3" />
-                  <span>Special symbol</span>
+                  <span>{t.authExtra.reqSymbol}</span>
                 </div>
                 <div className={`flex items-center gap-1 ${passwordsMatch ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
                   <CheckCircle2 className="w-3 h-3" />
-                  <span>Passwords match</span>
+                  <span>{t.authExtra.reqMatch}</span>
                 </div>
               </div>
             </div>

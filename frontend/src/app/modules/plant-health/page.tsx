@@ -132,7 +132,7 @@ export default function PlantHealthPage() {
                   </h2>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-semibold text-slate-500">Confidence:</span>
+                  <span className="text-xs font-semibold text-slate-500">{t.modulesExtra.confidenceLabel}</span>
                   <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                     {Math.round(result.confidence_score * 100)}%
                   </span>

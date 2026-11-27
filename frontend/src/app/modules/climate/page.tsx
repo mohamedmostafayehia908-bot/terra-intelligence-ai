@@ -276,13 +276,13 @@ export default function ClimateRiskPage() {
                   {data.provenance_breakdown && (
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-dark-surface space-y-1 text-[11px]">
                       <div>
-                        <strong>Historical:</strong> {data.provenance_breakdown.historical_observations}
+                        <strong>{t.modulesExtra.historicalLabel}</strong> {data.provenance_breakdown.historical_observations}
                       </div>
                       <div>
-                        <strong>Projections:</strong> {data.provenance_breakdown.climate_projections}
+                        <strong>{t.modulesExtra.projectionsLabel}</strong> {data.provenance_breakdown.climate_projections}
                       </div>
                       <div>
-                        <strong>Risk Index:</strong> {data.provenance_breakdown.risk_scoring}
+                        <strong>{t.modulesExtra.riskIndexLabel}</strong> {data.provenance_breakdown.risk_scoring}
                       </div>
                     </div>
                   )}

@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 import { authApi } from '@/services/api';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
+import { getAuthRecoveryTranslation } from '@/localization/auth_recovery_translations';
+import { translateApiError } from '@/localization/helpers';
 import { LogIn, Loader2, Eye, EyeOff, AlertCircle, KeyRound, Sparkles } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -40,7 +42,7 @@ export default function LoginPage() {
 
       router.push('/dashboard');
     } catch (err: any) {
-      const detail = err.response?.data?.detail || 'Authentication failed. Please verify credentials.';
+      const detail = translateApiError(err, t.auth.loginSuccess ? t.common.error : 'Authentication failed', language);
       setErrorMessage(detail);
       toast.error(detail);
     } finally {
@@ -59,7 +61,7 @@ export default function LoginPage() {
         password: 'TerraAdmin2026!',
       });
       setToken(res.data.access_token);
-      toast.success('Signed in as Administrator');
+      toast.success(t.auth.loginSuccess);
       try {
         const meRes = await authApi.getMe();
         setUser(meRes.data);
@@ -77,7 +79,7 @@ export default function LoginPage() {
         is_verified: true,
         created_at: new Date().toISOString(),
       });
-      toast.success('Signed in with Demo Administrator Profile');
+      toast.success(t.auth.loginSuccess);
       router.push('/dashboard');
     } finally {
       setLoading(false);
@@ -118,7 +120,7 @@ export default function LoginPage() {
               required
               value={emailOrUser}
               onChange={(e) => setEmailOrUser(e.target.value)}
-              placeholder="e.g. scientist@terra.ai or admin"
+              placeholder={t.authExtra.loginEmailPlaceholder}
               className="w-full px-4 py-2.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
             />
           </div>
@@ -133,7 +135,7 @@ export default function LoginPage() {
                   href="/forgot-password"
                   className="text-[11px] font-medium text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 hover:underline"
                 >
-                  {language === 'ar' ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
+                  {getAuthRecoveryTranslation(language).forgot.title}
                 </Link>
                 <button
                   type="button"
@@ -174,7 +176,7 @@ export default function LoginPage() {
             className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-dark-surface hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs border border-slate-300 dark:border-slate-700 transition-all flex items-center justify-center gap-2"
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            <span>Fast Demo Sign-In (Admin Credentials)</span>
+            <span>{t.authExtra.fastDemoSignIn}</span>
           </button>
         </div>
 

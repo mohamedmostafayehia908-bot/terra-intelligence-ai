@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { authApi } from '@/services/api';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
+import { getAuthRecoveryTranslation } from '@/localization/auth_recovery_translations';
+import { translateApiError } from '@/localization/helpers';
 import {
   CheckCircle2,
   AlertCircle,
@@ -24,6 +26,7 @@ function VerifyEmailContent() {
 
   const { language, user, setUser } = useAppStore();
   const t = getTranslation(language);
+  const vp = getAuthRecoveryTranslation(language).verify;
 
   const [token, setToken] = useState(tokenParam);
   const [loading, setLoading] = useState(false);
@@ -54,9 +57,9 @@ function VerifyEmailContent() {
       if (user) {
         setUser({ ...user, is_verified: true });
       }
-      toast.success(language === 'ar' ? 'تم تأكيد البريد الإلكتروني بنجاح!' : 'Email address verified successfully!');
+      toast.success(vp.verifiedToast);
     } catch (err: any) {
-      const detail = err.response?.data?.detail || 'Invalid or expired verification token.';
+      const detail = translateApiError(err, t.authExtra.invalidVerifyToken, language);
       setErrorMessage(detail);
       toast.error(detail);
     } finally {
@@ -69,12 +72,12 @@ function VerifyEmailContent() {
     setErrorMessage('');
     try {
       const res = await authApi.sendVerification();
-      toast.success(language === 'ar' ? 'تم إنشاء رابط تحقق جديد!' : 'New verification link generated!');
+      toast.success(vp.newLinkToast);
       if (res.data?.verification_url) {
         router.push(res.data.verification_url);
       }
     } catch (err: any) {
-      const detail = err.response?.data?.detail || 'Please sign in first to request a verification link.';
+      const detail = translateApiError(err, t.authExtra.signInFirstToast, language);
       toast.error(detail);
     } finally {
       setResending(false);
@@ -89,12 +92,10 @@ function VerifyEmailContent() {
           <MailCheck className="w-7 h-7" />
         </div>
         <h2 className="text-2xl font-black text-slate-900 dark:text-white mt-4">
-          {language === 'ar' ? 'تأكيد البريد الإلكتروني' : 'Verify Email Address'}
+          {vp.title}
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">
-          {language === 'ar'
-            ? 'تأكيد هويتك لحماية مشاريعك الزراعية ومحاكاة الطاقة النظيفة'
-            : 'Confirm your identity to enable full access to AI planning and satellite layers.'}
+          {vp.subtitle}
         </p>
       </div>
 
@@ -111,12 +112,10 @@ function VerifyEmailContent() {
           <div className="p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl space-y-2">
             <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400 mx-auto" />
             <h3 className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
-              {language === 'ar' ? 'تم التحقق من الحساب بنجاح' : 'Account Successfully Verified'}
+              {vp.successTitle}
             </h3>
             <p className="text-xs text-emerald-700 dark:text-emerald-300">
-              {language === 'ar'
-                ? 'تم التحقق من بريدك الإلكتروني. جميع ميزات المنصة والذكاء الاصطناعي متاحة لك الآن.'
-                : 'Your email has been confirmed. All scientific datasets and export tools are now unlocked.'}
+              {vp.successDesc}
             </p>
           </div>
 
@@ -124,7 +123,7 @@ function VerifyEmailContent() {
             href="/dashboard"
             className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2"
           >
-            <span>{language === 'ar' ? 'الانتقال إلى لوحة التحكم' : 'Proceed to Dashboard'}</span>
+            <span>{vp.proceedDashboard}</span>
             <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           </Link>
         </div>
@@ -132,13 +131,13 @@ function VerifyEmailContent() {
         <div className="space-y-4">
           <div>
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-              {language === 'ar' ? 'رمز التحقق (Token)' : 'Verification Token'}
+              {vp.tokenLabel}
             </label>
             <input
               type="text"
               value={token}
               onChange={(e) => setToken(e.target.value)}
-              placeholder="Paste token or open link from email"
+              placeholder={t.authExtra.verifyTokenPlaceholder}
               className="w-full px-4 py-2.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all font-mono"
             />
           </div>
@@ -150,7 +149,7 @@ function VerifyEmailContent() {
             className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
-            <span>{loading ? (language === 'ar' ? 'جاري التحقق...' : 'Verifying...') : (language === 'ar' ? 'تأكيد الحساب' : 'Confirm Verification')}</span>
+            <span>{loading ? vp.verifyingBtn : vp.confirmBtn}</span>
           </button>
 
           <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -161,7 +160,7 @@ function VerifyEmailContent() {
               className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-dark-surface hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs border border-slate-300 dark:border-slate-700 transition-all flex items-center justify-center gap-2"
             >
               {resending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
-              <span>{language === 'ar' ? 'طلب رابط تحقق جديد' : 'Generate New Verification Link'}</span>
+              <span>{vp.resendBtn}</span>
             </button>
           </div>
 
@@ -170,7 +169,7 @@ function VerifyEmailContent() {
               href="/login"
               className="text-xs text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 font-semibold"
             >
-              {language === 'ar' ? 'العودة لتسجيل الدخول' : 'Return to Sign In'}
+              {vp.returnSignIn}
             </Link>
           </div>
         </div>

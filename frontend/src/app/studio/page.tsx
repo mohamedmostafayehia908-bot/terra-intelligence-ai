@@ -690,7 +690,7 @@ export default function ProjectStudioPage() {
                       </div>
                       <div className="space-y-2 text-xs">
                         <div className="flex justify-between">
-                          <span className="text-slate-500">CAPEX:</span>
+                          <span className="text-slate-500">{t.modulesExtra.capexLabel}</span>
                           <span className="font-bold">${sc.capex_usd.toLocaleString()}</span>
                         </div>
                         <div className="flex justify-between">

@@ -123,7 +123,7 @@ export default function SettingsPage() {
                     onChange={() => setUnits('metric')}
                     className="text-emerald-600"
                   />
-                  <span>Metric System (°C, mm, m/s, hectares, kWh)</span>
+                  <span>{t.modulesExtra.metricSystemFull}</span>
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
                   <input
@@ -133,7 +133,7 @@ export default function SettingsPage() {
                     onChange={() => setUnits('imperial')}
                     className="text-emerald-600"
                   />
-                  <span>Imperial System (°F, inches, mph, acres)</span>
+                  <span>{t.modulesExtra.imperialSystemFull}</span>
                 </label>
               </div>
             </div>

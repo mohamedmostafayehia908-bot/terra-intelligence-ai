@@ -11,8 +11,19 @@ class ContextBuilder:
         language: str = "en",
         page_context: Optional[str] = None,
     ) -> str:
+        lang_names = {
+            "en": "English",
+            "ar": "Arabic",
+            "fr": "French",
+            "es": "Spanish",
+            "de": "German",
+            "tr": "Turkish",
+            "pt": "Portuguese",
+            "zh": "Simplified Chinese",
+        }
+        target_lang = lang_names.get(language, language)
         lang_instruction = (
-            f"Respond in the user's language code: {language}. "
+            f"Respond exclusively in {target_lang} (language code: {language}). "
             "If the user writes in Arabic (including Egyptian Arabic or colloquial farmer dialect), "
             "respond naturally in clear, accessible Arabic, adapting to their tone while keeping scientific accuracy. "
             "Understand regional units such as Feddan (فدان = 4200 m² = 0.42 ha) and Dunam (دونم = 1000 m²)."

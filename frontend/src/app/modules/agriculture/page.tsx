@@ -187,7 +187,7 @@ export default function AgricultureModulePage() {
                           ) : (
                             <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1 text-[11px]">
                               <CheckCircle2 className="w-3 h-3 flex-shrink-0" />
-                              <span className="truncate">Optimal thermal & water match</span>
+                              <span className="truncate">{t.modulesExtra.optimalThermalMatch}</span>
                             </span>
                           )}
                         </td>

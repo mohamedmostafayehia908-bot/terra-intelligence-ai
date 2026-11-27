@@ -10,6 +10,7 @@ import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { environmentApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
+import { getLocalizedLocationName, getLocalizedMonth } from '@/localization/helpers';
 import {
   Thermometer,
   CloudRain,
@@ -64,8 +65,8 @@ export default function DashboardPage() {
 
   // Format Recharts data
   const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-  const chartData = months.map((m) => ({
-    month: m,
+  const chartData = months.map((m, idx) => ({
+    month: getLocalizedMonth(idx, language),
     temperature: envData?.monthly_profiles?.temperature_c?.[m] || 20,
     solar: envData?.monthly_profiles?.solar_radiation_kwh_m2_day?.[m] || 4.5,
     precip: envData?.monthly_profiles?.precipitation_mm_day?.[m] || 1.5,
@@ -86,12 +87,12 @@ export default function DashboardPage() {
                 <span>{t.dashboard?.commandHub || 'Environmental Intelligence Command Hub'}</span>
               </div>
               <h1 className="text-xl sm:text-2xl font-black mt-1">
-                {selectedLocation?.display_name || t.dashboard?.globalOverview || 'Global Overview'}
+                {getLocalizedLocationName(selectedLocation?.display_name, language, t.dashboard?.globalOverview || 'Global Overview')}
               </h1>
               <p className="text-xs text-slate-300 mt-1 max-w-xl">
                 {t.dashboard?.climateClassification || 'Location Climate Classification'}:{' '}
                 <span className="font-bold text-white">
-                  {envData?.climate_classification?.code || 'Csa'} ({envData?.climate_classification?.description || 'Mediterranean / Subtropical'})
+                  {envData?.climate_classification?.code || 'Csa'} ({envData?.climate_classification?.description || t.dashboardExtra.mediterraneanFallback})
                 </span>
               </p>
             </div>
@@ -116,15 +117,15 @@ export default function DashboardPage() {
               unit="°C"
               icon={Thermometer}
               color="amber"
-              subtext="30-yr NASA MERRA-2 Climatology"
+              subtext={t.dashboardExtra.merraSubtext}
             />
             <StatCard
               label={t.dashboard?.annualPrecipitation || 'Annual Precipitation'}
               value={envData?.metrics?.annual_precipitation_mm?.toFixed(0) || '350'}
-              unit="mm/yr"
+              unit={t.dashboardExtra.unitMmYr}
               icon={CloudRain}
               color="blue"
-              subtext="Hydrological Aridity Index Factor"
+              subtext={t.dashboardExtra.ariditySubtext}
             />
             <StatCard
               label={t.dashboard?.solarIrradiance || 'Solar Irradiance (GHI)'}
@@ -132,15 +133,15 @@ export default function DashboardPage() {
               unit="kWh/m²"
               icon={Sun}
               color="amber"
-              subtext="High Commercial PV Viability"
+              subtext={t.dashboardExtra.pvViabilitySubtext}
             />
             <StatCard
               label={t.dashboard?.meanWindVelocity || 'Mean Wind Velocity'}
               value={envData?.metrics?.annual_mean_wind_speed_ms?.toFixed(1) || '4.2'}
-              unit="m/s (10m)"
+              unit={t.dashboardExtra.unitMs10m}
               icon={Wind}
               color="emerald"
-              subtext="IEC 61400 Class Boundary"
+              subtext={t.dashboardExtra.windBoundarySubtext}
             />
           </div>
 
@@ -179,7 +180,7 @@ export default function DashboardPage() {
                     <Area
                       type="monotone"
                       dataKey="solar"
-                      name="Solar GHI (kWh/m²/day)"
+                      name={t.dashboardExtra.solarGhiSeries}
                       stroke="#f59e0b"
                       fillOpacity={1}
                       fill="url(#solarGrad)"
@@ -187,7 +188,7 @@ export default function DashboardPage() {
                     <Area
                       type="monotone"
                       dataKey="temperature"
-                      name="Temperature (°C)"
+                      name={t.dashboardExtra.temperatureSeries}
                       stroke="#10b981"
                       fillOpacity={1}
                       fill="url(#tempGrad)"
@@ -216,9 +217,9 @@ export default function DashboardPage() {
 
               <div className="mt-4 pt-4 border-t border-slate-100 dark:border-dark-border text-xs text-slate-500 dark:text-slate-400">
                 <span className="font-semibold block text-slate-700 dark:text-slate-300">
-                  {t.dashboard?.elevation || 'Elevation'}: {envData?.location?.elevation_m || '120'} m a.s.l.
+                  {t.dashboard?.elevation || 'Elevation'}: {envData?.location?.elevation_m || '120'} {t.dashboardExtra.unitMasl}
                 </span>
-                {t.dashboard?.soil || 'Soil'}: {envData?.soil_profile?.texture_class || 'Sandy Loam'} (pH {envData?.soil_profile?.soil_ph || '6.8'})
+                {t.dashboard?.soil || 'Soil'}: {envData?.soil_profile?.texture_class || t.dashboardExtra.sandyLoamFallback} (pH {envData?.soil_profile?.soil_ph || '6.8'})
               </div>
             </div>
           </div>

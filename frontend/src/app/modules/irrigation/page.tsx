@@ -78,12 +78,12 @@ export default function IrrigationModulePage() {
                 onChange={(e) => setCrop(e.target.value)}
                 className="px-2.5 py-1.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold"
               >
-                <option value="Wheat">Wheat (Kc: 1.15)</option>
-                <option value="Maize">Maize / Corn (Kc: 1.20)</option>
-                <option value="Potato">Potato (Kc: 1.15)</option>
-                <option value="Tomato">Tomato (Kc: 1.15)</option>
-                <option value="Soybean">Soybean (Kc: 1.15)</option>
-                <option value="Olive">Olive Orchard (Kc: 0.70)</option>
+                <option value="Wheat">{t.modulesExtra.cropWheat}</option>
+                <option value="Maize">{t.modulesExtra.cropMaize}</option>
+                <option value="Potato">{t.modulesExtra.cropPotato}</option>
+                <option value="Tomato">{t.modulesExtra.cropTomato}</option>
+                <option value="Soybean">{t.modulesExtra.cropSoybean}</option>
+                <option value="Olive">{t.modulesExtra.cropOlive}</option>
               </select>
             </div>
 

@@ -147,7 +147,7 @@ export default function ReportsPage() {
                       className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-dark-surface dark:hover:bg-slate-800 text-xs font-semibold text-emerald-600 dark:text-emerald-400 border border-slate-200 dark:border-dark-border transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" />
-                      <span>Download PDF</span>
+                      <span>{t.modulesExtra.downloadPdf}</span>
                     </a>
                   </div>
                 ))}

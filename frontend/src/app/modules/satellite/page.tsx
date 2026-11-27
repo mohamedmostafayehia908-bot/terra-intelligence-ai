@@ -132,8 +132,8 @@ export default function SatelliteModulePage() {
                 onChange={(e) => setCollection(e.target.value as 'sentinel-2-l2a' | 'landsat-c2-l2')}
                 className="w-full px-3 py-2 bg-slate-50 dark:bg-dark-surface border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold"
               >
-                <option value="sentinel-2-l2a">Copernicus Sentinel-2 L2A (10m)</option>
-                <option value="landsat-c2-l2">Landsat-8 / 9 C2 L2 (30m)</option>
+                <option value="sentinel-2-l2a">{t.modulesExtra.sentinelSensor}</option>
+                <option value="landsat-c2-l2">{t.modulesExtra.landsatSensor}</option>
               </select>
             </div>
 
@@ -294,15 +294,15 @@ export default function SatelliteModulePage() {
                   {data.ndvi_statistics && (
                     <div className="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-3 gap-2 text-center text-xs">
                       <div className="p-2 rounded-lg bg-slate-50 dark:bg-dark-surface">
-                        <span className="text-[10px] text-slate-400 block">Min</span>
+                        <span className="text-[10px] text-slate-400 block">{t.modulesExtra.minLabel}</span>
                         <span className="font-bold">{data.ndvi_statistics.min}</span>
                       </div>
                       <div className="p-2 rounded-lg bg-slate-50 dark:bg-dark-surface">
-                        <span className="text-[10px] text-slate-400 block">Mean</span>
+                        <span className="text-[10px] text-slate-400 block">{t.modulesExtra.meanLabel}</span>
                         <span className="font-bold text-emerald-600">{data.ndvi_statistics.mean}</span>
                       </div>
                       <div className="p-2 rounded-lg bg-slate-50 dark:bg-dark-surface">
-                        <span className="text-[10px] text-slate-400 block">Max</span>
+                        <span className="text-[10px] text-slate-400 block">{t.modulesExtra.maxLabel}</span>
                         <span className="font-bold">{data.ndvi_statistics.max}</span>
                       </div>
                     </div>

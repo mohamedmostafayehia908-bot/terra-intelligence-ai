@@ -191,7 +191,7 @@ export default function EnergyModulePage() {
               </div>
 
               <div className="border-l rtl:border-l-0 rtl:border-r border-white/20 pl-3 rtl:pl-0 rtl:pr-3">
-                <span className="text-slate-300 block font-semibold">Tariff:</span>
+                <span className="text-slate-300 block font-semibold">{t.modulesExtra.tariffLabel}</span>
                 <div className="flex items-center gap-2 mt-1">
                   <input
                     type="range"
@@ -516,28 +516,28 @@ export default function EnergyModulePage() {
 
                     <div className="space-y-3 mt-4 text-xs">
                       <div className="flex justify-between py-2 border-b border-slate-100 dark:border-dark-border">
-                        <span className="text-slate-500">Cumulative 25-Yr Gross Generation:</span>
+                        <span className="text-slate-500">{t.modulesExtra.energy25YrGross}</span>
                         <span className="font-bold text-slate-900 dark:text-white">
                           {(annualSolarMwh * 23.5).toFixed(0)} MWh
                         </span>
                       </div>
                       <div className="flex justify-between py-2 border-b border-slate-100 dark:border-dark-border">
-                        <span className="text-slate-500">Net 25-Year Cost Savings:</span>
+                        <span className="text-slate-500">{t.modulesExtra.energy25YrSavings}</span>
                         <span className="font-bold text-emerald-600 dark:text-emerald-400">
                           ${lifetime25YrSavings.toLocaleString()}
                         </span>
                       </div>
                       <div className="flex justify-between py-2 border-b border-slate-100 dark:border-dark-border">
-                        <span className="text-slate-500">Cumulative CO₂e Emissions Avoided:</span>
+                        <span className="text-slate-500">{t.modulesExtra.energy25YrCo2}</span>
                         <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                          {(Number(avoidedCo2Tons) * 25).toFixed(0)} metric tons
+                          {(Number(avoidedCo2Tons) * 25).toFixed(0)} t CO₂e
                         </span>
                       </div>
                     </div>
                   </div>
 
                   <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs text-emerald-800 dark:text-emerald-300">
-                    <span className="font-bold block mb-1">Financial Recommendation:</span>
+                    <span className="font-bold block mb-1">{t.modulesExtra.energyFinRec}</span>
                     <span>
                       High economic feasibility: Ground-mounted solar array achieves full capital amortisation in {paybackYears} years, generating free clean electricity for the remaining 20+ years of module lifespan.
                     </span>
