@@ -4,10 +4,15 @@ import React, { useEffect, useState } from 'react';
 import { Sidebar } from '@/components/Sidebar';
 import { TopBar } from '@/components/TopBar';
 import { marketApi } from '@/services/api';
+import { useAppStore } from '@/stores/appStore';
+import { getTranslation } from '@/localization/translations';
 import { TrendingUp, ShieldAlert, Plus, ExternalLink, DollarSign } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function MarketIntelligencePage() {
+  const { language } = useAppStore();
+  const t = getTranslation(language);
+  const em = t.extraModules;
   const [data, setData] = useState<any>(null);
   const [cropName, setCropName] = useState('Wheat');
   const [price, setPrice] = useState(260);
@@ -53,10 +58,10 @@ export default function MarketIntelligencePage() {
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-blue-500" />
-              Agricultural Market Intelligence
+              {em.marketTitle}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Transparent market data portal with verified local observations and official commodity indices.
+              {em.marketSubtitle}
             </p>
           </div>
 
@@ -64,7 +69,7 @@ export default function MarketIntelligencePage() {
           <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 flex items-start gap-3">
             <ShieldAlert className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
             <div className="text-xs text-amber-900 dark:text-amber-200 space-y-1">
-              <p className="font-bold">Scientific Integrity & Zero-Fabrication Disclosure</p>
+              <p className="font-bold">{em.marketIntegrity}</p>
               <p className="leading-relaxed">{data?.explanation}</p>
             </div>
           </div>
@@ -73,13 +78,13 @@ export default function MarketIntelligencePage() {
           <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 shadow-sm space-y-4">
             <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
               <Plus className="w-4 h-4 text-emerald-600" />
-              <span>Record Verified Local Commodity Spot Price</span>
+              <span>{em.recordSpotPrice}</span>
             </h3>
 
             <form onSubmit={handleRecord} className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
                 <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">
-                  Crop Name
+                  {em.cropName}
                 </label>
                 <input
                   type="text"
@@ -92,7 +97,7 @@ export default function MarketIntelligencePage() {
 
               <div>
                 <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">
-                  Price / Tonne
+                  {em.pricePerTonne}
                 </label>
                 <input
                   type="number"
@@ -105,7 +110,7 @@ export default function MarketIntelligencePage() {
 
               <div>
                 <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">
-                  Currency
+                  {em.currency}
                 </label>
                 <select
                   value={currency}

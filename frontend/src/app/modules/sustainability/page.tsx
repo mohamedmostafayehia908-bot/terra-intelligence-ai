@@ -7,6 +7,7 @@ import { StatCard } from '@/components/StatCard';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { sustainabilityApi, reportsApi } from '@/services/api';
+import { getTranslation } from '@/localization/translations';
 import { SustainabilityPlan } from '@/types';
 import {
   Leaf,
@@ -24,6 +25,8 @@ import toast from 'react-hot-toast';
 
 export default function SustainabilityPlannerPage() {
   const { selectedLocation, language } = useAppStore();
+  const t = getTranslation(language);
+  const em = t.extraModules;
   const [loading, setLoading] = useState(true);
   const [generatingPdf, setGeneratingPdf] = useState(false);
   const [plan, setPlan] = useState<SustainabilityPlan | null>(null);
@@ -97,10 +100,10 @@ export default function SustainabilityPlannerPage() {
             <div>
               <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Leaf className="w-5 h-5 text-emerald-600" />
-                Smart Sustainability Master Planner
+                {em.sustainabilityTitle}
               </h1>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Multi-criteria optimization engine synthesizing renewable solar, crops, precision drip irrigation, and carbon offsets.
+                {em.sustainabilitySubtitle}
               </p>
             </div>
 
@@ -112,12 +115,12 @@ export default function SustainabilityPlannerPage() {
               {generatingPdf ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Building ReportLab PDF...</span>
+                  <span>{em.buildingPdf}</span>
                 </>
               ) : (
                 <>
                   <FileDown className="w-4 h-4" />
-                  <span>Export Executive PDF Report</span>
+                  <span>{em.exportMasterPdf}</span>
                 </>
               )}
             </button>

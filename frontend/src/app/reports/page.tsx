@@ -5,11 +5,14 @@ import { Sidebar } from '@/components/Sidebar';
 import { TopBar } from '@/components/TopBar';
 import { reportsApi } from '@/services/api';
 import { useAppStore } from '@/stores/appStore';
+import { getTranslation } from '@/localization/translations';
 import { FileText, Download, FileDown, Calendar, HardDrive, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function ReportsPage() {
   const { selectedLocation, language } = useAppStore();
+  const t = getTranslation(language);
+  const rp = t.reportsPage;
   const [reports, setReports] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
@@ -20,7 +23,7 @@ export default function ReportsPage() {
       const res = await reportsApi.list();
       setReports(res.data.reports || []);
     } catch {
-      toast.error('Failed to load reports archive');
+      toast.error(rp.loadError);
     } finally {
       setLoading(false);
     }
@@ -48,10 +51,10 @@ export default function ReportsPage() {
         },
         language,
       });
-      toast.success('Report successfully compiled!');
+      toast.success(rp.compileSuccess);
       fetchReports();
     } catch {
-      toast.error('Report compilation failed');
+      toast.error(rp.compileError);
     } finally {
       setGenerating(false);
     }
@@ -68,10 +71,10 @@ export default function ReportsPage() {
             <div>
               <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <FileText className="w-5 h-5 text-emerald-600" />
-                Executive PDF Reports Archive
+                {rp.title}
               </h1>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Download formal, publication-ready environmental master plans compiled with scientific citations.
+                {rp.subtitle}
               </p>
             </div>
 
@@ -81,7 +84,7 @@ export default function ReportsPage() {
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all disabled:opacity-50"
             >
               {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileDown className="w-4 h-4" />}
-              <span>Generate Executive Report</span>
+              <span>{rp.generateBtn}</span>
             </button>
           </div>
 
@@ -89,24 +92,24 @@ export default function ReportsPage() {
           <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl overflow-hidden shadow-sm">
             <div className="p-4 border-b border-slate-200 dark:border-dark-border">
               <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-                Generated Documents
+                {rp.generatedDocs}
               </h3>
             </div>
 
             {loading ? (
               <div className="p-12 text-center text-xs text-slate-400">
                 <Loader2 className="w-6 h-6 animate-spin mx-auto text-emerald-600 mb-2" />
-                Loading PDF repository...
+                {rp.loadingRepo}
               </div>
             ) : reports.length === 0 ? (
               <div className="p-12 text-center space-y-2">
                 <FileText className="w-10 h-10 text-slate-300 dark:text-slate-700 mx-auto" />
-                <p className="text-xs text-slate-500">No reports generated yet.</p>
+                <p className="text-xs text-slate-500">{rp.emptyState}</p>
                 <button
                   onClick={handleGenerate}
                   className="text-xs text-emerald-600 font-bold hover:underline"
                 >
-                  Generate your first report now →
+                  {rp.generateFirst} →
                 </button>
               </div>
             ) : (

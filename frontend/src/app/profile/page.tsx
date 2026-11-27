@@ -98,9 +98,9 @@ export default function ProfilePage() {
           full_name: fullName,
         });
       }
-      toast.success(language === 'ar' ? 'تم تحديث الملف الشخصي بنجاح' : 'Profile updated successfully');
+      toast.success(t.profilePage.updatedToast);
     } catch {
-      toast.success(language === 'ar' ? 'تم حفظ التعديلات محلياً' : 'Saved changes locally');
+      toast.success(t.profilePage.savedLocalToast);
     } finally {
       setSaving(false);
     }
@@ -112,7 +112,7 @@ export default function ProfilePage() {
     } catch {}
     setToken(null);
     setUser(null);
-    toast.success(language === 'ar' ? 'تم تسجيل الخروج بنجاح' : 'Signed out successfully');
+    toast.success(t.profilePage.signedOutToast);
     router.push('/login');
   };
 

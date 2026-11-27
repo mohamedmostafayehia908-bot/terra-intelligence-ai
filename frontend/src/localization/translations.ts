@@ -2,7 +2,27 @@ import {
   MODULE_TRANSLATIONS,
   SatelliteModuleStrings,
   ClimateModuleStrings,
+  EnvironmentModuleStrings,
+  AgricultureModuleStrings,
+  IrrigationModuleStrings,
+  DigitalTwinModuleStrings,
+  CarbonModuleStrings,
 } from './module_translations';
+import {
+  SHELL_AND_HOME_TRANSLATIONS,
+  ShellTranslations,
+  HomeTranslations,
+  AiChatTranslations,
+} from './shell_and_home_translations';
+import {
+  PAGES_TRANSLATIONS,
+  MapPageStrings,
+  ReportsPageStrings,
+  SettingsPageStrings,
+  ProfilePageStrings,
+  StudioPageStrings,
+  ExtraModulesStrings,
+} from './pages_translations';
 
 export interface TranslationDictionary {
   appName: string;
@@ -153,39 +173,23 @@ export interface TranslationDictionary {
   };
   satelliteModule?: SatelliteModuleStrings;
   climateModule?: ClimateModuleStrings;
-  environmentModule?: {
-    title: string; subtitle: string; refreshBtn: string;
-    annualMeanTemp: string; annualPrecip: string; solarGhi: string; elevation: string;
-    tempPrecipTitle: string; tempPrecipSub: string; solarWindTitle: string; solarWindSub: string;
-    koeppenTitle: string; koeppenSub: string;
-  };
-  agricultureModule?: {
-    title: string; subtitle: string; soilPh: string; irrigationAvail: string;
-    openCropExplorer: string; rankingsTitle: string; score: string;
-    suitable: string; marginal: string; unsuitable: string;
-  };
-  irrigationModule?: {
-    title: string; subtitle: string; targetCrop: string; method: string;
-    fieldSize: string; hectares: string;
-    methodDrip: string; methodSprinkler: string; methodFurrow: string;
-    efficiency: string; annualWater: string; waterSaved: string;
-    chartTitle: string; runBtn: string;
-  };
-  digitalTwinModule?: {
-    title: string; subtitle: string; scenarioA: string; scenarioB: string;
-    runBtn: string; running: string; resultsTitle: string;
-    solarCapacity: string; irrigMethod: string; annualEnergy: string;
-    waterUse: string; ghgEmissions: string; ecoScore: string; best: string;
-  };
-  carbonModule?: {
-    title: string; subtitle: string;
-    netGhg: string; carbonIntensity: string; renewableOffset: string;
-    interventionsTitle: string; electricityKwh: string; solarOffset: string;
-    dieselLiters: string; nitrogenKg: string;
-  };
+  environmentModule?: EnvironmentModuleStrings;
+  agricultureModule?: AgricultureModuleStrings;
+  irrigationModule?: IrrigationModuleStrings;
+  digitalTwinModule?: DigitalTwinModuleStrings;
+  carbonModule?: CarbonModuleStrings;
+  shell: ShellTranslations;
+  home: HomeTranslations;
+  aiChat: AiChatTranslations;
+  mapPage: MapPageStrings;
+  reportsPage: ReportsPageStrings;
+  settingsPage: SettingsPageStrings;
+  profilePage: ProfilePageStrings;
+  studioPage: StudioPageStrings;
+  extraModules: ExtraModulesStrings;
 }
 
-export const translations: Record<string, TranslationDictionary> = {
+export const translations: Record<string, Omit<TranslationDictionary, 'shell' | 'home' | 'aiChat' | 'mapPage' | 'reportsPage' | 'settingsPage' | 'profilePage' | 'studioPage' | 'extraModules'>> = {
   en: {
     appName: "Terra Intelligence AI",
     tagline: "Global AI-Powered Environmental Intelligence & Sustainability Platform",
@@ -609,6 +613,26 @@ export const translations: Record<string, TranslationDictionary> = {
       market: "Indicateurs du Marché Agricole",
       sustainability: "Plan Directeur de Durabilité",
     },
+    dashboard: {
+      commandHub: "Centre de Commandement Environnemental",
+      globalOverview: "Vue d’Ensemble Mondiale",
+      climateClassification: "Classification Climatique du Site",
+      launchPlanner: "Lancer le Planificateur Intelligent",
+      annualMeanTemp: "Temp. Moyenne Annuelle",
+      annualPrecipitation: "Précipitations Annuelles",
+      solarIrradiance: "Irradiance Solaire (GHI)",
+      meanWindVelocity: "Vitesse Moyenne du Vent",
+      monthlyProfile: "Profil Climatologique Mensuel",
+      monthlyProfileSub: "Saisonnalité du rayonnement solaire (GHI) et de la température moyenne",
+      envQualityScore: "Score de Qualité Environnementale",
+      envQualitySub: "Indice d’équilibre thermique et hydrologique multicritère",
+      ecoResilience: "Éco-Résilience du Site",
+      ecoResilienceSub: "Favorable au solaire PV et à l’irrigation de précision",
+      elevation: "Élévation",
+      soil: "Sol",
+      modulesTitle: "Modules d’Intelligence et Suites de Diagnostic",
+      viewAllModules: "Voir les 15 Modules",
+    },
   },
   tr: {
     appName: "Terra Intelligence AI",
@@ -736,6 +760,26 @@ export const translations: Record<string, TranslationDictionary> = {
       waste: "Atıktan Kaynağa Döngüsellik",
       market: "Tarımsal Piyasa Göstergeleri",
       sustainability: "Sürdürülebilirlik Ana Planı",
+    },
+    dashboard: {
+      commandHub: "Çevresel Zeka Komuta Merkezi",
+      globalOverview: "Küresel Genel Bakış",
+      climateClassification: "Konum İklim Sınıflandırması",
+      launchPlanner: "Akıllı Karar Planlayıcıyı Başlat",
+      annualMeanTemp: "Yıllık Ort. Sıcaklık",
+      annualPrecipitation: "Yıllık Yağış",
+      solarIrradiance: "Güneş Işınımı (GHI)",
+      meanWindVelocity: "Ortalama Rüzgar Hızı",
+      monthlyProfile: "Aylık İklim Profili",
+      monthlyProfileSub: "Güneş radyasyonu (GHI) ve ortalama hava sıcaklığı mevsimselliği",
+      envQualityScore: "Çevresel Kalite Puanı",
+      envQualitySub: "Çok kriterli termal ve hidrolojik denge indeksi",
+      ecoResilience: "Konum Eko-Dayanıklılığı",
+      ecoResilienceSub: "Güneş PV ve Hassas Sulama için Elverişli",
+      elevation: "Rakım",
+      soil: "Toprak",
+      modulesTitle: "Zeka Modülleri ve Tanı Paketleri",
+      viewAllModules: "Tüm 15 Modülü Görüntüle",
     },
   },
   es: {
@@ -865,6 +909,26 @@ export const translations: Record<string, TranslationDictionary> = {
       market: "Indicadores del Mercado Agrícola",
       sustainability: "Plan Maestro de Sostenibilidad",
     },
+    dashboard: {
+      commandHub: "Centro de Comando de Inteligencia Ambiental",
+      globalOverview: "Resumen Global",
+      climateClassification: "Clasificación Climática del Sitio",
+      launchPlanner: "Abrir Planificador Inteligente",
+      annualMeanTemp: "Temp. Media Anual",
+      annualPrecipitation: "Precipitación Anual",
+      solarIrradiance: "Irradiancia Solar (GHI)",
+      meanWindVelocity: "Velocidad Media del Viento",
+      monthlyProfile: "Perfil Climatológico Mensual",
+      monthlyProfileSub: "Estacionalidad de radiación solar (GHI) y temperatura media",
+      envQualityScore: "Índice de Calidad Ambiental",
+      envQualitySub: "Índice multicriterio de balance térmico e hidrológico",
+      ecoResilience: "Eco-Resiliencia del Sitio",
+      ecoResilienceSub: "Favorable para Solar FV y Riego de Precisión",
+      elevation: "Elevación",
+      soil: "Suelo",
+      modulesTitle: "Módulos de Inteligencia y Diagnóstico",
+      viewAllModules: "Ver los 15 Módulos",
+    },
   },
   de: {
     appName: "Terra Intelligence AI",
@@ -992,6 +1056,26 @@ export const translations: Record<string, TranslationDictionary> = {
       waste: "Abfall-zu-Ressource Kreislauf",
       market: "Agrarmarkt-Indikatoren",
       sustainability: "Nachhaltigkeits-Masterplan",
+    },
+    dashboard: {
+      commandHub: "Kommandozentrale für Umweltintelligenz",
+      globalOverview: "Globale Übersicht",
+      climateClassification: "Klimaklassifikation des Standorts",
+      launchPlanner: "Intelligenten Planer starten",
+      annualMeanTemp: "Jahresmitteltemperatur",
+      annualPrecipitation: "Jahresniederschlag",
+      solarIrradiance: "Sonneneinstrahlung (GHI)",
+      meanWindVelocity: "Mittlere Windgeschwindigkeit",
+      monthlyProfile: "Monatliches Klimaprofil",
+      monthlyProfileSub: "Saisonalität von Globalstrahlung (GHI) und Lufttemperatur",
+      envQualityScore: "Umweltqualitäts-Score",
+      envQualitySub: "Multikriterieller Thermo- und Wasserhaushaltsindex",
+      ecoResilience: "Standort-Öko-Resilienz",
+      ecoResilienceSub: "Günstig für Solar-PV & Präzisionsbewässerung",
+      elevation: "Höhenlage",
+      soil: "Boden",
+      modulesTitle: "Intelligenzmodule & Diagnosesuiten",
+      viewAllModules: "Alle 15 Module anzeigen",
     },
   },
   zh: {
@@ -1121,6 +1205,26 @@ export const translations: Record<string, TranslationDictionary> = {
       market: "农产品大宗市场参考",
       sustainability: "综合可持续总规划",
     },
+    dashboard: {
+      commandHub: "环境智能指挥中心",
+      globalOverview: "全球概览",
+      climateClassification: "站点气候分类",
+      launchPlanner: "启动智能决策规划器",
+      annualMeanTemp: "年平均气温",
+      annualPrecipitation: "年降水量",
+      solarIrradiance: "太阳总辐射 (GHI)",
+      meanWindVelocity: "年均风速",
+      monthlyProfile: "逐月气候特征曲线",
+      monthlyProfileSub: "太阳总辐射 (GHI) 与平均气温季节变化",
+      envQualityScore: "环境质量综合评分",
+      envQualitySub: "多准则水热平衡评估指数",
+      ecoResilience: "区域生态韧性",
+      ecoResilienceSub: "适宜光伏发电与精准节水灌溉",
+      elevation: "海拔高度",
+      soil: "土壤",
+      modulesTitle: "智能分析与诊断模块",
+      viewAllModules: "查看全部 15 个模块",
+    },
   },
   pt: {
     appName: "Terra Intelligence AI",
@@ -1248,6 +1352,26 @@ export const translations: Record<string, TranslationDictionary> = {
       waste: "Circularidade de Resíduos em Recursos",
       market: "Indicadores do Mercado Agrícola",
       sustainability: "Plano Diretor de Sustentabilidade",
+    },
+    dashboard: {
+      commandHub: "Centro de Comando de Inteligência Ambiental",
+      globalOverview: "Visão Geral Global",
+      climateClassification: "Classificação Climática do Local",
+      launchPlanner: "Abrir Planejador Inteligente",
+      annualMeanTemp: "Temp. Média Anual",
+      annualPrecipitation: "Precipitação Anual",
+      solarIrradiance: "Irradiância Solar (GHI)",
+      meanWindVelocity: "Velocidade Média do Vento",
+      monthlyProfile: "Perfil Climatológico Mensal",
+      monthlyProfileSub: "Sazonalidade da radiação solar (GHI) e temperatura média",
+      envQualityScore: "Índice de Qualidade Ambiental",
+      envQualitySub: "Índice multicritério de equilíbrio térmico e hidrológico",
+      ecoResilience: "Ecorresiliência do Local",
+      ecoResilienceSub: "Favorável para Solar FV e Irrigação de Precisão",
+      elevation: "Elevação",
+      soil: "Solo",
+      modulesTitle: "Módulos de Inteligência e Diagnóstico",
+      viewAllModules: "Ver Todos os 15 Módulos",
     },
   },
   hi: {
@@ -1401,6 +1525,10 @@ function deepMerge(target: Record<string, any>, source: Record<string, any>): Re
 export function getTranslation(lang: string = "en"): TranslationDictionary {
   const baseMod = MODULE_TRANSLATIONS.en;
   const langMod = MODULE_TRANSLATIONS[lang] || baseMod;
+  const baseShell = SHELL_AND_HOME_TRANSLATIONS.en;
+  const langShell = SHELL_AND_HOME_TRANSLATIONS[lang] || baseShell;
+  const basePages = PAGES_TRANSLATIONS.en;
+  const langPages = PAGES_TRANSLATIONS[lang] || basePages;
   const chosen = translations[lang];
   const merged = !chosen || lang === "en" ? translations.en : deepMerge(translations.en, chosen);
   return {
@@ -1412,5 +1540,14 @@ export function getTranslation(lang: string = "en"): TranslationDictionary {
     irrigationModule: langMod.irrigationModule || baseMod.irrigationModule,
     digitalTwinModule: langMod.digitalTwinModule || baseMod.digitalTwinModule,
     carbonModule: langMod.carbonModule || baseMod.carbonModule,
+    shell: langShell.shell || baseShell.shell,
+    home: langShell.home || baseShell.home,
+    aiChat: langShell.aiChat || baseShell.aiChat,
+    mapPage: langPages.mapPage || basePages.mapPage,
+    reportsPage: langPages.reportsPage || basePages.reportsPage,
+    settingsPage: langPages.settingsPage || basePages.settingsPage,
+    profilePage: langPages.profilePage || basePages.profilePage,
+    studioPage: langPages.studioPage || basePages.studioPage,
+    extraModules: langPages.extraModules || basePages.extraModules,
   } as TranslationDictionary;
 }

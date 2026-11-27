@@ -7,6 +7,7 @@ import { Sidebar } from '@/components/Sidebar';
 import { TopBar } from '@/components/TopBar';
 import { useAppStore } from '@/stores/appStore';
 import { sustainabilityApi, projectsApi } from '@/services/api';
+import { getTranslation } from '@/localization/translations';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
 import {
   Sprout,
@@ -93,12 +94,12 @@ const PROJECT_TYPES = [
 export default function ProjectStudioPage() {
   const router = useRouter();
   const { selectedLocation, language } = useAppStore();
+  const t = getTranslation(language);
+  const st = t.studioPage;
   const isAr = language === 'ar';
 
   const [step, setStep] = useState(1);
-  const [projectName, setProjectName] = useState(
-    isAr ? 'مشروع تيرا المتكامل للاستدامة' : 'Terra Integrated Sustainability Venture'
-  );
+  const [projectName, setProjectName] = useState(st.defaultProjectName);
   const [projectType, setProjectType] = useState('hybrid_agrisolar');
   const [areaUnit, setAreaUnit] = useState<'hectares' | 'feddans'>('hectares');
   const [areaInput, setAreaInput] = useState(5);
@@ -284,9 +285,7 @@ export default function ProjectStudioPage() {
     URL.revokeObjectURL(url);
   };
 
-  const stepLabels = isAr
-    ? ['1. الفكرة', '2. الموقع', '3. الموارد', '4. الجدوى', '5. نموذج العمل', '6. السيناريوهات', '7. الحفظ']
-    : ['1. Idea', '2. Location', '3. Resources', '4. Feasibility', '5. Business Model', '6. Scenarios', '7. Save'];
+  const stepLabels = [1, 2, 3, 4, 5, 6, 7].map((n) => `${st.stepOf} ${n}`);
 
   return (
     <div className="flex h-screen overflow-hidden bg-slate-50 dark:bg-dark-bg">
@@ -300,18 +299,16 @@ export default function ProjectStudioPage() {
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
                 <Sparkles className="w-4 h-4" />
-                <span>{isAr ? 'استوديو تصميم المشاريع ودراسات الجدوى' : 'Terra Project Studio & Business Model Generator'}</span>
+                <span>{st.title}</span>
               </div>
               <h1 className="text-2xl font-black mt-1">
-                {isAr ? 'حوّل أرضك وفكرتك إلى مشروع مستدام قابل للتمويل' : 'Turn Your Land & Idea into a Bankable Sustainability Project'}
+                {st.title}
               </h1>
               <p className="text-xs text-slate-300 mt-1 max-w-2xl">
-                {isAr
-                  ? 'صمم مشروعك خطوة بخطوة: احسب التكلفة الاستثمارية، العائد السنوي، استهلاك المياه، وقارن بين 3 سيناريوهات تشغيلية.'
-                  : 'Design your project step-by-step: compute CAPEX, OPEX, ROI, water demand, and compare 3 engineering scenarios.'}
+                {st.subtitle}
               </p>
             </div>
-            <DataQualityBadge status={isAr ? 'نموذج هندسي محاكي' : 'Engineering Simulation'} source="NASA POWER + FAO-56" />
+            <DataQualityBadge status={t.common.simulatedLabel} source="NASA POWER + FAO-56" />
           </div>
 
           {/* 7-Stage Stepper */}
@@ -350,7 +347,7 @@ export default function ProjectStudioPage() {
             <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 shadow-sm space-y-6">
               <div>
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-                  {isAr ? 'اسم المشروع المقترح' : 'Project Name'}
+                  {st.projectNameLabel}
                 </label>
                 <input
                   type="text"
@@ -362,12 +359,13 @@ export default function ProjectStudioPage() {
 
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3">
-                  {isAr ? 'اختر نوع المشروع' : 'Select Project Sector & Architecture'}
+                  {st.projectTypeLabel}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {PROJECT_TYPES.map((pt) => {
                     const Icon = pt.icon;
                     const selected = projectType === pt.id;
+                    const typeCopy = st.types[pt.id];
                     return (
                       <button
                         key={pt.id}
@@ -381,10 +379,10 @@ export default function ProjectStudioPage() {
                       >
                         <Icon className={`w-6 h-6 mb-2 ${selected ? 'text-emerald-600' : 'text-slate-400'}`} />
                         <div className="font-bold text-sm text-slate-900 dark:text-white">
-                          {isAr ? pt.ar : pt.en}
+                          {typeCopy?.title || pt.en}
                         </div>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                          {isAr ? pt.descAr : pt.descEn}
+                          {typeCopy?.desc || pt.descEn}
                         </p>
                       </button>
                     );

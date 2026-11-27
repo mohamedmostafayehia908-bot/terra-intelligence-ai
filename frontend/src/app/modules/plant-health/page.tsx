@@ -5,6 +5,8 @@ import { Sidebar } from '@/components/Sidebar';
 import { TopBar } from '@/components/TopBar';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { plantHealthApi } from '@/services/api';
+import { useAppStore } from '@/stores/appStore';
+import { getTranslation } from '@/localization/translations';
 import { PlantHealthResult } from '@/types';
 import {
   UploadCloud,
@@ -18,6 +20,9 @@ import {
 import toast from 'react-hot-toast';
 
 export default function PlantHealthPage() {
+  const { language } = useAppStore();
+  const t = getTranslation(language);
+  const em = t.extraModules;
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -62,10 +67,10 @@ export default function PlantHealthPage() {
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <HeartPulse className="w-5 h-5 text-emerald-600" />
-              Plant Health & Foliar Symptom Diagnostics
+              {em.plantHealthTitle}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Upload leaf or canopy photographs to perform automated computer vision spectral colorimetry and symptom identification.
+              {em.plantHealthSubtitle}
             </p>
           </div>
 
@@ -73,10 +78,10 @@ export default function PlantHealthPage() {
           <div className="bg-white dark:bg-dark-card border-2 border-dashed border-slate-300 dark:border-dark-border rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-sm hover:border-emerald-500 transition-colors">
             <UploadCloud className="w-12 h-12 text-slate-400 mb-3" />
             <h3 className="font-bold text-sm text-slate-800 dark:text-slate-200">
-              Drag & Drop leaf photo or click to browse
+              {em.dropzoneTitle}
             </h3>
             <p className="text-xs text-slate-500 mt-1">
-              Supports JPEG, PNG, WebP (Max 10 MB). For optimal accuracy, use well-lit, close-up foliar imagery.
+              {em.dropzoneSubtitle}
             </p>
 
             <input
@@ -101,12 +106,12 @@ export default function PlantHealthPage() {
                   {loading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Analyzing Spectral Bands...</span>
+                      <span>{em.analyzingLeaf}</span>
                     </>
                   ) : (
                     <>
                       <Leaf className="w-4 h-4" />
-                      <span>Execute Plant Health Analysis</span>
+                      <span>{em.analyzeLeafBtn}</span>
                     </>
                   )}
                 </button>

@@ -24,7 +24,7 @@ import {
 export default function LandingPage() {
   const { language, setLanguage, user } = useAppStore();
   const t = getTranslation(language);
-  const isAr = language === 'ar';
+  const h = t.home;
 
   const languages = [
     { code: 'en', label: 'English' },
@@ -39,32 +39,26 @@ export default function LandingPage() {
 
   const signatureExperiences = [
     {
-      title: isAr ? '1. الأرض الحية (Living Earth)' : '1. Living Earth Observatory',
-      desc: isAr
-        ? 'استكشف طبقات المناخ، الإشعاع الشمسي، الرياح، التربة، والغطاء النباتي عبر خريطة تفاعلية دقيقة لأي نقطة على الكوكب.'
-        : 'Inspect live planetary layers—Solar GHI, Climate, Wind, Soil pH, Satellite NDVI, and Water Stress—anywhere on Earth.',
+      title: h.exp1Title,
+      desc: h.exp1Desc,
       href: '/map',
-      cta: isAr ? 'استكشف الخريطة التفاعلية' : 'Explore Living Earth',
+      cta: h.exp1Cta,
       icon: Globe2,
       accent: 'from-emerald-500 to-teal-500',
     },
     {
-      title: isAr ? '2. استوديو المشاريع ودراسات الجدوى' : '2. Terra Project Studio',
-      desc: isAr
-        ? 'صمم مشروعك الزراعي أو الشمسي في 7 خطوات: احسب التكلفة الاستثمارية، العائد ROI، فترة الاسترداد، وقارن 3 سيناريوهات.'
-        : 'Design bankable ag-solar & sustainability projects in 7 stages: CAPEX/OPEX financial models, business canvas, and scenario comparison.',
+      title: h.exp2Title,
+      desc: h.exp2Desc,
       href: '/studio',
-      cta: isAr ? 'ابدأ تصميم مشروعك' : 'Launch Project Studio',
+      cta: h.exp2Cta,
       icon: Sparkles,
       accent: 'from-amber-500 to-orange-500',
     },
     {
-      title: isAr ? '3. مرشد تيرا الذكي (AI Guide)' : '3. Terra AI Guide',
-      desc: isAr
-        ? 'مساعد ذكي متعدد اللغات يفهم أسئلة المزارعين والمهندسين بالعربية واللهجة المصرية، ويرشدك خطوة بخطوة نحو أفضل قرار.'
-        : 'Multilingual conversational companion tailored for farmers, engineers, and planners—translating complex science into clear actions.',
+      title: h.exp3Title,
+      desc: h.exp3Desc,
       href: '/modules/ai-assistant',
-      cta: isAr ? 'تحدث مع مرشد تيرا' : 'Ask Terra AI Guide',
+      cta: h.exp3Cta,
       icon: Bot,
       accent: 'from-sky-500 to-indigo-500',
     },
@@ -72,20 +66,20 @@ export default function LandingPage() {
 
   const userPaths = [
     {
-      role: isAr ? 'مزارع أو صاحب أرض' : 'Farmer & Landowner',
-      goal: isAr ? 'اعرف أنسب محصول لأرضك ووفر 45% من مياه الري' : 'Find the best crops for your soil and cut irrigation water by 45%',
+      role: h.path1Role,
+      goal: h.path1Goal,
       href: '/crops',
       icon: Sprout,
     },
     {
-      role: isAr ? 'مهندس طاقة أو استدامة' : 'Solar & Energy Engineer',
-      goal: isAr ? 'احسب إنتاج الطاقة الشمسية والرياح ومعامل السعة بدقة NASA' : 'Model PV yield, wind capacity factors, and hybrid microgrids',
+      role: h.path2Role,
+      goal: h.path2Goal,
       href: '/modules/energy',
       icon: Sun,
     },
     {
-      role: isAr ? 'مستثمر أو مخطط مشاريع' : 'Investor & Project Planner',
-      goal: isAr ? 'أنشئ دراسة جدوى ونموذج عمل متكامل خلال دقائق' : 'Generate complete feasibility studies, ROI models, and roadmaps',
+      role: h.path3Role,
+      goal: h.path3Goal,
       href: '/studio',
       icon: TrendingUp,
     },
@@ -104,17 +98,17 @@ export default function LandingPage() {
               {t.appName}
             </span>
             <span className="text-[10px] text-emerald-400 font-semibold tracking-wider uppercase block">
-              {isAr ? 'الذكاء البيئي والاستدامة' : 'Planetary Environmental Intelligence'}
+              {h.brandSubtitle}
             </span>
           </div>
         </div>
 
         <nav className="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
           <Link href="/map" className="hover:text-emerald-400 transition-colors">
-            {isAr ? 'الأرض الحية' : 'Living Earth'}
+            {t.shell.livingEarth}
           </Link>
           <Link href="/studio" className="text-emerald-400 font-bold hover:text-emerald-300 transition-colors">
-            {isAr ? 'استوديو المشاريع' : 'Project Studio'}
+            {t.shell.projectStudio}
           </Link>
           <Link href="/crops" className="hover:text-emerald-400 transition-colors">
             {t.nav.crops}
@@ -147,7 +141,7 @@ export default function LandingPage() {
             href={user ? '/dashboard' : '/login'}
             className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 transition-all"
           >
-            {user ? (isAr ? 'لوحة التحكم' : 'Dashboard') : t.nav.signIn}
+            {user ? t.nav.dashboard : t.nav.signIn}
           </Link>
         </div>
       </header>
@@ -158,23 +152,15 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto relative z-10 text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-700/50 text-emerald-300 text-xs font-bold">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>
-              {isAr
-                ? 'مدعوم ببيانات NASA POWER ومعادلات الفاو FAO-56 وتقارير المناخ IPCC'
-                : 'Powered by NASA POWER Climatology • FAO-56 • IPCC AR6 • Sentinel NDVI'}
-            </span>
+            <span>{h.heroBadge}</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white max-w-4xl mx-auto leading-tight">
-            {isAr
-              ? 'صمّم مشاريعك الزراعية والطاقة النظيفة بذكاء علمي فائق'
-              : 'Plan Smarter Farms, Solar Grids, and Sustainable Land Ventures'}
+            {h.heroTitle}
           </h1>
 
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            {isAr
-              ? 'منصة ذكاء بيئي متكاملة تحول بيانات الأقمار الصناعية والمناخ إلى قرارات عملية، دراسات جدوى مالية، وتوصيات زراعية بلغة بسيطة.'
-              : 'An intelligent planetary platform turning satellite, climate, and soil science into bankable feasibility studies, irrigation plans, and multilingual AI guidance.'}
+            {h.heroSubtitle}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
@@ -183,7 +169,7 @@ export default function LandingPage() {
               className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm shadow-xl shadow-emerald-500/25 flex items-center gap-2 transition-all hover:scale-105"
             >
               <Sparkles className="w-4 h-4" />
-              <span>{isAr ? 'ابدأ تصميم مشروعك الآن' : 'Launch Project Studio'}</span>
+              <span>{h.ctaStudio}</span>
               <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </Link>
             <Link
@@ -191,14 +177,14 @@ export default function LandingPage() {
               className="px-6 py-3.5 rounded-2xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-700/60 text-white font-bold text-sm flex items-center gap-2 transition-all"
             >
               <Compass className="w-4 h-4 text-emerald-400" />
-              <span>{isAr ? 'استكشف الأرض الحية' : 'Explore Living Earth'}</span>
+              <span>{h.ctaLivingEarth}</span>
             </Link>
             <Link
               href="/modules/ai-assistant"
               className="px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm flex items-center gap-2 transition-all"
             >
               <Bot className="w-4 h-4 text-sky-400" />
-              <span>{isAr ? 'اسأل مرشد تيرا' : 'Ask Terra AI Guide'}</span>
+              <span>{h.ctaAiGuide}</span>
             </Link>
           </div>
         </div>
@@ -208,10 +194,10 @@ export default function LandingPage() {
       <section className="py-14 px-6 lg:px-10 max-w-6xl mx-auto w-full space-y-8">
         <div className="text-center space-y-2">
           <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
-            {isAr ? 'التجارب الأساسية الثلاث' : 'Core Platform Architecture'}
+            {h.archEyebrow}
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-white">
-            {isAr ? 'كل ما تحتاجه من الفكرة حتى التنفيذ' : 'Three Signature Experiences'}
+            {h.archTitle}
           </h2>
         </div>
 
@@ -245,7 +231,7 @@ export default function LandingPage() {
       {/* Role-Based Quick Start Paths */}
       <section className="py-12 px-6 lg:px-10 max-w-6xl mx-auto w-full space-y-6">
         <h2 className="text-xl font-black text-white text-center">
-          {isAr ? 'اختر مسارك للبدء السريع' : 'Choose Your Guided Path'}
+          {h.pathsTitle}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {userPaths.map((p, i) => {
@@ -274,7 +260,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-2 font-bold text-white">
             <Leaf className="w-4 h-4 text-emerald-500" />
-            <span>Terra Intelligence AI</span>
+            <span>{t.appName}</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/dashboard" className="hover:text-emerald-400">{t.nav.dashboard}</Link>

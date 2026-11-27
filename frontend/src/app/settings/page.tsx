@@ -11,6 +11,7 @@ import toast from 'react-hot-toast';
 export default function SettingsPage() {
   const { language, setLanguage, theme, setTheme } = useAppStore();
   const t = getTranslation(language);
+  const sp = t.settingsPage;
   const [units, setUnits] = useState('metric');
   const [saved, setSaved] = useState(false);
 
@@ -22,13 +23,12 @@ export default function SettingsPage() {
     { code: 'fr', name: 'Français (French)' },
     { code: 'de', name: 'Deutsch (German)' },
     { code: 'zh', name: '简体中文 (Simplified Chinese)' },
-    { code: 'hi', name: 'हिन्दी (Hindi)' },
     { code: 'pt', name: 'Português (Portuguese)' },
   ];
 
   const handleSave = () => {
     setSaved(true);
-    toast.success('Preferences updated successfully');
+    toast.success(sp.savedToast);
     setTimeout(() => setSaved(false), 2000);
   };
 
@@ -42,10 +42,10 @@ export default function SettingsPage() {
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Settings className="w-5 h-5 text-emerald-600" />
-              Platform Preferences & Localization
+              {sp.title}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Configure language, appearance themes, measurement units, and scientific calculation defaults.
+              {sp.subtitle}
             </p>
           </div>
 
@@ -54,10 +54,10 @@ export default function SettingsPage() {
             <div>
               <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2 mb-2">
                 <Globe className="w-4 h-4 text-emerald-600" />
-                <span>Interface Language (Internationalization)</span>
+                <span>{sp.languageTitle}</span>
               </label>
               <p className="text-xs text-slate-500 mb-3">
-                Arabic activates native right-to-left (RTL) typography and layout orientation.
+                {sp.languageDesc}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {languages.map((l) => (
@@ -81,13 +81,13 @@ export default function SettingsPage() {
             <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
               <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2 mb-2">
                 <Moon className="w-4 h-4 text-emerald-600" />
-                <span>Appearance Mode</span>
+                <span>{sp.appearanceTitle}</span>
               </label>
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { id: 'dark', label: 'Dark Mode (Deep Space)', icon: Moon },
-                  { id: 'light', label: 'Light Mode (Clean Science)', icon: Sun },
-                  { id: 'system', label: 'System Default', icon: Settings },
+                  { id: 'dark', label: sp.darkMode, icon: Moon },
+                  { id: 'light', label: sp.lightMode, icon: Sun },
+                  { id: 'system', label: sp.systemMode, icon: Settings },
                 ].map((th) => {
                   const Icon = th.icon;
                   return (
@@ -112,7 +112,7 @@ export default function SettingsPage() {
             <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
               <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2 mb-2">
                 <Scale className="w-4 h-4 text-emerald-600" />
-                <span>Units of Measurement</span>
+                <span>{sp.unitsTitle}</span>
               </label>
               <div className="flex items-center gap-4">
                 <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">

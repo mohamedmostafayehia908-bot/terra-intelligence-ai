@@ -3,12 +3,14 @@
 import React, { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useAppStore } from '@/stores/appStore';
+import { getTranslation } from '@/localization/translations';
 import { ChatInterface } from './ChatInterface';
 import { Bot, X, Sparkles } from 'lucide-react';
 
 export const FloatingAIGuide: React.FC = () => {
   const pathname = usePathname();
   const { language } = useAppStore();
+  const t = getTranslation(language);
   const [open, setOpen] = useState(false);
 
   // Hide on full-screen AI assistant page or auth forms
@@ -30,7 +32,7 @@ export const FloatingAIGuide: React.FC = () => {
           <div className="relative">
             <button
               onClick={() => setOpen(false)}
-              aria-label="Close Terra AI Guide"
+              aria-label={t.shell.closeAiGuide}
               className="absolute top-3.5 right-12 rtl:right-auto rtl:left-12 z-10 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-700/60 transition-colors"
             >
               <X className="w-4 h-4" />
@@ -53,7 +55,7 @@ export const FloatingAIGuide: React.FC = () => {
               <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             </div>
             <span className="text-xs font-bold tracking-wide flex items-center gap-1">
-              <span>{language === 'ar' ? 'مرشد تيرا الذكي' : 'Terra AI Guide'}</span>
+              <span>{t.shell.terraAiGuide}</span>
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
             </span>
           </>

@@ -6,10 +6,15 @@ import { TopBar } from '@/components/TopBar';
 import { StatCard } from '@/components/StatCard';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { landApi } from '@/services/api';
+import { useAppStore } from '@/stores/appStore';
+import { getTranslation } from '@/localization/translations';
 import { Mountain, Layers, ShieldCheck, Ruler, CheckCircle2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function LandAnalysisPage() {
+  const { language } = useAppStore();
+  const t = getTranslation(language);
+  const em = t.extraModules;
   const [areaKm2, setAreaKm2] = useState<number>(2.5);
   const [data, setData] = useState<any>({
     parcel_name: 'Selected Agricultural Demonstration Parcel',
@@ -38,32 +43,32 @@ export default function LandAnalysisPage() {
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Mountain className="w-5 h-5 text-teal-600" />
-              Land & Terrain Intelligence
+              {em.landTitle}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Geodesic polygon surface area calculations, elevation contours, and slope gradient suitability for solar tracking and agricultural mechanization.
+              {em.landSubtitle}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
-              label="Parcel Area"
+              label={em.parcelArea}
               value={data.area.hectares}
-              unit="Hectares"
+              unit="ha"
               icon={Ruler}
               color="emerald"
               subtext={`${data.area.acres} Acres / ${data.area.square_kilometers} km²`}
             />
             <StatCard
-              label="Mean Elevation"
+              label={em.meanElevation}
               value={data.topography.mean_elevation_meters}
-              unit="Meters a.s.l."
+              unit="m a.s.l."
               icon={Mountain}
               color="blue"
-              subtext="SRTM Global Digital Elevation Model"
+              subtext="SRTM Global DEM"
             />
             <StatCard
-              label="Slope Gradient"
+              label={em.slopeGradient}
               value={data.topography.estimated_slope_pct}
               unit="%"
               icon={Layers}
@@ -71,12 +76,12 @@ export default function LandAnalysisPage() {
               subtext={data.topography.slope_classification}
             />
             <StatCard
-              label="Solar PV Land Suitability"
+              label={em.solarLandSuitability}
               value={data.suitability_ratings.solar_photovoltaic_score}
               unit="/ 100"
               icon={ShieldCheck}
               color="amber"
-              subtext="Ideal orientation with minimal terrain shading"
+              subtext="SRTM + Slope"
             />
           </div>
 

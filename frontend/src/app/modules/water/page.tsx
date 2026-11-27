@@ -7,6 +7,7 @@ import { StatCard } from '@/components/StatCard';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { waterApi } from '@/services/api';
+import { getTranslation } from '@/localization/translations';
 import { Waves, Droplet, AlertTriangle, ShieldCheck, RefreshCw } from 'lucide-react';
 import {
   BarChart,
@@ -20,7 +21,9 @@ import {
 import toast from 'react-hot-toast';
 
 export default function WaterModulePage() {
-  const { selectedLocation } = useAppStore();
+  const { selectedLocation, language } = useAppStore();
+  const t = getTranslation(language);
+  const em = t.extraModules;
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<any>(null);
 
@@ -52,61 +55,61 @@ export default function WaterModulePage() {
             <div>
               <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Waves className="w-5 h-5 text-blue-500" />
-                Water Resource & Hydrological Aridity Intelligence
+                {em.waterTitle}
               </h1>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Evaluate atmospheric evaporative demand against localized rainfall to determine UNEP Aridity Index and water stress categories.
+                {em.waterSubtitle}
               </p>
             </div>
 
-            <DataQualityBadge status="Observed / Model-Derived Hydrology" source="NASA POWER & UNEP" />
+            <DataQualityBadge status={t.common.observedLabel} source="NASA POWER & UNEP" />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
-              label="Annual Precipitation"
+              label={em.annualPrecip}
               value={data?.annual_precipitation_mm?.toFixed(0) || '380'}
               unit="mm/yr"
               icon={Droplet}
               color="blue"
-              subtext="Surface Infiltration Source"
+              subtext="NASA POWER"
             />
             <StatCard
-              label="Potential Evaporation (PET)"
+              label={em.potentialEvap}
               value={data?.annual_potential_evapotranspiration_mm?.toFixed(0) || '1450'}
               unit="mm/yr"
               icon={Waves}
               color="amber"
-              subtext="Hargreaves-Samani Evaporative Demand"
+              subtext="Hargreaves-Samani PET"
             />
             <StatCard
-              label="UNEP Aridity Index (P/PET)"
+              label={em.aridityIndex}
               value={data?.aridity_index || '0.26'}
-              unit="Index"
+              unit="P/PET"
               icon={AlertTriangle}
               color="amber"
               subtext={data?.unep_climate_zone || 'Semi-Arid Zone'}
             />
             <StatCard
-              label="Water Stress Level"
+              label={em.waterStressLevel}
               value={data?.water_stress_level?.split(' ')[0] || 'Medium'}
-              unit="Stress"
+              unit="/ 4.0"
               icon={ShieldCheck}
               color="emerald"
-              subtext={`Index Score: ${data?.water_stress_index || '2.5'} / 4.0`}
+              subtext={`${data?.water_stress_index || '2.5'} / 4.0`}
             />
           </div>
 
           {/* Monthly Water Balance Chart */}
           <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 shadow-sm">
             <h3 className="font-bold text-sm text-slate-900 dark:text-white mb-2">
-              Monthly Hydrological Balance (Precipitation vs Potential Evapotranspiration)
+              {em.waterBalanceTitle}
             </h3>
             <p className="text-xs text-slate-500 mb-4">
-              Negative values indicate atmospheric water deficits requiring stored irrigation buffer.
+              {em.waterBalanceSub}
             </p>
 
-            <div className="h-64 w-full">
+            <div className="h-64 w-full" dir="ltr">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data?.monthly_balance || []}>
                   <CartesianGrid strokeDasharray="3 3" opacity={0.15} />

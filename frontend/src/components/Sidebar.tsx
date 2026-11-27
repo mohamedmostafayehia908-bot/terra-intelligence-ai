@@ -33,9 +33,9 @@ export const Sidebar: React.FC = () => {
 
   const mainLinks = [
     { href: '/dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
-    { href: '/map', label: language === 'ar' ? 'الأرض الحية' : t.nav.map, icon: Globe2 },
-    { href: '/studio', label: language === 'ar' ? 'استوديو المشاريع' : 'Project Studio', icon: Sparkles, highlight: true },
-    { href: '/planner', label: t.nav.planner || 'Smart Planner', icon: Leaf },
+    { href: '/map', label: t.shell.livingEarth, icon: Globe2 },
+    { href: '/studio', label: t.shell.projectStudio, icon: Sparkles, highlight: true },
+    { href: '/planner', label: t.nav.planner, icon: Leaf },
     { href: '/crops', label: t.nav.crops, icon: Sprout },
     { href: '/modules', label: t.nav.modules, icon: Cpu },
     { href: '/modules/ai-assistant', label: t.nav.aiAssistant, icon: Bot },
@@ -69,7 +69,7 @@ export const Sidebar: React.FC = () => {
                 TERRA INTELLIGENCE
               </span>
               <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider uppercase block">
-                {language === 'ar' ? 'منصة الذكاء الكوكبي' : 'AI Planetary Platform'}
+                {t.shell.planetaryPlatform}
               </span>
             </div>
           </Link>
@@ -78,7 +78,7 @@ export const Sidebar: React.FC = () => {
         {/* Primary Navigation */}
         <nav className="p-4 space-y-1">
           <div className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-3 mb-2">
-            {language === 'ar' ? 'التنقل في المنصة' : 'Platform Navigation'}
+            {t.shell.platformNav}
           </div>
           {mainLinks.map((item) => {
             const Icon = item.icon;
@@ -112,7 +112,7 @@ export const Sidebar: React.FC = () => {
         {/* Quick Analytical Modules */}
         <div className="p-4 pt-2 space-y-1 border-t border-slate-200 dark:border-dark-border">
           <div className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-3 mb-2">
-            {language === 'ar' ? 'المحركات العلمية' : 'Core Engines'}
+            {t.shell.coreEngines}
           </div>
           {quickModules.map((item) => {
             const Icon = item.icon;
@@ -137,8 +137,8 @@ export const Sidebar: React.FC = () => {
 
       {/* Footer Info */}
       <div className="p-4 border-t border-slate-200 dark:border-dark-border text-[11px] text-slate-400 dark:text-slate-500">
-        <p>Terra Intelligence v1.0</p>
-        <p>NASA • FAO-56 • IPCC AR6</p>
+        <p>{t.shell.versionTag}</p>
+        <p dir="ltr">NASA • FAO-56 • IPCC AR6</p>
       </div>
     </aside>
   );

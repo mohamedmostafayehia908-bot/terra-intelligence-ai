@@ -5,10 +5,15 @@ import { Sidebar } from '@/components/Sidebar';
 import { TopBar } from '@/components/TopBar';
 import { StatCard } from '@/components/StatCard';
 import { wasteApi } from '@/services/api';
+import { useAppStore } from '@/stores/appStore';
+import { getTranslation } from '@/localization/translations';
 import { Recycle, Flame, Sprout, ShieldCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function WasteToResourcePage() {
+  const { language } = useAppStore();
+  const t = getTranslation(language);
+  const em = t.extraModules;
   const [crop, setCrop] = useState('wheat');
   const [grainYield, setGrainYield] = useState(80);
   const [data, setData] = useState<any>(null);
@@ -40,37 +45,37 @@ export default function WasteToResourcePage() {
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Recycle className="w-5 h-5 text-emerald-600" />
-              Waste-to-Resource & Biomass Valorization
+              {em.wasteTitle}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Apply FAO Residue-to-Product Ratios (RPR) to calculate sustainable biomass recovery for composting, biochar, and clean thermal bioenergy.
+              {em.wasteSubtitle}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <StatCard
-              label="Total Crop Residue"
+              label={em.totalResidue}
               value={data?.total_biomass_residue_tonnes || '104'}
-              unit="Tonnes"
+              unit="t"
               icon={Recycle}
               color="amber"
-              subtext="Calculated via FAO Agronomic Biomass Ratio"
+              subtext="FAO RPR"
             />
             <StatCard
-              label="Sustainable Recoverable"
+              label={em.recoverableResidue}
               value={data?.sustainable_recoverable_residue_tonnes || '72.8'}
-              unit="Tonnes"
+              unit="t"
               icon={Sprout}
               color="emerald"
-              subtext="Leaves 30% on-field for soil organic erosion control"
+              subtext="70% Recoverable"
             />
             <StatCard
-              label="Finished Organic Compost"
+              label={em.finishedCompost}
               value={data?.valorization_pathways?.composting?.yield_tonnes || '32.8'}
-              unit="Tonnes Humus"
+              unit="t"
               icon={Recycle}
               color="emerald"
-              subtext="Enriches soil microbial nitrogen & water holding"
+              subtext={em.aerobicComposting}
             />
           </div>
 
@@ -78,7 +83,7 @@ export default function WasteToResourcePage() {
             <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-2">
               <h4 className="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
                 <Sprout className="w-4 h-4 text-emerald-600" />
-                Aerobic Composting
+                {em.aerobicComposting}
               </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
                 {data?.valorization_pathways?.composting?.benefit}
@@ -88,7 +93,7 @@ export default function WasteToResourcePage() {
             <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-2">
               <h4 className="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
                 <Recycle className="w-4 h-4 text-purple-600" />
-                Biochar Pyrolysis
+                {em.biocharPyrolysis}
               </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
                 {data?.valorization_pathways?.biochar_pyrolysis?.benefit}
@@ -98,7 +103,7 @@ export default function WasteToResourcePage() {
             <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-2">
               <h4 className="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
                 <Flame className="w-4 h-4 text-amber-600" />
-                Thermal Pellet Bioenergy
+                {em.thermalPellets}
               </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
                 {data?.valorization_pathways?.bioenergy_pellets?.benefit}

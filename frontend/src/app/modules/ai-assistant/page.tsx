@@ -4,9 +4,14 @@ import React from 'react';
 import { Sidebar } from '@/components/Sidebar';
 import { TopBar } from '@/components/TopBar';
 import { ChatInterface } from '@/components/ChatInterface';
+import { useAppStore } from '@/stores/appStore';
+import { getTranslation } from '@/localization/translations';
 import { Bot, Sparkles } from 'lucide-react';
 
 export default function AIAssistantPage() {
+  const { language } = useAppStore();
+  const t = getTranslation(language);
+
   return (
     <div className="flex h-screen overflow-hidden bg-slate-50 dark:bg-dark-bg">
       <Sidebar />
@@ -17,11 +22,11 @@ export default function AIAssistantPage() {
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Bot className="w-5 h-5 text-emerald-600" />
-              Terra AI Scientific Consultant
+              {t.shell.terraAiGuide}
               <Sparkles className="w-4 h-4 text-amber-500" />
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Conversational intelligence grounded in live climatology, physical formulas, and agronomic datasets.
+              {t.aiChat.subtitle}
             </p>
           </div>
 
