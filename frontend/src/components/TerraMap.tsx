@@ -32,6 +32,8 @@ export const TerraMap: React.FC = () => {
       if (typeof window === 'undefined' || !mapRef.current || leafletMap.current) return;
 
       const L = (await import('leaflet')).default;
+      if (!isMounted || !mapRef.current || leafletMap.current) return;
+
       // Inject CSS if missing
       if (!document.getElementById('leaflet-css')) {
         const link = document.createElement('link');
@@ -41,10 +43,15 @@ export const TerraMap: React.FC = () => {
         document.head.appendChild(link);
       }
 
+      const container = mapRef.current as HTMLDivElement & { _leaflet_id?: number };
+      if (container._leaflet_id) {
+        delete container._leaflet_id;
+      }
+
       const initialLat = selectedLocation?.latitude || 30.0444;
       const initialLon = selectedLocation?.longitude || 31.2357;
 
-      const map = L.map(mapRef.current, {
+      const map = L.map(container, {
         center: [initialLat, initialLon],
         zoom: 7,
         zoomControl: false,

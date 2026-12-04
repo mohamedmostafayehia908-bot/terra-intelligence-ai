@@ -2,6 +2,9 @@ import os
 from typing import List, Optional
 from pydantic_settings import BaseSettings
 
+_BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_ROOT_DIR = os.path.dirname(_BACKEND_DIR)
+
 
 class Settings(BaseSettings):
     # Application
@@ -60,7 +63,10 @@ class Settings(BaseSettings):
         ]
 
     class Config:
-        env_file = ".env"
+        env_file = (
+            os.path.join(_ROOT_DIR, ".env"),
+            os.path.join(_BACKEND_DIR, ".env"),
+        )
         extra = "ignore"
 
 
