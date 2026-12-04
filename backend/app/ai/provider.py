@@ -49,6 +49,81 @@ class AIProvider(ABC):
         pass
 
 
+class TerraGatewayProvider(AIProvider):
+    """Primary Cloudflare Worker AI Gateway backed by Google Gemini."""
+
+    SUPPORTED_LANGUAGES = {"en", "ar", "fr", "es", "de", "tr", "pt", "zh"}
+
+    def __init__(self):
+        self.url = (settings.terra_ai_gateway_url or "").strip()
+        self.token = (settings.terra_ai_gateway_token or "").strip()
+        self.model = (settings.terra_ai_gateway_model or "gemini-2.5-flash").strip()
+
+    @property
+    def name(self) -> str:
+        return "Terra AI Gateway (Gemini)"
+
+    @property
+    def model_name(self) -> str:
+        return self.model
+
+    @property
+    def is_configured(self) -> bool:
+        return (
+            bool(self.url and self.url.startswith("http"))
+            and bool(self.token and len(self.token) > 5)
+        )
+
+    async def generate_response(
+        self,
+        messages: List[Dict[str, str]],
+        system_prompt: str,
+        language: str = "en",
+        temperature: float = 0.4,
+        json_mode: bool = False,
+    ) -> Tuple[str, List[str]]:
+        lang = language if language in self.SUPPORTED_LANGUAGES else "en"
+        headers = {
+            "Authorization": f"Bearer {self.token}",
+            "Content-Type": "application/json",
+        }
+        payload = {
+            "messages": [{"role": m.get("role", "user"), "content": m.get("content", "")} for m in messages],
+            "system_instruction": system_prompt,
+            "language": lang,
+            "temperature": temperature,
+            "json_mode": json_mode,
+            "model": self.model,
+        }
+
+        async with httpx.AsyncClient(timeout=40.0) as client:
+            try:
+                resp = await client.post(self.url, json=payload, headers=headers)
+            except httpx.TimeoutException:
+                raise ProviderCallError("timeout", "Terra AI Gateway request timed out")
+            except Exception as e:
+                raise ProviderCallError("network_error", type(e).__name__)
+
+            if resp.status_code != 200:
+                raise ProviderCallError(
+                    _categorize_http_error(resp.status_code),
+                    f"Terra AI Gateway HTTP {resp.status_code}",
+                )
+
+            try:
+                data = resp.json()
+                reply = (data.get("reply") or "").strip()
+                if data.get("model"):
+                    self.model = str(data["model"])
+            except Exception:
+                raise ProviderCallError("invalid_response", "Malformed Terra AI Gateway JSON response")
+
+            if not reply:
+                raise ProviderCallError("invalid_response", "Empty Terra AI Gateway reply")
+
+            return reply, []
+
+
 class OpenAIProvider(AIProvider):
     def __init__(self):
         self.api_key = settings.openai_api_key
@@ -319,6 +394,7 @@ class AIProviderManager:
 
     def __init__(self):
         self.online_providers: List[AIProvider] = [
+            TerraGatewayProvider(),
             OpenAIProvider(),
             GeminiProvider(),
             AnthropicProvider(),
@@ -328,9 +404,10 @@ class AIProviderManager:
     def _select_online_provider(self) -> Optional[AIProvider]:
         pref = (settings.ai_provider or "auto").lower().strip()
         by_key = {
-            "openai": self.online_providers[0],
-            "gemini": self.online_providers[1],
-            "anthropic": self.online_providers[2],
+            "gateway": self.online_providers[0],
+            "openai": self.online_providers[1],
+            "gemini": self.online_providers[2],
+            "anthropic": self.online_providers[3],
         }
         if pref in by_key:
             p = by_key[pref]
@@ -347,7 +424,13 @@ class AIProviderManager:
                 "status_code": "online_operational",
                 "provider": active.name,
                 "model": active.model_name,
-                "required_env_vars": ["GEMINI_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"],
+                "required_env_vars": [
+                    "TERRA_AI_GATEWAY_URL",
+                    "TERRA_AI_GATEWAY_TOKEN",
+                    "GEMINI_API_KEY",
+                    "OPENAI_API_KEY",
+                    "ANTHROPIC_API_KEY",
+                ],
             }
         return {
             "online_configured": False,
@@ -355,12 +438,29 @@ class AIProviderManager:
             "status_code": "missing_configuration",
             "provider": self.fallback_provider.name,
             "model": self.fallback_provider.model_name,
-            "required_env_vars": ["GEMINI_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"],
-            "configuration_hint": "Set GEMINI_API_KEY or OPENAI_API_KEY in backend/.env and restart the backend.",
+            "required_env_vars": [
+                "TERRA_AI_GATEWAY_URL",
+                "TERRA_AI_GATEWAY_TOKEN",
+                "GEMINI_API_KEY",
+                "OPENAI_API_KEY",
+                "ANTHROPIC_API_KEY",
+            ],
+            "configuration_hint": "Set TERRA_AI_GATEWAY_URL and TERRA_AI_GATEWAY_TOKEN (or GEMINI_API_KEY / OPENAI_API_KEY) in backend/.env and restart the backend.",
         }
 
+    async def _invoke_provider(
+        self,
+        provider: AIProvider,
+        messages: List[Dict[str, str]],
+        system_prompt: str,
+        language: str = "en",
+    ) -> Tuple[str, List[str]]:
+        if isinstance(provider, TerraGatewayProvider):
+            return await provider.generate_response(messages, system_prompt, language=language)
+        return await provider.generate_response(messages, system_prompt)
+
     async def stream_chat(
-        self, messages: List[Dict[str, str]], system_prompt: str
+        self, messages: List[Dict[str, str]], system_prompt: str, language: str = "en"
     ) -> AsyncGenerator[str, None]:
         """
         Streams SSE JSON events:
@@ -380,15 +480,10 @@ class AIProviderManager:
             yield f"data: {json.dumps({'type': 'done', 'tools_called': tools, 'response_time_ms': elapsed_ms})}\n\n"
             return
 
-        # For OpenAI or Gemini, run tool-aware generation and stream output smoothly
-        # (Supports tool-calling seamlessly before/during final text emission)
+        # Run generation and stream output smoothly
         yield f"data: {json.dumps({'type': 'meta', 'mode': 'online', 'provider': active.name, 'model': active.model_name})}\n\n"
         try:
-            if isinstance(active, OpenAIProvider):
-                # Stream direct OpenAI completion if no tools needed, or full tool loop
-                resp_text, tools = await active.generate_response(trimmed, system_prompt)
-            else:
-                resp_text, tools = await active.generate_response(trimmed, system_prompt)
+            resp_text, tools = await self._invoke_provider(active, trimmed, system_prompt, language=language)
 
             # Progressive chunk emission for responsive UI
             chunk_size = 36
@@ -416,7 +511,9 @@ class AIProviderManager:
             yield f"data: {json.dumps({'type': 'chunk', 'text': fallback_text})}\n\n"
             yield f"data: {json.dumps({'type': 'done', 'tools_called': [], 'response_time_ms': round((time.perf_counter() - t0) * 1000, 1)})}\n\n"
 
-    async def chat(self, messages: List[Dict[str, str]], system_prompt: str) -> Dict[str, Any]:
+    async def chat(
+        self, messages: List[Dict[str, str]], system_prompt: str, language: str = "en"
+    ) -> Dict[str, Any]:
         t0 = time.perf_counter()
         active = self._select_online_provider()
         trimmed = messages[-16:]
@@ -440,12 +537,12 @@ class AIProviderManager:
                 "tools_called": tools,
                 "response_time_ms": elapsed_ms,
                 "status": "offline_fallback",
-                "configuration_hint": "Set OPENAI_API_KEY, GEMINI_API_KEY, or ANTHROPIC_API_KEY in backend/.env",
+                "configuration_hint": "Set TERRA_AI_GATEWAY_URL and TERRA_AI_GATEWAY_TOKEN (or OPENAI_API_KEY / GEMINI_API_KEY) in backend/.env",
             }
 
         error_category = "none"
         try:
-            resp_text, tools = await active.generate_response(trimmed, system_prompt)
+            resp_text, tools = await self._invoke_provider(active, trimmed, system_prompt, language=language)
             elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
             logger.info(
                 "AI_DIAGNOSTIC provider=%s model=%s mode=online external_succeeded=true fallback_used=false response_time_ms=%.1f error_category=none tools=%s",

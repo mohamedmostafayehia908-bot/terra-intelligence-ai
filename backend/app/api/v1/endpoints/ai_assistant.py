@@ -127,7 +127,7 @@ async def get_ai_status():
 @router.post("/chat")
 async def chat_with_assistant(payload: AIChatRequest):
     system_prompt, messages = await _prepare_context(payload)
-    response = await ai_manager.chat(messages, system_prompt)
+    response = await ai_manager.chat(messages, system_prompt, language=payload.language)
     response["suggested_actions"] = _infer_suggested_actions(payload.message, payload.language)
     return response
 
@@ -136,7 +136,7 @@ async def chat_with_assistant(payload: AIChatRequest):
 async def stream_chat_with_assistant(payload: AIChatRequest):
     system_prompt, messages = await _prepare_context(payload)
     return StreamingResponse(
-        ai_manager.stream_chat(messages, system_prompt),
+        ai_manager.stream_chat(messages, system_prompt, language=payload.language),
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",

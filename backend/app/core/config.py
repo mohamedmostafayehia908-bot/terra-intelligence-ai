@@ -36,8 +36,11 @@ class Settings(BaseSettings):
     copernicus_user: Optional[str] = None
     copernicus_password: Optional[str] = None
 
-    # LLM Providers (Optional)
-    ai_provider: str = "auto"  # auto | gemini | openai | anthropic
+    # LLM Providers (Optional — Terra AI Gateway is primary when configured)
+    ai_provider: str = "auto"  # auto | gateway | gemini | openai | anthropic
+    terra_ai_gateway_url: Optional[str] = "https://terra-ai-gateway.mohamedmostafayehia908.workers.dev/"
+    terra_ai_gateway_token: Optional[str] = None
+    terra_ai_gateway_model: str = "gemini-2.5-flash"
     openai_api_key: Optional[str] = None
     openai_model: str = "gpt-4o-mini"
     gemini_api_key: Optional[str] = None
