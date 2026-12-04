@@ -50,6 +50,27 @@ export interface ComprehensiveProject {
   created_at: string;
 }
 
+/** Ensures all optional array and scalar fields exist so .map()/.filter() never throws. */
+function normalizeProject(p: Partial<ComprehensiveProject>): ComprehensiveProject {
+  return {
+    id: p.id ?? `proj-${Date.now()}`,
+    name: p.name ?? 'Untitled Project',
+    category: p.category ?? 'agriculture',
+    description: p.description ?? '',
+    location_name: p.location_name ?? '',
+    status: p.status ?? 'planning',
+    budget_usd: typeof p.budget_usd === 'number' ? p.budget_usd : 0,
+    timeline_months: typeof p.timeline_months === 'number' ? p.timeline_months : 12,
+    progress_pct: typeof p.progress_pct === 'number' ? p.progress_pct : 0,
+    goals: Array.isArray(p.goals) ? p.goals : [],
+    tasks: Array.isArray(p.tasks) ? p.tasks : [],
+    environmental_impact: p.environmental_impact ?? '',
+    economic_roi: p.economic_roi ?? '',
+    risks: Array.isArray(p.risks) ? p.risks : [],
+    created_at: p.created_at ?? new Date().toISOString(),
+  };
+}
+
 export default function ProjectsPage() {
   const { selectedLocation, language } = useAppStore();
   const t = getTranslation(language);
@@ -145,7 +166,12 @@ export default function ProjectsPage() {
     if (typeof window !== 'undefined') {
       try {
         const stored = localStorage.getItem('terra_saved_projects');
-        if (stored) localSaved = JSON.parse(stored);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) {
+            localSaved = parsed.map(normalizeProject);
+          }
+        }
       } catch {}
     }
 
@@ -153,14 +179,14 @@ export default function ProjectsPage() {
       const res = await projectsApi.list();
       const serverProjects = res.data?.length > 0 ? res.data : [];
       const combined = [...localSaved, ...serverProjects, ...defaultProjects];
-      const unique = Array.from(new Map(combined.map((p) => [p.id, p])).values());
+      const unique = Array.from(new Map(combined.map((p) => [p.id, p])).values()).map(normalizeProject);
       setProjects(unique);
       if (!selectedProject && unique.length > 0) {
         setSelectedProject(unique[0]);
       }
     } catch {
       const combined = [...localSaved, ...defaultProjects];
-      const unique = Array.from(new Map(combined.map((p) => [p.id, p])).values());
+      const unique = Array.from(new Map(combined.map((p) => [p.id, p])).values()).map(normalizeProject);
       setProjects(unique);
       if (!selectedProject && unique.length > 0) setSelectedProject(unique[0]);
     } finally {
@@ -234,11 +260,14 @@ export default function ProjectsPage() {
 
   const toggleTask = (taskId: string) => {
     if (!selectedProject) return;
-    const updatedTasks = selectedProject.tasks.map((t) =>
+    const currentTasks = selectedProject.tasks ?? [];
+    const updatedTasks = currentTasks.map((t) =>
       t.id === taskId ? { ...t, completed: !t.completed } : t
     );
     const completedCount = updatedTasks.filter((t) => t.completed).length;
-    const progress = Math.round((completedCount / updatedTasks.length) * 100);
+    const progress = updatedTasks.length > 0
+      ? Math.round((completedCount / updatedTasks.length) * 100)
+      : 0;
 
     const updatedProj = { ...selectedProject, tasks: updatedTasks, progress_pct: progress };
     setSelectedProject(updatedProj);
@@ -440,7 +469,7 @@ export default function ProjectsPage() {
                       {pr.strategicGoalsTitle}
                     </h4>
                     <ul className="space-y-2">
-                      {selectedProject.goals.map((goal, idx) => (
+                      {(selectedProject.goals ?? []).map((goal, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
                           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                           <span>{goal}</span>
@@ -453,12 +482,12 @@ export default function ProjectsPage() {
                   <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-dark-border">
                     <div className="flex items-center justify-between">
                       <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                        {pr.actionItemsTitle} ({selectedProject.tasks.filter((t) => t.completed).length} / {selectedProject.tasks.length})
+                        {pr.actionItemsTitle} ({(selectedProject.tasks ?? []).filter((t) => t.completed).length} / {(selectedProject.tasks ?? []).length})
                       </h4>
                     </div>
 
                     <div className="space-y-2">
-                      {selectedProject.tasks.map((task) => (
+                      {(selectedProject.tasks ?? []).map((task) => (
                         <div
                           key={task.id}
                           onClick={() => toggleTask(task.id)}
@@ -504,7 +533,7 @@ export default function ProjectsPage() {
                         <span>{pr.risksTitle}</span>
                       </span>
                       <ul className="text-slate-600 dark:text-slate-300 text-[11px] space-y-0.5 list-disc list-inside">
-                        {selectedProject.risks.map((risk, i) => (
+                        {(selectedProject.risks ?? []).map((risk, i) => (
                           <li key={i}>{risk}</li>
                         ))}
                       </ul>
