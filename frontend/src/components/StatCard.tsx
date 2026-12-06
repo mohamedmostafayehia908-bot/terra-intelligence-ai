@@ -21,22 +21,24 @@ export const StatCard: React.FC<StatCardProps> = ({
   const colorMap = {
     emerald: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
     amber: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
-    blue: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+    blue: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20',
     purple: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
   };
 
+  const glowClass = color === 'amber' ? 'terra-glow-gold' : 'terra-glow-emerald';
+
   return (
-    <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+    <div className={`bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 rounded-2xl p-5 shadow-sm ${glowClass}`}>
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           {label}
         </span>
-        <div className={`p-2 rounded-lg border ${colorMap[color]}`}>
+        <div className={`p-2 rounded-xl border ${colorMap[color]}`}>
           <Icon className="w-5 h-5" />
         </div>
       </div>
       <div className="mt-3 flex items-baseline gap-1.5">
-        <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <span className="text-2xl font-black tracking-tight text-[#0B131E] dark:text-white" dir="ltr">
           {value}
         </span>
         {unit && <span className="text-sm font-medium text-slate-500 dark:text-slate-400">{unit}</span>}

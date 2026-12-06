@@ -9,8 +9,12 @@ interface AppState {
   // Authentication & User
   user: User | null;
   token: string | null;
+  isGuest: boolean;
+  userRole: 'investor' | 'farmer' | 'planner' | 'judge' | null;
   setUser: (user: User | null) => void;
   setToken: (token: string | null) => void;
+  setGuestMode: (isGuest: boolean) => void;
+  setUserRole: (role: 'investor' | 'farmer' | 'planner' | 'judge' | null) => void;
 
   // Selected Location
   selectedLocation: {
@@ -62,6 +66,8 @@ export const useAppStore = create<AppState>((set) => ({
       const savedLang = localStorage.getItem('terra_lang') || 'en';
       const savedTheme = localStorage.getItem('terra_theme') || 'dark';
       const savedToken = localStorage.getItem('terra_token');
+      const savedGuest = localStorage.getItem('terra_guest') === 'true';
+      const savedRole = localStorage.getItem('terra_user_role') as AppState['userRole'];
       const savedDemo = sessionStorage.getItem('terra_judge_demo') === 'true';
       const savedDemoStep = Number(sessionStorage.getItem('terra_judge_step')) || 1;
       document.documentElement.setAttribute('lang', savedLang);
@@ -70,6 +76,8 @@ export const useAppStore = create<AppState>((set) => ({
         language: savedLang,
         theme: savedTheme,
         token: savedToken,
+        isGuest: savedGuest,
+        userRole: savedRole || null,
         judgeDemoActive: savedDemo,
         judgeDemoStep: (savedDemoStep === 2 || savedDemoStep === 3 ? savedDemoStep : 1),
         ...(savedDemo
@@ -91,15 +99,39 @@ export const useAppStore = create<AppState>((set) => ({
 
   user: null,
   token: null,
+  isGuest: false,
+  userRole: null,
   setUser: (user) => set({ user }),
   setToken: (token) => {
     if (typeof window !== 'undefined') {
       try {
-        if (token) localStorage.setItem('terra_token', token);
-        else localStorage.removeItem('terra_token');
+        if (token) {
+          localStorage.setItem('terra_token', token);
+          localStorage.removeItem('terra_guest');
+        } else {
+          localStorage.removeItem('terra_token');
+        }
       } catch {}
     }
-    set({ token });
+    set({ token, ...(token ? { isGuest: false } : {}) });
+  },
+  setGuestMode: (isGuest) => {
+    if (typeof window !== 'undefined') {
+      try {
+        if (isGuest) localStorage.setItem('terra_guest', 'true');
+        else localStorage.removeItem('terra_guest');
+      } catch {}
+    }
+    set({ isGuest });
+  },
+  setUserRole: (role) => {
+    if (typeof window !== 'undefined') {
+      try {
+        if (role) localStorage.setItem('terra_user_role', role);
+        else localStorage.removeItem('terra_user_role');
+      } catch {}
+    }
+    set({ userRole: role });
   },
 
   selectedLocation: {

@@ -3,26 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #ffffff;
-  --bg-card: #f8fafc;
-  --text-primary: #0f172a;
-  --text-muted: #64748b;
-  --border-color: #e2e8f0;
+  --bg-primary: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --text-primary: #0B131E;
+  --text-muted: #64748B;
+  --border-color: #E2E8F0;
 }
 
 .dark {
-  --bg-primary: #0a0f1d;
-  --bg-card: #111827;
-  --text-primary: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-color: #1f2937;
+  --bg-primary: #0B131E;
+  --bg-card: #111C2D;
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border-color: rgba(16, 185, 129, 0.2);
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
   overflow-x: hidden;
 }
 
@@ -42,6 +42,46 @@ body {
   transform: scaleX(-1);
 }
 
+/* Smooth GPU-accelerated page & card motion */
+@keyframes terraFadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.terra-page-enter {
+  animation: terraFadeSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.terra-stagger-1 { animation: terraFadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
+.terra-stagger-2 { animation: terraFadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+.terra-stagger-3 { animation: terraFadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+.terra-stagger-4 { animation: terraFadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
+
+.terra-glow-emerald {
+  transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.terra-glow-emerald:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.28);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.terra-glow-gold {
+  transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.terra-glow-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.32);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -55,7 +95,7 @@ body {
   border-radius: 4px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #1e324b;
 }
 
 /* Leaflet map styling */

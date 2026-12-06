@@ -32,6 +32,10 @@ import {
   TELEMETRY_AND_VISION_TRANSLATIONS,
   TelemetryAndVisionTranslations,
 } from './telemetry_and_vision_translations';
+import {
+  ONBOARDING_AND_BRAND_TRANSLATIONS,
+  OnboardingAndBrandTranslations,
+} from './onboarding_translations';
 
 export interface TranslationDictionary {
   appName: string;
@@ -1533,7 +1537,7 @@ function deepMerge(target: Record<string, any>, source: Record<string, any>): Re
 
 export function getTranslation(
   lang: string = "en"
-): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations {
+): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations {
   const baseMod = MODULE_TRANSLATIONS.en;
   const langMod = MODULE_TRANSLATIONS[lang] || baseMod;
   const baseShell = SHELL_AND_HOME_TRANSLATIONS.en;
@@ -1546,6 +1550,8 @@ export function getTranslation(
   const langJudge = JUDGE_AND_AUDIT_TRANSLATIONS[lang] || baseJudge;
   const baseTv = TELEMETRY_AND_VISION_TRANSLATIONS.en;
   const langTv = TELEMETRY_AND_VISION_TRANSLATIONS[lang] || baseTv;
+  const baseOnb = ONBOARDING_AND_BRAND_TRANSLATIONS.en;
+  const langOnb = ONBOARDING_AND_BRAND_TRANSLATIONS[lang] || baseOnb;
   const chosen = translations[lang];
   const merged = !chosen || lang === "en" ? translations.en : deepMerge(translations.en, chosen);
   return {
@@ -1579,5 +1585,8 @@ export function getTranslation(
     iotModule: langTv.iotModule || baseTv.iotModule,
     plantHealthUpgrade: langTv.plantHealthUpgrade || baseTv.plantHealthUpgrade,
     aiSummaryUpgrade: langTv.aiSummaryUpgrade || baseTv.aiSummaryUpgrade,
-  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations;
+    authGate: langOnb.authGate || baseOnb.authGate,
+    roleOnboarding: langOnb.roleOnboarding || baseOnb.roleOnboarding,
+    heroPreview: langOnb.heroPreview || baseOnb.heroPreview,
+  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations;
 }

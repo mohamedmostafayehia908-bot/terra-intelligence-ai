@@ -13,11 +13,12 @@ import {
   Moon,
   MapPin,
   User as UserIcon,
+  UserCheck,
 } from 'lucide-react';
 
 export const TopBar: React.FC = () => {
   const { theme, setTheme } = useTheme();
-  const { language, setLanguage, selectedLocation, user } = useAppStore();
+  const { language, setLanguage, selectedLocation, user, isGuest, userRole, setUserRole } = useAppStore();
   const t = getTranslation(language);
   // Avoid hydration mismatch: only render theme-dependent icon on client
   const [mounted, setMounted] = useState(false);
@@ -36,7 +37,7 @@ export const TopBar: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex items-center justify-between h-16 px-6 bg-white/80 dark:bg-dark-card/80 backdrop-blur-md border-b border-slate-200 dark:border-dark-border">
+      <header className="sticky top-0 z-30 flex items-center justify-between h-16 px-6 bg-white/85 dark:bg-[#111C2D]/90 backdrop-blur-md border-b border-slate-200 dark:border-emerald-500/20">
       {/* Location Status Pill */}
       <div className="flex items-center gap-3">
         <Link
@@ -86,13 +87,26 @@ export const TopBar: React.FC = () => {
           )}
         </button>
 
+        {/* Switch Role Button */}
+        {userRole && (
+          <button
+            type="button"
+            onClick={() => setUserRole(null)}
+            className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition-colors cursor-pointer"
+            title={t.roleOnboarding.switchRoleLabel}
+          >
+            <UserCheck className="w-3.5 h-3.5" />
+            <span>{t.roleOnboarding.roles[userRole].badge}</span>
+          </button>
+        )}
+
         {/* User Account / Auth link */}
         <Link
           href={user ? '/profile' : '/login'}
           className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-sm"
         >
           <UserIcon className="w-3.5 h-3.5" />
-          <span>{user ? (user.full_name || user.username) : t.nav.signIn}</span>
+          <span>{user ? (user.full_name || user.username) : isGuest ? t.authGate.guestLabel : t.nav.signIn}</span>
         </Link>
       </div>
     </header>

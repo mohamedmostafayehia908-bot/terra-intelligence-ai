@@ -13,6 +13,7 @@ from reportlab.platypus import (
     TableStyle,
     PageBreak,
     HRFlowable,
+    Image as RLImage,
 )
 from reportlab.pdfgen import canvas
 from app.core.config import settings
@@ -122,7 +123,16 @@ class ReportService:
 
         story = []
 
-        # Header Title
+        # Brand Logo + Header Title
+        logo_path = os.path.abspath(
+            os.path.join(os.path.dirname(__file__), "..", "..", "..", "frontend", "public", "logo-icon.png")
+        )
+        if os.path.exists(logo_path):
+            try:
+                story.append(RLImage(logo_path, width=42, height=42))
+                story.append(Spacer(1, 6))
+            except Exception:
+                pass
         story.append(Paragraph("TERRA INTELLIGENCE AI", ParagraphStyle("Brand", fontSize=9, textColor=colors.HexColor("#059669"), fontName="Helvetica-Bold")))
         story.append(Paragraph(f"Environmental Master Report: {project_name}", title_style))
         story.append(Paragraph(f"Generated on {datetime.now(timezone.utc).strftime('%B %d, %Y at %H:%M UTC')} | Reference ID: TR-{timestamp_str}", subtitle_style))

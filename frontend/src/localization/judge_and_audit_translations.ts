@@ -54,8 +54,8 @@ export interface JudgeAndAuditTranslations {
 export const JUDGE_AND_AUDIT_TRANSLATIONS: Record<string, JudgeAndAuditTranslations> = {
   en: {
     judgeDemo: {
-      ctaButton: 'Competition Judge Demo Mode',
-      badge: 'Competition Judge Demo',
+      ctaButton: 'Interactive Live Tour',
+      badge: 'Live Case Study',
       siteName: 'Toshka / New Valley Desert Reclamation, Egypt (22.62°N, 31.65°E)',
       step1Title: '1. Site & Satellite Reality',
       step1Desc: 'Inspect live climate, soil & Sentinel-2 NDVI',
@@ -106,8 +106,8 @@ export const JUDGE_AND_AUDIT_TRANSLATIONS: Record<string, JudgeAndAuditTranslati
   },
   ar: {
     judgeDemo: {
-      ctaButton: 'وضع العرض التوضيحي للجنة التحكيم',
-      badge: 'عرض لجنة التحكيم',
+      ctaButton: 'جولة تفاعلية حية',
+      badge: 'دراسة حالة حية',
       siteName: 'توشكى / استصلاح الوادي الجديد، مصر (22.62° شمالاً، 31.65° شرقاً)',
       step1Title: '1. واقع الموقع والأقمار الصناعية',
       step1Desc: 'فحص المناخ والتربة ومؤشر NDVI الحي من Sentinel-2',
@@ -158,8 +158,8 @@ export const JUDGE_AND_AUDIT_TRANSLATIONS: Record<string, JudgeAndAuditTranslati
   },
   fr: {
     judgeDemo: {
-      ctaButton: 'Mode Démo Jury de Compétition',
-      badge: 'Démo Jury',
+      ctaButton: 'Visite Interactive en Direct',
+      badge: 'Étude de Cas en Direct',
       siteName: 'Toshka / Mise en valeur du désert, Égypte (22.62°N, 31.65°E)',
       step1Title: '1. Réalité du Site & Satellite',
       step1Desc: 'Climat, sol et NDVI Sentinel-2 en direct',
@@ -210,8 +210,8 @@ export const JUDGE_AND_AUDIT_TRANSLATIONS: Record<string, JudgeAndAuditTranslati
   },
   es: {
     judgeDemo: {
-      ctaButton: 'Modo Demo para Jurado',
-      badge: 'Demo del Jurado',
+      ctaButton: 'Recorrido Interactivo en Vivo',
+      badge: 'Caso de Estudio',
       siteName: 'Toshka / Recuperación del Desierto, Egipto (22.62°N, 31.65°E)',
       step1Title: '1. Realidad del Sitio y Satélite',
       step1Desc: 'Clima, suelo y NDVI Sentinel-2 en vivo',
@@ -262,8 +262,8 @@ export const JUDGE_AND_AUDIT_TRANSLATIONS: Record<string, JudgeAndAuditTranslati
   },
   de: {
     judgeDemo: {
-      ctaButton: 'Wettbewerbs-Jury-Demo-Modus',
-      badge: 'Jury-Demo-Modus',
+      ctaButton: 'Interaktive Live-Tour',
+      badge: 'Live-Fallstudie',
       siteName: 'Toshka / Wüstenrekultivierung, Ägypten (22.62°N, 31.65°O)',
       step1Title: '1. Standort- & Satellitenrealität',
       step1Desc: 'Klima, Boden & Live-Sentinel-2-NDVI prüfen',
@@ -314,8 +314,8 @@ export const JUDGE_AND_AUDIT_TRANSLATIONS: Record<string, JudgeAndAuditTranslati
   },
   tr: {
     judgeDemo: {
-      ctaButton: 'Yarışma Jüri Demo Modu',
-      badge: 'Jüri Demo Modu',
+      ctaButton: 'Etkileşimli Canlı Tur',
+      badge: 'Canlı Vaka Analizi',
       siteName: 'Toshka / Yeni Vadi Çöl Islahı, Mısır (22.62°K, 31.65°D)',
       step1Title: '1. Saha ve Uydu Gerçekliği',
       step1Desc: 'Canlı iklim, toprak ve Sentinel-2 NDVI incelemesi',
@@ -366,8 +366,8 @@ export const JUDGE_AND_AUDIT_TRANSLATIONS: Record<string, JudgeAndAuditTranslati
   },
   pt: {
     judgeDemo: {
-      ctaButton: 'Modo Demo para Jurados',
-      badge: 'Demo do Júri',
+      ctaButton: 'Tour Interativo ao Vivo',
+      badge: 'Estudo de Caso',
       siteName: 'Toshka / Recuperação do Deserto, Egito (22.62°N, 31.65°L)',
       step1Title: '1. Realidade do Local e Satélite',
       step1Desc: 'Clima, solo e NDVI Sentinel-2 ao vivo',
@@ -418,8 +418,8 @@ export const JUDGE_AND_AUDIT_TRANSLATIONS: Record<string, JudgeAndAuditTranslati
   },
   zh: {
     judgeDemo: {
-      ctaButton: '竞赛评审演示模式',
-      badge: '评审演示模式',
+      ctaButton: '交互式实时导览',
+      badge: '实时案例演示',
       siteName: '埃及托什卡 / 新河谷沙漠垦殖区 (22.62°N, 31.65°E)',
       step1Title: '1. 现场与卫星实景',
       step1Desc: '查看实时气候、土壤与 Sentinel-2 NDVI',

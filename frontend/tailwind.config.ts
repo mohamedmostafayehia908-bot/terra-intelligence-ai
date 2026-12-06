@@ -35,12 +35,26 @@ const config: Config = {
           800: '#92400e',
           900: '#78350f',
         },
-        dark: {
-          bg: '#0a0f1d',
-          card: '#111827',
-          border: '#1f2937',
-          surface: '#1e293b',
+        solar: {
+          400: '#fbbf24',
+          500: '#f59e0b',
+          600: '#d97706',
         },
+        dark: {
+          bg: '#0B131E',
+          card: '#111C2D',
+          border: 'rgba(16, 185, 129, 0.20)',
+          surface: '#16243A',
+        },
+      },
+      keyframes: {
+        fadeSlideUp: {
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        'fade-slide-up': 'fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
     },
   },

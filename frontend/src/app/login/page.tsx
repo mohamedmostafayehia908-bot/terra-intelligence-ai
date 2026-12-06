@@ -91,9 +91,11 @@ export default function LoginPage() {
       <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6">
         {/* Header */}
         <div className="text-center">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white font-black text-2xl mx-auto shadow-lg shadow-emerald-500/20">
-            T
-          </div>
+          <img
+            src="/logo-icon.png"
+            alt="Terra Intelligence"
+            className="w-16 h-16 object-contain mx-auto drop-shadow-[0_0_14px_rgba(16,185,129,0.35)]"
+          />
           <h2 className="text-2xl font-black text-slate-900 dark:text-white mt-4">
             {t.auth?.signInTitle || 'Sign In to Terra Intelligence'}
           </h2>
