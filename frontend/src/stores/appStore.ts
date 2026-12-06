@@ -39,6 +39,18 @@ interface AppState {
   startJudgeDemo: () => void;
   setJudgeDemoStep: (step: 1 | 2 | 3) => void;
   stopJudgeDemo: () => void;
+
+  // Live Virtual TerraNode Sensor Telemetry
+  sensorTelemetry: {
+    soilMoisturePct: number;
+    salinityEcDsM: number;
+    ambientTempC: number;
+    soilTempC: number;
+    cropThresholdPct: number;
+    preset: 'normal' | 'heatwave' | 'salinity' | 'custom';
+    autoIrrigationOn: boolean;
+  };
+  setSensorTelemetry: (partial: Partial<AppState['sensorTelemetry']>) => void;
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -166,4 +178,20 @@ export const useAppStore = create<AppState>((set) => ({
     }
     set({ judgeDemoActive: false, judgeDemoStep: 1 });
   },
+
+  sensorTelemetry: {
+    soilMoisturePct: 36,
+    salinityEcDsM: 1.4,
+    ambientTempC: 29,
+    soilTempC: 24,
+    cropThresholdPct: 28,
+    preset: 'normal',
+    autoIrrigationOn: false,
+  },
+  setSensorTelemetry: (partial) =>
+    set((state) => {
+      const next = { ...state.sensorTelemetry, ...partial };
+      next.autoIrrigationOn = next.soilMoisturePct < next.cropThresholdPct;
+      return { sensorTelemetry: next };
+    }),
 }));

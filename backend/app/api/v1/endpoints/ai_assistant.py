@@ -105,6 +105,7 @@ async def _prepare_context(payload: AIChatRequest):
         location_data,
         language=payload.language,
         page_context=payload.page_context,
+        sensor_telemetry=payload.sensor_telemetry,
     )
 
     messages: List[Dict[str, str]] = []

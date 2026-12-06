@@ -50,7 +50,7 @@ const formatGreeting = (template: string, locationName: string, lat: string, lon
 
 export const ChatInterface: React.FC<ChatInterfaceProps> = ({ compact = false, onActionClick }) => {
   const pathname = usePathname();
-  const { selectedLocation, language, hydrated } = useAppStore();
+  const { selectedLocation, language, hydrated, sensorTelemetry } = useAppStore();
   const t = getTranslation(language);
   const chatT = t.aiChat;
   const [input, setInput] = useState('');
@@ -191,6 +191,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ compact = false, o
           language,
           history: updatedHistory.slice(-14),
           page_context: pathname || '/',
+          sensor_telemetry: sensorTelemetry,
         }),
         signal: controller.signal,
       });
@@ -267,7 +268,8 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ compact = false, o
             selectedLocation?.longitude,
             language,
             updatedHistory.slice(-14),
-            pathname || '/'
+            pathname || '/',
+            sensorTelemetry
           );
           setMessages((prev) => {
             const copy = [...prev];
@@ -435,6 +437,15 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ compact = false, o
 
       {/* Quick Prompts Bar */}
       <div className="px-5 py-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto bg-slate-50/50 dark:bg-dark-surface/50">
+        <button
+          type="button"
+          onClick={() => handleSend(t.aiSummaryUpgrade.execSummaryPrompt)}
+          disabled={loading}
+          className="flex-shrink-0 inline-flex items-center gap-1 text-[11px] font-bold px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-700 dark:text-amber-300 hover:bg-amber-500 hover:text-slate-950 transition-colors cursor-pointer disabled:opacity-50"
+        >
+          <Sparkles className="w-3 h-3" />
+          <span>{t.aiSummaryUpgrade.execSummaryBtn}</span>
+        </button>
         <span className="text-[11px] text-slate-400 font-semibold uppercase flex-shrink-0">
           {chatT.suggestions}
         </span>

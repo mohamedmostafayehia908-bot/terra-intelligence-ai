@@ -81,3 +81,4 @@ class AIChatRequest(BaseModel):
     language: str = "en"
     history: Optional[List[Dict[str, str]]] = None
     page_context: Optional[str] = None
+    sensor_telemetry: Optional[Dict[str, Any]] = None

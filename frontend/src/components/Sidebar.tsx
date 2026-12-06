@@ -64,6 +64,7 @@ export const Sidebar: React.FC = () => {
       items: [
         { href: '/modules/agriculture', label: t.modules.agriculture, icon: Sprout },
         { href: '/modules/irrigation', label: t.modules.irrigation, icon: Droplets },
+        { href: '/modules/iot-telemetry', label: t.iotModule.navLabel, icon: Gauge, highlight: true },
         { href: '/modules/water', label: t.modules.water, icon: Waves },
         { href: '/modules/plant-health', label: t.modules.plantHealth, icon: HeartPulse },
         { href: '/crops', label: t.nav.crops, icon: Sprout },

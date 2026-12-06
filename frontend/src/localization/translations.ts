@@ -28,6 +28,10 @@ import {
   JUDGE_AND_AUDIT_TRANSLATIONS,
   JudgeAndAuditTranslations,
 } from './judge_and_audit_translations';
+import {
+  TELEMETRY_AND_VISION_TRANSLATIONS,
+  TelemetryAndVisionTranslations,
+} from './telemetry_and_vision_translations';
 
 export interface TranslationDictionary {
   appName: string;
@@ -1529,7 +1533,7 @@ function deepMerge(target: Record<string, any>, source: Record<string, any>): Re
 
 export function getTranslation(
   lang: string = "en"
-): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations {
+): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations {
   const baseMod = MODULE_TRANSLATIONS.en;
   const langMod = MODULE_TRANSLATIONS[lang] || baseMod;
   const baseShell = SHELL_AND_HOME_TRANSLATIONS.en;
@@ -1540,6 +1544,8 @@ export function getTranslation(
   const langExtra = EXTRA_TRANSLATIONS[lang] || baseExtra;
   const baseJudge = JUDGE_AND_AUDIT_TRANSLATIONS.en;
   const langJudge = JUDGE_AND_AUDIT_TRANSLATIONS[lang] || baseJudge;
+  const baseTv = TELEMETRY_AND_VISION_TRANSLATIONS.en;
+  const langTv = TELEMETRY_AND_VISION_TRANSLATIONS[lang] || baseTv;
   const chosen = translations[lang];
   const merged = !chosen || lang === "en" ? translations.en : deepMerge(translations.en, chosen);
   return {
@@ -1570,5 +1576,8 @@ export function getTranslation(
     judgeDemo: langJudge.judgeDemo || baseJudge.judgeDemo,
     sidebarGroups: langJudge.sidebarGroups || baseJudge.sidebarGroups,
     auditStrings: langJudge.auditStrings || baseJudge.auditStrings,
-  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations;
+    iotModule: langTv.iotModule || baseTv.iotModule,
+    plantHealthUpgrade: langTv.plantHealthUpgrade || baseTv.plantHealthUpgrade,
+    aiSummaryUpgrade: langTv.aiSummaryUpgrade || baseTv.aiSummaryUpgrade,
+  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations;
 }

@@ -10,6 +10,7 @@ class ContextBuilder:
         location_data: Optional[Dict[str, Any]] = None,
         language: str = "en",
         page_context: Optional[str] = None,
+        sensor_telemetry: Optional[Dict[str, Any]] = None,
     ) -> str:
         lang_names = {
             "en": "English",
@@ -49,7 +50,7 @@ class ContextBuilder:
             metrics = location_data.get("metrics", {})
             climate = location_data.get("climate_classification", {})
 
-            context_str = (
+            base_prompt += (
                 "--- CURRENT LOCATION INTELLIGENCE CONTEXT ---\n"
                 f"Location Name: {loc.get('display_name', 'Selected Site')}\n"
                 f"Coordinates: Latitude {loc.get('latitude', 0.0):.4f}, Longitude {loc.get('longitude', 0.0):.4f}\n"
@@ -61,6 +62,22 @@ class ContextBuilder:
                 f"Annual Mean Wind Speed: {metrics.get('annual_mean_wind_speed_ms', 'N/A')} m/s\n"
                 "---------------------------------------------\n"
             )
-            return base_prompt + context_str
+        else:
+            base_prompt += "Context: No specific geographic location has been selected yet by the user.\n"
 
-        return base_prompt + "Context: No specific geographic location has been selected yet by the user.\n"
+        if sensor_telemetry:
+            base_prompt += (
+                "\n--- LIVE TERRANODE SENSOR TELEMETRY ---\n"
+                f"Soil Moisture: {sensor_telemetry.get('soilMoisturePct', 'N/A')}%\n"
+                f"Soil Salinity (EC): {sensor_telemetry.get('salinityEcDsM', 'N/A')} dS/m\n"
+                f"Ambient Temperature: {sensor_telemetry.get('ambientTempC', 'N/A')} °C\n"
+                f"Soil Temperature: {sensor_telemetry.get('soilTempC', 'N/A')} °C\n"
+                f"Auto-Irrigation Valve: {'ON (IRRIGATING)' if sensor_telemetry.get('autoIrrigationOn') else 'OFF (STANDBY)'}\n"
+                "---------------------------------------\n"
+            )
+
+        base_prompt += (
+            "\nWhen asked for an Executive Impact Summary, always present a structured summary with: "
+            "Water Saved (%), CO2 Reduced (Tons/yr), Net ROI (%), and immediate field actions.\n"
+        )
+        return base_prompt

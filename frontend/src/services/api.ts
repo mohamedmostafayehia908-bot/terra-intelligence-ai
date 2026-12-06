@@ -171,7 +171,8 @@ export const aiApi = {
     longitude?: number,
     language: string = 'en',
     history?: Array<{ role: string; content: string }>,
-    page_context?: string
+    page_context?: string,
+    sensor_telemetry?: Record<string, any>
   ) =>
     apiClient.post('/ai/chat', {
       message,
@@ -180,6 +181,7 @@ export const aiApi = {
       language,
       history,
       page_context,
+      sensor_telemetry,
     }),
 };
 
