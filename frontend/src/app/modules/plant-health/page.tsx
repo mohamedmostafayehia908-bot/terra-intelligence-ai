@@ -39,7 +39,7 @@ export default function PlantHealthPage() {
 
   const handleUploadAndAnalyze = async () => {
     if (!file) {
-      toast.error('Please select an image file first');
+      toast.error(t.auditStrings.selectImageFirst);
       return;
     }
     setLoading(true);
@@ -49,7 +49,7 @@ export default function PlantHealthPage() {
     try {
       const res = await plantHealthApi.analyzeImage(formData);
       setResult(res.data);
-      toast.success('Foliar diagnostic complete');
+      toast.success(t.auditStrings.foliarComplete);
     } catch (err: any) {
       toast.error(err.response?.data?.detail || 'Analysis failed');
     } finally {

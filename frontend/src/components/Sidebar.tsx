@@ -24,35 +24,73 @@ import {
   BarChart3,
   Flame,
   Sparkles,
+  Waves,
+  HeartPulse,
+  Map as MapIcon,
+  Gauge,
 } from 'lucide-react';
+
+interface NavGroup {
+  title: string;
+  items: Array<{
+    href: string;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+    highlight?: boolean;
+  }>;
+}
 
 export const Sidebar: React.FC = () => {
   const pathname = usePathname();
   const { language } = useAppStore();
   const t = getTranslation(language);
+  const sg = t.sidebarGroups;
 
-  const mainLinks = [
-    { href: '/dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
-    { href: '/map', label: t.shell.livingEarth, icon: Globe2 },
-    { href: '/studio', label: t.shell.projectStudio, icon: Sparkles, highlight: true },
-    { href: '/planner', label: t.nav.planner, icon: Leaf },
-    { href: '/crops', label: t.nav.crops, icon: Sprout },
-    { href: '/modules', label: t.nav.modules, icon: Cpu },
-    { href: '/modules/ai-assistant', label: t.nav.aiAssistant, icon: Bot },
-    { href: '/reports', label: t.nav.reports, icon: FileText },
-    { href: '/projects', label: t.nav.projects, icon: FolderGit2 },
-    { href: '/settings', label: t.nav.settings, icon: Settings },
-  ];
-
-  const quickModules = [
-    { href: '/modules/environment', label: t.modules.environment, icon: Globe2 },
-    { href: '/modules/energy', label: t.modules.energy, icon: Sun },
-    { href: '/modules/agriculture', label: t.modules.agriculture, icon: Sprout },
-    { href: '/modules/irrigation', label: t.modules.irrigation, icon: Droplets },
-    { href: '/modules/satellite', label: t.modules.satellite, icon: Satellite },
-    { href: '/modules/climate', label: t.modules.climate, icon: AlertTriangle },
-    { href: '/modules/digital-twin', label: t.modules.digitalTwin, icon: Layers },
-    { href: '/modules/carbon', label: t.modules.carbon, icon: Flame },
+  const groups: NavGroup[] = [
+    {
+      title: sg.coreEngine,
+      items: [
+        { href: '/map', label: t.shell.livingEarth, icon: Globe2 },
+        { href: '/studio', label: t.shell.projectStudio, icon: Sparkles, highlight: true },
+        { href: '/modules/digital-twin', label: t.modules.digitalTwin, icon: Layers },
+        { href: '/planner', label: t.nav.planner, icon: Leaf },
+        { href: '/modules/environment', label: t.modules.environment, icon: Globe2 },
+        { href: '/modules/land', label: t.modules.land, icon: MapIcon },
+        { href: '/modules/sustainability', label: t.modules.sustainability, icon: Gauge },
+      ],
+    },
+    {
+      title: sg.fieldAi,
+      items: [
+        { href: '/modules/agriculture', label: t.modules.agriculture, icon: Sprout },
+        { href: '/modules/irrigation', label: t.modules.irrigation, icon: Droplets },
+        { href: '/modules/water', label: t.modules.water, icon: Waves },
+        { href: '/modules/plant-health', label: t.modules.plantHealth, icon: HeartPulse },
+        { href: '/crops', label: t.nav.crops, icon: Sprout },
+      ],
+    },
+    {
+      title: sg.climateEconomy,
+      items: [
+        { href: '/modules/energy', label: t.modules.energy, icon: Sun },
+        { href: '/modules/satellite', label: t.modules.satellite, icon: Satellite },
+        { href: '/modules/climate', label: t.modules.climate, icon: AlertTriangle },
+        { href: '/modules/carbon', label: t.modules.carbon, icon: Flame },
+        { href: '/modules/waste', label: t.modules.waste, icon: Recycle },
+        { href: '/modules/market', label: t.modules.market, icon: BarChart3 },
+      ],
+    },
+    {
+      title: sg.workspace,
+      items: [
+        { href: '/dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
+        { href: '/modules/ai-assistant', label: t.nav.aiAssistant, icon: Bot, highlight: true },
+        { href: '/projects', label: t.nav.projects, icon: FolderGit2 },
+        { href: '/reports', label: t.nav.reports, icon: FileText },
+        { href: '/modules', label: sg.allModules, icon: Cpu },
+        { href: '/settings', label: t.nav.settings, icon: Settings },
+      ],
+    },
   ];
 
   return (
@@ -75,64 +113,43 @@ export const Sidebar: React.FC = () => {
           </Link>
         </div>
 
-        {/* Primary Navigation */}
-        <nav className="p-4 space-y-1">
-          <div className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-3 mb-2">
-            {t.shell.platformNav}
-          </div>
-          {mainLinks.map((item) => {
-            const Icon = item.icon;
-            const isActive = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
-                  isActive
-                    ? 'bg-emerald-600 text-white font-semibold shadow-sm'
-                    : item.highlight
-                    ? 'text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-dark-surface'
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <Icon className="w-4 h-4" />
-                  <span>{item.label}</span>
-                </div>
-                {item.highlight && !isActive && (
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold uppercase">
-                    AI
-                  </span>
-                )}
-              </Link>
-            );
-          })}
+        {/* Grouped Navigation */}
+        <nav className="p-3 space-y-4">
+          {groups.map((group) => (
+            <div key={group.title} className="space-y-1">
+              <div className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-3 mb-1">
+                {group.title}
+              </div>
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const isActive = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                      isActive
+                        ? 'bg-emerald-600 text-white font-semibold shadow-sm'
+                        : item.highlight
+                        ? 'text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-dark-surface'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Icon className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">{item.label}</span>
+                    </div>
+                    {item.highlight && !isActive && (
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold uppercase shrink-0">
+                        AI
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
         </nav>
-
-        {/* Quick Analytical Modules */}
-        <div className="p-4 pt-2 space-y-1 border-t border-slate-200 dark:border-dark-border">
-          <div className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-3 mb-2">
-            {t.shell.coreEngines}
-          </div>
-          {quickModules.map((item) => {
-            const Icon = item.icon;
-            const isActive = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs transition-colors ${
-                  isActive
-                    ? 'text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/40'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span className="truncate">{item.label}</span>
-              </Link>
-            );
-          })}
-        </div>
       </div>
 
       {/* Footer Info */}

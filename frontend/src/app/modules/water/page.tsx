@@ -34,7 +34,7 @@ export default function WaterModulePage() {
       const res = await waterApi.analyze(selectedLocation.latitude, selectedLocation.longitude);
       setData(res.data);
     } catch {
-      toast.error('Failed to load water analysis');
+      toast.error(t.auditStrings.waterFailed);
     } finally {
       setLoading(false);
     }

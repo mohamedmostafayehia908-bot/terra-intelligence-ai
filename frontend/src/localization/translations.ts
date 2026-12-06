@@ -24,6 +24,10 @@ import {
   ExtraModulesStrings,
 } from './pages_translations';
 import { EXTRA_TRANSLATIONS, ExtraTranslations } from './extra_translations';
+import {
+  JUDGE_AND_AUDIT_TRANSLATIONS,
+  JudgeAndAuditTranslations,
+} from './judge_and_audit_translations';
 
 export interface TranslationDictionary {
   appName: string;
@@ -1523,7 +1527,9 @@ function deepMerge(target: Record<string, any>, source: Record<string, any>): Re
   return output;
 }
 
-export function getTranslation(lang: string = "en"): TranslationDictionary & ExtraTranslations {
+export function getTranslation(
+  lang: string = "en"
+): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations {
   const baseMod = MODULE_TRANSLATIONS.en;
   const langMod = MODULE_TRANSLATIONS[lang] || baseMod;
   const baseShell = SHELL_AND_HOME_TRANSLATIONS.en;
@@ -1532,6 +1538,8 @@ export function getTranslation(lang: string = "en"): TranslationDictionary & Ext
   const langPages = PAGES_TRANSLATIONS[lang] || basePages;
   const baseExtra = EXTRA_TRANSLATIONS.en;
   const langExtra = EXTRA_TRANSLATIONS[lang] || baseExtra;
+  const baseJudge = JUDGE_AND_AUDIT_TRANSLATIONS.en;
+  const langJudge = JUDGE_AND_AUDIT_TRANSLATIONS[lang] || baseJudge;
   const chosen = translations[lang];
   const merged = !chosen || lang === "en" ? translations.en : deepMerge(translations.en, chosen);
   return {
@@ -1559,5 +1567,8 @@ export function getTranslation(lang: string = "en"): TranslationDictionary & Ext
     projectsPage: langExtra.projectsPage || baseExtra.projectsPage,
     cropsPage: langExtra.cropsPage || baseExtra.cropsPage,
     modulesExtra: langExtra.modulesExtra || baseExtra.modulesExtra,
-  } as TranslationDictionary & ExtraTranslations;
+    judgeDemo: langJudge.judgeDemo || baseJudge.judgeDemo,
+    sidebarGroups: langJudge.sidebarGroups || baseJudge.sidebarGroups,
+    auditStrings: langJudge.auditStrings || baseJudge.auditStrings,
+  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations;
 }

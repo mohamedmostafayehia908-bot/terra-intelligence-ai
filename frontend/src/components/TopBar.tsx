@@ -6,6 +6,7 @@ import { useTheme } from 'next-themes';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
 import { getLocalizedLocationName } from '@/localization/helpers';
+import { JudgeDemoBanner } from '@/components/JudgeDemoBanner';
 import {
   Globe,
   Sun,
@@ -34,7 +35,8 @@ export const TopBar: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between h-16 px-6 bg-white/80 dark:bg-dark-card/80 backdrop-blur-md border-b border-slate-200 dark:border-dark-border">
+    <>
+      <header className="sticky top-0 z-30 flex items-center justify-between h-16 px-6 bg-white/80 dark:bg-dark-card/80 backdrop-blur-md border-b border-slate-200 dark:border-dark-border">
       {/* Location Status Pill */}
       <div className="flex items-center gap-3">
         <Link
@@ -94,5 +96,7 @@ export const TopBar: React.FC = () => {
         </Link>
       </div>
     </header>
+    <JudgeDemoBanner />
+    </>
   );
 };

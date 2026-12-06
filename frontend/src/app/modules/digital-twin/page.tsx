@@ -57,9 +57,9 @@ export default function DigitalTwinPage() {
         scenarios
       );
       setSimulationResult(res.data);
-      toast.success('Simulation executed successfully');
+      toast.success(t.auditStrings.simSuccess);
     } catch {
-      toast.error('Simulation failed');
+      toast.error(t.auditStrings.simFailed);
     } finally {
       setLoading(false);
     }

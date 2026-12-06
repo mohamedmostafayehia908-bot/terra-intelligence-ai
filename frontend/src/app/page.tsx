@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
 import {
@@ -19,12 +20,20 @@ import {
   Compass,
   TrendingUp,
   ShieldCheck,
+  Award,
 } from 'lucide-react';
 
 export default function LandingPage() {
-  const { language, setLanguage, user } = useAppStore();
+  const router = useRouter();
+  const { language, setLanguage, user, startJudgeDemo } = useAppStore();
   const t = getTranslation(language);
   const h = t.home;
+  const jd = t.judgeDemo;
+
+  const handleStartJudgeDemo = () => {
+    startJudgeDemo();
+    router.push('/map');
+  };
 
   const languages = [
     { code: 'en', label: 'English' },
@@ -164,6 +173,15 @@ export default function LandingPage() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
+            <button
+              type="button"
+              onClick={handleStartJudgeDemo}
+              className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm shadow-xl shadow-amber-500/25 flex items-center gap-2 transition-all hover:scale-105 cursor-pointer"
+            >
+              <Award className="w-4 h-4" />
+              <span>{jd.ctaButton}</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </button>
             <Link
               href="/studio"
               className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm shadow-xl shadow-emerald-500/25 flex items-center gap-2 transition-all hover:scale-105"

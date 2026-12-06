@@ -182,7 +182,7 @@ export default function ProfilePage() {
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Dr. Tariq Al-Omari"
+                    placeholder={t.auditStrings.namePlaceholder}
                     className="w-full px-4 py-2.5 bg-slate-50 dark:bg-dark-surface border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
@@ -196,7 +196,7 @@ export default function ProfilePage() {
                       type="text"
                       value={organization}
                       onChange={(e) => setOrganization(e.target.value)}
-                      placeholder="e.g. Nile Basin Agrosolutions"
+                      placeholder={t.auditStrings.orgPlaceholder}
                       className="w-full px-4 py-2.5 bg-slate-50 dark:bg-dark-surface border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 pr-10 rtl:pr-4 rtl:pl-10"
                     />
                     <Building className="w-4 h-4 text-slate-400 absolute right-3 rtl:right-auto rtl:left-3 top-3 pointer-events-none" />
@@ -212,7 +212,7 @@ export default function ProfilePage() {
                       type="text"
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
-                      placeholder="e.g. Egypt, Saudi Arabia, Morocco"
+                      placeholder={t.auditStrings.regionPlaceholder}
                       className="w-full px-4 py-2.5 bg-slate-50 dark:bg-dark-surface border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 pr-10 rtl:pr-4 rtl:pl-10"
                     />
                     <MapPin className="w-4 h-4 text-slate-400 absolute right-3 rtl:right-auto rtl:left-3 top-3 pointer-events-none" />

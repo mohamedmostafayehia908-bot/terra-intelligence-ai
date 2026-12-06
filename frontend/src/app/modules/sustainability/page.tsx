@@ -43,7 +43,7 @@ export default function SustainabilityPlannerPage() {
       });
       setPlan(res.data);
     } catch {
-      toast.error('Failed to generate master sustainability plan');
+      toast.error(t.auditStrings.planFailed);
     } finally {
       setLoading(false);
     }
@@ -78,11 +78,11 @@ export default function SustainabilityPlannerPage() {
       });
 
       const filename = res.data.filename;
-      toast.success('PDF report generated successfully!');
+      toast.success(t.auditStrings.pdfSuccess);
       // Open download in new tab
       window.open(reportsApi.downloadUrl(filename), '_blank');
     } catch {
-      toast.error('PDF report generation failed');
+      toast.error(t.auditStrings.pdfFailed);
     } finally {
       setGeneratingPdf(false);
     }

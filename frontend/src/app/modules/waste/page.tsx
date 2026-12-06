@@ -27,7 +27,7 @@ export default function WasteToResourcePage() {
       });
       setData(res.data);
     } catch {
-      toast.error('Residue valorization analysis failed');
+      toast.error(t.auditStrings.wasteFailed);
     }
   };
 

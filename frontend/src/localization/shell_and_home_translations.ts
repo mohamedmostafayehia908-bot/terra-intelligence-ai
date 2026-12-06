@@ -86,9 +86,9 @@ export const SHELL_AND_HOME_TRANSLATIONS: Record<string, ShellAndHomeBundle> = {
     home: {
       brandSubtitle: 'Planetary Environmental Intelligence',
       heroBadge: 'Powered by NASA POWER Climatology • FAO-56 • IPCC AR6 • Sentinel NDVI',
-      heroTitle: 'Plan Smarter Farms, Solar Grids, and Sustainable Land Ventures',
+      heroTitle: 'The Climate-Smart Land Decision OS',
       heroSubtitle:
-        'An intelligent planetary platform turning satellite, climate, and soil science into bankable feasibility studies, irrigation plans, and multilingual AI guidance.',
+        'Turn any coordinates on Earth into a verified, climate-resilient agricultural & renewable energy plan in 60 seconds.',
       ctaStudio: 'Launch Project Studio',
       ctaLivingEarth: 'Explore Living Earth',
       ctaAiGuide: 'Ask Terra AI Guide',
@@ -158,9 +158,9 @@ export const SHELL_AND_HOME_TRANSLATIONS: Record<string, ShellAndHomeBundle> = {
     home: {
       brandSubtitle: 'الذكاء البيئي والاستدامة الكوكبية',
       heroBadge: 'مدعوم ببيانات NASA POWER ومعادلات الفاو FAO-56 وتقارير المناخ IPCC AR6 و Sentinel NDVI',
-      heroTitle: 'صمّم مشاريعك الزراعية والطاقة النظيفة بذكاء علمي فائق',
+      heroTitle: 'نظام القرار المناخي الذكي لإدارة الأراضي',
       heroSubtitle:
-        'منصة ذكاء بيئي متكاملة تحول بيانات الأقمار الصناعية والمناخ والتربة إلى دراسات جدوى مالية وخطط ري وتوصيات ذكية متعددة اللغات.',
+        'حوّل أي إحداثيات على كوكب الأرض إلى خطة زراعية وطاقة متجددة موثّقة ومقاومة للتغير المناخي في 60 ثانية.',
       ctaStudio: 'ابدأ تصميم مشروعك الآن',
       ctaLivingEarth: 'استكشف الأرض الحية',
       ctaAiGuide: 'اسأل مرشد تيرا',
@@ -230,9 +230,9 @@ export const SHELL_AND_HOME_TRANSLATIONS: Record<string, ShellAndHomeBundle> = {
     home: {
       brandSubtitle: 'Intelligence Environnementale Planétaire',
       heroBadge: 'Propulsé par NASA POWER • FAO-56 • IPCC AR6 • Sentinel NDVI',
-      heroTitle: 'Planifiez des Fermes, Réseaux Solaires et Projets Durables Intelligents',
+      heroTitle: 'Le Système de Décision Climatique pour les Terres',
       heroSubtitle:
-        'Une plateforme planétaire transformant les données satellites, climatiques et pédologiques en études de faisabilité, plans d’irrigation et conseils IA multilingues.',
+        'Transformez n’importe quelles coordonnées sur Terre en un plan agricole et d’énergie renouvelable vérifié et résilient au climat en 60 secondes.',
       ctaStudio: 'Lancer le Studio de Projets',
       ctaLivingEarth: 'Explorer Terre Vivante',
       ctaAiGuide: 'Demander au Guide Terra IA',
@@ -302,9 +302,9 @@ export const SHELL_AND_HOME_TRANSLATIONS: Record<string, ShellAndHomeBundle> = {
     home: {
       brandSubtitle: 'Inteligencia Ambiental Planetaria',
       heroBadge: 'Impulsado por NASA POWER • FAO-56 • IPCC AR6 • Sentinel NDVI',
-      heroTitle: 'Planifica Granjas Inteligentes, Redes Solares y Proyectos Sostenibles',
+      heroTitle: 'El Sistema Operativo de Decisiones Climáticas para la Tierra',
       heroSubtitle:
-        'Una plataforma planetaria que convierte datos satelitales, climáticos y de suelo en estudios de viabilidad, planes de riego y guía IA multilingüe.',
+        'Convierte cualquier coordenada de la Tierra en un plan agrícola y de energía renovable verificado y resiliente al clima en 60 segundos.',
       ctaStudio: 'Abrir Estudio de Proyectos',
       ctaLivingEarth: 'Explorar Tierra Viva',
       ctaAiGuide: 'Preguntar a Guía Terra IA',
@@ -374,9 +374,9 @@ export const SHELL_AND_HOME_TRANSLATIONS: Record<string, ShellAndHomeBundle> = {
     home: {
       brandSubtitle: 'Planetare Umweltintelligenz',
       heroBadge: 'Basierend auf NASA POWER • FAO-56 • IPCC AR6 • Sentinel NDVI',
-      heroTitle: 'Planen Sie smartere Farmen, Solarnetze und nachhaltige Landprojekte',
+      heroTitle: 'Das klimasmarte Entscheidungs-OS für Landflächen',
       heroSubtitle:
-        'Eine intelligente Plattform, die Satelliten-, Klima- und Bodendaten in fundierte Machbarkeitsstudien, Bewässerungspläne und mehrsprachige KI-Beratung verwandelt.',
+        'Verwandeln Sie beliebige Koordinaten auf der Erde in 60 Sekunden in einen verifizierten, klimaresilienten Agrar- und Erneuerbare-Energien-Plan.',
       ctaStudio: 'Projekt-Studio starten',
       ctaLivingEarth: 'Lebende Erde erkunden',
       ctaAiGuide: 'Terra KI-Berater fragen',
@@ -446,9 +446,9 @@ export const SHELL_AND_HOME_TRANSLATIONS: Record<string, ShellAndHomeBundle> = {
     home: {
       brandSubtitle: 'Gezegensel Çevre Zekası',
       heroBadge: 'NASA POWER Klimatolojisi • FAO-56 • IPCC AR6 • Sentinel NDVI ile Güçlendirildi',
-      heroTitle: 'Daha Akıllı Çiftlikler, Güneş Enerjisi Şebekeleri ve Sürdürülebilir Projeler Planlayın',
+      heroTitle: 'İklim Akıllı Arazi Karar İşletim Sistemi',
       heroSubtitle:
-        'Uydu, iklim ve toprak bilimini bankacılığa uygun fizibilite çalışmalarına, sulama planlarına ve çok dilli yapay zeka rehberliğine dönüştüren akıllı platform.',
+        'Dünya üzerindeki herhangi bir koordinatı 60 saniyede doğrulanmış, iklime dayanıklı bir tarım ve yenilenebilir enerji planına dönüştürün.',
       ctaStudio: 'Proje Stüdyosunu Başlat',
       ctaLivingEarth: 'Canlı Dünyayı Keşfet',
       ctaAiGuide: 'Terra Rehbere Sor',
@@ -518,9 +518,9 @@ export const SHELL_AND_HOME_TRANSLATIONS: Record<string, ShellAndHomeBundle> = {
     home: {
       brandSubtitle: 'Inteligência Ambiental Planetária',
       heroBadge: 'Impulsionado por NASA POWER • FAO-56 • IPCC AR6 • Sentinel NDVI',
-      heroTitle: 'Planeje Fazendas Inteligentes, Redes Solares e Projetos Sustentáveis',
+      heroTitle: 'O Sistema Operacional de Decisão Climática para Terras',
       heroSubtitle:
-        'Uma plataforma planetária que transforma dados de satélite, clima e solo em estudos de viabilidade, planos de irrigação e orientação IA multilíngue.',
+        'Transforme qualquer coordenada da Terra em um plano agrícola e de energia renovável verificado e resiliente ao clima em 60 segundos.',
       ctaStudio: 'Abrir Estúdio de Projetos',
       ctaLivingEarth: 'Explorar Terra Viva',
       ctaAiGuide: 'Perguntar ao Guia Terra IA',
@@ -590,9 +590,9 @@ export const SHELL_AND_HOME_TRANSLATIONS: Record<string, ShellAndHomeBundle> = {
     home: {
       brandSubtitle: '行星环境智能与可持续发展',
       heroBadge: '基于 NASA POWER 气象 • FAO-56 • IPCC AR6 • Sentinel NDVI',
-      heroTitle: '以科学智能规划更高效的农场、光伏电网与可持续发展项目',
+      heroTitle: '气候智能型土地决策操作系统',
       heroSubtitle:
-        '将卫星遥感、气候与土壤科学转化为可落地可行性研究、精准灌溉方案与多语言 AI 指导的行星级智能平台。',
+        '在 60 秒内将地球上的任意坐标转化为经科学验证、具有气候韧性的农业与可再生能源规划方案。',
       ctaStudio: '启动项目工作室',
       ctaLivingEarth: '探索活力地球',
       ctaAiGuide: '咨询 Terra AI 顾问',

@@ -32,6 +32,13 @@ interface AppState {
   theme: string;
   setLanguage: (lang: string) => void;
   setTheme: (theme: string) => void;
+
+  // Competition Judge Demo Mode
+  judgeDemoActive: boolean;
+  judgeDemoStep: 1 | 2 | 3;
+  startJudgeDemo: () => void;
+  setJudgeDemoStep: (step: 1 | 2 | 3) => void;
+  stopJudgeDemo: () => void;
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -43,12 +50,26 @@ export const useAppStore = create<AppState>((set) => ({
       const savedLang = localStorage.getItem('terra_lang') || 'en';
       const savedTheme = localStorage.getItem('terra_theme') || 'dark';
       const savedToken = localStorage.getItem('terra_token');
+      const savedDemo = sessionStorage.getItem('terra_judge_demo') === 'true';
+      const savedDemoStep = Number(sessionStorage.getItem('terra_judge_step')) || 1;
       document.documentElement.setAttribute('lang', savedLang);
       document.documentElement.setAttribute('dir', savedLang === 'ar' ? 'rtl' : 'ltr');
       set({
         language: savedLang,
         theme: savedTheme,
         token: savedToken,
+        judgeDemoActive: savedDemo,
+        judgeDemoStep: (savedDemoStep === 2 || savedDemoStep === 3 ? savedDemoStep : 1),
+        ...(savedDemo
+          ? {
+              selectedLocation: {
+                latitude: 22.6167,
+                longitude: 31.65,
+                display_name: 'Toshka / New Valley Desert Reclamation, Egypt',
+                country: 'Egypt',
+              },
+            }
+          : {}),
         hydrated: true,
       });
     } catch {
@@ -106,5 +127,43 @@ export const useAppStore = create<AppState>((set) => ({
       }
     }
     set({ theme });
+  },
+
+  judgeDemoActive: false,
+  judgeDemoStep: 1,
+  startJudgeDemo: () => {
+    if (typeof window !== 'undefined') {
+      try {
+        sessionStorage.setItem('terra_judge_demo', 'true');
+        sessionStorage.setItem('terra_judge_step', '1');
+      } catch {}
+    }
+    set({
+      judgeDemoActive: true,
+      judgeDemoStep: 1,
+      selectedLocation: {
+        latitude: 22.6167,
+        longitude: 31.65,
+        display_name: 'Toshka / New Valley Desert Reclamation, Egypt',
+        country: 'Egypt',
+      },
+    });
+  },
+  setJudgeDemoStep: (step) => {
+    if (typeof window !== 'undefined') {
+      try {
+        sessionStorage.setItem('terra_judge_step', String(step));
+      } catch {}
+    }
+    set({ judgeDemoStep: step });
+  },
+  stopJudgeDemo: () => {
+    if (typeof window !== 'undefined') {
+      try {
+        sessionStorage.removeItem('terra_judge_demo');
+        sessionStorage.removeItem('terra_judge_step');
+      } catch {}
+    }
+    set({ judgeDemoActive: false, judgeDemoStep: 1 });
   },
 }));

@@ -25,6 +25,7 @@ import {
   Loader2,
   Sprout,
   Droplets,
+  Award,
 } from 'lucide-react';
 import {
   AreaChart,
@@ -38,7 +39,7 @@ import {
 } from 'recharts';
 
 export default function DashboardPage() {
-  const { selectedLocation, language } = useAppStore();
+  const { selectedLocation, language, startJudgeDemo, judgeDemoActive } = useAppStore();
   const t = getTranslation(language);
 
   const [loading, setLoading] = useState(true);
@@ -97,7 +98,17 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              {!judgeDemoActive && (
+                <button
+                  type="button"
+                  onClick={startJudgeDemo}
+                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-sm transition-all cursor-pointer"
+                >
+                  <Award className="w-4 h-4" />
+                  <span>{t.judgeDemo.ctaButton}</span>
+                </button>
+              )}
               <Link
                 href="/planner"
                 className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs shadow-sm transition-all"

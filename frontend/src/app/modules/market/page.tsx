@@ -24,7 +24,7 @@ export default function MarketIntelligencePage() {
       const res = await marketApi.getData();
       setData(res.data);
     } catch {
-      toast.error('Failed to load market intelligence');
+      toast.error(t.auditStrings.marketLoadFailed);
     }
   };
 
@@ -41,10 +41,10 @@ export default function MarketIntelligencePage() {
         currency,
         market_location: marketLoc,
       });
-      toast.success('Market observation recorded');
+      toast.success(t.auditStrings.marketRecorded);
       fetchMarket();
     } catch {
-      toast.error('Failed to save market price');
+      toast.error(t.auditStrings.marketSaveFailed);
     }
   };
 

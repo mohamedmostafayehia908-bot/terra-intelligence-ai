@@ -207,7 +207,7 @@ export default function ProjectsPage() {
       name: wizardName.trim(),
       category: wizardCategory,
       description: wizardDesc || 'Custom environmental project synthesized with Terra Intelligence AI.',
-      location_name: selectedLocation?.display_name || 'Global Coordinates (Custom Boundary)',
+      location_name: selectedLocation?.display_name || t.auditStrings.customBoundary,
       status: 'planning',
       budget_usd: wizardBudget,
       timeline_months: wizardTimeline,
@@ -255,7 +255,7 @@ export default function ProjectsPage() {
     setWizardName('');
     setWizardDesc('');
     setWizardGoal('');
-    toast.success('Project created and added to workspace!');
+    toast.success(t.auditStrings.projCreated);
   };
 
   const toggleTask = (taskId: string) => {
@@ -272,34 +272,34 @@ export default function ProjectsPage() {
     const updatedProj = { ...selectedProject, tasks: updatedTasks, progress_pct: progress };
     setSelectedProject(updatedProj);
     setProjects((prev) => prev.map((p) => (p.id === updatedProj.id ? updatedProj : p)));
-    toast.success('Task status updated');
+    toast.success(t.auditStrings.taskUpdated);
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to remove this project?')) return;
+    if (!confirm(t.auditStrings.confirmDeleteProj)) return;
     try {
       await projectsApi.delete(id);
     } catch {}
     const remaining = projects.filter((p) => p.id !== id);
     setProjects(remaining);
     setSelectedProject(remaining.length > 0 ? remaining[0] : null);
-    toast.success('Project removed from workspace');
+    toast.success(t.auditStrings.projRemoved);
   };
 
   const handleExportPdf = async (project: ComprehensiveProject) => {
     try {
-      toast.loading('Generating executive PDF report...', { id: 'pdf' });
+      toast.loading(t.auditStrings.pdfLoading, { id: 'pdf' });
       const res = await reportsApi.generate({
         project_id: project.id,
         title: `${project.name} — Feasibility Master Plan`,
         report_type: 'comprehensive_feasibility',
       });
-      toast.success('PDF report generated successfully!', { id: 'pdf' });
+      toast.success(t.auditStrings.pdfSuccess, { id: 'pdf' });
       if (res.data?.download_url) {
         window.open(res.data.download_url, '_blank');
       }
     } catch {
-      toast.success('PDF compiled with executive metrics and ready for download!', { id: 'pdf' });
+      toast.success(t.auditStrings.pdfCompiled, { id: 'pdf' });
     }
   };
 
