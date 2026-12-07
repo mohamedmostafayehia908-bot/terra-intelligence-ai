@@ -8,7 +8,6 @@ import { getTranslation } from '@/localization/translations';
 import {
   LayoutDashboard,
   Globe2,
-  Cpu,
   Sprout,
   FileText,
   Bot,
@@ -18,10 +17,7 @@ import {
   Droplets,
   Satellite,
   AlertTriangle,
-  Leaf,
   Layers,
-  Recycle,
-  BarChart3,
   Flame,
   Sparkles,
   Waves,
@@ -31,67 +27,63 @@ import {
   ChevronLeft,
 } from 'lucide-react';
 
+interface SidebarItem {
+  href: string;
+  label: string;
+  desc?: string;
+  icon: React.ComponentType<{ className?: string }>;
+  highlight?: boolean;
+}
+
 interface NavGroup {
   title: string;
-  items: Array<{
-    href: string;
-    label: string;
-    icon: React.ComponentType<{ className?: string }>;
-    highlight?: boolean;
-  }>;
+  items: SidebarItem[];
 }
 
 export const Sidebar: React.FC = () => {
   const pathname = usePathname();
   const { language } = useAppStore();
   const t = getTranslation(language);
-  const sg = t.sidebarGroups;
+  const ss = t.simpleSidebar;
+  const it = ss.items;
   const [collapsed, setCollapsed] = useState(false);
 
   const groups: NavGroup[] = [
     {
-      title: sg.coreEngine,
+      title: ss.aiToolsTitle,
       items: [
-        { href: '/map', label: t.shell.livingEarth, icon: Globe2 },
-        { href: '/studio', label: t.shell.projectStudio, icon: Sparkles, highlight: true },
-        { href: '/modules/digital-twin', label: t.modules.digitalTwin, icon: Layers },
-        { href: '/planner', label: t.nav.planner, icon: Leaf },
-        { href: '/modules/environment', label: t.modules.environment, icon: Globe2 },
-        { href: '/modules/land', label: t.modules.land, icon: MapIcon },
-        { href: '/modules/sustainability', label: t.modules.sustainability, icon: Gauge },
+        { href: '/modules/ai-assistant', label: it.aiAdvisor.label, desc: it.aiAdvisor.desc, icon: Bot, highlight: true },
+        { href: '/modules/plant-health', label: it.leafScanner.label, desc: it.leafScanner.desc, icon: HeartPulse, highlight: true },
+        { href: '/modules/digital-twin', label: it.digitalTwin.label, desc: it.digitalTwin.desc, icon: Layers, highlight: true },
+        { href: '/modules/iot-telemetry', label: it.soilSensors.label, desc: it.soilSensors.desc, icon: Gauge, highlight: true },
+        { href: '/studio', label: it.projectGen.label, desc: it.projectGen.desc, icon: Sparkles, highlight: true },
       ],
     },
     {
-      title: sg.fieldAi,
+      title: ss.myLandTitle,
       items: [
-        { href: '/modules/agriculture', label: t.modules.agriculture, icon: Sprout },
-        { href: '/modules/irrigation', label: t.modules.irrigation, icon: Droplets },
-        { href: '/modules/iot-telemetry', label: t.iotModule.navLabel, icon: Gauge, highlight: true },
-        { href: '/modules/water', label: t.modules.water, icon: Waves },
-        { href: '/modules/plant-health', label: t.modules.plantHealth, icon: HeartPulse },
-        { href: '/crops', label: t.nav.crops, icon: Sprout },
+        { href: '/map', label: it.pickLand.label, desc: it.pickLand.desc, icon: Globe2 },
+        { href: '/modules/satellite', label: it.satelliteView.label, desc: it.satelliteView.desc, icon: Satellite },
+        { href: '/modules/land', label: it.landProfile.label, desc: it.landProfile.desc, icon: MapIcon },
       ],
     },
     {
-      title: sg.climateEconomy,
+      title: ss.farmingWaterTitle,
       items: [
-        { href: '/modules/energy', label: t.modules.energy, icon: Sun },
-        { href: '/modules/satellite', label: t.modules.satellite, icon: Satellite },
-        { href: '/modules/climate', label: t.modules.climate, icon: AlertTriangle },
-        { href: '/modules/carbon', label: t.modules.carbon, icon: Flame },
-        { href: '/modules/waste', label: t.modules.waste, icon: Recycle },
-        { href: '/modules/market', label: t.modules.market, icon: BarChart3 },
+        { href: '/modules/irrigation', label: it.wateringSchedule.label, desc: it.wateringSchedule.desc, icon: Droplets },
+        { href: '/crops', label: it.bestCrops.label, desc: it.bestCrops.desc, icon: Sprout },
+        { href: '/modules/water', label: it.waterSupply.label, desc: it.waterSupply.desc, icon: Waves },
+        { href: '/modules/agriculture', label: it.soilCropMatch.label, desc: it.soilCropMatch.desc, icon: Sprout },
       ],
     },
     {
-      title: sg.workspace,
+      title: ss.reportsClimateTitle,
       items: [
-        { href: '/dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
-        { href: '/modules/ai-assistant', label: t.nav.aiAssistant, icon: Bot, highlight: true },
-        { href: '/projects', label: t.nav.projects, icon: FolderGit2 },
-        { href: '/reports', label: t.nav.reports, icon: FileText },
-        { href: '/modules', label: sg.allModules, icon: Cpu },
-        { href: '/settings', label: t.nav.settings, icon: Settings },
+        { href: '/modules/energy', label: it.solarEnergy.label, desc: it.solarEnergy.desc, icon: Sun },
+        { href: '/modules/climate', label: it.weatherRisks.label, desc: it.weatherRisks.desc, icon: AlertTriangle },
+        { href: '/modules/carbon', label: it.carbonValue.label, desc: it.carbonValue.desc, icon: Flame },
+        { href: '/projects', label: it.savedProjects.label, desc: it.savedProjects.desc, icon: FolderGit2 },
+        { href: '/reports', label: it.pdfReport.label, desc: it.pdfReport.desc, icon: FileText },
       ],
     },
   ];
@@ -137,7 +129,25 @@ export const Sidebar: React.FC = () => {
           </button>
         </div>
 
-        {/* Grouped Navigation */}
+        {/* Top Home/Dashboard Link */}
+        <div className="px-3 pt-3">
+          <Link
+            href="/dashboard"
+            title={t.nav.dashboard}
+            className={`flex items-center ${
+              collapsed ? 'justify-center px-2' : 'gap-2.5 px-3'
+            } py-2 rounded-xl text-xs font-bold transition-colors ${
+              pathname === '/dashboard'
+                ? 'bg-emerald-600 text-white'
+                : 'text-[#0B131E] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-dark-surface'
+            }`}
+          >
+            <LayoutDashboard className="w-4 h-4 shrink-0" />
+            {!collapsed && <span className="truncate">{t.nav.dashboard}</span>}
+          </Link>
+        </div>
+
+        {/* 4 Simple Human-Friendly Sections */}
         <nav className="p-3 space-y-4">
           {groups.map((group) => (
             <div key={group.title} className="space-y-1">
@@ -153,26 +163,34 @@ export const Sidebar: React.FC = () => {
                   <Link
                     key={item.href}
                     href={item.href}
-                    title={collapsed ? item.label : undefined}
+                    title={item.desc ? `${item.label} — ${item.desc}` : item.label}
                     className={`flex items-center ${
                       collapsed ? 'justify-center px-2' : 'justify-between px-3'
-                    } py-1.5 rounded-xl text-xs font-medium transition-all ${
+                    } py-2 rounded-xl text-xs transition-colors ${
                       isActive
-                        ? 'bg-emerald-600 text-white font-semibold shadow-sm shadow-emerald-600/20'
+                        ? 'bg-emerald-600 text-white font-semibold'
                         : item.highlight
-                        ? 'text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-dark-surface'
+                        ? 'text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-500/10'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-dark-surface'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <Icon className="w-4 h-4 shrink-0" />
-                      {!collapsed && <span className="truncate">{item.label}</span>}
+                      {!collapsed && (
+                        <div className="min-w-0">
+                          <span className="font-semibold block truncate">{item.label}</span>
+                          {item.desc && (
+                            <span
+                              className={`text-[10px] block truncate ${
+                                isActive ? 'text-emerald-100' : 'text-slate-400 dark:text-slate-500'
+                              }`}
+                            >
+                              {item.desc}
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
-                    {!collapsed && item.highlight && !isActive && (
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-bold uppercase shrink-0">
-                        AI
-                      </span>
-                    )}
                   </Link>
                 );
               })}
@@ -181,13 +199,24 @@ export const Sidebar: React.FC = () => {
         </nav>
       </div>
 
-      {/* Footer Info */}
-      {!collapsed && (
-        <div className="p-4 border-t border-slate-200 dark:border-emerald-500/20 text-[11px] text-slate-400 dark:text-slate-500">
-          <p>{t.shell.versionTag}</p>
-          <p dir="ltr">NASA • FAO-56 • IPCC AR6</p>
-        </div>
-      )}
+      {/* Bottom Settings & Footer */}
+      <div className="p-3 border-t border-slate-200 dark:border-emerald-500/20 space-y-2">
+        <Link
+          href="/settings"
+          title={t.nav.settings}
+          className={`flex items-center ${
+            collapsed ? 'justify-center px-2' : 'gap-2.5 px-3'
+          } py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-dark-surface transition-colors`}
+        >
+          <Settings className="w-4 h-4 shrink-0" />
+          {!collapsed && <span className="truncate">{t.nav.settings}</span>}
+        </Link>
+        {!collapsed && (
+          <div className="px-3 text-[10px] text-slate-400 dark:text-slate-500">
+            <p>{t.shell.versionTag}</p>
+          </div>
+        )}
+      </div>
     </aside>
   );
 };

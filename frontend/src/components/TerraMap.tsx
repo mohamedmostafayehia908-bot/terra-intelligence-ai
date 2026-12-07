@@ -130,6 +130,23 @@ export const TerraMap: React.FC = () => {
     };
   }, []);
 
+  // Fly map to updated selectedLocation (e.g. from GPS Auto-Detect)
+  useEffect(() => {
+    if (!leafletMap.current || !selectedLocation) return;
+    const { latitude, longitude } = selectedLocation;
+    setManualLat(latitude.toFixed(4));
+    setManualLon(longitude.toFixed(4));
+    leafletMap.current.flyTo([latitude, longitude], 11);
+    if (markerRef.current) {
+      markerRef.current.setLatLng([latitude, longitude]);
+      markerRef.current
+        .setPopupContent(
+          `<b>${mp.selectedSite}</b><br>${getLocalizedLocationName(selectedLocation.display_name, language)}`
+        )
+        .openPopup();
+    }
+  }, [selectedLocation?.latitude, selectedLocation?.longitude]);
+
   // Handle Layer change
   const handleLayerSwitch = async (type: 'osm' | 'satellite' | 'terrain') => {
     if (!leafletMap.current) return;

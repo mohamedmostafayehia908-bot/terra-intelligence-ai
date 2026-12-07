@@ -35,6 +35,61 @@ interface TelemetryPoint {
   temp: number;
 }
 
+const TelemetryStreamChart = React.memo(function TelemetryStreamChart({
+  history,
+  seriesMoisture,
+  seriesTemp,
+  seriesSalinity,
+}: {
+  history: TelemetryPoint[];
+  seriesMoisture: string;
+  seriesTemp: string;
+  seriesSalinity: string;
+}) {
+  return (
+    <div className="h-64 w-full" dir="ltr">
+      <ResponsiveContainer width="100%" height="100%">
+        <AreaChart data={history}>
+          <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.2} />
+          <XAxis dataKey="time" tick={{ fontSize: 10, fill: '#94a3b8' }} />
+          <YAxis tick={{ fontSize: 10, fill: '#94a3b8' }} />
+          <Tooltip />
+          <Area
+            type="monotone"
+            dataKey="moisture"
+            name={seriesMoisture}
+            stroke="#10b981"
+            fill="#10b981"
+            fillOpacity={0.2}
+            strokeWidth={2}
+            isAnimationActive={false}
+          />
+          <Area
+            type="monotone"
+            dataKey="temp"
+            name={seriesTemp}
+            stroke="#f59e0b"
+            fill="#f59e0b"
+            fillOpacity={0.12}
+            strokeWidth={2}
+            isAnimationActive={false}
+          />
+          <Area
+            type="monotone"
+            dataKey="salinity"
+            name={seriesSalinity}
+            stroke="#ef4444"
+            fill="#ef4444"
+            fillOpacity={0.1}
+            strokeWidth={2}
+            isAnimationActive={false}
+          />
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
+  );
+});
+
 export default function IotTelemetryPage() {
   const { language, sensorTelemetry, setSensorTelemetry, selectedLocation } = useAppStore();
   const t = getTranslation(language);
@@ -70,9 +125,9 @@ export default function IotTelemetryPage() {
           temp: Number(Math.max(5, Math.min(55, sensorTelemetry.ambientTempC + jitterT)).toFixed(1)),
         },
       ]);
-    }, 2500);
+    }, 4000);
     return () => clearInterval(timer);
-  }, [streaming, sensorTelemetry]);
+  }, [streaming, sensorTelemetry.soilMoisturePct, sensorTelemetry.salinityEcDsM, sensorTelemetry.ambientTempC]);
 
   const applyPreset = (preset: 'normal' | 'heatwave' | 'salinity') => {
     if (preset === 'normal') {
@@ -321,43 +376,12 @@ export default function IotTelemetryPage() {
                   </button>
                 </div>
 
-                <div className="h-64 w-full" dir="ltr">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={history}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.2} />
-                      <XAxis dataKey="time" tick={{ fontSize: 10, fill: '#94a3b8' }} />
-                      <YAxis tick={{ fontSize: 10, fill: '#94a3b8' }} />
-                      <Tooltip />
-                      <Area
-                        type="monotone"
-                        dataKey="moisture"
-                        name={iot.seriesMoisture}
-                        stroke="#10b981"
-                        fill="#10b981"
-                        fillOpacity={0.2}
-                        strokeWidth={2}
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="temp"
-                        name={iot.seriesTemp}
-                        stroke="#f59e0b"
-                        fill="#f59e0b"
-                        fillOpacity={0.12}
-                        strokeWidth={2}
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="salinity"
-                        name={iot.seriesSalinity}
-                        stroke="#ef4444"
-                        fill="#ef4444"
-                        fillOpacity={0.1}
-                        strokeWidth={2}
-                      />
-                    </AreaChart>
-                  </ResponsiveContainer>
-                </div>
+                <TelemetryStreamChart
+                  history={history}
+                  seriesMoisture={iot.seriesMoisture}
+                  seriesTemp={iot.seriesTemp}
+                  seriesSalinity={iot.seriesSalinity}
+                />
               </div>
 
               {/* Predictive AI Alerts */}

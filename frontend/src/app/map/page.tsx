@@ -2,13 +2,23 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { Sidebar } from '@/components/Sidebar';
 import { TopBar } from '@/components/TopBar';
-import { TerraMap } from '@/components/TerraMap';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { environmentApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
+import { useGpsLocation } from '@/utils/useGpsLocation';
+
+const TerraMap = dynamic(() => import('@/components/TerraMap').then((m) => m.TerraMap), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[440px] w-full rounded-2xl bg-slate-100 dark:bg-[#111C2D] border border-emerald-500/20 flex items-center justify-center text-xs text-slate-400">
+      Loading Living Earth Map...
+    </div>
+  ),
+});
 import {
   MapPin,
   Sparkles,
@@ -22,6 +32,7 @@ import {
   Globe2,
   Satellite,
   Loader2,
+  Crosshair,
 } from 'lucide-react';
 
 type EarthLayer = 'climate' | 'solar' | 'wind' | 'soil' | 'vegetation' | 'water';
@@ -30,6 +41,7 @@ export default function MapPage() {
   const { selectedLocation, language } = useAppStore();
   const t = getTranslation(language);
   const mp = t.mapPage;
+  const { locating, detectLocation } = useGpsLocation();
 
   const [activeLayer, setActiveLayer] = useState<EarthLayer>('solar');
   const [envData, setEnvData] = useState<any>(null);
@@ -144,9 +156,18 @@ export default function MapPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={detectLocation}
+                disabled={locating}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-colors cursor-pointer disabled:opacity-60"
+              >
+                {locating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Crosshair className="w-4 h-4" />}
+                <span>{locating ? t.gps.locating : t.gps.btnLabel}</span>
+              </button>
               <Link
                 href="/studio"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-md transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{mp.launchStudio}</span>

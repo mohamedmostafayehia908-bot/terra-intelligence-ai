@@ -54,7 +54,7 @@ export const AccessAndOnboardingGate: React.FC = () => {
   // Step 1: Mandatory Access Gate (Sign In / Register / Continue as Guest)
   if (!isAuthorized) {
     return (
-      <div className="fixed inset-0 z-50 bg-[#0B131E]/95 backdrop-blur-xl flex items-center justify-center p-4 terra-page-enter">
+      <div className="fixed inset-0 z-50 bg-[#0B131E]/95 flex items-center justify-center p-4 terra-page-enter">
         <div className="max-w-md w-full bg-[#111C2D] border border-emerald-500/25 rounded-3xl p-7 sm:p-8 shadow-2xl space-y-6 text-center">
           <div className="flex flex-col items-center space-y-3">
             <img
@@ -151,7 +151,7 @@ export const AccessAndOnboardingGate: React.FC = () => {
     };
 
     return (
-      <div className="fixed inset-0 z-50 bg-[#0B131E]/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto terra-page-enter">
+      <div className="fixed inset-0 z-50 bg-[#0B131E]/95 flex items-center justify-center p-4 overflow-y-auto terra-page-enter">
         <div className="max-w-3xl w-full bg-[#111C2D] border border-emerald-500/25 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 my-auto">
           <div className="text-center space-y-2">
             <div className="flex justify-center mb-2">

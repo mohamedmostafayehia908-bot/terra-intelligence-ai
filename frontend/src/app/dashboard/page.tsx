@@ -2,15 +2,16 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { Sidebar } from '@/components/Sidebar';
 import { TopBar } from '@/components/TopBar';
 import { StatCard } from '@/components/StatCard';
-import { GaugeChart } from '@/components/GaugeChart';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { environmentApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
 import { getLocalizedLocationName, getLocalizedMonth } from '@/localization/helpers';
+import { useGpsLocation } from '@/utils/useGpsLocation';
 import {
   Thermometer,
   CloudRain,
@@ -28,7 +29,9 @@ import {
   FileText,
   Flame,
   HeartPulse,
-  Gauge,
+  Bot,
+  Crosshair,
+  Loader2,
 } from 'lucide-react';
 import {
   AreaChart,
@@ -38,6 +41,61 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
+
+const GaugeChart = dynamic(
+  () => import('@/components/GaugeChart').then((m) => m.GaugeChart),
+  { ssr: false }
+);
+
+const ClimateAreaChart = React.memo(function ClimateAreaChart({
+  chartData,
+  solarName,
+  tempName,
+}: {
+  chartData: Array<{ month: string; temperature: number; solar: number }>;
+  solarName: string;
+  tempName: string;
+}) {
+  return (
+    <div className="h-60 w-full" dir="ltr">
+      <ResponsiveContainer width="100%" height="100%">
+        <AreaChart data={chartData}>
+          <defs>
+            <linearGradient id="solarGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.35} />
+              <stop offset="95%" stopColor="#f59e0b" stopOpacity={0.0} />
+            </linearGradient>
+            <linearGradient id="tempGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="#10b981" stopOpacity={0.35} />
+              <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
+            </linearGradient>
+          </defs>
+          <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#94a3b8' }} />
+          <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} />
+          <Tooltip />
+          <Area
+            type="monotone"
+            dataKey="solar"
+            name={solarName}
+            stroke="#f59e0b"
+            fillOpacity={1}
+            fill="url(#solarGrad)"
+            isAnimationActive={false}
+          />
+          <Area
+            type="monotone"
+            dataKey="temperature"
+            name={tempName}
+            stroke="#10b981"
+            fillOpacity={1}
+            fill="url(#tempGrad)"
+            isAnimationActive={false}
+          />
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
+  );
+});
 
 export default function DashboardPage() {
   const {
@@ -49,7 +107,7 @@ export default function DashboardPage() {
     sensorTelemetry,
   } = useAppStore();
   const t = getTranslation(language);
-
+  const { locating, detectLocation } = useGpsLocation();
   const [envData, setEnvData] = useState<any>(null);
 
   useEffect(() => {
@@ -73,42 +131,23 @@ export default function DashboardPage() {
     month: getLocalizedMonth(idx, language),
     temperature: envData?.monthly_profiles?.temperature_c?.[m] || 20,
     solar: envData?.monthly_profiles?.solar_radiation_kwh_m2_day?.[m] || 4.5,
-    precip: envData?.monthly_profiles?.precipitation_mm_day?.[m] || 1.5,
   }));
 
-  // Role-personalized highlighted actions
-  const roleQuickCards: Record<
-    string,
-    Array<{ label: string; href: string; icon: React.ComponentType<{ className?: string }>; tone: 'emerald' | 'gold' }>
-  > = {
-    investor: [
-      { label: t.shell.projectStudio, href: '/studio', icon: Sparkles, tone: 'gold' },
-      { label: t.nav.reports, href: '/reports', icon: FileText, tone: 'emerald' },
-      { label: t.modules.carbon, href: '/modules/carbon', icon: Flame, tone: 'gold' },
-      { label: t.modules.digitalTwin, href: '/modules/digital-twin', icon: Layers, tone: 'emerald' },
-    ],
-    farmer: [
-      { label: t.iotModule.navLabel, href: '/modules/iot-telemetry', icon: Gauge, tone: 'emerald' },
-      { label: t.modules.irrigation, href: '/modules/irrigation', icon: Droplets, tone: 'emerald' },
-      { label: t.modules.plantHealth, href: '/modules/plant-health', icon: HeartPulse, tone: 'gold' },
-      { label: t.nav.crops, href: '/crops', icon: Sprout, tone: 'emerald' },
-    ],
-    planner: [
-      { label: t.modules.energy, href: '/modules/energy', icon: Sun, tone: 'gold' },
-      { label: t.modules.carbon, href: '/modules/carbon', icon: Flame, tone: 'emerald' },
-      { label: t.modules.digitalTwin, href: '/modules/digital-twin', icon: Layers, tone: 'gold' },
-      { label: t.nav.planner, href: '/planner', icon: Leaf, tone: 'emerald' },
-    ],
-    judge: [
-      { label: t.shell.livingEarth, href: '/map', icon: Globe2, tone: 'emerald' },
-      { label: t.modules.satellite, href: '/modules/satellite', icon: Globe2, tone: 'gold' },
-      { label: t.shell.projectStudio, href: '/studio', icon: Sparkles, tone: 'emerald' },
-      { label: t.nav.reports, href: '/reports', icon: FileText, tone: 'gold' },
-    ],
-  };
+  const activeRoleKey = userRole || 'farmer';
+  const top3Steps = t.simpleDash.roleSteps[activeRoleKey] || t.simpleDash.roleSteps.farmer;
+  const si = t.simpleSidebar.items;
 
-  const activeRoleKey = userRole || 'investor';
-  const prioritizedCards = roleQuickCards[activeRoleKey] || roleQuickCards.investor;
+  const exploreTools = [
+    { href: '/modules/ai-assistant', label: si.aiAdvisor.label, desc: si.aiAdvisor.desc, icon: Bot, color: 'text-amber-500' },
+    { href: '/map', label: si.pickLand.label, desc: si.pickLand.desc, icon: Globe2, color: 'text-emerald-500' },
+    { href: '/modules/irrigation', label: si.wateringSchedule.label, desc: si.wateringSchedule.desc, icon: Droplets, color: 'text-sky-500' },
+    { href: '/modules/plant-health', label: si.leafScanner.label, desc: si.leafScanner.desc, icon: HeartPulse, color: 'text-emerald-400' },
+    { href: '/crops', label: si.bestCrops.label, desc: si.bestCrops.desc, icon: Sprout, color: 'text-emerald-500' },
+    { href: '/studio', label: si.projectGen.label, desc: si.projectGen.desc, icon: Sparkles, color: 'text-amber-500' },
+    { href: '/modules/energy', label: si.solarEnergy.label, desc: si.solarEnergy.desc, icon: Sun, color: 'text-amber-400' },
+    { href: '/modules/digital-twin', label: si.digitalTwin.label, desc: si.digitalTwin.desc, icon: Layers, color: 'text-emerald-400' },
+    { href: '/reports', label: si.pdfReport.label, desc: si.pdfReport.desc, icon: FileText, color: 'text-sky-400' },
+  ];
 
   return (
     <div className="flex h-screen overflow-hidden bg-[#F8FAFC] dark:bg-[#0B131E]">
@@ -118,7 +157,7 @@ export default function DashboardPage() {
 
         <main className="p-6 space-y-6 flex-1 max-w-7xl mx-auto w-full">
           {/* Executive Command Banner */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-[#0B131E] via-[#111C2D] to-[#064e3b] text-white rounded-3xl p-6 shadow-xl border border-emerald-500/25 terra-stagger-1">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-[#0B131E] via-[#111C2D] to-[#064e3b] text-white rounded-3xl p-6 border border-emerald-500/25">
             <div className="flex items-start gap-4">
               <img
                 src="/logo-icon.png"
@@ -147,69 +186,61 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={detectLocation}
+                disabled={locating}
+                className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#16243A] hover:bg-[#1e314e] border border-emerald-500/30 text-emerald-300 font-bold text-xs transition-colors cursor-pointer disabled:opacity-60"
+              >
+                {locating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Crosshair className="w-4 h-4 text-amber-400" />}
+                <span>{locating ? t.gps.locating : t.gps.btnLabel}</span>
+              </button>
+
               {!judgeDemoActive && (
                 <button
                   type="button"
                   onClick={startJudgeDemo}
-                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition-colors cursor-pointer"
                 >
                   <Award className="w-4 h-4" />
                   <span>{t.judgeDemo.ctaButton}</span>
                 </button>
               )}
-              <Link
-                href="/planner"
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/20 transition-all"
-              >
-                <Leaf className="w-4 h-4" />
-                <span>{t.dashboard?.launchPlanner || 'Launch Smart Decision Planner'}</span>
-                <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
-              </Link>
             </div>
           </div>
 
-          {/* Role-Personalized Bento Quick Actions */}
-          <div className="space-y-2 terra-stagger-2">
+          {/* 3 Big, Friendly Role-Based Action Cards */}
+          <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                {t.roleOnboarding.recommendedBadge} • {t.roleOnboarding.roles[activeRoleKey].title}
-              </span>
+              <h2 className="text-sm font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                {t.simpleDash.topActionsTitle} • {t.roleOnboarding.roles[activeRoleKey].title}
+              </h2>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {prioritizedCards.map((c) => {
-                const Icon = c.icon;
-                return (
-                  <Link
-                    key={c.href}
-                    href={c.href}
-                    className={`p-4 rounded-2xl bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 flex items-center justify-between gap-3 ${
-                      c.tone === 'gold' ? 'terra-glow-gold' : 'terra-glow-emerald'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                          c.tone === 'gold'
-                            ? 'bg-amber-500/15 text-amber-500'
-                            : 'bg-emerald-500/15 text-emerald-500'
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <span className="text-xs font-bold text-[#0B131E] dark:text-white truncate">
-                        {c.label}
-                      </span>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-slate-400 rtl:rotate-180 shrink-0" />
-                  </Link>
-                );
-              })}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {top3Steps.map((step, idx) => (
+                <Link
+                  key={step.href + idx}
+                  href={step.href}
+                  className={`p-5 rounded-2xl bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 flex flex-col justify-between gap-3 ${
+                    idx === 0 ? 'terra-glow-gold' : 'terra-glow-emerald'
+                  }`}
+                >
+                  <div className="space-y-1.5">
+                    <h3 className="text-base font-black text-[#0B131E] dark:text-white">{step.title}</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-300 leading-relaxed">{step.desc}</p>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                    <span>{t.common.viewDetails}</span>
+                    <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
 
           {/* Key Meteorological Stats Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 terra-stagger-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
               label={t.dashboard?.annualMeanTemp || 'Annual Mean Temp'}
               value={envData?.metrics?.annual_mean_temperature_c?.toFixed(1) || '21.5'}
@@ -244,10 +275,10 @@ export default function DashboardPage() {
             />
           </div>
 
-          {/* Live TerraNode Sensor Bento Strip */}
+          {/* Live TerraNode Sensor Summary Strip */}
           <Link
             href="/modules/iot-telemetry"
-            className="block bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 rounded-2xl p-5 terra-glow-emerald terra-stagger-4"
+            className="block bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 rounded-2xl p-5 terra-glow-emerald"
           >
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
@@ -256,10 +287,10 @@ export default function DashboardPage() {
                 </div>
                 <div>
                   <div className="text-xs font-extrabold text-[#0B131E] dark:text-white">
-                    {t.iotModule.title}
+                    {si.soilSensors.label}
                   </div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                    {t.iotModule.streamSub}
+                    {si.soilSensors.desc}
                   </div>
                 </div>
               </div>
@@ -289,7 +320,7 @@ export default function DashboardPage() {
 
           {/* Charts & Composite Scoring Bento */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 rounded-2xl p-6 shadow-sm">
+            <div className="lg:col-span-2 bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 rounded-2xl p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="font-bold text-sm text-[#0B131E] dark:text-white">
@@ -302,44 +333,14 @@ export default function DashboardPage() {
                 <DataQualityBadge status={t.common.observedLabel || 'Observed Data'} source="NASA POWER" />
               </div>
 
-              <div className="h-64 w-full" dir="ltr">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={chartData}>
-                    <defs>
-                      <linearGradient id="solarGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.4} />
-                        <stop offset="95%" stopColor="#f59e0b" stopOpacity={0.0} />
-                      </linearGradient>
-                      <linearGradient id="tempGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
-                        <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
-                      </linearGradient>
-                    </defs>
-                    <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#94a3b8' }} />
-                    <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} />
-                    <Tooltip />
-                    <Area
-                      type="monotone"
-                      dataKey="solar"
-                      name={t.dashboardExtra.solarGhiSeries}
-                      stroke="#f59e0b"
-                      fillOpacity={1}
-                      fill="url(#solarGrad)"
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="temperature"
-                      name={t.dashboardExtra.temperatureSeries}
-                      stroke="#10b981"
-                      fillOpacity={1}
-                      fill="url(#tempGrad)"
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
+              <ClimateAreaChart
+                chartData={chartData}
+                solarName={t.dashboardExtra.solarGhiSeries}
+                tempName={t.dashboardExtra.temperatureSeries}
+              />
             </div>
 
-            <div className="bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+            <div className="bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 rounded-2xl p-6 flex flex-col justify-between">
               <div>
                 <h3 className="font-bold text-sm text-[#0B131E] dark:text-white">
                   {t.dashboard?.envQualityScore || 'Environmental Quality Score'}
@@ -364,37 +365,32 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Quick Access Modules Bento Grid */}
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-extrabold text-[#0B131E] dark:text-white">
-                {t.dashboard?.modulesTitle || 'Intelligence Modules & Diagnostic Suites'}
-              </h2>
-              <Link href="/modules" className="text-xs font-bold text-emerald-500 hover:underline">
-                {t.dashboard?.viewAllModules || 'View All 15 Modules'} →
-              </Link>
-            </div>
+          {/* Clean "Explore More Tools" Directory */}
+          <div className="space-y-4">
+            <h2 className="text-base font-extrabold text-[#0B131E] dark:text-white">
+              {t.simpleDash.exploreMoreTitle}
+            </h2>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              {[
-                { name: t.modules.energy, href: '/modules/energy', icon: Sun, color: 'text-amber-500' },
-                { name: t.modules.agriculture, href: '/modules/agriculture', icon: Sprout, color: 'text-emerald-500' },
-                { name: t.modules.plantHealth, href: '/modules/plant-health', icon: HeartPulse, color: 'text-emerald-400' },
-                { name: t.modules.irrigation, href: '/modules/irrigation', icon: Droplets, color: 'text-sky-500' },
-                { name: t.modules.satellite, href: '/modules/satellite', icon: Globe2, color: 'text-amber-400' },
-                { name: t.modules.digitalTwin, href: '/modules/digital-twin', icon: Layers, color: 'text-emerald-500' },
-              ].map((m, idx) => {
-                const Icon = m.icon;
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {exploreTools.map((tool) => {
+                const Icon = tool.icon;
                 return (
                   <Link
-                    key={idx}
-                    href={m.href}
-                    className="bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 rounded-2xl p-4 text-center terra-glow-emerald group"
+                    key={tool.href}
+                    href={tool.href}
+                    className="bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 rounded-2xl p-4 flex items-start gap-3.5 terra-glow-emerald group"
                   >
-                    <Icon className={`w-6 h-6 mx-auto mb-2 ${m.color} group-hover:scale-110 transition-transform`} />
-                    <span className="text-xs font-bold text-[#0B131E] dark:text-slate-200 block truncate">
-                      {m.name}
-                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#0B131E] border border-slate-200 dark:border-emerald-500/15 flex items-center justify-center shrink-0">
+                      <Icon className={`w-5 h-5 ${tool.color} group-hover:scale-110 transition-transform`} />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-xs font-bold text-[#0B131E] dark:text-white truncate">
+                        {tool.label}
+                      </h3>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">
+                        {tool.desc}
+                      </p>
+                    </div>
                   </Link>
                 );
               })}
