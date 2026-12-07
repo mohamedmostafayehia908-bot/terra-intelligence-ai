@@ -25,6 +25,10 @@ import {
   Map as MapIcon,
   Gauge,
   ChevronLeft,
+  BarChart3,
+  Recycle,
+  Leaf,
+  Eye,
 } from 'lucide-react';
 
 interface SidebarItem {
@@ -42,13 +46,15 @@ interface NavGroup {
 
 export const Sidebar: React.FC = () => {
   const pathname = usePathname();
-  const { language } = useAppStore();
+  const { language, userRole } = useAppStore();
   const t = getTranslation(language);
   const ss = t.simpleSidebar;
   const it = ss.items;
+  const sr = t.sidebarRole;
   const [collapsed, setCollapsed] = useState(false);
+  const [showAllTools, setShowAllTools] = useState(false);
 
-  const groups: NavGroup[] = [
+  const allGroups: NavGroup[] = [
     {
       title: ss.aiToolsTitle,
       items: [
@@ -87,6 +93,65 @@ export const Sidebar: React.FC = () => {
       ],
     },
   ];
+
+  const roleGroupsMap: Record<string, NavGroup[]> = {
+    farmer: [
+      {
+        title: ss.farmingWaterTitle,
+        items: [
+          { href: '/map', label: it.pickLand.label, desc: it.pickLand.desc, icon: Globe2 },
+          { href: '/modules/irrigation', label: it.wateringSchedule.label, desc: it.wateringSchedule.desc, icon: Droplets },
+          { href: '/modules/plant-health', label: it.leafScanner.label, desc: it.leafScanner.desc, icon: HeartPulse, highlight: true },
+          { href: '/crops', label: it.bestCrops.label, desc: it.bestCrops.desc, icon: Sprout },
+          { href: '/modules/iot-telemetry', label: it.soilSensors.label, desc: it.soilSensors.desc, icon: Gauge, highlight: true },
+          { href: '/modules/ai-assistant', label: it.aiAdvisor.label, desc: it.aiAdvisor.desc, icon: Bot, highlight: true },
+        ],
+      },
+    ],
+    investor: [
+      {
+        title: ss.reportsClimateTitle,
+        items: [
+          { href: '/map', label: it.pickLand.label, desc: it.pickLand.desc, icon: Globe2 },
+          { href: '/studio', label: it.projectGen.label, desc: it.projectGen.desc, icon: Sparkles, highlight: true },
+          { href: '/modules/climate', label: it.weatherRisks.label, desc: it.weatherRisks.desc, icon: AlertTriangle },
+          { href: '/modules/market', label: sr.marketIntel, desc: sr.marketIntelDesc, icon: BarChart3 },
+          { href: '/reports', label: it.pdfReport.label, desc: it.pdfReport.desc, icon: FileText },
+          { href: '/modules/ai-assistant', label: it.aiAdvisor.label, desc: it.aiAdvisor.desc, icon: Bot, highlight: true },
+        ],
+      },
+    ],
+    planner: [
+      {
+        title: ss.reportsClimateTitle,
+        items: [
+          { href: '/map', label: it.pickLand.label, desc: it.pickLand.desc, icon: Globe2 },
+          { href: '/modules/energy', label: it.solarEnergy.label, desc: it.solarEnergy.desc, icon: Sun },
+          { href: '/modules/carbon', label: it.carbonValue.label, desc: it.carbonValue.desc, icon: Flame },
+          { href: '/modules/waste', label: sr.wasteResource, desc: sr.wasteResourceDesc, icon: Recycle },
+          { href: '/modules/digital-twin', label: it.digitalTwin.label, desc: it.digitalTwin.desc, icon: Layers, highlight: true },
+          { href: '/planner', label: sr.sustainabilityPlan, desc: sr.sustainabilityPlanDesc, icon: Leaf },
+          { href: '/modules/ai-assistant', label: it.aiAdvisor.label, desc: it.aiAdvisor.desc, icon: Bot, highlight: true },
+        ],
+      },
+    ],
+    judge: [
+      {
+        title: t.judgeDemo.badge,
+        items: [
+          { href: '/map', label: it.pickLand.label, desc: it.pickLand.desc, icon: Globe2 },
+          { href: '/modules/satellite', label: it.satelliteView.label, desc: it.satelliteView.desc, icon: Satellite },
+          { href: '/studio', label: it.projectGen.label, desc: it.projectGen.desc, icon: Sparkles, highlight: true },
+          { href: '/reports', label: it.pdfReport.label, desc: it.pdfReport.desc, icon: FileText },
+        ],
+      },
+      allGroups[0],
+    ],
+  };
+
+  const groups = !showAllTools && userRole && roleGroupsMap[userRole]
+    ? roleGroupsMap[userRole]
+    : allGroups;
 
   return (
     <aside
@@ -147,7 +212,7 @@ export const Sidebar: React.FC = () => {
           </Link>
         </div>
 
-        {/* 4 Simple Human-Friendly Sections */}
+        {/* Filtered Role Groups (or All Tools) */}
         <nav className="p-3 space-y-4">
           {groups.map((group) => (
             <div key={group.title} className="space-y-1">
@@ -199,8 +264,19 @@ export const Sidebar: React.FC = () => {
         </nav>
       </div>
 
-      {/* Bottom Settings & Footer */}
+      {/* Bottom Role Focus / Show All Tools + Settings */}
       <div className="p-3 border-t border-slate-200 dark:border-emerald-500/20 space-y-2">
+        {!collapsed && userRole && (
+          <button
+            type="button"
+            onClick={() => setShowAllTools((s) => !s)}
+            className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-[#0B131E] text-emerald-600 dark:text-emerald-400 border border-slate-200 dark:border-emerald-500/20 hover:border-emerald-400 transition-colors cursor-pointer"
+          >
+            <Eye className="w-3.5 h-3.5" />
+            <span>{showAllTools ? sr.roleFocusMode : sr.showAllTools}</span>
+          </button>
+        )}
+
         <Link
           href="/settings"
           title={t.nav.settings}
@@ -211,11 +287,6 @@ export const Sidebar: React.FC = () => {
           <Settings className="w-4 h-4 shrink-0" />
           {!collapsed && <span className="truncate">{t.nav.settings}</span>}
         </Link>
-        {!collapsed && (
-          <div className="px-3 text-[10px] text-slate-400 dark:text-slate-500">
-            <p>{t.shell.versionTag}</p>
-          </div>
-        )}
       </div>
     </aside>
   );

@@ -40,6 +40,10 @@ import {
   SIMPLIFIED_UX_TRANSLATIONS,
   SimplifiedUxTranslations,
 } from './simplified_ux_translations';
+import {
+  ROLE_WORKSPACES_TRANSLATIONS,
+  RoleWorkspacesTranslations,
+} from './role_workspaces_translations';
 
 export interface TranslationDictionary {
   appName: string;
@@ -1541,7 +1545,7 @@ function deepMerge(target: Record<string, any>, source: Record<string, any>): Re
 
 export function getTranslation(
   lang: string = "en"
-): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations {
+): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations {
   const baseMod = MODULE_TRANSLATIONS.en;
   const langMod = MODULE_TRANSLATIONS[lang] || baseMod;
   const baseShell = SHELL_AND_HOME_TRANSLATIONS.en;
@@ -1558,6 +1562,8 @@ export function getTranslation(
   const langOnb = ONBOARDING_AND_BRAND_TRANSLATIONS[lang] || baseOnb;
   const baseSim = SIMPLIFIED_UX_TRANSLATIONS.en;
   const langSim = SIMPLIFIED_UX_TRANSLATIONS[lang] || baseSim;
+  const baseRw = ROLE_WORKSPACES_TRANSLATIONS.en;
+  const langRw = ROLE_WORKSPACES_TRANSLATIONS[lang] || baseRw;
   const chosen = translations[lang];
   const merged = !chosen || lang === "en" ? translations.en : deepMerge(translations.en, chosen);
   return {
@@ -1598,5 +1604,10 @@ export function getTranslation(
     globe: langSim.globe || baseSim.globe,
     simpleSidebar: langSim.simpleSidebar || baseSim.simpleSidebar,
     simpleDash: langSim.simpleDash || baseSim.simpleDash,
-  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations;
+    sidebarRole: langRw.sidebarRole || baseRw.sidebarRole,
+    farmerWs: langRw.farmerWs || baseRw.farmerWs,
+    investorWs: langRw.investorWs || baseRw.investorWs,
+    plannerWs: langRw.plannerWs || baseRw.plannerWs,
+    judgeWs: langRw.judgeWs || baseRw.judgeWs,
+  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations;
 }

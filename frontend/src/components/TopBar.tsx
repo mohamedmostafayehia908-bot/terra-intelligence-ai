@@ -107,11 +107,11 @@ export const TopBar: React.FC = () => {
           <button
             type="button"
             onClick={() => setUserRole(null)}
-            className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition-colors cursor-pointer"
             title={t.roleOnboarding.switchRoleLabel}
           >
             <UserCheck className="w-3.5 h-3.5" />
-            <span>{t.roleOnboarding.roles[userRole].badge}</span>
+            <span>{t.roleOnboarding.switchRoleLabel}</span>
           </button>
         )}
 

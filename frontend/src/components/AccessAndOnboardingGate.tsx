@@ -60,7 +60,7 @@ export const AccessAndOnboardingGate: React.FC = () => {
             <img
               src="/logo.png"
               alt="Terra Intelligence"
-              className="w-24 h-24 rounded-2xl object-cover border border-emerald-500/30 shadow-lg shadow-emerald-500/10"
+              className="h-24 w-auto object-contain rounded-2xl bg-[#0B131E] p-1.5 border border-emerald-500/30"
             />
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
@@ -146,8 +146,8 @@ export const AccessAndOnboardingGate: React.FC = () => {
       setUserRole(roleId);
       if (roleId === 'judge') {
         startJudgeDemo();
-        router.push('/map');
       }
+      router.push('/dashboard');
     };
 
     return (
@@ -155,7 +155,11 @@ export const AccessAndOnboardingGate: React.FC = () => {
         <div className="max-w-3xl w-full bg-[#111C2D] border border-emerald-500/25 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 my-auto">
           <div className="text-center space-y-2">
             <div className="flex justify-center mb-2">
-              <img src="/logo-icon.png" alt="Terra Intelligence" className="w-12 h-12 object-contain" />
+              <img
+                src="/logo.png"
+                alt="Terra Intelligence"
+                className="h-24 w-auto object-contain rounded-2xl bg-[#0B131E] p-1.5 border border-emerald-500/30"
+              />
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
