@@ -9,6 +9,7 @@ import { useAppStore } from '@/stores/appStore';
 import { sustainabilityApi, projectsApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
 import { DataQualityBadge } from '@/components/DataQualityBadge';
+import { CROPS_CATALOG, getLocalizedCropName } from '@/data/crops_catalog';
 import {
   Sprout,
   Sun,
@@ -105,6 +106,7 @@ export default function ProjectStudioPage() {
   const [areaInput, setAreaInput] = useState(5);
   const [budgetUsd, setBudgetUsd] = useState(45000);
   const [waterSource, setWaterSource] = useState('drip_well');
+  const [selectedCropName, setSelectedCropName] = useState('Wheat');
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [blueprint, setBlueprint] = useState<any>(null);
@@ -116,6 +118,8 @@ export default function ProjectStudioPage() {
   const locName = selectedLocation?.display_name || (isAr ? 'القاهرة / دلتا النيل' : 'Cairo / Nile Basin');
 
   const buildLocalFallbackBlueprint = () => {
+    const cropItem = CROPS_CATALOG.find((c) => c.name === selectedCropName) || CROPS_CATALOG[0];
+    const localizedCropLabel = getLocalizedCropName(cropItem, language);
     const solarKw = projectType === 'solar_farm' ? Math.round(areaHectares * 450) : Math.max(10, Math.round(areaHectares * 6.5));
     const solarCapex = solarKw * 820;
     const irrigationCapex = projectType === 'solar_farm' ? 0 : Math.round(areaHectares * 2200);
@@ -123,7 +127,8 @@ export default function ProjectStudioPage() {
     const greenhouseCapex = projectType === 'greenhouse' ? Math.round(areaHectares * 14000) : 0;
     const totalCapex = solarCapex + irrigationCapex + landPrepCapex + greenhouseCapex;
     const annualOpex = Math.round(totalCapex * 0.08 + areaHectares * 420);
-    const cropRev = projectType === 'solar_farm' ? 0 : Math.round(areaHectares * (projectType === 'greenhouse' ? 4200 : 2850));
+    const cropRevPerHa = projectType === 'greenhouse' ? Math.round(cropItem.est_revenue_per_ha * 1.45) : cropItem.est_revenue_per_ha;
+    const cropRev = projectType === 'solar_farm' ? 0 : Math.round(areaHectares * cropRevPerHa);
     const solarRev = Math.round(solarKw * 1750 * 0.085);
     const carbonRev = Math.round(areaHectares * 4.2 * 18);
     const totalRev = cropRev + solarRev + carbonRev;
@@ -162,9 +167,9 @@ export default function ProjectStudioPage() {
         executive_summary: isAr
           ? `مشروع ${projectName} على مساحة ${areaHectares} هكتار في ${locName} يحقق توازناً ممتازاً بين الإنتاج الزراعي والطاقة المتجددة بقدرة ${solarKw} كيلوواط.`
           : `${projectName} across ${areaHectares} ha at ${locName} pairs ${solarKw} kW solar PV with precision water management for resilient annual cashflow.`,
-        primary_crop: isAr ? 'قمح / نخيل / زيتون' : 'Wheat / Olive / Date Palm',
+        primary_crop: `${localizedCropLabel} (${cropItem.scientific_name})`,
         recommended_solar_kw: solarKw,
-        water_demand_m3_yr: Math.round(areaHectares * 5800),
+        water_demand_m3_yr: Math.round(areaHectares * cropItem.water_mid_mm * 10),
         climate_risk_level: isAr ? 'متوسط' : 'Moderate',
         key_partners: ['Local Agritech Suppliers', 'Solar EPC Contractor', 'Regional Produce Off-takers'],
         implementation_stages: [
@@ -424,6 +429,25 @@ export default function ProjectStudioPage() {
                   {isAr ? 'تغيير الموقع على خريطة الأرض الحية' : 'Change on Living Earth Map'}
                 </Link>
               </div>
+
+              {projectType !== 'solar_farm' && (
+                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-dark-surface border border-slate-200 dark:border-slate-700 space-y-2">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                    {t.projectBuilder.cropSelectLabel} ({CROPS_CATALOG.length})
+                  </label>
+                  <select
+                    value={selectedCropName}
+                    onChange={(e) => setSelectedCropName(e.target.value)}
+                    className="w-full px-3 py-2.5 bg-white dark:bg-dark-card border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white"
+                  >
+                    {CROPS_CATALOG.map((c) => (
+                      <option key={c.id + '_' + c.scientific_name} value={c.name}>
+                        {getLocalizedCropName(c, language)} — {c.scientific_name} ({c.water_mid_mm} mm)
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               <div className="flex items-center justify-between">
                 <button

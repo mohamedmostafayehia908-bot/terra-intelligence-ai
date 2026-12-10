@@ -8,6 +8,7 @@ import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { irrigationApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
+import { CROPS_CATALOG, getLocalizedCropName } from '@/data/crops_catalog';
 import { Droplets, CheckCircle2, TrendingDown, Layers } from 'lucide-react';
 import {
   BarChart,
@@ -33,9 +34,10 @@ export default function IrrigationModulePage() {
   const calculateIrrigation = async () => {
     setLoading(true);
     try {
+      const selectedCropObj = CROPS_CATALOG.find((c) => c.name === crop);
       const res = await irrigationApi.analyze({
         crop_name: crop,
-        kc_mid: crop === 'Wheat' ? 1.15 : crop === 'Maize' ? 1.20 : 1.10,
+        kc_mid: selectedCropObj?.kc_mid ?? 1.15,
         irrigation_method: method,
         area_hectares: areaHa,
         annual_et0_daily_mean: 4.3,
@@ -76,14 +78,13 @@ export default function IrrigationModulePage() {
               <select
                 value={crop}
                 onChange={(e) => setCrop(e.target.value)}
-                className="px-2.5 py-1.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold"
+                className="px-2.5 py-1.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold max-w-[220px]"
               >
-                <option value="Wheat">{t.modulesExtra.cropWheat}</option>
-                <option value="Maize">{t.modulesExtra.cropMaize}</option>
-                <option value="Potato">{t.modulesExtra.cropPotato}</option>
-                <option value="Tomato">{t.modulesExtra.cropTomato}</option>
-                <option value="Soybean">{t.modulesExtra.cropSoybean}</option>
-                <option value="Olive">{t.modulesExtra.cropOlive}</option>
+                {CROPS_CATALOG.map((c) => (
+                  <option key={c.id + '_' + c.scientific_name} value={c.name}>
+                    {getLocalizedCropName(c, language)} ({c.water_mid_mm} mm)
+                  </option>
+                ))}
               </select>
             </div>
 

@@ -36,6 +36,7 @@ async def list_crops(
             or query in c.get("scientific_name", "").lower()
             or query in c.get("arabic_name", "").lower()
             or query in c.get("category", "").lower()
+            or any(query in str(v).lower() for v in c.get("names_i18n", {}).values())
         ]
     if category:
         crops = [c for c in crops if c["category"].lower() == category.lower()]

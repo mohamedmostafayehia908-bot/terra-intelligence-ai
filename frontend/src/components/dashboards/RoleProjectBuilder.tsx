@@ -5,6 +5,7 @@ import { useAppStore } from '@/stores/appStore';
 import { projectsApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
 import { getLocalizedMonth } from '@/localization/helpers';
+import { CROPS_CATALOG, getLocalizedCropName, CropCatalogItem } from '@/data/crops_catalog';
 import {
   Sparkles,
   CheckCircle2,
@@ -17,6 +18,7 @@ import {
   Save,
   Cpu,
   BatteryCharging,
+  Search,
 } from 'lucide-react';
 import {
   AreaChart,
@@ -31,9 +33,10 @@ import {
 } from 'recharts';
 import toast from 'react-hot-toast';
 
-type CropKey = 'wheat' | 'olive' | 'palm' | 'citrus' | 'tomato' | 'alfalfa';
 type IrrigKey = 'drip' | 'sprinkler' | 'flood';
 type EnergyKey = 'solar' | 'hybrid' | 'grid';
+
+const QUICK_CROP_NAMES = ['Wheat', 'Olive', 'Date Palm', 'Citrus (Orange / Lemon)', 'Tomato', 'Alfalfa'];
 
 const BuilderCharts = React.memo(function BuilderCharts({
   monthlyData,
@@ -129,7 +132,8 @@ export const RoleProjectBuilder: React.FC<{
   const [projectName, setProjectName] = useState('');
   const [areaUnit, setAreaUnit] = useState<'ha' | 'feddan'>('ha');
   const [areaValue, setAreaValue] = useState(role === 'investor' ? 30 : role === 'farmer' ? 5 : 15);
-  const [crop, setCrop] = useState<CropKey>(role === 'farmer' ? 'olive' : 'palm');
+  const [selectedCropName, setSelectedCropName] = useState<string>(role === 'farmer' ? 'Olive' : 'Date Palm');
+  const [cropSearch, setCropSearch] = useState('');
   const [irrigation, setIrrigation] = useState<IrrigKey>('drip');
   const [energy, setEnergy] = useState<EnergyKey>(role === 'planner' ? 'hybrid' : 'solar');
   const [wellDepth, setWellDepth] = useState(35);
@@ -140,16 +144,23 @@ export const RoleProjectBuilder: React.FC<{
 
   const areaHa = areaUnit === 'feddan' ? areaValue * 0.42 : areaValue;
 
-  const analysis = useMemo(() => {
-    const cropFactors: Record<CropKey, { revHa: number; waterMm: number }> = {
-      wheat: { revHa: 1650, waterMm: 480 },
-      olive: { revHa: 2800, waterMm: 620 },
-      palm: { revHa: 3600, waterMm: 850 },
-      citrus: { revHa: 3100, waterMm: 780 },
-      tomato: { revHa: 4100, waterMm: 690 },
-      alfalfa: { revHa: 1950, waterMm: 920 },
-    };
+  const selectedCropObj: CropCatalogItem = useMemo(
+    () => CROPS_CATALOG.find((c) => c.name === selectedCropName) || CROPS_CATALOG[0],
+    [selectedCropName]
+  );
 
+  const filteredCatalogCrops = useMemo(() => {
+    const q = cropSearch.trim().toLowerCase();
+    if (!q) return CROPS_CATALOG;
+    return CROPS_CATALOG.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.scientific_name.toLowerCase().includes(q) ||
+        Object.values(c.names).some((n) => n.toLowerCase().includes(q))
+    );
+  }, [cropSearch]);
+
+  const analysis = useMemo(() => {
     const irrigEff: Record<IrrigKey, { waterMult: number; capexHa: number; yieldBoost: number }> = {
       drip: { waterMult: 0.58, capexHa: 2100, yieldBoost: 1.18 },
       sprinkler: { waterMult: 0.76, capexHa: 1450, yieldBoost: 1.08 },
@@ -162,9 +173,25 @@ export const RoleProjectBuilder: React.FC<{
       grid: { capexHa: 300, opexSaveHa: 0, co2Ha: 0.2 },
     };
 
-    const cf = cropFactors[crop];
+    const cf = {
+      revHa: selectedCropObj.est_revenue_per_ha || 2800,
+      waterMm: selectedCropObj.water_mid_mm || 600,
+    };
     const ie = irrigEff[irrigation];
     const ef = energyFactors[energy];
+
+    // Site climate compatibility score (Energy DNA style)
+    const siteTemp = envData?.metrics?.annual_mean_temperature_c ?? 23.0;
+    let compatScore = 92;
+    if (siteTemp < selectedCropObj.temp_optimal_min) {
+      compatScore -= Math.min(45, (selectedCropObj.temp_optimal_min - siteTemp) * 4.5);
+    } else if (siteTemp > selectedCropObj.temp_optimal_max) {
+      compatScore -= Math.min(45, (siteTemp - selectedCropObj.temp_optimal_max) * 4.5);
+    }
+    if (irrigation === 'flood' && cf.waterMm > 750) compatScore -= 12;
+    compatScore = Math.max(25, Math.min(98, Math.round(compatScore)));
+    const compatTier =
+      compatScore >= 85 ? 'best' : compatScore >= 68 ? 'viable' : compatScore >= 50 ? 'marginal' : 'poor';
     const iotBoost = includeIot ? 1.1 : 1.0;
     const iotCapex = includeIot ? 1800 + areaHa * 120 : 0;
     const batCapex = includeBattery ? 4500 + areaHa * 350 : 0;
@@ -212,19 +239,22 @@ export const RoleProjectBuilder: React.FC<{
       waterSavedPct,
       co2TonsYr,
       isHighVerdict,
+      compatScore,
+      compatTier,
       monthlyData,
       cashflowData,
     };
-  }, [areaHa, crop, irrigation, energy, wellDepth, includeIot, includeBattery, envData, language, pb.yearPrefix]);
+  }, [areaHa, selectedCropObj, irrigation, energy, wellDepth, includeIot, includeBattery, envData, language, pb.yearPrefix]);
 
   const handleSaveProject = async () => {
     setSaving(true);
     const title = projectName.trim() || pb.defaultProjectName;
+    const localizedCrop = getLocalizedCropName(selectedCropObj, language);
     const newProj = {
       id: `proj-custom-${Date.now()}`,
       name: title,
       category: energy === 'solar' || energy === 'hybrid' ? 'solar' : 'agriculture',
-      description: `${title} — ${areaHa.toFixed(1)} ha, ${pb.crops[crop]}, ${irrigation}, ${energy}.`,
+      description: `${title} — ${areaHa.toFixed(1)} ha, ${localizedCrop} (${selectedCropObj.scientific_name}), ${irrigation}, ${energy}.`,
       location_name: selectedLocation?.display_name || t.auditStrings.customBoundary,
       status: 'planning',
       budget_usd: analysis.totalCapex,
@@ -260,14 +290,14 @@ export const RoleProjectBuilder: React.FC<{
     setSaving(false);
   };
 
-  const cropOptions: Array<{ id: CropKey; label: string }> = [
-    { id: 'wheat', label: pb.crops.wheat },
-    { id: 'olive', label: pb.crops.olive },
-    { id: 'palm', label: pb.crops.palm },
-    { id: 'citrus', label: pb.crops.citrus },
-    { id: 'tomato', label: pb.crops.tomato },
-    { id: 'alfalfa', label: pb.crops.alfalfa },
-  ];
+  const quickCropOptions = useMemo(
+    () =>
+      QUICK_CROP_NAMES.map((nm) => {
+        const found = CROPS_CATALOG.find((c) => c.name === nm) || CROPS_CATALOG[0];
+        return { name: found.name, label: getLocalizedCropName(found, language) };
+      }),
+    [language]
+  );
 
   return (
     <section className="bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/25 rounded-3xl p-6 space-y-6">
@@ -334,31 +364,66 @@ export const RoleProjectBuilder: React.FC<{
                   onChange={(e) => setAreaValue(Math.max(1, Number(e.target.value)))}
                   className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 text-[#0B131E] dark:text-white"
                 />
-                <select
-                  value={areaUnit}
-                  onChange={(e) => setAreaUnit(e.target.value as 'ha' | 'feddan')}
-                  className="px-2.5 py-2 rounded-xl bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 text-[#0B131E] dark:text-white"
-                >
-                  <option value="ha">{pb.areaUnitHa}</option>
-                  <option value="feddan">{pb.areaUnitFeddan}</option>
-                </select>
+                <div className="inline-flex rounded-xl bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 p-0.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setAreaUnit('ha')}
+                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${
+                      areaUnit === 'ha' ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    {pb.areaUnitHa}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAreaUnit('feddan')}
+                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${
+                      areaUnit === 'feddan' ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    {pb.areaUnitFeddan}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Crop Chips */}
-          <div>
-            <label className="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-2">
-              {pb.cropSelectLabel}
-            </label>
+          {/* Crop Chips + Full 316-Crop Searchable Selector */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <label className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                {pb.cropSelectLabel} ({CROPS_CATALOG.length})
+              </label>
+              <span
+                className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
+                  analysis.compatTier === 'best'
+                    ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
+                    : analysis.compatTier === 'viable'
+                    ? 'bg-sky-500/15 text-sky-600 dark:text-sky-300'
+                    : analysis.compatTier === 'marginal'
+                    ? 'bg-amber-500/15 text-amber-600 dark:text-amber-300'
+                    : 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
+                }`}
+              >
+                {analysis.compatScore}% •{' '}
+                {analysis.compatTier === 'best'
+                  ? t.crops.suitable
+                  : analysis.compatTier === 'viable'
+                  ? t.crops.suitable
+                  : analysis.compatTier === 'marginal'
+                  ? t.crops.potentiallySuitable
+                  : t.crops.notSuitable}
+              </span>
+            </div>
+
             <div className="grid grid-cols-3 gap-2">
-              {cropOptions.map((c) => (
+              {quickCropOptions.map((c) => (
                 <button
-                  key={c.id}
+                  key={c.name}
                   type="button"
-                  onClick={() => setCrop(c.id)}
+                  onClick={() => setSelectedCropName(c.name)}
                   className={`py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                    crop === c.id
+                    selectedCropName === c.name
                       ? 'bg-emerald-600 text-white border-emerald-600'
                       : 'bg-white dark:bg-[#111C2D] border-slate-200 dark:border-emerald-500/20 text-slate-700 dark:text-slate-300 hover:border-emerald-400'
                   }`}
@@ -367,6 +432,61 @@ export const RoleProjectBuilder: React.FC<{
                   <span className="truncate">{c.label}</span>
                 </button>
               ))}
+            </div>
+
+            {/* Searchable 316-Crop Selector */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5 rtl:left-auto rtl:right-3" />
+                <input
+                  type="text"
+                  value={cropSearch}
+                  onChange={(e) => setCropSearch(e.target.value)}
+                  placeholder={t.crops.searchPlaceholder}
+                  className="w-full pl-8 pr-3 rtl:pl-3 rtl:pr-8 py-2 rounded-xl bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 text-[11px] text-[#0B131E] dark:text-white"
+                />
+              </div>
+              <select
+                value={selectedCropName}
+                onChange={(e) => setSelectedCropName(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 text-[11px] font-bold text-[#0B131E] dark:text-white"
+              >
+                {filteredCatalogCrops.map((c) => (
+                  <option key={c.id + '_' + c.scientific_name} value={c.name}>
+                    {getLocalizedCropName(c, language)} — {c.scientific_name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Compact Agronomic Profile Bar (Energy DNA Score Bar) */}
+            <div className="p-2.5 rounded-xl bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/20 space-y-1.5 text-[11px]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-extrabold text-[#0B131E] dark:text-white">
+                  {getLocalizedCropName(selectedCropObj, language)} ({selectedCropObj.scientific_name})
+                </span>
+                <span className="text-slate-500 dark:text-slate-400 font-mono">
+                  {selectedCropObj.temp_optimal_min}–{selectedCropObj.temp_optimal_max}°C • {selectedCropObj.water_optimal_min_mm}–{selectedCropObj.water_optimal_max_mm} mm
+                </span>
+              </div>
+              <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div
+                  className={`h-full rounded-full ${
+                    analysis.compatTier === 'best'
+                      ? 'bg-emerald-500'
+                      : analysis.compatTier === 'viable'
+                      ? 'bg-sky-500'
+                      : analysis.compatTier === 'marginal'
+                      ? 'bg-amber-500'
+                      : 'bg-rose-500'
+                  }`}
+                  style={{ width: `${analysis.compatScore}%` }}
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400">
+                <span>{selectedCropObj.duration[language] || selectedCropObj.duration.en}</span>
+                <span>{selectedCropObj.season[language] || selectedCropObj.season.en}</span>
+              </div>
             </div>
           </div>
 

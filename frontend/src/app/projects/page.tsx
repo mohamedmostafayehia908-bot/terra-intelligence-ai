@@ -6,6 +6,7 @@ import { TopBar } from '@/components/TopBar';
 import { projectsApi, reportsApi } from '@/services/api';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
+import { CROPS_CATALOG, getLocalizedCropName } from '@/data/crops_catalog';
 import {
   FolderGit2,
   Plus,
@@ -83,6 +84,7 @@ export default function ProjectsPage() {
   // Wizard Form State
   const [wizardName, setWizardName] = useState('');
   const [wizardCategory, setWizardCategory] = useState('agriculture');
+  const [wizardCrop, setWizardCrop] = useState('Wheat');
   const [wizardDesc, setWizardDesc] = useState('');
   const [wizardBudget, setWizardBudget] = useState(120000);
   const [wizardTimeline, setWizardTimeline] = useState(12);
@@ -202,11 +204,14 @@ export default function ProjectsPage() {
     e.preventDefault();
     if (!wizardName.trim()) return;
 
+    const selectedCropObj = CROPS_CATALOG.find((c) => c.name === wizardCrop);
+    const cropTag = selectedCropObj ? ` (${getLocalizedCropName(selectedCropObj, language)} — ${selectedCropObj.water_mid_mm} mm)` : '';
+
     const newProj: ComprehensiveProject = {
       id: `proj-${Date.now()}`,
       name: wizardName.trim(),
       category: wizardCategory,
-      description: wizardDesc || 'Custom environmental project synthesized with Terra Intelligence AI.',
+      description: (wizardDesc || 'Custom environmental project synthesized with Terra Intelligence AI.') + cropTag,
       location_name: selectedLocation?.display_name || t.auditStrings.customBoundary,
       status: 'planning',
       budget_usd: wizardBudget,
@@ -601,6 +606,23 @@ export default function ProjectsPage() {
                   {projectCategories.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                  {t.projectBuilder.cropSelectLabel} ({CROPS_CATALOG.length})
+                </label>
+                <select
+                  value={wizardCrop}
+                  onChange={(e) => setWizardCrop(e.target.value)}
+                  className="w-full px-4 py-2.5 bg-slate-100 dark:bg-dark-surface border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                >
+                  {CROPS_CATALOG.map((c) => (
+                    <option key={c.id + '_' + c.scientific_name} value={c.name}>
+                      {getLocalizedCropName(c, language)} — {c.scientific_name}
                     </option>
                   ))}
                 </select>

@@ -7,6 +7,7 @@ import { cropsApi, environmentApi } from '@/services/api';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
 import { getLocalizedLocationName } from '@/localization/helpers';
+import { CROPS_CATALOG, getLocalizedCropName } from '@/data/crops_catalog';
 import {
   Sprout,
   Search,
@@ -57,8 +58,13 @@ export interface CropProfile {
   common_diseases_pests?: string;
   storage_requirements?: string;
   economic_uses?: string;
-  description: string;
+  description?: string;
   suitable_regions?: string[];
+  names?: Record<string, string>;
+  names_i18n?: Record<string, string>;
+  duration_i18n?: Record<string, string>;
+  season_i18n?: Record<string, string>;
+  planting_i18n?: Record<string, string>;
 }
 
 const FALLBACK_CROPS: CropProfile[] = [
@@ -244,14 +250,15 @@ export default function GlobalCropExplorerPage() {
       setLoading(true);
       try {
         const cropsRes = await cropsApi.list();
-        const loadedCrops = cropsRes.data?.crops && cropsRes.data.crops.length > 0 ? cropsRes.data.crops : FALLBACK_CROPS;
+        const loadedCrops = cropsRes.data?.crops && cropsRes.data.crops.length > 0 ? cropsRes.data.crops : (CROPS_CATALOG as unknown as CropProfile[]);
         setCrops(loadedCrops);
 
         const cats = Array.from(new Set(loadedCrops.map((c: any) => c.category))) as string[];
         setCategories(cats.sort());
       } catch (err) {
-        setCrops(FALLBACK_CROPS);
-        const cats = Array.from(new Set(FALLBACK_CROPS.map((c: any) => c.category))) as string[];
+        const fallback = CROPS_CATALOG as unknown as CropProfile[];
+        setCrops(fallback);
+        const cats = Array.from(new Set(fallback.map((c: any) => c.category))) as string[];
         setCategories(cats.sort());
       } finally {
         setLoading(false);
@@ -359,13 +366,17 @@ export default function GlobalCropExplorerPage() {
   // Filter crops by search query and category
   const filteredCrops = crops.filter((c) => {
     const q = search.toLowerCase().trim();
+    const localizedMatch = Object.values(c.names_i18n || c.names || {}).some((v) =>
+      String(v).toLowerCase().includes(q)
+    );
     const matchesSearch =
       !q ||
       c.name.toLowerCase().includes(q) ||
       (c.arabic_name && c.arabic_name.toLowerCase().includes(q)) ||
+      localizedMatch ||
       c.scientific_name.toLowerCase().includes(q) ||
       c.category.toLowerCase().includes(q) ||
-      c.description.toLowerCase().includes(q);
+      (c.description && c.description.toLowerCase().includes(q));
 
     const matchesCategory = selectedCategory === 'All' || c.category === selectedCategory;
 
@@ -522,13 +533,13 @@ export default function GlobalCropExplorerPage() {
 
                       {/* Crop Name */}
                       <div className="space-y-0.5">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-2">
                           <h3 className="font-extrabold text-base text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                            {crop.name}
+                            {getLocalizedCropName(crop, language)}
                           </h3>
-                          {crop.arabic_name && (
-                            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 font-sans">
-                              {crop.arabic_name}
+                          {language !== 'en' && getLocalizedCropName(crop, language) !== crop.name && (
+                            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 font-sans truncate max-w-[110px]">
+                              {crop.name}
                             </span>
                           )}
                         </div>
