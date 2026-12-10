@@ -7,6 +7,7 @@ import { FarmerWorkspace } from '@/components/dashboards/FarmerWorkspace';
 import { InvestorWorkspace } from '@/components/dashboards/InvestorWorkspace';
 import { EnergyPlannerWorkspace } from '@/components/dashboards/EnergyPlannerWorkspace';
 import { JudgeWorkspace } from '@/components/dashboards/JudgeWorkspace';
+import { RoleProjectBuilder } from '@/components/dashboards/RoleProjectBuilder';
 import { useAppStore } from '@/stores/appStore';
 import { environmentApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
@@ -105,6 +106,9 @@ export default function DashboardPage() {
           {activeRole === 'investor' && <InvestorWorkspace envData={envData} />}
           {activeRole === 'planner' && <EnergyPlannerWorkspace envData={envData} />}
           {activeRole === 'judge' && <JudgeWorkspace envData={envData} />}
+
+          {/* Interactive Custom Project Designer & Dual Charts (All 4 Roles) */}
+          <RoleProjectBuilder role={activeRole} envData={envData} />
         </main>
       </div>
     </div>

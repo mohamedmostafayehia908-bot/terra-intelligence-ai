@@ -44,6 +44,10 @@ import {
   ROLE_WORKSPACES_TRANSLATIONS,
   RoleWorkspacesTranslations,
 } from './role_workspaces_translations';
+import {
+  PROJECT_BUILDER_TRANSLATIONS,
+  ProjectBuilderTranslations,
+} from './project_builder_translations';
 
 export interface TranslationDictionary {
   appName: string;
@@ -1545,7 +1549,7 @@ function deepMerge(target: Record<string, any>, source: Record<string, any>): Re
 
 export function getTranslation(
   lang: string = "en"
-): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations {
+): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations & ProjectBuilderTranslations {
   const baseMod = MODULE_TRANSLATIONS.en;
   const langMod = MODULE_TRANSLATIONS[lang] || baseMod;
   const baseShell = SHELL_AND_HOME_TRANSLATIONS.en;
@@ -1564,6 +1568,8 @@ export function getTranslation(
   const langSim = SIMPLIFIED_UX_TRANSLATIONS[lang] || baseSim;
   const baseRw = ROLE_WORKSPACES_TRANSLATIONS.en;
   const langRw = ROLE_WORKSPACES_TRANSLATIONS[lang] || baseRw;
+  const basePb = PROJECT_BUILDER_TRANSLATIONS.en;
+  const langPb = PROJECT_BUILDER_TRANSLATIONS[lang] || basePb;
   const chosen = translations[lang];
   const merged = !chosen || lang === "en" ? translations.en : deepMerge(translations.en, chosen);
   return {
@@ -1609,5 +1615,6 @@ export function getTranslation(
     investorWs: langRw.investorWs || baseRw.investorWs,
     plannerWs: langRw.plannerWs || baseRw.plannerWs,
     judgeWs: langRw.judgeWs || baseRw.judgeWs,
-  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations;
+    projectBuilder: langPb.projectBuilder || basePb.projectBuilder,
+  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations & ProjectBuilderTranslations;
 }
