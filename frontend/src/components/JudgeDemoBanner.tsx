@@ -88,11 +88,11 @@ export const JudgeDemoBanner: React.FC = () => {
                   <span className="truncate">{s.title}</span>
                 </div>
                 <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">{s.desc}</p>
-                <div className="flex items-center gap-1.5 mt-1.5">
+                <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
                   <Link
                     href={s.primaryHref}
                     onClick={() => setJudgeDemoStep(s.step)}
-                    className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white transition-colors"
+                    className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white transition-colors whitespace-nowrap"
                   >
                     {s.primaryLabel}
                   </Link>

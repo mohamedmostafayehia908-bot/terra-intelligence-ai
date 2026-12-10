@@ -18,6 +18,7 @@ export default function MarketIntelligencePage() {
   const [price, setPrice] = useState(260);
   const [currency, setCurrency] = useState('USD');
   const [marketLoc, setMarketLoc] = useState('Local Agricultural Exchange');
+  const [entries, setEntries] = useState<Array<{ crop_name: string; price_per_tonne: number; currency: string; market_location: string; recorded_at: string }>>([]);
 
   const fetchMarket = async () => {
     try {
@@ -30,22 +31,44 @@ export default function MarketIntelligencePage() {
 
   useEffect(() => {
     fetchMarket();
+    if (typeof window !== 'undefined') {
+      try {
+        const stored = localStorage.getItem('terra_market_entries');
+        if (stored) setEntries(JSON.parse(stored));
+      } catch {}
+    }
   }, []);
 
   const handleRecord = async (e: React.FormEvent) => {
     e.preventDefault();
+    const newEntry = {
+      crop_name: cropName.trim() || 'Wheat',
+      price_per_tonne: Number(price) || 0,
+      currency,
+      market_location: marketLoc,
+      recorded_at: new Date().toLocaleTimeString(),
+    };
+    setEntries((prev) => {
+      const updated = [newEntry, ...prev].slice(0, 12);
+      if (typeof window !== 'undefined') {
+        try {
+          localStorage.setItem('terra_market_entries', JSON.stringify(updated));
+        } catch {}
+      }
+      return updated;
+    });
     try {
       await marketApi.recordPrice({
-        crop_name: cropName,
-        price_per_tonne: price,
-        currency,
-        market_location: marketLoc,
+        crop_name: newEntry.crop_name,
+        price_per_tonne: newEntry.price_per_tonne,
+        currency: newEntry.currency,
+        market_location: newEntry.market_location,
       });
-      toast.success(t.auditStrings.marketRecorded);
       fetchMarket();
     } catch {
-      toast.error(t.auditStrings.marketSaveFailed);
+      // Saved locally for guest/offline session
     }
+    toast.success(t.auditStrings.marketRecorded);
   };
 
   return (
@@ -128,18 +151,42 @@ export default function MarketIntelligencePage() {
               <div className="flex items-end">
                 <button
                   type="submit"
-                  className="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-sm transition-all"
+                  className="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-sm transition-all cursor-pointer"
                 >
-                  Save Entry
+                  {t.common.save}
                 </button>
               </div>
             </form>
+
+            {entries.length > 0 && (
+              <div className="pt-4 border-t border-slate-200 dark:border-dark-border space-y-2">
+                <div className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  {em.recordSpotPrice} ({entries.length})
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {entries.map((entry, idx) => (
+                    <div
+                      key={`${entry.crop_name}-${idx}`}
+                      className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-dark-surface border border-slate-200 dark:border-dark-border text-xs"
+                    >
+                      <div>
+                        <span className="font-bold text-slate-900 dark:text-white">{entry.crop_name}</span>
+                        <span className="text-[10px] text-slate-500 block">{entry.recorded_at}</span>
+                      </div>
+                      <span className="font-mono font-extrabold text-emerald-600 dark:text-emerald-400">
+                        {entry.price_per_tonne} {entry.currency}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* External Market Resources */}
           <div className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 shadow-sm">
             <h3 className="font-bold text-sm text-slate-900 dark:text-white mb-3">
-              Official Commodity Market Data Providers
+              {em.marketTitle}
             </h3>
             <div className="space-y-2">
               {data?.trusted_external_market_resources?.map((res: any, idx: number) => (

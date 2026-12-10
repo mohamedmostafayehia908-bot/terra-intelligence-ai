@@ -202,7 +202,7 @@ export default function TerraSmartPlannerPage() {
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         <TopBar />
 
-        <main className="p-6 space-y-6 flex-1 max-w-7xl mx-auto w-full">
+        <main className="p-6 pb-24 space-y-6 flex-1 max-w-7xl mx-auto w-full">
           {/* Header */}
           <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-900/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>

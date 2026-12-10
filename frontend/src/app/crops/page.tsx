@@ -501,11 +501,11 @@ export default function GlobalCropExplorerPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {filteredCrops.map((crop) => {
+              {filteredCrops.map((crop, idx) => {
                 const suitability = evaluateSuitability(crop);
                 return (
                   <div
-                    key={crop.name}
+                    key={`${crop.name}-${crop.scientific_name}-${idx}`}
                     onClick={() => setSelectedCrop(crop)}
                     className="bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border hover:border-emerald-500 dark:hover:border-emerald-500 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
                   >

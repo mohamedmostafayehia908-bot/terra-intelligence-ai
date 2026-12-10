@@ -223,7 +223,16 @@ export default function ProjectStudioPage() {
         water_source: waterSource,
         language,
       });
-      setBlueprint(res.data);
+      const cropItem = CROPS_CATALOG.find((c) => c.name === selectedCropName) || CROPS_CATALOG[0];
+      const localizedCropLabel = getLocalizedCropName(cropItem, language);
+      const data = res.data ? { ...res.data } : {};
+      if (projectType !== 'solar_farm' && data.business_model) {
+        data.business_model = {
+          ...data.business_model,
+          primary_crop: `${localizedCropLabel} (${cropItem.scientific_name})`,
+        };
+      }
+      setBlueprint(data);
       setStep(4);
       toast.success(isAr ? 'تم توليد دراسة الجدوى ونموذج العمل بنجاح!' : 'Feasibility & Business Model generated!');
     } catch {
@@ -298,7 +307,7 @@ export default function ProjectStudioPage() {
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         <TopBar />
 
-        <main className="p-6 space-y-6 flex-1 max-w-6xl mx-auto w-full">
+        <main className="p-6 pb-24 space-y-6 flex-1 max-w-6xl mx-auto w-full">
           {/* Studio Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 text-white rounded-3xl p-6 shadow-lg border border-emerald-500/20">
             <div>

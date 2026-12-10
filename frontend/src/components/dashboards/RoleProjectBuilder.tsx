@@ -36,7 +36,7 @@ import toast from 'react-hot-toast';
 type IrrigKey = 'drip' | 'sprinkler' | 'flood';
 type EnergyKey = 'solar' | 'hybrid' | 'grid';
 
-const QUICK_CROP_NAMES = ['Wheat', 'Olive', 'Date Palm', 'Citrus (Orange / Lemon)', 'Tomato', 'Alfalfa'];
+const QUICK_CROP_NAMES = ['Wheat', 'Olive', 'Date', 'Orange', 'Tomato', 'Alfalfa'];
 
 const BuilderCharts = React.memo(function BuilderCharts({
   monthlyData,
@@ -292,9 +292,12 @@ export const RoleProjectBuilder: React.FC<{
 
   const quickCropOptions = useMemo(
     () =>
-      QUICK_CROP_NAMES.map((nm) => {
-        const found = CROPS_CATALOG.find((c) => c.name === nm) || CROPS_CATALOG[0];
-        return { name: found.name, label: getLocalizedCropName(found, language) };
+      QUICK_CROP_NAMES.map((nm, idx) => {
+        const found =
+          CROPS_CATALOG.find((c) => c.name.toLowerCase() === nm.toLowerCase()) ||
+          CROPS_CATALOG.find((c) => c.name.toLowerCase().includes(nm.toLowerCase())) ||
+          CROPS_CATALOG[idx % CROPS_CATALOG.length];
+        return { key: `${found.id}-${idx}`, name: found.name, label: getLocalizedCropName(found, language) };
       }),
     [language]
   );
@@ -419,7 +422,7 @@ export const RoleProjectBuilder: React.FC<{
             <div className="grid grid-cols-3 gap-2">
               {quickCropOptions.map((c) => (
                 <button
-                  key={c.name}
+                  key={c.key}
                   type="button"
                   onClick={() => setSelectedCropName(c.name)}
                   className={`py-2 px-2.5 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
