@@ -201,7 +201,7 @@ export default function SustainabilityPlannerPage() {
                     {plan?.pillars?.carbon_footprint?.offset_potential_tco2e} t CO2e/yr
                   </h4>
                   <p className="text-xs text-slate-500">
-                    Clean Energy Grid Displacement
+                    {t.plannerWs.co2AvoidedLabel}
                   </p>
                 </div>
               </div>
@@ -211,7 +211,7 @@ export default function SustainabilityPlannerPage() {
                 <div className="flex items-center gap-2 mb-4">
                   <Calendar className="w-4 h-4 text-emerald-600" />
                   <h3 className="font-bold text-sm text-slate-900 dark:text-white">
-                    Phased Implementation Schedule & Milestones
+                    {t.plannerPage.step5Title}
                   </h3>
                 </div>
 

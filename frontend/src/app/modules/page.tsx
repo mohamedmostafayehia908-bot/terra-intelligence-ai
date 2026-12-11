@@ -191,10 +191,10 @@ export default function ModulesHubPage() {
         <main className="p-6 space-y-6 flex-1 max-w-7xl mx-auto w-full">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-              Terra Intelligence Analytics Hub
+              {t.simpleDash.exploreMoreTitle}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Select any specialized analytical module to inspect scientific models, input parameters, and generated recommendations.
+              {t.simpleDash.topActionsTitle}
             </p>
           </div>
 

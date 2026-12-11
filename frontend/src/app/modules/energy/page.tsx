@@ -390,28 +390,28 @@ export default function EnergyModulePage() {
             <div className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <StatCard
-                  label="Total Combined Yield"
+                  label={t.plannerWs.powerTitle}
                   value={annualHybridMwh}
                   unit="MWh/yr"
                   icon={Zap}
                   color="emerald"
-                  subtext="Solar PV + Wind Complementary Generation"
+                  subtext={t.projectBuilder.energyHybrid}
                 />
                 <StatCard
-                  label="Recommended BESS Battery"
+                  label={t.projectBuilder.includeBatteryLabel}
                   value={Math.round(solarCapacityKw * 2.2)}
                   unit="kWh"
                   icon={Battery}
                   color="blue"
-                  subtext="Lithium Iron Phosphate (LFP) 4-Hour Storage"
+                  subtext="LFP 4h"
                 />
                 <StatCard
-                  label="Resource Synergy Score"
+                  label={t.plannerWs.circularScore}
                   value="82.4"
                   unit="/ 100"
                   icon={Layers}
                   color="purple"
-                  subtext="Daytime solar buffers night wind generation"
+                  subtext={t.plannerWs.powerTitle}
                 />
               </div>
 
@@ -420,10 +420,10 @@ export default function EnergyModulePage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">
-                      Hybrid Microgrid Monthly Energy Production (Stacked Solar + Wind)
+                      {t.plannerWs.powerTitle}
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Visualizing monthly generation smoothing to reduce curtailment and battery cycling depth.
+                      {t.plannerWs.powerTitle}
                     </p>
                   </div>
                 </div>
@@ -450,36 +450,36 @@ export default function EnergyModulePage() {
             <div className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <StatCard
-                  label="Estimated Turnkey CapEx"
+                  label={t.investorWs.capexLabel}
                   value={`$${solarCapex.toLocaleString()}`}
                   unit=""
                   icon={DollarSign}
                   color="amber"
-                  subtext="$950/kWp installed including inverter"
+                  subtext="$950/kWp"
                 />
                 <StatCard
-                  label="Annual Energy Savings"
+                  label={t.plannerWs.savingsLabel}
                   value={`$${annualSavings.toLocaleString()}`}
                   unit="/yr"
                   icon={TrendingUp}
                   color="emerald"
-                  subtext={`Displacing grid tariff @ $${tariffKwh}/kWh`}
+                  subtext={`$${tariffKwh}/kWh`}
                 />
                 <StatCard
-                  label="Payback Period"
+                  label={t.investorWs.paybackLabel}
                   value={paybackYears}
-                  unit="Years"
+                  unit={t.investorWs.yearsUnit}
                   icon={Sliders}
                   color="emerald"
-                  subtext="IRR: ~18.5% over 25-year lifecycle"
+                  subtext="IRR ~18.5%"
                 />
                 <StatCard
-                  label="Carbon Abatement"
+                  label={t.modulesExtra.carbonAbatementLabel}
                   value={avoidedCo2Tons}
                   unit="t CO₂e/yr"
                   icon={Leaf}
                   color="emerald"
-                  subtext="Avoided Scope 2 Indirect Grid Emissions"
+                  subtext="Scope 2"
                 />
               </div>
 
