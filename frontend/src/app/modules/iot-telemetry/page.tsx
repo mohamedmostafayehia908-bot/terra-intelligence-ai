@@ -5,6 +5,7 @@ import { Sidebar } from '@/components/Sidebar';
 import { TopBar } from '@/components/TopBar';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
+import { VirtualSoilSensorTwin } from '@/components/dashboards/VirtualSoilSensorTwin';
 import {
   Activity,
   Droplets,
@@ -433,6 +434,9 @@ export default function IotTelemetryPage() {
               </div>
             </div>
           </div>
+
+          {/* Zero-Hardware Virtual Soil & Crop Stress Twin */}
+          <VirtualSoilSensorTwin />
         </main>
       </div>
     </div>

@@ -23,6 +23,7 @@ import {
   StudioPageStrings,
   ExtraModulesStrings,
 } from './pages_translations';
+import { INNOVATIONS_TRANSLATIONS, InnovationBundle } from './bundles/innovations';
 import { EXTRA_TRANSLATIONS, ExtraTranslations } from './extra_translations';
 import {
   JUDGE_AND_AUDIT_TRANSLATIONS,
@@ -1549,7 +1550,7 @@ function deepMerge(target: Record<string, any>, source: Record<string, any>): Re
 
 export function getTranslation(
   lang: string = "en"
-): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations & ProjectBuilderTranslations {
+): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations & ProjectBuilderTranslations & InnovationBundle {
   const baseMod = MODULE_TRANSLATIONS.en;
   const langMod = MODULE_TRANSLATIONS[lang] || baseMod;
   const baseShell = SHELL_AND_HOME_TRANSLATIONS.en;
@@ -1570,6 +1571,8 @@ export function getTranslation(
   const langRw = ROLE_WORKSPACES_TRANSLATIONS[lang] || baseRw;
   const basePb = PROJECT_BUILDER_TRANSLATIONS.en;
   const langPb = PROJECT_BUILDER_TRANSLATIONS[lang] || basePb;
+  const baseInn = INNOVATIONS_TRANSLATIONS.en;
+  const langInn = INNOVATIONS_TRANSLATIONS[lang] || baseInn;
   const chosen = translations[lang];
   const merged = !chosen || lang === "en" ? translations.en : deepMerge(translations.en, chosen);
   return {
@@ -1616,5 +1619,7 @@ export function getTranslation(
     plannerWs: langRw.plannerWs || baseRw.plannerWs,
     judgeWs: langRw.judgeWs || baseRw.judgeWs,
     projectBuilder: langPb.projectBuilder || basePb.projectBuilder,
-  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations & ProjectBuilderTranslations;
+    optimizer: langInn.optimizer || baseInn.optimizer,
+    virtualSensor: langInn.virtualSensor || baseInn.virtualSensor,
+  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations & ProjectBuilderTranslations & InnovationBundle;
 }

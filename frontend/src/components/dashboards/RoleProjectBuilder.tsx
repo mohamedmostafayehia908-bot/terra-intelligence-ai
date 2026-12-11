@@ -6,6 +6,7 @@ import { projectsApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
 import { getLocalizedMonth } from '@/localization/helpers';
 import { CROPS_CATALOG, getLocalizedCropName, CropCatalogItem } from '@/data/crops_catalog';
+import { ReverseGoalOptimizer } from './ReverseGoalOptimizer';
 import {
   Sparkles,
   CheckCircle2,
@@ -130,6 +131,7 @@ export const RoleProjectBuilder: React.FC<{
   const pb = t.projectBuilder;
 
   const [projectName, setProjectName] = useState('');
+  const [builderMode, setBuilderMode] = useState<'manual' | 'optimizer'>('manual');
   const [areaUnit, setAreaUnit] = useState<'ha' | 'feddan'>('ha');
   const [areaValue, setAreaValue] = useState(role === 'investor' ? 30 : role === 'farmer' ? 5 : 15);
   const [selectedCropName, setSelectedCropName] = useState<string>(role === 'farmer' ? 'Olive' : 'Date Palm');
@@ -304,8 +306,8 @@ export const RoleProjectBuilder: React.FC<{
 
   return (
     <section className="bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-emerald-500/25 rounded-3xl p-6 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-emerald-500/20 pb-4">
+      {/* Header + Segmented Mode Toggle */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-emerald-500/20 pb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30 mb-2">
             <Sparkles className="w-3.5 h-3.5" />
@@ -315,16 +317,46 @@ export const RoleProjectBuilder: React.FC<{
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{pb.subtitle}</p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleSaveProject}
-          disabled={saving}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer disabled:opacity-60 shrink-0"
-        >
-          <Save className="w-4 h-4" />
-          <span>{pb.saveProjBtn}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-[#0B131E] border border-slate-200 dark:border-emerald-500/20 p-1">
+            <button
+              type="button"
+              onClick={() => setBuilderMode('manual')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                builderMode === 'manual' ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300'
+              }`}
+            >
+              {pb.badge}
+            </button>
+            <button
+              type="button"
+              onClick={() => setBuilderMode('optimizer')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                builderMode === 'optimizer' ? 'bg-amber-500 text-slate-950' : 'text-slate-600 dark:text-slate-300'
+              }`}
+            >
+              {t.optimizer.tabLabel}
+            </button>
+          </div>
+
+          {builderMode === 'manual' && (
+            <button
+              type="button"
+              onClick={handleSaveProject}
+              disabled={saving}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer disabled:opacity-60 shrink-0"
+            >
+              <Save className="w-4 h-4" />
+              <span>{pb.saveProjBtn}</span>
+            </button>
+          )}
+        </div>
       </div>
+
+      {builderMode === 'optimizer' ? (
+        <ReverseGoalOptimizer envData={envData} />
+      ) : (
+        <>
 
       {/* Step 1 & Step 2 Configurator Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -716,6 +748,8 @@ export const RoleProjectBuilder: React.FC<{
           </ul>
         </div>
       </div>
+        </>
+      )}
     </section>
   );
 };

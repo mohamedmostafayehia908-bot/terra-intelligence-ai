@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useAppStore } from '@/stores/appStore';
 import { agricultureApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
+import { VirtualSoilSensorTwin } from './VirtualSoilSensorTwin';
 import {
   Droplets,
   Power,
@@ -218,6 +219,9 @@ export const FarmerWorkspace: React.FC<{ envData?: any }> = ({ envData }) => {
           </div>
         </div>
       </div>
+
+      {/* Zero-Hardware Virtual Soil & Stress Twin */}
+      <VirtualSoilSensorTwin envData={envData} />
     </div>
   );
 };
