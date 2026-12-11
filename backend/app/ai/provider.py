@@ -1,3 +1,4 @@
+import asyncio
 import httpx
 import json
 import logging
@@ -96,32 +97,43 @@ class TerraGatewayProvider(AIProvider):
             "model": self.model,
         }
 
-        async with httpx.AsyncClient(timeout=40.0) as client:
-            try:
-                resp = await client.post(self.url, json=payload, headers=headers)
-            except httpx.TimeoutException:
-                raise ProviderCallError("timeout", "Terra AI Gateway request timed out")
-            except Exception as e:
-                raise ProviderCallError("network_error", type(e).__name__)
+        resp = None
+        async with httpx.AsyncClient(timeout=45.0) as client:
+            for attempt in range(3):
+                try:
+                    resp = await client.post(self.url, json=payload, headers=headers)
+                    if resp.status_code in (429, 502, 503, 504) and attempt < 2:
+                        logger.warning(f"Terra AI Gateway transient HTTP {resp.status_code}, retrying ({attempt + 1}/3)...")
+                        await asyncio.sleep(1.5 * (attempt + 1))
+                        continue
+                    break
+                except httpx.TimeoutException:
+                    if attempt < 2:
+                        await asyncio.sleep(1.5 * (attempt + 1))
+                        continue
+                    raise ProviderCallError("timeout", "Terra AI Gateway request timed out")
+                except Exception as e:
+                    raise ProviderCallError("network_error", type(e).__name__)
 
-            if resp.status_code != 200:
-                raise ProviderCallError(
-                    _categorize_http_error(resp.status_code),
-                    f"Terra AI Gateway HTTP {resp.status_code}",
-                )
+        if resp is None or resp.status_code != 200:
+            status_code = resp.status_code if resp is not None else 503
+            raise ProviderCallError(
+                _categorize_http_error(status_code),
+                f"Terra AI Gateway HTTP {status_code}",
+            )
 
-            try:
-                data = resp.json()
-                reply = (data.get("reply") or "").strip()
-                if data.get("model"):
-                    self.model = str(data["model"])
-            except Exception:
-                raise ProviderCallError("invalid_response", "Malformed Terra AI Gateway JSON response")
+        try:
+            data = resp.json()
+            reply = (data.get("reply") or "").strip()
+            if data.get("model"):
+                self.model = str(data["model"])
+        except Exception:
+            raise ProviderCallError("invalid_response", "Malformed Terra AI Gateway JSON response")
 
-            if not reply:
-                raise ProviderCallError("invalid_response", "Empty Terra AI Gateway reply")
+        if not reply:
+            raise ProviderCallError("invalid_response", "Empty Terra AI Gateway reply")
 
-            return reply, []
+        return reply, []
 
 
 class OpenAIProvider(AIProvider):
