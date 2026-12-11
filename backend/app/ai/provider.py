@@ -57,7 +57,7 @@ class TerraGatewayProvider(AIProvider):
     def __init__(self):
         self.url = (settings.terra_ai_gateway_url or "").strip()
         self.token = (settings.terra_ai_gateway_token or "").strip()
-        self.model = (settings.terra_ai_gateway_model or "gemini-2.5-flash").strip()
+        self.model = (settings.terra_ai_gateway_model or "gemini-3.5-flash-lite").strip()
 
     @property
     def name(self) -> str:

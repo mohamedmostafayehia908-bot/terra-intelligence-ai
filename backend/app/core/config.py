@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     ai_provider: str = "auto"  # auto | gateway | gemini | openai | anthropic
     terra_ai_gateway_url: Optional[str] = "https://terra-ai-gateway.mohamedmostafayehia908.workers.dev/"
     terra_ai_gateway_token: Optional[str] = None
-    terra_ai_gateway_model: str = "gemini-2.5-flash"
+    terra_ai_gateway_model: str = "gemini-3.5-flash-lite"
     openai_api_key: Optional[str] = None
     openai_model: str = "gpt-4o-mini"
     gemini_api_key: Optional[str] = None
