@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAppStore } from '@/stores/appStore';
@@ -49,12 +49,18 @@ export const AccessAndOnboardingGate: React.FC = () => {
   const t = getTranslation(language);
   const ag = t.authGate;
   const ro = t.roleOnboarding;
-  const isAuthorized = Boolean(token || user || isGuest);
+  const isAuthorized = Boolean(token || user);
 
-  // Step 1: Mandatory Access Gate (Sign In / Register / Continue as Guest)
+  useEffect(() => {
+    if (hydrated && pathname && !PUBLIC_PATHS.has(pathname) && !isAuthorized) {
+      router.replace('/login');
+    }
+  }, [hydrated, pathname, isAuthorized, router]);
+
+  // Step 1: Strict Sign-In / Create Account Gate (No guest bypass — Landing Page only before login)
   if (!isAuthorized) {
     return (
-      <div className="fixed inset-0 z-50 bg-[#0B131E]/95 flex items-center justify-center p-4 terra-page-enter">
+      <div className="fixed inset-0 z-50 bg-[#0B131E] flex items-center justify-center p-4 terra-page-enter">
         <div className="max-w-md w-full bg-[#111C2D] border border-emerald-500/25 rounded-3xl p-7 sm:p-8 shadow-2xl space-y-6 text-center">
           <div className="flex flex-col items-center space-y-3">
             <img
@@ -86,27 +92,6 @@ export const AccessAndOnboardingGate: React.FC = () => {
               <UserPlus className="w-4 h-4 text-emerald-400" />
               <span>{ag.createAccountBtn}</span>
             </Link>
-          </div>
-
-          <div className="relative flex items-center py-1">
-            <div className="flex-grow border-t border-emerald-500/20" />
-            <span className="flex-shrink mx-3 text-[11px] text-slate-400 uppercase tracking-wider font-semibold">
-              {ag.orDivider}
-            </span>
-            <div className="flex-grow border-t border-emerald-500/20" />
-          </div>
-
-          <div className="space-y-2">
-            <button
-              type="button"
-              onClick={() => setGuestMode(true)}
-              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all cursor-pointer"
-            >
-              <Compass className="w-4 h-4" />
-              <span>{ag.continueGuestBtn}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
-            <p className="text-[11px] text-slate-400 leading-relaxed">{ag.guestNote}</p>
           </div>
         </div>
       </div>
