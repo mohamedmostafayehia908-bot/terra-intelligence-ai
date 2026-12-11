@@ -377,7 +377,7 @@ export default function EnergyModulePage() {
                       <Tooltip />
                       <Legend wrapperStyle={{ fontSize: 11 }} />
                       <Bar yAxisId="left" dataKey="windSpeed" name={`${t.dashboard.meanWindVelocity} (m/s)`} fill="#0ea5e9" radius={[4, 4, 0, 0]} />
-                      <Bar yAxisId="right" dataKey="windKwh" name={`${t.plannerWs.energyGenLabel} (kWh)`} fill="#10b981" radius={[4, 4, 0, 0]} />
+                      <Bar yAxisId="right" dataKey="windKwh" name={`${t.plannerWs.windGenLabel} (kWh)`} fill="#10b981" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
