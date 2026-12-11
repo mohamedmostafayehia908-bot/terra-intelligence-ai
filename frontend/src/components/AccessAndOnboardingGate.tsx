@@ -42,13 +42,6 @@ export const AccessAndOnboardingGate: React.FC = () => {
     startJudgeDemo,
   } = useAppStore();
 
-  if (!hydrated || !pathname || PUBLIC_PATHS.has(pathname)) {
-    return null;
-  }
-
-  const t = getTranslation(language);
-  const ag = t.authGate;
-  const ro = t.roleOnboarding;
   const isAuthorized = Boolean(token || user);
 
   useEffect(() => {
@@ -56,6 +49,14 @@ export const AccessAndOnboardingGate: React.FC = () => {
       router.replace('/login');
     }
   }, [hydrated, pathname, isAuthorized, router]);
+
+  if (!hydrated || !pathname || PUBLIC_PATHS.has(pathname)) {
+    return null;
+  }
+
+  const t = getTranslation(language);
+  const ag = t.authGate;
+  const ro = t.roleOnboarding;
 
   // Step 1: Strict Sign-In / Create Account Gate (No guest bypass — Landing Page only before login)
   if (!isAuthorized) {
