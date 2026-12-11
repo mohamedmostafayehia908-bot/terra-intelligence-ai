@@ -232,6 +232,30 @@ const FALLBACK_CROPS: CropProfile[] = [
   },
 ];
 
+const CATEGORY_I18N: Record<string, Record<string, string>> = {
+  'Cereal': { en: 'Cereal', ar: 'حبوب', fr: 'Céréale', es: 'Cereal', de: 'Getreide', tr: 'Tahıl', pt: 'Cereal', zh: '谷物', ru: 'Зерновые' },
+  'Vegetable': { en: 'Vegetable', ar: 'خضروات', fr: 'Légume', es: 'Verdura', de: 'Gemüse', tr: 'Sebze', pt: 'Hortaliça', zh: '蔬菜', ru: 'Овощи' },
+  'Fruit & Tree': { en: 'Fruit & Tree', ar: 'فاكهة وأشجار', fr: 'Fruits et arbres', es: 'Frutas y árboles', de: 'Obst & Bäume', tr: 'Meyve ve Ağaç', pt: 'Frutas e Árvores', zh: '果树', ru: 'Фрукты и деревья' },
+  'Fruit/Tree': { en: 'Fruit/Tree', ar: 'فاكهة وأشجار', fr: 'Fruits/Arbres', es: 'Frutas/Árboles', de: 'Obst/Bäume', tr: 'Meyve/Ağaç', pt: 'Frutas/Árvores', zh: '果树', ru: 'Фрукты/деревья' },
+  'Nut/Tree': { en: 'Nut/Tree', ar: 'مكسرات وأشجار', fr: 'Noix/Arbres', es: 'Frutos secos', de: 'Nussbäume', tr: 'Kabuklu Yemiş', pt: 'Nozes/Árvores', zh: '坚果树', ru: 'Ореховые деревья' },
+  'Legume': { en: 'Legume', ar: 'بقوليات', fr: 'Légumineuse', es: 'Legumbre', de: 'Hülsenfrucht', tr: 'Baklagil', pt: 'Leguminosa', zh: '豆类', ru: 'Бобовые' },
+  'Oilseed': { en: 'Oilseed', ar: 'بذور زيتية', fr: 'Oléagineux', es: 'Oleaginosa', de: 'Ölsaat', tr: 'Yağlı Tohum', pt: 'Oleaginosa', zh: '油料作物', ru: 'Масличные' },
+  'Root & Tuber': { en: 'Root & Tuber', ar: 'جذور ودرنات', fr: 'Racines et tubercules', es: 'Raíces y tubérculos', de: 'Wurzeln & Knollen', tr: 'Kök ve Yumru', pt: 'Raízes e Tubérculos', zh: '根茎类', ru: 'Корнеплоды и клубни' },
+  'Root': { en: 'Root', ar: 'جذور', fr: 'Racine', es: 'Raíz', de: 'Wurzel', tr: 'Kök', pt: 'Raiz', zh: '根菜类', ru: 'Корнеплоды' },
+  'Tuber': { en: 'Tuber', ar: 'درنات', fr: 'Tubercule', es: 'Tubérculo', de: 'Knolle', tr: 'Yumru', pt: 'Tubérculo', zh: '块茎类', ru: 'Клубнеплоды' },
+  'Herb & Spice': { en: 'Herb & Spice', ar: 'أعشاب وتوابل', fr: 'Herbes et épices', es: 'Hierbas y especias', de: 'Kräuter & Gewürze', tr: 'Ot ve Baharat', pt: 'Ervas e Especiarias', zh: '香草与香料', ru: 'Травы и специи' },
+  'Medicinal/Aromatic': { en: 'Medicinal/Aromatic', ar: 'طبية وعطرية', fr: 'Médicinale/Aromatique', es: 'Medicinal/Aromática', de: 'Heil-/Aromapflanze', tr: 'Tıbbi/Aromatik', pt: 'Medicinal/Aromática', zh: '药用/芳香作物', ru: 'Лекарственные и эфиромасличные' },
+  'Industrial & Cash': { en: 'Industrial & Cash', ar: 'محاصيل صناعية ونقدية', fr: 'Industrielle', es: 'Industrial y comercial', de: 'Industriepflanze', tr: 'Endüstriyel', pt: 'Industrial', zh: '经济与工业作物', ru: 'Технические культуры' },
+  'Cash Crop': { en: 'Cash Crop', ar: 'محصول نقدي', fr: 'Culture de rente', es: 'Cultivo comercial', de: 'Marktfrucht', tr: 'Nakit Mahsul', pt: 'Cultura Comercial', zh: '经济作物', ru: 'Товарная культура' },
+  'Fiber': { en: 'Fiber', ar: 'ألياف', fr: 'Fibre', es: 'Fibra', de: 'Faserpflanze', tr: 'Lif Bitkisi', pt: 'Fibra', zh: '纤维作物', ru: 'Волокнистые' },
+  'Forage': { en: 'Forage', ar: 'أعلاف', fr: 'Fourrage', es: 'Forraje', de: 'Futterpflanze', tr: 'Yem Bitkisi', pt: 'Forragem', zh: '牧草', ru: 'Кормовые' },
+  'Greenhouse': { en: 'Greenhouse', ar: 'صوب زراعية', fr: 'Serre', es: 'Invernadero', de: 'Gewächshaus', tr: 'Sera', pt: 'Estufa', zh: '温室作物', ru: 'Тепличные' },
+};
+
+function translateCategory(cat: string, lang: string): string {
+  return CATEGORY_I18N[cat]?.[lang] || cat;
+}
+
 export default function GlobalCropExplorerPage() {
   const { selectedLocation, language } = useAppStore();
   const t = getTranslation(language);
@@ -467,7 +491,7 @@ export default function GlobalCropExplorerPage() {
                         : 'bg-slate-100 dark:bg-dark-surface text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
                     }`}
                   >
-                    {cat} ({count})
+                    {translateCategory(cat, language)} ({count})
                   </button>
                 );
               })}
@@ -513,7 +537,7 @@ export default function GlobalCropExplorerPage() {
                       {/* Category & Suitability Badges */}
                       <div className="flex items-center justify-between gap-2 mb-2.5">
                         <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 dark:bg-dark-surface text-slate-600 dark:text-slate-300">
-                          {crop.category}
+                          {translateCategory(crop.category, language)}
                         </span>
                         {suitability.score !== null && (
                           <span

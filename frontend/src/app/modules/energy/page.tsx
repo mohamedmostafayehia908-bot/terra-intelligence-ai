@@ -376,8 +376,8 @@ export default function EnergyModulePage() {
                       <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11 }} unit=" kWh" />
                       <Tooltip />
                       <Legend wrapperStyle={{ fontSize: 11 }} />
-                      <Bar yAxisId="left" dataKey="windSpeed" name="Wind Speed (m/s)" fill="#0ea5e9" radius={[4, 4, 0, 0]} />
-                      <Bar yAxisId="right" dataKey="windKwh" name="Turbine Output (kWh)" fill="#10b981" radius={[4, 4, 0, 0]} />
+                      <Bar yAxisId="left" dataKey="windSpeed" name={`${t.dashboard.meanWindVelocity} (m/s)`} fill="#0ea5e9" radius={[4, 4, 0, 0]} />
+                      <Bar yAxisId="right" dataKey="windKwh" name={`${t.plannerWs.energyGenLabel} (kWh)`} fill="#10b981" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -436,8 +436,8 @@ export default function EnergyModulePage() {
                       <YAxis tick={{ fontSize: 11 }} unit=" kWh" />
                       <Tooltip />
                       <Legend wrapperStyle={{ fontSize: 11 }} />
-                      <Area type="monotone" dataKey="solarKwh" stackId="1" name="Solar PV Output" stroke="#f59e0b" fill="#f59e0b" />
-                      <Area type="monotone" dataKey="windKwh" stackId="1" name="Wind Generation" stroke="#0ea5e9" fill="#0ea5e9" />
+                      <Area type="monotone" dataKey="solarKwh" stackId="1" name={t.projectBuilder.energySolar} stroke="#f59e0b" fill="#f59e0b" />
+                      <Area type="monotone" dataKey="windKwh" stackId="1" name={t.dashboard.meanWindVelocity} stroke="#0ea5e9" fill="#0ea5e9" />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>

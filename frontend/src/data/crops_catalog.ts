@@ -1,4 +1,4 @@
-// Auto-generated unified 8-language Crop Catalog (300+ global crops)
+// Auto-generated unified 9-language Crop Catalog (316 global crops)
 export interface CropCatalogItem {
   id: string;
   name: string;
@@ -36,12 +36,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Wheat",
       "ar": "قمح",
-      "fr": "Wheat",
-      "es": "Wheat",
-      "de": "Wheat",
-      "tr": "Wheat",
-      "pt": "Wheat",
-      "zh": "Wheat"
+      "fr": "Blé",
+      "es": "Trigo",
+      "de": "Weizen",
+      "tr": "Buğday",
+      "pt": "Trigo",
+      "zh": "小麦",
+      "ru": "Пшеница"
     },
     "temp_min": 3.0,
     "temp_optimal_min": 15.0,
@@ -61,13 +62,34 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "drought_tolerance": "Moderate",
     "est_revenue_per_ha": 2300,
     "duration": {
-      "en": "110-160 days"
+      "en": "110-160 days",
+      "fr": "110-160 jours",
+      "es": "110-160 días",
+      "de": "110-160 Tage",
+      "tr": "110-160 gün",
+      "pt": "110-160 dias",
+      "zh": "110-160天",
+      "ru": "110-160 дней"
     },
     "season": {
-      "en": "Early to Mid Summer"
+      "en": "Early to Mid Summer",
+      "fr": "Début à milieu d'été",
+      "es": "Principios a mediados de verano",
+      "de": "Früh- bis Hochsommer",
+      "tr": "Yaz başı ila ortası",
+      "pt": "Início a meados do verão",
+      "zh": "初夏至仲夏",
+      "ru": "Раннее или середины лета"
     },
     "planting": {
-      "en": "Autumn (Winter wheat) / Early Spring"
+      "en": "Autumn (Winter wheat) / Early Spring",
+      "fr": "Automne (blé d'hiver) / Début du printemps",
+      "es": "Otoño (trigo de invierno) / Principios de primavera",
+      "de": "Herbst (Winterweizen) / Frühmühling",
+      "tr": "Sonbahar (Kışlık buğday) / İlkbahar başı",
+      "pt": "Outono (trigo de inverno) / Início da primavera",
+      "zh": "秋季（冬小麦）/ 早春",
+      "ru": "Осень (озимая пшеница) / Ранняя весна"
     }
   },
   {
@@ -83,7 +105,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Gerste",
       "tr": "Arpa",
       "pt": "Cevada",
-      "zh": "大麦"
+      "zh": "大麦",
+      "ru": "Ячмень"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 12.0,
@@ -110,7 +133,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "winter / cool season",
@@ -120,7 +144,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver / saison fraîche",
       "pt": "inverno/estação fria",
       "es": "invernal / estación fría",
-      "tr": "Kışlık / serin mevsim"
+      "tr": "Kışlık / serin mevsim",
+      "ru": "озимый / прохладный сезон"
     },
     "planting": {
       "en": "Mediterranean Basin: October–December; South Asia: November–December",
@@ -130,7 +155,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "bassin méditerranéen: octobre–décembre; Asie du Sud: novembre–décembre",
       "pt": "Bacia do Mediterrâneo: outubro–dezembro; Sul da Ásia: novembro–dezembro",
       "es": "cuenca mediterránea: octubre–diciembre; Asia meridional: noviembre–diciembre",
-      "tr": "Akdeniz Havzası: Ekim–Aralık; Güney Asya: Kasım–Aralık"
+      "tr": "Akdeniz Havzası: Ekim–Aralık; Güney Asya: Kasım–Aralık",
+      "ru": "Средиземноморский бассейн: октябрь–декабрь; Южная Азия: ноябрь–декабрь"
     }
   },
   {
@@ -141,12 +167,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Rice (Paddy)",
       "ar": "أرز",
-      "fr": "Rice (Paddy)",
-      "es": "Rice (Paddy)",
-      "de": "Rice (Paddy)",
-      "tr": "Rice (Paddy)",
-      "pt": "Rice (Paddy)",
-      "zh": "Rice (Paddy)"
+      "fr": "Riz (paddy)",
+      "es": "Arroz (cáscara)",
+      "de": "Reis (Paddy)",
+      "tr": "Çeltik (Pirinç)",
+      "pt": "Arroz (em casca)",
+      "zh": "水稻",
+      "ru": "Рис (рис-сырец)"
     },
     "temp_min": 15.0,
     "temp_optimal_min": 22.0,
@@ -166,13 +193,34 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "drought_tolerance": "Low",
     "est_revenue_per_ha": 2300,
     "duration": {
-      "en": "115-160 days"
+      "en": "115-160 days",
+      "fr": "115-160 jours",
+      "es": "115-160 días",
+      "de": "115-160 Tage",
+      "tr": "115-160 gün",
+      "pt": "115-160 dias",
+      "zh": "115-160天",
+      "ru": "115-160 дней"
     },
     "season": {
-      "en": "Autumn"
+      "en": "Autumn",
+      "fr": "Automne",
+      "es": "Otoño",
+      "de": "Herbst",
+      "tr": "Sonbahar",
+      "pt": "Outono",
+      "zh": "秋季",
+      "ru": "Осень"
     },
     "planting": {
-      "en": "Spring / Monsoonal onset"
+      "en": "Spring / Monsoonal onset",
+      "fr": "Printemps / Début de la mousson",
+      "es": "Primavera / Inicio del monzón",
+      "de": "Frühling / Beginn des Monsuns",
+      "tr": "İlkbahar / Muson başlangıcı",
+      "pt": "Primavera / Início das monções",
+      "zh": "春季 / 雨季开始",
+      "ru": "Весна / Начало муссонов"
     }
   },
   {
@@ -188,7 +236,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Mais",
       "tr": "Mısır",
       "pt": "Milho",
-      "zh": "玉米"
+      "zh": "玉米",
+      "ru": "Кукуруза"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 20.0,
@@ -215,7 +264,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–150 jours",
       "pt": "90–150 dias",
       "es": "90–150 días",
-      "tr": "90–150 gün"
+      "tr": "90–150 gün",
+      "ru": "90–150 дней"
     },
     "season": {
       "en": "spring / summer depending on the region",
@@ -225,7 +275,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps / été selon la région",
       "pt": "primavera/verão, dependendo da região",
       "es": "primaveral / estival según la región",
-      "tr": "ilkbaharlık/yazlık göre bölge"
+      "tr": "ilkbaharlık/yazlık göre bölge",
+      "ru": "весна / лето в зависимости от региона"
     },
     "planting": {
       "en": "Egypt: April–May; United States: April–June depending on the state",
@@ -235,7 +286,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Égypte: avril–mai; États-Unis: avril–juin selon l’État",
       "pt": "Egito: abril–maio; Estados Unidos: abril–junho dependendo do estado",
       "es": "Egipto: abril–mayo; Estados Unidos: abril–junio según el estado",
-      "tr": "Mısır: Nisan–Mayıs; Amerika Birleşik Devletleri Birleşik: Nisan–Haziran göre eyalet"
+      "tr": "Mısır: Nisan–Mayıs; Amerika Birleşik Devletleri Birleşik: Nisan–Haziran göre eyalet",
+      "ru": "Египет: апрель–май; США: апрель–июнь в зависимости от штата"
     }
   },
   {
@@ -251,7 +303,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sorghumhirse",
       "tr": "Sorgum",
       "pt": "Sorgo",
-      "zh": "高粱"
+      "zh": "高粱",
+      "ru": "Сорго"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 24.0,
@@ -278,7 +331,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "100–130 jours",
       "pt": "100–130 dias",
       "es": "100–130 días",
-      "tr": "100–130 gün"
+      "tr": "100–130 gün",
+      "ru": "100–130 дней"
     },
     "season": {
       "en": "summer / warm season",
@@ -288,7 +342,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été / saison chaude",
       "pt": "verão/estação quente",
       "es": "estival / temporada cálido",
-      "tr": "Yazlık / mevsim sıcak"
+      "tr": "Yazlık / mevsim sıcak",
+      "ru": "лето / теплый сезон"
     },
     "planting": {
       "en": "Subtropical Africa: May–July with start of the rainy season; India: June–July",
@@ -298,7 +353,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "régions subtropicales d’Afrique : mai–juillet avec début de la saison des pluies; Inde: juin–juillet",
       "pt": "subtropical África: maio–julho com início da estação chuvosa; Índia: junho–julho",
       "es": "África subtropicales: mayo–julio con inicio de las lluvias; India: junio–julio",
-      "tr": "Afrika yarı tropikal: Mayıs–Temmuz ile yağışların başlangıcı; Hindistan: Haziran–Temmuz"
+      "tr": "Afrika yarı tropikal: Mayıs–Temmuz ile yağışların başlangıcı; Hindistan: Haziran–Temmuz",
+      "ru": "Субтропическая Африка: май–июль с началом сезона дождей; Индия: июнь–июль"
     }
   },
   {
@@ -309,12 +365,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Pearl Millet",
       "ar": "دخن لؤلؤي",
-      "fr": "Pearl Millet",
-      "es": "Pearl Millet",
-      "de": "Pearl Millet",
-      "tr": "Pearl Millet",
-      "pt": "Pearl Millet",
-      "zh": "Pearl Millet"
+      "fr": "Mil perlé",
+      "es": "Mijo perla",
+      "de": "Perlhirse",
+      "tr": "İnci Darı",
+      "pt": "Milheto",
+      "zh": "珍珠粟",
+      "ru": "Жемчужное просо"
     },
     "temp_min": 15.0,
     "temp_optimal_min": 26.0,
@@ -334,13 +391,34 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "drought_tolerance": "Very High",
     "est_revenue_per_ha": 2300,
     "duration": {
-      "en": "75-110 days"
+      "en": "75-110 days",
+      "fr": "75-110 jours",
+      "es": "75-110 días",
+      "de": "75-110 Tage",
+      "tr": "75-110 gün",
+      "pt": "75-110 dias",
+      "zh": "75-110天",
+      "ru": "75-110 дней"
     },
     "season": {
-      "en": "Autumn"
+      "en": "Autumn",
+      "fr": "Automne",
+      "es": "Otoño",
+      "de": "Herbst",
+      "tr": "Sonbahar",
+      "pt": "Outono",
+      "zh": "秋季",
+      "ru": "Осень"
     },
     "planting": {
-      "en": "Onset of rainy season / Early Summer"
+      "en": "Onset of rainy season / Early Summer",
+      "fr": "Début de la saison des pluies / Début de l'été",
+      "es": "Inicio de la temporada de lluvias / Principios de verano",
+      "de": "Beginn der Regenzeit / Frühsommer",
+      "tr": "Yağmur sezonunun başlangıcı / Yaz başı",
+      "pt": "Início da estação chuvosa / Início do verão",
+      "zh": "雨季开始 / 初夏",
+      "ru": "Начало сезона дождей / Раннее лето"
     }
   },
   {
@@ -351,12 +429,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Oats",
       "ar": "شوفان",
-      "fr": "Oats",
-      "es": "Oats",
-      "de": "Oats",
-      "tr": "Oats",
-      "pt": "Oats",
-      "zh": "Oats"
+      "fr": "Avoine",
+      "es": "Avena",
+      "de": "Hafer",
+      "tr": "Yulaf",
+      "pt": "Aveia",
+      "zh": "燕麦",
+      "ru": "Овес"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 13.0,
@@ -376,13 +455,34 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "drought_tolerance": "Low",
     "est_revenue_per_ha": 2300,
     "duration": {
-      "en": "90-130 days"
+      "en": "90-130 days",
+      "fr": "90-130 jours",
+      "es": "90-130 días",
+      "de": "90-130 Tage",
+      "tr": "90-130 gün",
+      "pt": "90-130 dias",
+      "zh": "90-130天",
+      "ru": "90-130 дней"
     },
     "season": {
-      "en": "Mid Summer"
+      "en": "Mid Summer",
+      "fr": "Milieu d'été",
+      "es": "Mediados de verano",
+      "de": "Hochsommer",
+      "tr": "Yaz ortası",
+      "pt": "Meados do verão",
+      "zh": "仲夏",
+      "ru": "Середина лета"
     },
     "planting": {
-      "en": "Early Spring / Autumn in mild zones"
+      "en": "Early Spring / Autumn in mild zones",
+      "fr": "Début du printemps / Automne dans les zones tempérées",
+      "es": "Principios de primavera / Otoño en zonas templadas",
+      "de": "Frühling / Herbst in milden Zonen",
+      "tr": "İlkbahar başı / Ilıman bölgelerde sonbahar",
+      "pt": "Início da primavera / Outono em zonas amenas",
+      "zh": "早春 / 温和地区于秋季",
+      "ru": "Ранняя весна / Осень в мягких зонах"
     }
   },
   {
@@ -398,7 +498,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kichererbse",
       "tr": "Nohut",
       "pt": "Grão-de-bico",
-      "zh": "鹰嘴豆"
+      "zh": "鹰嘴豆",
+      "ru": "Нут"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 18.0,
@@ -425,7 +526,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "winter / cool season to temperate",
@@ -435,7 +537,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver / saison fraîche to tempéré",
       "pt": "inverno/estação fria to temperado",
       "es": "invernal / estación fría a templado",
-      "tr": "Kışlık / serin mevsim -e/-a ılıman"
+      "tr": "Kışlık / serin mevsim -e/-a ılıman",
+      "ru": "озимый / прохладный или умеренный сезон"
     },
     "planting": {
       "en": "India: October–November; Australia: May–June",
@@ -445,7 +548,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde: octobre–novembre; Australie: mai–juin",
       "pt": "Índia: outubro–novembro; Austrália: maio–junho",
       "es": "India: octubre–noviembre; Australia: mayo–junio",
-      "tr": "Hindistan: Ekim–Kasım; Avustralya: Mayıs–Haziran"
+      "tr": "Hindistan: Ekim–Kasım; Avustralya: Mayıs–Haziran",
+      "ru": "Индия: октябрь–ноябрь; Австралия: май–июнь"
     }
   },
   {
@@ -461,7 +565,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Linse",
       "tr": "Mercimek",
       "pt": "Lentilha",
-      "zh": "小扁豆"
+      "zh": "小扁豆",
+      "ru": "Чечевица"
     },
     "temp_min": 5.0,
     "temp_optimal_min": 15.0,
@@ -488,7 +593,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "winter / cool season",
@@ -498,7 +604,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver / saison fraîche",
       "pt": "inverno/estação fria",
       "es": "invernal / estación fría",
-      "tr": "Kışlık / serin mevsim"
+      "tr": "Kışlık / serin mevsim",
+      "ru": "озимый / прохладный сезон"
     },
     "planting": {
       "en": "India: October–November; Mediterranean Basin: November–December",
@@ -508,7 +615,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde: octobre–novembre; bassin méditerranéen: novembre–décembre",
       "pt": "Índia: outubro–novembro; Bacia do Mediterrâneo: novembro–dezembro",
       "es": "India: octubre–noviembre; cuenca mediterránea: noviembre–diciembre",
-      "tr": "Hindistan: Ekim–Kasım; Akdeniz Havzası: Kasım–Aralık"
+      "tr": "Hindistan: Ekim–Kasım; Akdeniz Havzası: Kasım–Aralık",
+      "ru": "Индия: октябрь–ноябрь; Средиземноморский бассейн: ноябрь–декабрь"
     }
   },
   {
@@ -524,7 +632,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sojabohne",
       "tr": "Soya fasulyesi",
       "pt": "Soja",
-      "zh": "大豆"
+      "zh": "大豆",
+      "ru": "Соя"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 22.0,
@@ -551,7 +660,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–150 jours",
       "pt": "90–150 dias",
       "es": "90–150 días",
-      "tr": "90–150 gün"
+      "tr": "90–150 gün",
+      "ru": "90–150 дней"
     },
     "season": {
       "en": "summer / warm season",
@@ -561,7 +671,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été / saison chaude",
       "pt": "verão/estação quente",
       "es": "estival / temporada cálido",
-      "tr": "Yazlık / mevsim sıcak"
+      "tr": "Yazlık / mevsim sıcak",
+      "ru": "лето / теплый сезон"
     },
     "planting": {
       "en": "Brazil: October–December; United States: May–June",
@@ -571,7 +682,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Brésil: octobre–décembre; États-Unis: mai–juin",
       "pt": "Brasil: outubro–dezembro; Estados Unidos: maio–junho",
       "es": "Brasil: octubre–diciembre; Estados Unidos: mayo–junio",
-      "tr": "Brezilya: Ekim–Aralık; Amerika Birleşik Devletleri Birleşik: Mayıs–Haziran"
+      "tr": "Brezilya: Ekim–Aralık; Amerika Birleşik Devletleri Birleşik: Mayıs–Haziran",
+      "ru": "Бразилия: октябрь–декабрь; США: май–июнь"
     }
   },
   {
@@ -582,12 +694,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Faba Beans (Broad Bean)",
       "ar": "فول بلدي",
-      "fr": "Faba Beans (Broad Bean)",
-      "es": "Faba Beans (Broad Bean)",
-      "de": "Faba Beans (Broad Bean)",
-      "tr": "Faba Beans (Broad Bean)",
-      "pt": "Faba Beans (Broad Bean)",
-      "zh": "Faba Beans (Broad Bean)"
+      "fr": "Fèves",
+      "es": "Habas",
+      "de": "Ackerbohne",
+      "tr": "At Baklası",
+      "pt": "Favas",
+      "zh": "蚕豆",
+      "ru": "Конские бобы"
     },
     "temp_min": 4.0,
     "temp_optimal_min": 14.0,
@@ -607,13 +720,34 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "drought_tolerance": "Moderate",
     "est_revenue_per_ha": 2600,
     "duration": {
-      "en": "110-150 days"
+      "en": "110-150 days",
+      "fr": "110-150 jours",
+      "es": "110-150 días",
+      "de": "110-150 Tage",
+      "tr": "110-150 gün",
+      "pt": "110-150 dias",
+      "zh": "110-150天",
+      "ru": "110-150 дней"
     },
     "season": {
-      "en": "Spring"
+      "en": "Spring",
+      "fr": "Printemps",
+      "es": "Primavera",
+      "de": "Frühling",
+      "tr": "İlkbahar",
+      "pt": "Primavera",
+      "zh": "春季",
+      "ru": "Весна"
     },
     "planting": {
-      "en": "Autumn to Winter"
+      "en": "Autumn to Winter",
+      "fr": "Automne à hiver",
+      "es": "Otoño a invierno",
+      "de": "Herbst bis Winter",
+      "tr": "Sonbahardan kışa",
+      "pt": "Outono a inverno",
+      "zh": "秋季至冬季",
+      "ru": "Осень — зима"
     }
   },
   {
@@ -629,7 +763,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Erdnuss",
       "tr": "Yer fıstığı",
       "pt": "Amendoim",
-      "zh": "花生"
+      "zh": "花生",
+      "ru": "Арахис"
     },
     "temp_min": 16.0,
     "temp_optimal_min": 24.0,
@@ -656,7 +791,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "100–130 jours",
       "pt": "100–130 dias",
       "es": "100–130 días",
-      "tr": "100–130 gün"
+      "tr": "100–130 gün",
+      "ru": "100–130 дней"
     },
     "season": {
       "en": "summer / warm season",
@@ -666,7 +802,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été / saison chaude",
       "pt": "verão/estação quente",
       "es": "estival / temporada cálido",
-      "tr": "Yazlık / mevsim sıcak"
+      "tr": "Yazlık / mevsim sıcak",
+      "ru": "лето / теплый сезон"
     },
     "planting": {
       "en": "Egypt: April–May; India: June–July",
@@ -676,7 +813,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Égypte: avril–mai; Inde: juin–juillet",
       "pt": "Egito: abril–maio; Índia: junho–julho",
       "es": "Egipto: abril–mayo; India: junio–julio",
-      "tr": "Mısır: Nisan–Mayıs; Hindistan: Haziran–Temmuz"
+      "tr": "Mısır: Nisan–Mayıs; Hindistan: Haziran–Temmuz",
+      "ru": "Египет: апрель–май; Индия: июнь–июль"
     }
   },
   {
@@ -692,7 +830,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Tomate",
       "tr": "Domates",
       "pt": "Tomate",
-      "zh": "番茄"
+      "zh": "番茄",
+      "ru": "Томат"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -719,7 +858,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/autumn",
@@ -729,7 +869,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/automne",
       "pt": "verão/outono",
       "es": "estival/otoñal",
-      "tr": "Yazlık/sonbaharlık"
+      "tr": "Yazlık/sonbaharlık",
+      "ru": "лето/осень"
     },
     "planting": {
       "en": "February–March or August–September",
@@ -739,7 +880,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "février–mars ou août–septembre",
       "pt": "fevereiro–março ou agosto–setembro",
       "es": "febrero–marzo o agosto–septiembre",
-      "tr": "Şubat–Mart veya Ağustos–Eylül"
+      "tr": "Şubat–Mart veya Ağustos–Eylül",
+      "ru": "февраль–март или август–сентябрь"
     }
   },
   {
@@ -755,7 +897,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kartoffel",
       "tr": "Patates",
       "pt": "Batata",
-      "zh": "马铃薯"
+      "zh": "马铃薯",
+      "ru": "Картофель"
     },
     "temp_min": 8.0,
     "temp_optimal_min": 16.0,
@@ -773,7 +916,7 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 1.15,
     "salinity_tolerance_ds_m": 2.0,
     "drought_tolerance": "Low",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 3800,
     "duration": {
       "en": "90–130 days",
       "ar": "90–130 يوم",
@@ -782,7 +925,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–130 jours",
       "pt": "90–130 dias",
       "es": "90–130 días",
-      "tr": "90–130 gün"
+      "tr": "90–130 gün",
+      "ru": "90–130 дней"
     },
     "season": {
       "en": "winter/summer",
@@ -792,7 +936,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/été",
       "pt": "inverno/verão",
       "es": "invernal/estival",
-      "tr": "kışlık/Yazlık"
+      "tr": "kışlık/Yazlık",
+      "ru": "зима/лето"
     },
     "planting": {
       "en": "October–November or January",
@@ -802,7 +947,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "octobre–novembre ou janvier",
       "pt": "outubro–novembro ou janeiro",
       "es": "octubre–noviembre o enero",
-      "tr": "Ekim–Kasım veya Ocak"
+      "tr": "Ekim–Kasım veya Ocak",
+      "ru": "октябрь–ноябрь или январь"
     }
   },
   {
@@ -818,7 +964,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Zwiebel",
       "tr": "Soğan",
       "pt": "Cebola",
-      "zh": "洋葱"
+      "zh": "洋葱",
+      "ru": "Лук репчатый"
     },
     "temp_min": 6.0,
     "temp_optimal_min": 14.0,
@@ -845,7 +992,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–150 jours",
       "pt": "90–150 dias",
       "es": "90–150 días",
-      "tr": "90–150 gün"
+      "tr": "90–150 gün",
+      "ru": "90–150 дней"
     },
     "season": {
       "en": "winter / spring temperate",
@@ -855,7 +1003,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver / printemps tempéré",
       "pt": "inverno/primavera temperados",
       "es": "invernal/primavera templada",
-      "tr": "kışlık / ilkbahar ılıman"
+      "tr": "kışlık / ilkbahar ılıman",
+      "ru": "зима / умеренная весна"
     },
     "planting": {
       "en": "Egypt: September–November; India: October–December",
@@ -865,7 +1014,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Égypte: septembre–novembre; Inde: octobre–décembre",
       "pt": "Egito: setembro–novembro; Índia: outubro–dezembro",
       "es": "Egipto: septiembre–noviembre; India: octubre–diciembre",
-      "tr": "Mısır: Eylül–Kasım; Hindistan: Ekim–Aralık"
+      "tr": "Mısır: Eylül–Kasım; Hindistan: Ekim–Aralık",
+      "ru": "Египет: сентябрь–ноябрь; Индия: октябрь–декабрь"
     }
   },
   {
@@ -876,12 +1026,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Garlic",
       "ar": "ثوم",
-      "fr": "Garlic",
-      "es": "Garlic",
-      "de": "Garlic",
-      "tr": "Garlic",
-      "pt": "Garlic",
-      "zh": "Garlic"
+      "fr": "Ail",
+      "es": "Ajo",
+      "de": "Knoblauch",
+      "tr": "Sarımsak",
+      "pt": "Alho",
+      "zh": "大蒜",
+      "ru": "Чеснок"
     },
     "temp_min": 5.0,
     "temp_optimal_min": 13.0,
@@ -901,13 +1052,34 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "drought_tolerance": "Moderate",
     "est_revenue_per_ha": 4900,
     "duration": {
-      "en": "120-180 days"
+      "en": "120-180 days",
+      "fr": "120-180 jours",
+      "es": "120-180 días",
+      "de": "120-180 Tage",
+      "tr": "120-180 gün",
+      "pt": "120-180 dias",
+      "zh": "120-180天",
+      "ru": "120-180 дней"
     },
     "season": {
-      "en": "Late Spring / Early Summer"
+      "en": "Late Spring / Early Summer",
+      "fr": "Fin du printemps / Début de l'été",
+      "es": "Finales de primavera / Principios de verano",
+      "de": "Spätfrühling / Frühsommer",
+      "tr": "İlkbahar sonu / Yaz başı",
+      "pt": "Final da primavera / Início do verão",
+      "zh": "暮春 / 初夏",
+      "ru": "Поздняя весна / Раннее лето"
     },
     "planting": {
-      "en": "Mid-Autumn (needs winter vernalization chill)"
+      "en": "Mid-Autumn (needs winter vernalization chill)",
+      "fr": "Milieu d'automne (nécessite un passage au froid pour la vernalisation)",
+      "es": "Mediados de otoño (necesita frío de vernalización invernal)",
+      "de": "Mittherbst (benötigt Vernalisation durch Winterkälte)",
+      "tr": "Sonbahar ortası (kış vernilizasyon soğuğu gerektirir)",
+      "pt": "Meados do outono (necessita de vernalização pelo frio do inverno)",
+      "zh": "深秋（需要冬季春化低温）",
+      "ru": "Середина осени (требует зимней яровизации холодом)"
     }
   },
   {
@@ -918,12 +1090,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Cucumber",
       "ar": "خيار",
-      "fr": "Cucumber",
-      "es": "Cucumber",
-      "de": "Cucumber",
-      "tr": "Cucumber",
-      "pt": "Cucumber",
-      "zh": "Cucumber"
+      "fr": "Concombre",
+      "es": "Pepino",
+      "de": "Gurke",
+      "tr": "Salatalık",
+      "pt": "Pepino",
+      "zh": "黄瓜",
+      "ru": "Огурец"
     },
     "temp_min": 15.0,
     "temp_optimal_min": 22.0,
@@ -941,15 +1114,36 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 1.0,
     "salinity_tolerance_ds_m": 2.5,
     "drought_tolerance": "Low",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 6200,
     "duration": {
-      "en": "50-75 days"
+      "en": "50-75 days",
+      "fr": "50-75 jours",
+      "es": "50-75 días",
+      "de": "50-75 Tage",
+      "tr": "50-75 gün",
+      "pt": "50-75 dias",
+      "zh": "50-75天",
+      "ru": "50-75 дней"
     },
     "season": {
-      "en": "6-8 weeks from seeding through multi-pickings"
+      "en": "6-8 weeks from seeding through multi-pickings",
+      "fr": "6 à 8 semaines du semis aux récoltes multiples",
+      "es": "6-8 semanas desde la siembra hasta múltiples cosechas",
+      "de": "6-8 Wochen von der Aussaat bis zu mehrfachen Ernten",
+      "tr": "Ekimden çoklu hasada kadar 6-8 hafta",
+      "pt": "6 a 8 semanas desde a sementeira até várias colheitas",
+      "zh": "从播种到多次采收约6-8周",
+      "ru": "6-8 недель от посева до многократных сборов"
     },
     "planting": {
-      "en": "Spring (field) or multiple annual cycles in greenhouses"
+      "en": "Spring (field) or multiple annual cycles in greenhouses",
+      "fr": "Printemps (plein champ) ou cycles annuels multiples sous serres",
+      "es": "Primavera (campo) o múltiples ciclos anuales en invernaderos",
+      "de": "Frühling (Freiland) oder mehrere Zyklen pro Jahr im Gewächshaus",
+      "tr": "İlkbahar (tarlada) veya seralarda çoklu yıllık döngüler",
+      "pt": "Primavera (campo) ou vários ciclos anuais em estufas",
+      "zh": "春季（露地）或温室中多次年度循环",
+      "ru": "Весна (открытый грунт) или несколько циклов в год в теплицах"
     }
   },
   {
@@ -965,7 +1159,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Wassermelone",
       "tr": "Karpuz",
       "pt": "Melancia",
-      "zh": "西瓜"
+      "zh": "西瓜",
+      "ru": "Арбуз"
     },
     "temp_min": 16.0,
     "temp_optimal_min": 24.0,
@@ -992,7 +1187,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "80–110 jours",
       "pt": "80–110 dias",
       "es": "80–110 días",
-      "tr": "80–110 gün"
+      "tr": "80–110 gün",
+      "ru": "80–110 дней"
     },
     "season": {
       "en": "summer",
@@ -1002,7 +1198,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "лето"
     },
     "planting": {
       "en": "April–June (United States/Mediterranean)",
@@ -1012,7 +1209,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "avril–juin (États-Unis/méditerranéen)",
       "pt": "abril–junho (Estados Unidos/Mediterrâneo)",
       "es": "abril–junio (Estados Unidos/mediterráneo)",
-      "tr": "Nisan–Haziran (Amerika Birleşik Devletleri Birleşik/Akdeniz iklimi)"
+      "tr": "Nisan–Haziran (Amerika Birleşik Devletleri Birleşik/Akdeniz iklimi)",
+      "ru": "апрель–июнь (США/Средиземноморье)"
     }
   },
   {
@@ -1028,7 +1226,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Pfeffer",
       "tr": "Biber",
       "pt": "Pimenta",
-      "zh": "胡椒"
+      "zh": "胡椒",
+      "ru": "Перец сладкий и чили"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 21.0,
@@ -1055,7 +1254,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–95 jours",
       "pt": "60–95 dias",
       "es": "60–95 días",
-      "tr": "60–95 gün"
+      "tr": "60–95 gün",
+      "ru": "60–95 дней"
     },
     "season": {
       "en": "summer/winter",
@@ -1065,7 +1265,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/hiver",
       "pt": "verão/inverno",
       "es": "estival/invernal",
-      "tr": "Yazlık/kışlık"
+      "tr": "Yazlık/kışlık",
+      "ru": "лето/зима"
     },
     "planting": {
       "en": "March–May (seedlings)",
@@ -1075,7 +1276,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–mai (jeunes plants)",
       "pt": "março–maio (mudas)",
       "es": "marzo–mayo (plántulas)",
-      "tr": "Mart–Mayıs (fideler)"
+      "tr": "Mart–Mayıs (fideler)",
+      "ru": "март–май (рассада)"
     }
   },
   {
@@ -1086,12 +1288,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Carrot",
       "ar": "جزر",
-      "fr": "Carrot",
-      "es": "Carrot",
-      "de": "Carrot",
-      "tr": "Carrot",
-      "pt": "Carrot",
-      "zh": "Carrot"
+      "fr": "Carotte",
+      "es": "Zanahoria",
+      "de": "Karotte",
+      "tr": "Havuç",
+      "pt": "Cenoura",
+      "zh": "胡萝卜",
+      "ru": "Морковь"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -1109,15 +1312,36 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 1.05,
     "salinity_tolerance_ds_m": 1.5,
     "drought_tolerance": "Low",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 3800,
     "duration": {
-      "en": "70-110 days"
+      "en": "70-110 days",
+      "fr": "70-110 jours",
+      "es": "70-110 días",
+      "de": "70-110 Tage",
+      "tr": "70-110 gün",
+      "pt": "70-110 dias",
+      "zh": "70-110天",
+      "ru": "70-110 дней"
     },
     "season": {
-      "en": "Winter through Early Summer"
+      "en": "Winter through Early Summer",
+      "fr": "De l'hiver au début de l'été",
+      "es": "De invierno a principios de verano",
+      "de": "Winter bis Frühsommer",
+      "tr": "Kıştan yaz başın",
+      "pt": "Inverno até o início do verão",
+      "zh": "冬季至初夏",
+      "ru": "Зима — раннее лето"
     },
     "planting": {
-      "en": "Autumn (mild winters) or Early Spring"
+      "en": "Autumn (mild winters) or Early Spring",
+      "fr": "Automne (hivers doux) ou début du printemps",
+      "es": "Otoño (inviernos suaves) o principios de primavera",
+      "de": "Herbst (milde Winter) oder Frühlingsbeginn",
+      "tr": "Sonbahar (ılıman kışlar) veya ilkbahar başı",
+      "pt": "Outono (invernos amenos) ou início da primavera",
+      "zh": "秋季（温和冬季）或早春",
+      "ru": "Осень (мягкая зима) или ранней весной"
     }
   },
   {
@@ -1128,12 +1352,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Date Palm",
       "ar": "نخيل التمر",
-      "fr": "Date Palm",
-      "es": "Date Palm",
-      "de": "Date Palm",
-      "tr": "Date Palm",
-      "pt": "Date Palm",
-      "zh": "Date Palm"
+      "fr": "Dattier",
+      "es": "Palmera datilera",
+      "de": "Dattelpalme",
+      "tr": "Hurma Ağacı",
+      "pt": "Tamareira",
+      "zh": "枣椰树",
+      "ru": "Финиковая пальма"
     },
     "temp_min": 9.0,
     "temp_optimal_min": 28.0,
@@ -1151,15 +1376,36 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 0.95,
     "salinity_tolerance_ds_m": 12.0,
     "drought_tolerance": "Very High",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 5800,
     "duration": {
-      "en": "200-240 days"
+      "en": "200-240 days",
+      "fr": "200-240 jours",
+      "es": "200-240 días",
+      "de": "200-240 Tage",
+      "tr": "200-240 gün",
+      "pt": "200-240 dias",
+      "zh": "200-240天",
+      "ru": "200-240 дней"
     },
     "season": {
-      "en": "Late Summer to Autumn (Rutab & Tamr stages)"
+      "en": "Late Summer to Autumn (Rutab & Tamr stages)",
+      "fr": "De la fin de l'été à l'automne (stades Rutab et Tamr)",
+      "es": "De finales de verano a otoño (etapas Rutab y Tamr)",
+      "de": "Spätsommer bis Herbst (Rutab- und Tamr-Stadien)",
+      "tr": "Yaz sonundan sonbahara (Rutab ve Tamr aşamaları)",
+      "pt": "Do final do verão ao outono (estágios Rutab e Tamr)",
+      "zh": "夏末至秋季（鲁塔布和塔姆尔阶段）",
+      "ru": "Позднее лето — осень (стадии Рутаб и Тамр)"
     },
     "planting": {
-      "en": "Spring (offshoots)"
+      "en": "Spring (offshoots)",
+      "fr": "Printemps (rejets)",
+      "es": "Primavera (hijuelos)",
+      "de": "Frühling (Ableger)",
+      "tr": "İlkbahar (piç sürgünler)",
+      "pt": "Primavera (rebentos)",
+      "zh": "春季（吸芽）",
+      "ru": "Весна (побеги)"
     }
   },
   {
@@ -1170,12 +1416,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Olive",
       "ar": "زيتون",
-      "fr": "Olive",
-      "es": "Olive",
-      "de": "Olive",
-      "tr": "Olive",
-      "pt": "Olive",
-      "zh": "Olive"
+      "fr": "Olivier",
+      "es": "Olivo",
+      "de": "Olivenbaum",
+      "tr": "Zeytin",
+      "pt": "Oliveira",
+      "zh": "油橄榄",
+      "ru": "Оливковое дерево"
     },
     "temp_min": 3.0,
     "temp_optimal_min": 18.0,
@@ -1193,15 +1440,36 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 0.7,
     "salinity_tolerance_ds_m": 6.0,
     "drought_tolerance": "Very High",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 5800,
     "duration": {
-      "en": "180-230 days"
+      "en": "180-230 days",
+      "fr": "180-230 jours",
+      "es": "180-230 días",
+      "de": "180-230 Tage",
+      "tr": "180-230 gün",
+      "pt": "180-230 dias",
+      "zh": "180-230天",
+      "ru": "180-230 дней"
     },
     "season": {
-      "en": "Autumn to Early Winter"
+      "en": "Autumn to Early Winter",
+      "fr": "De l'automne au début de l'hiver",
+      "es": "De otoño a principios de invierno",
+      "de": "Herbst bis Frühwinter",
+      "tr": "Sonbahardan kış başına",
+      "pt": "Outono ao início do inverno",
+      "zh": "秋季至初冬",
+      "ru": "Осень — ранняя зима"
     },
     "planting": {
-      "en": "Early Spring / Autumn"
+      "en": "Early Spring / Autumn",
+      "fr": "Début du printemps / Automne",
+      "es": "Principios de primavera / Otoño",
+      "de": "Frühling / Herbst",
+      "tr": "İlkbahar başı / Sonbahar",
+      "pt": "Início da primavera / Outono",
+      "zh": "早春 / 秋季",
+      "ru": "Ранняя весна / Осень"
     }
   },
   {
@@ -1212,12 +1480,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Citrus (Orange, Lemon, Mandarin)",
       "ar": "حمضيات (برتقال، ليمون، يوسفي)",
-      "fr": "Citrus (Orange, Lemon, Mandarin)",
-      "es": "Citrus (Orange, Lemon, Mandarin)",
-      "de": "Citrus (Orange, Lemon, Mandarin)",
-      "tr": "Citrus (Orange, Lemon, Mandarin)",
-      "pt": "Citrus (Orange, Lemon, Mandarin)",
-      "zh": "Citrus (Orange, Lemon, Mandarin)"
+      "fr": "Agrumes (orange, citron, mandarine)",
+      "es": "Cítricos (naranja, limón, mandarina)",
+      "de": "Zitrusfrüchte (Orange, Zitrone, Mandarine)",
+      "tr": "Narenciye (Portakal, Limon, Mandalina)",
+      "pt": "Citrinos (laranja, limão, tangerina)",
+      "zh": "柑橘类（橙、柠檬、柑橘）",
+      "ru": "Цитрусовые (апельсин, лимон, мандарин)"
     },
     "temp_min": 5.0,
     "temp_optimal_min": 20.0,
@@ -1235,15 +1504,36 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 0.65,
     "salinity_tolerance_ds_m": 3.0,
     "drought_tolerance": "Moderate",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 5800,
     "duration": {
-      "en": "240-300 days"
+      "en": "240-300 days",
+      "fr": "240-300 jours",
+      "es": "240-300 días",
+      "de": "240-300 Tage",
+      "tr": "240-300 gün",
+      "pt": "240-300 dias",
+      "zh": "240-300天",
+      "ru": "240-300 дней"
     },
     "season": {
-      "en": "Winter through Early Spring"
+      "en": "Winter through Early Spring",
+      "fr": "De l'hiver au début du printemps",
+      "es": "De invierno a principios de primavera",
+      "de": "Winter bis Frühfrühling",
+      "tr": "Kıştan ilkbahar başına",
+      "pt": "Inverno até o início da primavera",
+      "zh": "冬季至早春",
+      "ru": "Зима — ранней весной"
     },
     "planting": {
-      "en": "Spring after all frost hazard"
+      "en": "Spring after all frost hazard",
+      "fr": "Printemps, après tout risque de gel",
+      "es": "Primavera, después de todo riesgo de heladas",
+      "de": "Frühling, nach jeglicher Frostgefahr",
+      "tr": "İlkbahar, tüm don riski geçtikten sonra",
+      "pt": "Primavera, após qualquer risco de geada",
+      "zh": "春季，所有霜冻危险过後",
+      "ru": "Весна, после минования угрозы заморозков"
     }
   },
   {
@@ -1254,12 +1544,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Grapevine",
       "ar": "عنب",
-      "fr": "Grapevine",
-      "es": "Grapevine",
-      "de": "Grapevine",
-      "tr": "Grapevine",
-      "pt": "Grapevine",
-      "zh": "Grapevine"
+      "fr": "Vigne",
+      "es": "Vid",
+      "de": "Weinrebe",
+      "tr": "Asma (Üzüm bağı)",
+      "pt": "Videira",
+      "zh": "葡萄树",
+      "ru": "Виноградная лоза"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 18.0,
@@ -1277,15 +1568,36 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 0.75,
     "salinity_tolerance_ds_m": 4.5,
     "drought_tolerance": "High",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 5800,
     "duration": {
-      "en": "140-180 days"
+      "en": "140-180 days",
+      "fr": "140-180 jours",
+      "es": "140-180 días",
+      "de": "140-180 Tage",
+      "tr": "140-180 gün",
+      "pt": "140-180 dias",
+      "zh": "140-180天",
+      "ru": "140-180 дней"
     },
     "season": {
-      "en": "Late Summer to Mid Autumn"
+      "en": "Late Summer to Mid Autumn",
+      "fr": "De la fin de l'été au milieu de l'automne",
+      "es": "De finales de verano a mediados de otoño",
+      "de": "Spätsommer bis Mittherbst",
+      "tr": "Yaz sonundan sonbahar ortasına",
+      "pt": "Do final do verão a meados do outono",
+      "zh": "夏末至仲秋",
+      "ru": "Позднее лето — середина осени"
     },
     "planting": {
-      "en": "Late Winter / Early Spring (dormant rootstocks)"
+      "en": "Late Winter / Early Spring (dormant rootstocks)",
+      "fr": "Fin d'hiver / Début du printemps (porte-greffes en période de dormance)",
+      "es": "Finales de invierno / Principios de primavera (portainjertos latentes)",
+      "de": "Spätwinter / Frühmühling (ruhende Unterlagen)",
+      "tr": "Kış sonu / İlkbahar başı (dinlenme dönemindeki anaçlar)",
+      "pt": "Final do inverno / Início da primavera (porta-enxertos dormentes)",
+      "zh": "冬末 / 早春（休眠砧木）",
+      "ru": "Зима-весна (спящие подвои)"
     }
   },
   {
@@ -1296,12 +1608,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Apple",
       "ar": "تفاح",
-      "fr": "Apple",
-      "es": "Apple",
-      "de": "Apple",
-      "tr": "Apple",
-      "pt": "Apple",
-      "zh": "Apple"
+      "fr": "Pommier",
+      "es": "Manzano",
+      "de": "Apfelbaum",
+      "tr": "Elma",
+      "pt": "Macieira",
+      "zh": "苹果树",
+      "ru": "Яблоня"
     },
     "temp_min": -2.0,
     "temp_optimal_min": 15.0,
@@ -1319,15 +1632,36 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 0.95,
     "salinity_tolerance_ds_m": 2.0,
     "drought_tolerance": "Moderate",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 5800,
     "duration": {
-      "en": "140-175 days"
+      "en": "140-175 days",
+      "fr": "140-175 jours",
+      "es": "140-175 días",
+      "de": "140-175 Tage",
+      "tr": "140-175 gün",
+      "pt": "140-175 dias",
+      "zh": "140-175天",
+      "ru": "140-175 дней"
     },
     "season": {
-      "en": "Late Summer through Autumn"
+      "en": "Late Summer through Autumn",
+      "fr": "De la fin de l'été à l'automne",
+      "es": "De finales de verano a otoño",
+      "de": "Spätsommer bis Herbst",
+      "tr": "Yaz sonundan sonbahara",
+      "pt": "Do final do verão ao outono",
+      "zh": "夏末至秋季",
+      "ru": "Позднее лето — осень"
     },
     "planting": {
-      "en": "Dormant winter / Early Spring"
+      "en": "Dormant winter / Early Spring",
+      "fr": "Hiver en période de dormance / Début du printemps",
+      "es": "Invierno latente / Principios de primavera",
+      "de": "Ruhender Winter / Frühmühling",
+      "tr": "Kış uykusu / İlkbahar başı",
+      "pt": "Inverno dormente / Início da primavera",
+      "zh": "冬季休眠期 / 早春",
+      "ru": "Зимний покой / Ранняя весна"
     }
   },
   {
@@ -1343,7 +1677,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Feige",
       "tr": "İncir",
       "pt": "Figo",
-      "zh": "无花果"
+      "zh": "无花果",
+      "ru": "Инжир"
     },
     "temp_min": 5.0,
     "temp_optimal_min": 22.0,
@@ -1361,7 +1696,7 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 0.85,
     "salinity_tolerance_ds_m": 6.5,
     "drought_tolerance": "Very High",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 5800,
     "duration": {
       "en": "tree perennial (annual cycle)",
       "ar": "شجرة معمرة (دورة سنوية)",
@@ -1370,7 +1705,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "Mediterranean/subtropical",
@@ -1380,7 +1716,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/subtropical",
       "pt": "Mediterrâneo/subtropical",
       "es": "mediterráneo/subtropical",
-      "tr": "Akdeniz iklimi/yarı tropikal"
+      "tr": "Akdeniz iklimi/yarı tropikal",
+      "ru": "средиземноморский/субтропический"
     },
     "planting": {
       "en": "Mediterranean/Middle East: spring (February–April)",
@@ -1390,7 +1727,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Moyen-Orient: printemps (février–avril)",
       "pt": "Mediterrâneo/ouiente Médio: primavera (fevereiro–abril)",
       "es": "mediterráneo/Oriente Medio: primavera (febrero–abril)",
-      "tr": "Akdeniz iklimi/Orta Doğu: ilkbahar (Şubat–Nisan)"
+      "tr": "Akdeniz iklimi/Orta Doğu: ilkbahar (Şubat–Nisan)",
+      "ru": "Средиземноморье / Ближний Восток: весна (февраль–апрель)"
     }
   },
   {
@@ -1406,7 +1744,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Granatapfel",
       "tr": "Nar",
       "pt": "Romã",
-      "zh": "石榴"
+      "zh": "石榴",
+      "ru": "Гранат"
     },
     "temp_min": 4.0,
     "temp_optimal_min": 24.0,
@@ -1424,7 +1763,7 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 0.8,
     "salinity_tolerance_ds_m": 7.0,
     "drought_tolerance": "Very High",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 5800,
     "duration": {
       "en": "tree perennial (annual cycle)",
       "ar": "شجرة معمرة (دورة سنوية)",
@@ -1433,7 +1772,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "Mediterranean/subtropical",
@@ -1443,7 +1783,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/subtropical",
       "pt": "Mediterrâneo/subtropical",
       "es": "mediterráneo/subtropical",
-      "tr": "Akdeniz iklimi/yarı tropikal"
+      "tr": "Akdeniz iklimi/yarı tropikal",
+      "ru": "средиземноморский/субтропический"
     },
     "planting": {
       "en": "Mediterranean/Middle East: spring (February–April)",
@@ -1453,7 +1794,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Moyen-Orient: printemps (février–avril)",
       "pt": "Mediterrâneo/ouiente Médio: primavera (fevereiro–abril)",
       "es": "mediterráneo/Oriente Medio: primavera (febrero–abril)",
-      "tr": "Akdeniz iklimi/Orta Doğu: ilkbahar (Şubat–Nisan)"
+      "tr": "Akdeniz iklimi/Orta Doğu: ilkbahar (Şubat–Nisan)",
+      "ru": "Средиземноморье / Ближний Восток: весна (февраль–апрель)"
     }
   },
   {
@@ -1464,12 +1806,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Mango",
       "ar": "مانجو",
-      "fr": "Mango",
+      "fr": "Manguier",
       "es": "Mango",
-      "de": "Mango",
+      "de": "Mangobaum",
       "tr": "Mango",
-      "pt": "Mango",
-      "zh": "Mango"
+      "pt": "Mangueira",
+      "zh": "芒果树",
+      "ru": "Манговое дерево"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 24.0,
@@ -1487,15 +1830,36 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 0.9,
     "salinity_tolerance_ds_m": 3.0,
     "drought_tolerance": "Moderate",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 5800,
     "duration": {
-      "en": "120-160 days"
+      "en": "120-160 days",
+      "fr": "120-160 jours",
+      "es": "120-160 días",
+      "de": "120-160 Tage",
+      "tr": "120-160 gün",
+      "pt": "120-160 dias",
+      "zh": "120-160天",
+      "ru": "120-160 дней"
     },
     "season": {
-      "en": "Mid Summer to Early Autumn"
+      "en": "Mid Summer to Early Autumn",
+      "fr": "Du milieu de l'été au début de l'automne",
+      "es": "De mediados de verano a principios de otoño",
+      "de": "Hochsommer bis Frühherbst",
+      "tr": "Yaz ortasından sonbahar başına",
+      "pt": "De meados do verão ao início do outono",
+      "zh": "仲夏至初秋",
+      "ru": "Середина лета — ранняя осень"
     },
     "planting": {
-      "en": "Early Spring / Rainy season"
+      "en": "Early Spring / Rainy season",
+      "fr": "Début du printemps / Saison des pluies",
+      "es": "Principios de primavera / Temporada de lluvias",
+      "de": "Frühling / Regenzeit",
+      "tr": "İlkbahar başı / Yağmur sezonu",
+      "pt": "Início da primavera / Estação chuvosa",
+      "zh": "早春 / 雨季",
+      "ru": "Ранняя весна / Сезон дождей"
     }
   },
   {
@@ -1511,7 +1875,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sonnenblume",
       "tr": "Ayçiçeği",
       "pt": "Girassol",
-      "zh": "向日葵"
+      "zh": "向日葵",
+      "ru": "Подсолнечник"
     },
     "temp_min": 8.0,
     "temp_optimal_min": 20.0,
@@ -1538,7 +1903,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "spring / summer depending on the region",
@@ -1548,7 +1914,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps / été selon la région",
       "pt": "primavera/verão, dependendo da região",
       "es": "primaveral / estival según la región",
-      "tr": "ilkbaharlık/yazlık göre bölge"
+      "tr": "ilkbaharlık/yazlık göre bölge",
+      "ru": "весна / лето в зависимости от региона"
     },
     "planting": {
       "en": "Egypt: March–May; Eastern Europe: April–May",
@@ -1558,7 +1925,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Égypte: mars–mai; Europe de l’Est: avril–mai",
       "pt": "Egito: março–maio; Lesteern Europa: abril–maio",
       "es": "Egipto: marzo–mayo; Europa oriental: abril–mayo",
-      "tr": "Mısır: Mart–Mayıs; Avrupa Doğu: Nisan–Mayıs"
+      "tr": "Mısır: Mart–Mayıs; Avrupa Doğu: Nisan–Mayıs",
+      "ru": "Египет: март–май; Восточная Европа: апрель–май"
     }
   },
   {
@@ -1574,7 +1942,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Steckrübe",
       "tr": "Brassica napus",
       "pt": "Nabo-sueco",
-      "zh": "芜菁甘蓝"
+      "zh": "芜菁甘蓝",
+      "ru": "Канола (Рапс)"
     },
     "temp_min": 4.0,
     "temp_optimal_min": 15.0,
@@ -1601,7 +1970,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "80–100 jours",
       "pt": "80–100 dias",
       "es": "80–100 días",
-      "tr": "80–100 gün"
+      "tr": "80–100 gün",
+      "ru": "80–100 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -1611,7 +1981,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "Europe/North America: spring (March–May) or autumn",
@@ -1621,7 +1992,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Amérique du Nord: printemps (mars–mai) ou automne",
       "pt": "Europa/América do Noute: primavera (março–maio) ou outono",
       "es": "Europa/América del Norte: primavera (marzo–mayo) o otoño",
-      "tr": "Avrupa/Kuzey Amerika: ilkbahar (Mart–Mayıs) veya sonbahar"
+      "tr": "Avrupa/Kuzey Amerika: ilkbahar (Mart–Mayıs) veya sonbahar",
+      "ru": "Европа / Северная Америка: весна (март–май) или осень"
     }
   },
   {
@@ -1632,12 +2004,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Sesame",
       "ar": "سمسم",
-      "fr": "Sesame",
-      "es": "Sesame",
-      "de": "Sesame",
-      "tr": "Sesame",
-      "pt": "Sesame",
-      "zh": "Sesame"
+      "fr": "Sésame",
+      "es": "Sésamo",
+      "de": "Sesam",
+      "tr": "Susam",
+      "pt": "Sésamo (Gergelim)",
+      "zh": "芝麻",
+      "ru": "Кунжут"
     },
     "temp_min": 18.0,
     "temp_optimal_min": 26.0,
@@ -1657,13 +2030,34 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "drought_tolerance": "Very High",
     "est_revenue_per_ha": 2800,
     "duration": {
-      "en": "85-120 days"
+      "en": "85-120 days",
+      "fr": "85-120 jours",
+      "es": "85-120 días",
+      "de": "85-120 Tage",
+      "tr": "85-120 gün",
+      "pt": "85-120 dias",
+      "zh": "85-120天",
+      "ru": "85-120 дней"
     },
     "season": {
-      "en": "Autumn"
+      "en": "Autumn",
+      "fr": "Automne",
+      "es": "Otoño",
+      "de": "Herbst",
+      "tr": "Sonbahar",
+      "pt": "Outono",
+      "zh": "秋季",
+      "ru": "Осень"
     },
     "planting": {
-      "en": "Late Spring / Early Summer"
+      "en": "Late Spring / Early Summer",
+      "fr": "Fin du printemps / Début de l'été",
+      "es": "Finales de primavera / Principios de verano",
+      "de": "Spätfrühling / Frühsommer",
+      "tr": "İlkbahar sonu / Yaz başı",
+      "pt": "Final da primavera / Início do verão",
+      "zh": "暮春 / 初夏",
+      "ru": "Поздняя весна / Раннее лето"
     }
   },
   {
@@ -1679,7 +2073,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Baumwolle",
       "tr": "Pamuk",
       "pt": "Algodão",
-      "zh": "棉花"
+      "zh": "棉花",
+      "ru": "Хлопчатник"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 25.0,
@@ -1706,7 +2101,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "150–180 jours",
       "pt": "150–180 dias",
       "es": "150–180 días",
-      "tr": "150–180 gün"
+      "tr": "150–180 gün",
+      "ru": "150–180 дней"
     },
     "season": {
       "en": "summer / warm season long",
@@ -1716,7 +2112,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été / saison chaude long",
       "pt": "verão/estação quente longa",
       "es": "estival / temporada cálido largo",
-      "tr": "Yazlık / mevsim sıcak uzun"
+      "tr": "Yazlık / mevsim sıcak uzun",
+      "ru": "лето / длинный теплый сезон"
     },
     "planting": {
       "en": "Egypt: March–April; Southern United States: April–May",
@@ -1726,7 +2123,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Égypte: mars–avril; Southern États-Unis: avril–mai",
       "pt": "Egito: março–abril; Sulern Estados Unidos: abril–maio",
       "es": "Egipto: marzo–abril; sur Estados Unidos: abril–mayo",
-      "tr": "Mısır: Mart–Nisan; Güney Amerika Birleşik Devletleri Birleşik: Nisan–Mayıs"
+      "tr": "Mısır: Mart–Nisan; Güney Amerika Birleşik Devletleri Birleşik: Nisan–Mayıs",
+      "ru": "Египет: март–апрель; Южные штаты США: апрель–май"
     }
   },
   {
@@ -1742,7 +2140,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Zuckerrohr",
       "tr": "Şeker kamışı",
       "pt": "Cana-de-açúcar",
-      "zh": "甘蔗"
+      "zh": "甘蔗",
+      "ru": "Сахарный тростник"
     },
     "temp_min": 16.0,
     "temp_optimal_min": 26.0,
@@ -1760,7 +2159,7 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 1.25,
     "salinity_tolerance_ds_m": 3.4,
     "drought_tolerance": "Low",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 4200,
     "duration": {
       "en": "10–18 months",
       "ar": "10–18 شهرًا",
@@ -1769,7 +2168,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "10–18 months",
       "pt": "10–18 meses",
       "es": "10–18 meses",
-      "tr": "10–18 ay"
+      "tr": "10–18 ay",
+      "ru": "10–18 месяцев"
     },
     "season": {
       "en": "tropical / subtropical; planting long season",
@@ -1779,7 +2179,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical / subtropical ; plantation pendant une longue saison",
       "pt": "tropical / subtropical; plantaio de ciclo longo",
       "es": "tropical / subtropical; siembra larga temporada",
-      "tr": "Tropikal / yarı tropikal; dikim uzun mevsim"
+      "tr": "Tropikal / yarı tropikal; dikim uzun mevsim",
+      "ru": "тропический / субтропический; долгий сезон посадки"
     },
     "planting": {
       "en": "India: October–March depending on the state; Brazil: September–April",
@@ -1789,7 +2190,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde: octobre–mars selon l’État; Brésil: septembre–avril",
       "pt": "Índia: outubro–março dependendo do estado; Brasil: setembro–abril",
       "es": "India: octubre–marzo según el estado; Brasil: septiembre–abril",
-      "tr": "Hindistan: Ekim–Mart göre eyalet; Brezilya: Eylül–Nisan"
+      "tr": "Hindistan: Ekim–Mart göre eyalet; Brezilya: Eylül–Nisan",
+      "ru": "Индия: октябрь–март в зависимости от штата; Бразилия: сентябрь–апрель"
     }
   },
   {
@@ -1805,7 +2207,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Rote Bete",
       "tr": "Pancar",
       "pt": "Beterraba",
-      "zh": "甜菜根"
+      "zh": "甜菜根",
+      "ru": "Сахарная свекла"
     },
     "temp_min": 5.0,
     "temp_optimal_min": 16.0,
@@ -1823,7 +2226,7 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 1.2,
     "salinity_tolerance_ds_m": 7.0,
     "drought_tolerance": "Moderate",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 3800,
     "duration": {
       "en": "60–90 days",
       "ar": "60–90 يوم",
@@ -1832,7 +2235,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -1842,7 +2246,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "Europe/North America: spring (March–May) or autumn",
@@ -1852,7 +2257,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Amérique du Nord: printemps (mars–mai) ou automne",
       "pt": "Europa/América do Noute: primavera (março–maio) ou outono",
       "es": "Europa/América del Norte: primavera (marzo–mayo) o otoño",
-      "tr": "Avrupa/Kuzey Amerika: ilkbahar (Mart–Mayıs) veya sonbahar"
+      "tr": "Avrupa/Kuzey Amerika: ilkbahar (Mart–Mayıs) veya sonbahar",
+      "ru": "Европа / Северная Америка: весна (март–май) или осень"
     }
   },
   {
@@ -1868,7 +2274,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Luzerne",
       "tr": "Medicago sativa",
       "pt": "Alfafa",
-      "zh": "紫花苜蓿"
+      "zh": "紫花苜蓿",
+      "ru": "Люцерна"
     },
     "temp_min": 5.0,
     "temp_optimal_min": 18.0,
@@ -1895,7 +2302,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne (récoltes répétées)",
       "pt": "cultura perene (colheitas sucessivas)",
       "es": "cultivo perenne (cosecha repetida)",
-      "tr": "Çok yıllık ürün (tekrarlanan hasat)"
+      "tr": "Çok yıllık ürün (tekrarlanan hasat)",
+      "ru": "многолетняя культура (повторные укосы)"
     },
     "season": {
       "en": "spring/autumn",
@@ -1905,7 +2313,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "regions temperate: March–May or September–October",
@@ -1915,7 +2324,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "régions tempéré: mars–mai ou septembre–octobre",
       "pt": "regiões temperado: março–maio ou setembro–outubro",
       "es": "Regiones templadas: marzo–mayo o septiembre–octubre",
-      "tr": "bölgeler ılıman: Mart–Mayıs veya Eylül–Ekim"
+      "tr": "bölgeler ılıman: Mart–Mayıs veya Eylül–Ekim",
+      "ru": "регионы с умеренным климатом: март–май или сентябрь–октябрь"
     }
   },
   {
@@ -1931,7 +2341,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Ägyptischer Klee",
       "tr": "Trifolium alexandrinum",
       "pt": "Trevo-do-egito",
-      "zh": "埃及三叶草"
+      "zh": "埃及三叶草",
+      "ru": "Клевер александрийский (Берсим)"
     },
     "temp_min": 6.0,
     "temp_optimal_min": 16.0,
@@ -1958,7 +2369,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–180 jours (hiver)",
       "pt": "120–180 dias (inverno)",
       "es": "120–180 días (invernal)",
-      "tr": "120–180 gün (kışlık)"
+      "tr": "120–180 gün (kışlık)",
+      "ru": "120–180 дней (зима)"
     },
     "season": {
       "en": "winter",
@@ -1968,7 +2380,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver",
       "pt": "inverno",
       "es": "invernal",
-      "tr": "kışlık"
+      "tr": "kışlık",
+      "ru": "зима"
     },
     "planting": {
       "en": "Egypt/Middle East: October–November",
@@ -1978,7 +2391,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Égypte/Moyen-Orient: octobre–novembre",
       "pt": "Egito/ouiente Médio: outubro–novembro",
       "es": "Egipto/Oriente Medio: octubre–noviembre",
-      "tr": "Mısır/Orta Doğu: Ekim–Kasım"
+      "tr": "Mısır/Orta Doğu: Ekim–Kasım",
+      "ru": "Египет / Ближний Восток: октябрь–ноябрь"
     }
   },
   {
@@ -1994,7 +2408,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Mandel",
       "tr": "Badem",
       "pt": "Amêndoa",
-      "zh": "杏仁"
+      "zh": "杏仁",
+      "ru": "Миндаль"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 18.0,
@@ -2012,7 +2427,7 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 0.9,
     "salinity_tolerance_ds_m": 3.0,
     "drought_tolerance": "High",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 5600,
     "duration": {
       "en": "tree perennial",
       "ar": "شجرة معمرة",
@@ -2021,7 +2436,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "winter/spring",
@@ -2031,7 +2447,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "January–February (seedlings)",
@@ -2041,7 +2458,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "janvier–février (jeunes plants)",
       "pt": "janeiro–fevereiro (mudas)",
       "es": "enero–febrero (plántulas)",
-      "tr": "Ocak–Şubat (fideler)"
+      "tr": "Ocak–Şubat (fideler)",
+      "ru": "январь–февраль (саженцы)"
     }
   },
   {
@@ -2057,7 +2475,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Pistazie",
       "tr": "Antep fıstığı",
       "pt": "Pistache",
-      "zh": "开心果"
+      "zh": "开心果",
+      "ru": "Фисташка"
     },
     "temp_min": 0.0,
     "temp_optimal_min": 22.0,
@@ -2075,7 +2494,7 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 0.85,
     "salinity_tolerance_ds_m": 8.5,
     "drought_tolerance": "Very High",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 5600,
     "duration": {
       "en": "tree perennial",
       "ar": "شجرة معمرة",
@@ -2084,7 +2503,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "winter/spring",
@@ -2094,7 +2514,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "January–March (seedlings)",
@@ -2104,7 +2525,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "janvier–mars (jeunes plants)",
       "pt": "janeiro–março (mudas)",
       "es": "enero–marzo (plántulas)",
-      "tr": "Ocak–Mart (fideler)"
+      "tr": "Ocak–Mart (fideler)",
+      "ru": "январь–март (саженцы)"
     }
   },
   {
@@ -2120,7 +2542,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kamille",
       "tr": "Papatya",
       "pt": "Camomila",
-      "zh": "洋甘菊"
+      "zh": "洋甘菊",
+      "ru": "Ромашка"
     },
     "temp_min": 4.0,
     "temp_optimal_min": 16.0,
@@ -2138,7 +2561,7 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 0.95,
     "salinity_tolerance_ds_m": 4.0,
     "drought_tolerance": "Moderate",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 5400,
     "duration": {
       "en": "60–90 days",
       "ar": "60–90 يوم",
@@ -2147,7 +2570,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "spring/autumn",
@@ -2157,7 +2581,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "Europe/Mediterranean: March–April or September",
@@ -2167,7 +2592,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/méditerranéen: mars–avril ou septembre",
       "pt": "Europa/Mediterrâneo: março–abril ou setembro",
       "es": "Europa/mediterráneo: marzo–abril o septiembre",
-      "tr": "Avrupa/Akdeniz iklimi: Mart–Nisan veya Eylül"
+      "tr": "Avrupa/Akdeniz iklimi: Mart–Nisan veya Eylül",
+      "ru": "Европа / Средиземноморье: март–апрель или сентябрь"
     }
   },
   {
@@ -2178,12 +2604,13 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "names": {
       "en": "Spearmint & Peppermint",
       "ar": "نعناع",
-      "fr": "Spearmint & Peppermint",
-      "es": "Spearmint & Peppermint",
-      "de": "Spearmint & Peppermint",
-      "tr": "Spearmint & Peppermint",
-      "pt": "Spearmint & Peppermint",
-      "zh": "Spearmint & Peppermint"
+      "fr": "Menthe verte et menthe poivrée",
+      "es": "Hierbabuena y menta piperita",
+      "de": "Grüne Minze & Pfefferminze",
+      "tr": "Bahçe Nanesi ve Tıbbi Nane",
+      "pt": "Hortelã-verde e hortelã-pimenta",
+      "zh": "留兰香与欧薄荷",
+      "ru": "Мята колосистая и мята перечная"
     },
     "temp_min": 8.0,
     "temp_optimal_min": 18.0,
@@ -2201,15 +2628,36 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
     "kc_mid": 1.1,
     "salinity_tolerance_ds_m": 2.5,
     "drought_tolerance": "Low",
-    "est_revenue_per_ha": 3200,
+    "est_revenue_per_ha": 5400,
     "duration": {
-      "en": "60-85 days"
+      "en": "60-85 days",
+      "fr": "60-85 jours",
+      "es": "60-85 días",
+      "de": "60-85 Tage",
+      "tr": "60-85 gün",
+      "pt": "60-85 dias",
+      "zh": "60-85天",
+      "ru": "60-85 дней"
     },
     "season": {
-      "en": "3-4 cuts per year when blooming initiates"
+      "en": "3-4 cuts per year when blooming initiates",
+      "fr": "3 à 4 coupes par an au début de la floraison",
+      "es": "3-4 cortes por año al iniciarse la floración",
+      "de": "3-4 Schnitte pro Jahr bei Beginn der Blüte",
+      "tr": "Çiçeklenme başladığında yılda 3-4 biçim",
+      "pt": "3-4 cortes por ano quando a floração se inicia",
+      "zh": "开花初期每年收割3-4次",
+      "ru": "3-4 срезки в год при начале цветения"
     },
     "planting": {
-      "en": "Early Spring or Autumn through runners/stolons"
+      "en": "Early Spring or Autumn through runners/stolons",
+      "fr": "Début du printemps ou automne par stolons",
+      "es": "Principios de primavera u otoño mediante estolones",
+      "de": "Frühling oder Herbst durch Ausläufer/Stolonen",
+      "tr": "İlkbahar başı veya sonbaharda stolonlarla",
+      "pt": "Início da primavera ou outono através de estolhos",
+      "zh": "早春或秋季通过匍匐茎",
+      "ru": "Ранняя весна или осень черенками/побегами"
     }
   },
   {
@@ -2225,7 +2673,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Große Klette",
       "tr": "Dulavratotu (Burdock)",
       "pt": "Bardana",
-      "zh": "牛蒡"
+      "zh": "牛蒡",
+      "ru": "Лопух"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -2252,7 +2701,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours (récolte des racines)",
       "pt": "120–150 dias (colheita das raízes)",
       "es": "120–150 días (cosecha de raíces)",
-      "tr": "120–150 gün (kök hasadı)"
+      "tr": "120–150 gün (kök hasadı)",
+      "ru": "120–150 дней (сбор корней)"
     },
     "season": {
       "en": "winter/spring (temperate)",
@@ -2262,7 +2712,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps (tempéré)",
       "pt": "inverno/primavera (temperado)",
       "es": "invernal/primaveral (templado)",
-      "tr": "Kışlık/ilkbaharlık (ılıman)"
+      "tr": "Kışlık/ilkbaharlık (ılıman)",
+      "ru": "зима/весна (умеренный климат)"
     },
     "planting": {
       "en": "Japan/Europe: spring (March–May) or autumn",
@@ -2272,7 +2723,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Japon/Europe: printemps (mars–mai) ou automne",
       "pt": "Japão/Europa: primavera (março–maio) ou outono",
       "es": "Japón/Europa: primavera (marzo–mayo) o otoño",
-      "tr": "Japonya/Avrupa: ilkbahar (Mart–Mayıs) veya sonbahar"
+      "tr": "Japonya/Avrupa: ilkbahar (Mart–Mayıs) veya sonbahar",
+      "ru": "Япония / Европа: весна (март–май) или осень"
     }
   },
   {
@@ -2288,7 +2740,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Blütenamarant",
       "tr": "Kırmızı amarant",
       "pt": "Amaranto-azul",
-      "zh": "蓝苋"
+      "zh": "蓝苋",
+      "ru": "Амарант багряный"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -2315,7 +2768,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (grains/feuilles)",
       "pt": "60–90 dias (grãos/folhas)",
       "es": "60–90 días (granos/hojas)",
-      "tr": "60–90 gün (tahıl/yaprak)"
+      "tr": "60–90 gün (tahıl/yaprak)",
+      "ru": "60–90 дней (зерно/листья)"
     },
     "season": {
       "en": "summer",
@@ -2325,7 +2779,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "лето"
     },
     "planting": {
       "en": "Africa/Asia: start of the rainy season (May–July)",
@@ -2335,7 +2790,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique/Asie: début de la saison des pluies (mai–juillet)",
       "pt": "África/Ásia: início da estação chuvosa (maio–julho)",
       "es": "África/Asia: inicio de las lluvias (mayo–julio)",
-      "tr": "Afrika/Asya: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Afrika/Asya: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Африка / Азия: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -2351,7 +2807,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Urtica-mansa",
       "tr": "Boehmeria (rami türü)",
       "pt": "Urtica-mansa",
-      "zh": "乌尔蒂卡曼萨"
+      "zh": "乌尔蒂卡曼萨",
+      "ru": "Белозерник (боэмерия хвостатая)"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -2378,7 +2835,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte des feuilles)",
       "pt": "60–90 dias (colheita das folhas)",
       "es": "60–90 días (cosecha de hojas)",
-      "tr": "60–90 gün (yaprak hasadı)"
+      "tr": "60–90 gün (yaprak hasadı)",
+      "ru": "60–90 дней (сбор листьев)"
     },
     "season": {
       "en": "subtropical/tropical",
@@ -2388,7 +2846,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical/tropical",
       "pt": "subtropical/tropical",
       "es": "subtropical/tropical",
-      "tr": "Subtropikal/tropikal"
+      "tr": "Subtropikal/tropikal",
+      "ru": "субтропический/тропический"
     },
     "planting": {
       "en": "Brazil: start of the rainy season",
@@ -2398,7 +2857,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Brésil: début de la saison des pluies",
       "pt": "Brasil: início da estação chuvosa",
       "es": "Brasil: inicio de las lluvias",
-      "tr": "Brezilya: yağışların başlangıcı"
+      "tr": "Brezilya: yağışların başlangıcı",
+      "ru": "Бразилия: начало сезона дождей"
     }
   },
   {
@@ -2414,7 +2874,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Umbu",
       "tr": "Umbu",
       "pt": "Umbu",
-      "zh": "乌姆布果"
+      "zh": "乌姆布果",
+      "ru": "Умбу"
     },
     "temp_min": 13.0,
     "temp_optimal_min": 21.0,
@@ -2441,7 +2902,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "semi-arid (Brazil)",
@@ -2451,7 +2913,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "semi-aride (Brésil)",
       "pt": "semiárido (Brasil)",
       "es": "semiárido (Brasil)",
-      "tr": "Yarı kurak (Brezilya)"
+      "tr": "Yarı kurak (Brezilya)",
+      "ru": "полузасушливый (Бразилия)"
     },
     "planting": {
       "en": "Brazil (Northeast): after the rains (January–March)",
@@ -2461,7 +2924,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Brésil (Nord-Est): après les pluies (janvier–mars)",
       "pt": "Brasil (Nordeste): após as chuvas (janeiro–março)",
       "es": "Brasil (noreste): después de las lluvias (enero–marzo)",
-      "tr": "Brezilya (Kuzey Doğu): yağışlardan sonra (Ocak–Mart)"
+      "tr": "Brezilya (Kuzey Doğu): yağışlardan sonra (Ocak–Mart)",
+      "ru": "Бразилия (Северо-Восток): после дождей (январь–март)"
     }
   },
   {
@@ -2477,7 +2941,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Aibika",
       "tr": "Aibika",
       "pt": "Aibika",
-      "zh": "黄秋葵叶（艾比卡）"
+      "zh": "黄秋葵叶（艾比卡）",
+      "ru": "Аибика"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -2504,7 +2969,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte des feuilles)",
       "pt": "60–90 dias (colheita das folhas)",
       "es": "60–90 días (cosecha de hojas)",
-      "tr": "60–90 gün (yaprak hasadı)"
+      "tr": "60–90 gün (yaprak hasadı)",
+      "ru": "60–90 дней (сбор листьев)"
     },
     "season": {
       "en": "tropical/rainy",
@@ -2514,7 +2980,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический/дождливый"
     },
     "planting": {
       "en": "Papua New Guinea/Islands Pacific Ocean: start of the rainy season",
@@ -2524,7 +2991,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Papouasie-Nouvelle-Guinée/îles de l’océan Pacifique: début de la saison des pluies",
       "pt": "Papua Nova Guiné/ilhas Oceano Pacífico: início da estação chuvosa",
       "es": "Papúa Nueva Guinea/islas del Pacífico: inicio de las lluvias",
-      "tr": "Papua Yeni Gine/Pasifik Adaları: yağışların başlangıcı"
+      "tr": "Papua Yeni Gine/Pasifik Adaları: yağışların başlangıcı",
+      "ru": "Папуа — Новая Гвинея / острова Тихого океана: начало сезона дождей"
     }
   },
   {
@@ -2540,7 +3008,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Purpur-Sonnenhut",
       "tr": "Ekinezya",
       "pt": "Equinácea-roxa",
-      "zh": "紫锥菊"
+      "zh": "紫锥菊",
+      "ru": "Эхинацея пурпурная"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -2567,7 +3036,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–180 jours (plante pérenne)",
       "pt": "120–180 dias (plantaa perene)",
       "es": "120–180 días (planta perenne)",
-      "tr": "120–180 gün (çok yıllık bitki)"
+      "tr": "120–180 gün (çok yıllık bitki)",
+      "ru": "120–180 дней (многолетнее растение)"
     },
     "season": {
       "en": "spring/summer (temperate)",
@@ -2577,7 +3047,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été (tempéré)",
       "pt": "primavera/verão (temperado)",
       "es": "primaveral/estival (templado)",
-      "tr": "İlkbahar/yaz (ılıman)"
+      "tr": "İlkbahar/yaz (ılıman)",
+      "ru": "весна/лето (умеренный климат)"
     },
     "planting": {
       "en": "North America/Europe: spring (March–May)",
@@ -2587,7 +3058,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique du Nord/Europe: printemps (mars–mai)",
       "pt": "América do Noute/Europa: primavera (março–maio)",
       "es": "América del Norte/Europa: primavera (marzo–mayo)",
-      "tr": "Kuzey Amerika/Avrupa: ilkbahar (Mart–Mayıs)"
+      "tr": "Kuzey Amerika/Avrupa: ilkbahar (Mart–Mayıs)",
+      "ru": "Северная Америка / Европа: весна (март–май)"
     }
   },
   {
@@ -2603,7 +3075,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Rosmarin",
       "tr": "Biberiye",
       "pt": "Alecrim",
-      "zh": "迷迭香"
+      "zh": "迷迭香",
+      "ru": "Розмарин"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -2630,7 +3103,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–150 jours (récolte)",
       "pt": "90–150 dias (colheita)",
       "es": "90–150 días (cosecha)",
-      "tr": "90–150 gün (hasat)"
+      "tr": "90–150 gün (hasat)",
+      "ru": "90–150 дней (сбор урожая)"
     },
     "season": {
       "en": "Mediterranean",
@@ -2640,7 +3114,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen",
       "pt": "Mediterrâneo",
       "es": "mediterráneo",
-      "tr": "Akdeniz iklimi"
+      "tr": "Akdeniz iklimi",
+      "ru": "средиземноморский"
     },
     "planting": {
       "en": "Mediterranean/Europe: spring or autumn",
@@ -2650,7 +3125,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Europe: printemps ou automne",
       "pt": "Mediterrâneo/Europa: primavera ou outono",
       "es": "mediterráneo/Europa: primavera o otoño",
-      "tr": "Akdeniz iklimi/Avrupa: ilkbahar veya sonbahar"
+      "tr": "Akdeniz iklimi/Avrupa: ilkbahar veya sonbahar",
+      "ru": "Средиземноморье / Европа: весна или осень"
     }
   },
   {
@@ -2666,7 +3142,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Ilama",
       "tr": "Ilama",
       "pt": "Ilama",
-      "zh": "伊拉马果"
+      "zh": "伊拉马果",
+      "ru": "Илама"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -2693,7 +3170,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical seasonal drought",
@@ -2703,7 +3181,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical à saison sèche",
       "pt": "tropical com estação seca",
       "es": "tropical con estación seca",
-      "tr": "Mevsimsel kurak tropikal"
+      "tr": "Mevsimsel kurak tropikal",
+      "ru": "тропический с сезонной засухой"
     },
     "planting": {
       "en": "Mexico/Central America: start of the rainy season (May–July)",
@@ -2713,7 +3192,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Mexique/Amérique centrale: début de la saison des pluies (mai–juillet)",
       "pt": "México/América Central: início da estação chuvosa (maio–julho)",
       "es": "México/América Central: inicio de las lluvias (mayo–julio)",
-      "tr": "Meksika/Orta Amerika: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Meksika/Orta Amerika: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Мексика / Центральная Америка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -2729,7 +3209,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Insel-Sauerampfer",
       "tr": "Hottentot inciri",
       "pt": "Azedinha-da-ilha",
-      "zh": "海岛酸模"
+      "zh": "海岛酸模",
+      "ru": "Карпобротуз кинжаловидный"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -2756,7 +3237,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "plante succulente pérenne (récolte des fruits)",
       "pt": "plantaa suculenta perene (colheita dos frutos)",
       "es": "planta suculenta perenne (cosecha de frutos)",
-      "tr": "Çok yıllık sukulent (meyve hasadı)"
+      "tr": "Çok yıllık sukulent (meyve hasadı)",
+      "ru": "многолетнее суккулентное растение (сбор плодов)"
     },
     "season": {
       "en": "Mediterranean/coastal (South Africa)",
@@ -2766,7 +3248,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/côtier (Afrique du Sud)",
       "pt": "Mediterrâneo/costeiro (África do Sul)",
       "es": "mediterráneo/costero (Sudáfrica)",
-      "tr": "Akdeniz/kıyı iklimi (Güney Afrika)"
+      "tr": "Akdeniz/kıyı iklimi (Güney Afrika)",
+      "ru": "средиземноморский / прибрежный (Южная Африка)"
     },
     "planting": {
       "en": "South Africa: spring (September–November)",
@@ -2776,7 +3259,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique du Sud: printemps (septembre–novembre)",
       "pt": "África do Sul: primavera (setembro–novembro)",
       "es": "Sudáfrica: primavera (septiembre–noviembre)",
-      "tr": "Güney Afrika: ilkbahar (Eylül–Kasım)"
+      "tr": "Güney Afrika: ilkbahar (Eylül–Kasım)",
+      "ru": "Южная Африка: весна (сентябрь–ноябрь)"
     }
   },
   {
@@ -2792,7 +3276,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Abacá",
       "tr": "Manila keneviri (Abaka)",
       "pt": "Abacá",
-      "zh": "蕉麻"
+      "zh": "蕉麻",
+      "ru": "Абака"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -2819,7 +3304,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–250 jours (récolte des fibres)",
       "pt": "180–250 dias (colheita de fibras)",
       "es": "180–250 días (cosecha de fibra)",
-      "tr": "180–250 gün (lif hasadı)"
+      "tr": "180–250 gün (lif hasadı)",
+      "ru": "180–250 дней (сбор волокна)"
     },
     "season": {
       "en": "tropical",
@@ -2829,7 +3315,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "Philippines/Ecuador: start of the rainy season (May–July)",
@@ -2839,7 +3326,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Philippines/Équateur: début de la saison des pluies (mai–juillet)",
       "pt": "Filipinas/Equadou: início da estação chuvosa (maio–julho)",
       "es": "Filipinas/Ecuador: inicio de las lluvias (mayo–julio)",
-      "tr": "Filipinler/Ekvador: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Filipinler/Ekvador: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Филиппины / Эквадор: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -2855,7 +3343,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Ajowan",
       "tr": "Acı kimyon (Ajwain)",
       "pt": "Ajwain",
-      "zh": "阿乔万籽"
+      "zh": "阿乔万籽",
+      "ru": "Аджван"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -2882,7 +3371,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "winter/spring (warm)",
@@ -2892,7 +3382,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps (chaud)",
       "pt": "inverno/primavera (quente)",
       "es": "invernal/primaveral (cálido)",
-      "tr": "Kışlık/ilkbaharlık (ılık)"
+      "tr": "Kışlık/ilkbaharlık (ılık)",
+      "ru": "зима / теплая весна"
     },
     "planting": {
       "en": "India/Middle East: October–November",
@@ -2902,7 +3393,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Moyen-Orient: octobre–novembre",
       "pt": "Índia/ouiente Médio: outubro–novembro",
       "es": "India/Oriente Medio: octubre–noviembre",
-      "tr": "Hindistan/Orta Doğu: Ekim–Kasım"
+      "tr": "Hindistan/Orta Doğu: Ekim–Kasım",
+      "ru": "Индия / Ближний Восток: октябрь–ноябрь"
     }
   },
   {
@@ -2918,7 +3410,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Arracacha",
       "tr": "Arracacha",
       "pt": "Arracacha",
-      "zh": "秘鲁胡萝卜"
+      "zh": "秘鲁胡萝卜",
+      "ru": "Арракача"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -2945,7 +3438,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "240–300 jours",
       "pt": "240–300 dias",
       "es": "240–300 días",
-      "tr": "240–300 gün"
+      "tr": "240–300 gün",
+      "ru": "240–300 дней"
     },
     "season": {
       "en": "tropical highland",
@@ -2955,7 +3449,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical des hautes terres",
       "pt": "tropical de altitude",
       "es": "tropical de altura",
-      "tr": "Yüksek rakımlı tropikal"
+      "tr": "Yüksek rakımlı tropikal",
+      "ru": "тропическое высокогорье"
     },
     "planting": {
       "en": "Colombia/Brazil: start of the rainy season (March–May)",
@@ -2965,7 +3460,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Colombie/Brésil: début de la saison des pluies (mars–mai)",
       "pt": "Colombia/Brasil: início da estação chuvosa (março–maio)",
       "es": "Colombia/Brasil: inicio de las lluvias (marzo–mayo)",
-      "tr": "Kolombiya/Brezilya: yağışların başlangıcı (Mart–Mayıs)"
+      "tr": "Kolombiya/Brezilya: yağışların başlangıcı (Mart–Mayıs)",
+      "ru": "Колумбия/Бразилия: начало сезона дождей (март–май)"
     }
   },
   {
@@ -2981,7 +3477,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "afrikanischischer roter Reis",
       "tr": "Afrika pirinci",
       "pt": "Arroz-vermelho-africano",
-      "zh": "非洲红稻"
+      "zh": "非洲红稻",
+      "ru": "Африканский красный рис"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -3008,7 +3505,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -3018,7 +3516,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "летний/дождливый"
     },
     "planting": {
       "en": "May–August (West Africa)",
@@ -3028,7 +3527,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mai–août (Afrique de l’Ouest)",
       "pt": "maio–agosto (África Ocidental)",
       "es": "mayo–agosto (África occidental)",
-      "tr": "Mayıs–Ağustos (Batı Afrika)"
+      "tr": "Mayıs–Ağustos (Batı Afrika)",
+      "ru": "май–август (Западная Африка)"
     }
   },
   {
@@ -3044,7 +3544,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Wildreis",
       "tr": "Yabani pirinç",
       "pt": "Arroz-selvagem",
-      "zh": "野生稻"
+      "zh": "野生稻",
+      "ru": "Цицания (дикий рис)"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -3071,7 +3572,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "100–130 jours",
       "pt": "100–130 dias",
       "es": "100–130 días",
-      "tr": "100–130 gün"
+      "tr": "100–130 gün",
+      "ru": "100–130 дней"
     },
     "season": {
       "en": "summer/aquatic",
@@ -3081,7 +3583,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/aquatique",
       "pt": "verão/aquático",
       "es": "estival/acuático",
-      "tr": "Yazlık/sucul"
+      "tr": "Yazlık/sucul",
+      "ru": "летний/водный"
     },
     "planting": {
       "en": "North America: May (germination) in shallow water",
@@ -3091,7 +3594,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique du Nord: mai (germination) en eau peu profonde",
       "pt": "América do Noute: maio (germinação) em água rasa",
       "es": "América del Norte: mayo (germinación) en aguas poco profundas",
-      "tr": "Kuzey Amerika: Mayıs (çimlenme) sığ suda"
+      "tr": "Kuzey Amerika: Mayıs (çimlenme) sığ suda",
+      "ru": "Северная Америка: май (прорастание) на мелководье"
     }
   },
   {
@@ -3107,7 +3611,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Pfeilwurz",
       "tr": "Ararot",
       "pt": "Araruta",
-      "zh": "竹芋"
+      "zh": "竹芋",
+      "ru": "Аррурут"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -3134,7 +3639,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–240 jours",
       "pt": "180–240 dias",
       "es": "180–240 días",
-      "tr": "180–240 gün"
+      "tr": "180–240 gün",
+      "ru": "180–240 дней"
     },
     "season": {
       "en": "tropical/rainy",
@@ -3144,7 +3650,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический/дождливый"
     },
     "planting": {
       "en": "Caribbean/Asia: start of the rainy season (May–July)",
@@ -3154,7 +3661,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Caraïbes/Asie: début de la saison des pluies (mai–juillet)",
       "pt": "Caribbean/Ásia: início da estação chuvosa (maio–julho)",
       "es": "Caribe/Asia: inicio de las lluvias (mayo–julio)",
-      "tr": "Karayipler/Asya: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Karayipler/Asya: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Карибский бассейн/Азия: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -3170,7 +3678,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Riesen-Schilfrohr",
       "tr": "Dev kamış",
       "pt": "Cana-do-reino",
-      "zh": "巨芦苇"
+      "zh": "巨芦苇",
+      "ru": "Арундо тростниковый"
     },
     "temp_min": 1.0,
     "temp_optimal_min": 9.0,
@@ -3197,7 +3706,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "plante pérenne (récolte de biomasse)",
       "pt": "plantaa perene (colheita de biomassa)",
       "es": "planta perenne (cosecha de biomasa)",
-      "tr": "Çok yıllık bitki (biyokütle hasadı)"
+      "tr": "Çok yıllık bitki (biyokütle hasadı)",
+      "ru": "многолетнее растение (сбор биомассы)"
     },
     "season": {
       "en": "temperate/subtropical",
@@ -3207,7 +3717,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré/subtropical",
       "pt": "temperado/subtropical",
       "es": "templado/subtropical",
-      "tr": "Ilıman/subtropikal"
+      "tr": "Ilıman/subtropikal",
+      "ru": "умеренный/субтропический"
     },
     "planting": {
       "en": "Mediterranean/United States: spring (March–May) (root planting)",
@@ -3217,7 +3728,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/États-Unis: printemps (mars–mai) (plantation des racines)",
       "pt": "Mediterrâneo/Estados Unidos: primavera (março–maio) (raiz plantaio)",
       "es": "mediterráneo/Estados Unidos: primavera (marzo–mayo) (siembra raíces)",
-      "tr": "Akdeniz iklimi/Amerika Birleşik Devletleri Birleşik: ilkbahar (Mart–Mayıs) (kök dikimi)"
+      "tr": "Akdeniz iklimi/Amerika Birleşik Devletleri Birleşik: ilkbahar (Mart–Mayıs) (kök dikimi)",
+      "ru": "Средиземноморье/США: весна (март–май) (посадка корневищами)"
     }
   },
   {
@@ -3233,7 +3745,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Asits",
       "tr": "Yenilebilir kanna",
       "pt": "Asits",
-      "zh": "阿西茨"
+      "zh": "阿西茨",
+      "ru": "Канна съедобная"
     },
     "temp_min": 6.0,
     "temp_optimal_min": 14.0,
@@ -3260,7 +3773,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–240 jours",
       "pt": "180–240 dias",
       "es": "180–240 días",
-      "tr": "180–240 gün"
+      "tr": "180–240 gün",
+      "ru": "180–240 дней"
     },
     "season": {
       "en": "tropical highland/subtropical",
@@ -3270,7 +3784,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical des hautes terres/subtropical",
       "pt": "tropical de altitude/subtropical",
       "es": "tropical de altura/subtropical",
-      "tr": "Yüksek rakımlı tropikal/subtropikal"
+      "tr": "Yüksek rakımlı tropikal/subtropikal",
+      "ru": "тропическое высокогорье/субтропический"
     },
     "planting": {
       "en": "Andes/Asia: start of the rainy season (September–November or March–May)",
@@ -3280,7 +3795,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Andes/Asie: début de la saison des pluies (septembre–novembre ou mars–mai)",
       "pt": "Andes/Ásia: início da estação chuvosa (setembro–novembro ou março–maio)",
       "es": "los Andes/Asia: inicio de las lluvias (septiembre–noviembre o marzo–mayo)",
-      "tr": "And Dağları/Asya: yağışların başlangıcı (Eylül–Kasım veya Mart–Mayıs)"
+      "tr": "And Dağları/Asya: yağışların başlangıcı (Eylül–Kasım veya Mart–Mayıs)",
+      "ru": "Анды/Азия: начало сезона дождей (сентябрь–ноябрь или март–май)"
     }
   },
   {
@@ -3296,7 +3812,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Schlafbeere",
       "tr": "Aşvaganda",
       "pt": "Ashwagandha",
-      "zh": "南非醉茄"
+      "zh": "南非醉茄",
+      "ru": "Ашваганда"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -3323,7 +3840,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "150–180 jours",
       "pt": "150–180 dias",
       "es": "150–180 días",
-      "tr": "150–180 gün"
+      "tr": "150–180 gün",
+      "ru": "150–180 дней"
     },
     "season": {
       "en": "winter/spring (warm)",
@@ -3333,7 +3851,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps (chaud)",
       "pt": "inverno/primavera (quente)",
       "es": "invernal/primaveral (cálido)",
-      "tr": "Kışlık/ilkbaharlık (ılık)"
+      "tr": "Kışlık/ilkbaharlık (ılık)",
+      "ru": "зима/весна (теплая)"
     },
     "planting": {
       "en": "India: October–November",
@@ -3343,7 +3862,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde: octobre–novembre",
       "pt": "Índia: outubro–novembro",
       "es": "India: octubre–noviembre",
-      "tr": "Hindistan: Ekim–Kasım"
+      "tr": "Hindistan: Ekim–Kasım",
+      "ru": "Индия: октябрь–ноябрь"
     }
   },
   {
@@ -3359,7 +3879,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Avocado",
       "tr": "Avokado",
       "pt": "Abacate",
-      "zh": "鳄梨"
+      "zh": "鳄梨",
+      "ru": "Авокадо"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -3386,7 +3907,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -3396,7 +3918,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "March–June (seedlings)",
@@ -3406,7 +3929,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–juin (jeunes plants)",
       "pt": "março–junho (mudas)",
       "es": "marzo–junio (plántulas)",
-      "tr": "Mart–Haziran (fideler)"
+      "tr": "Mart–Haziran (fideler)",
+      "ru": "март–июнь (саженцы)"
     }
   },
   {
@@ -3422,7 +3946,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Annatto",
       "tr": "Bixa orellana",
       "pt": "Urucum",
-      "zh": "胭脂树"
+      "zh": "胭脂树",
+      "ru": "Аннатто"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -3449,7 +3974,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste/arbre pérenne (cycle annuel)",
       "pt": "arbusto/árvore perene (ciclo anual)",
       "es": "arbusto/árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık çalı/ağaç (yıllık döngü)"
+      "tr": "Çok yıllık çalı/ağaç (yıllık döngü)",
+      "ru": "многолетний кустарник/дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -3459,7 +3985,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "Tropical America: start of the rainy season (May–July)",
@@ -3469,7 +3996,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique tropicale: début de la saison des pluies (mai–juillet)",
       "pt": "tropical América: início da estação chuvosa (maio–julho)",
       "es": "América tropical: inicio de las lluvias (mayo–julio)",
-      "tr": "Amerika Tropikal: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Amerika Tropikal: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Тропическая Америка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -3485,7 +4013,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Andropogon",
       "tr": "Andropogon gayanus",
       "pt": "Andropogon",
-      "zh": "须芒草"
+      "zh": "须芒草",
+      "ru": "Андропогон"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -3512,7 +4041,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne (récoltes répétées)",
       "pt": "cultura perene (colheitas sucessivas)",
       "es": "cultivo perenne (cosecha repetida)",
-      "tr": "Çok yıllık ürün (tekrarlanan hasat)"
+      "tr": "Çok yıllık ürün (tekrarlanan hasat)",
+      "ru": "многолетняя культура (повторный сбор урожая)"
     },
     "season": {
       "en": "tropical seasonal drought",
@@ -3522,7 +4052,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical à saison sèche",
       "pt": "tropical com estação seca",
       "es": "tropical con estación seca",
-      "tr": "Mevsimsel kurak tropikal"
+      "tr": "Mevsimsel kurak tropikal",
+      "ru": "тропическая сезонная засуха"
     },
     "planting": {
       "en": "Africa/Latin America: start of the rainy season",
@@ -3532,7 +4063,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique/Amérique latine: début de la saison des pluies",
       "pt": "África/América Latina: início da estação chuvosa",
       "es": "África/América Latina: inicio de las lluvias",
-      "tr": "Afrika/Amerika Latin: yağışların başlangıcı"
+      "tr": "Afrika/Amerika Latin: yağışların başlangıcı",
+      "ru": "Африка/Латинская Америка: начало сезона дождей"
     }
   },
   {
@@ -3548,7 +4080,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Ananas",
       "tr": "Ananas",
       "pt": "Abacaxi",
-      "zh": "菠萝"
+      "zh": "菠萝",
+      "ru": "Ананас"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -3575,7 +4108,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–250 jours",
       "pt": "180–250 dias",
       "es": "180–250 días",
-      "tr": "180–250 gün"
+      "tr": "180–250 gün",
+      "ru": "180–250 дней"
     },
     "season": {
       "en": "tropical",
@@ -3585,7 +4119,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "April–June or October–November",
@@ -3595,7 +4130,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "avril–juin ou octobre–novembre",
       "pt": "abril–junho ou outubro–novembro",
       "es": "abril–junio o octubre–noviembre",
-      "tr": "Nisan–Haziran veya Ekim–Kasım"
+      "tr": "Nisan–Haziran veya Ekim–Kasım",
+      "ru": "апрель–июнь или октябрь–ноябрь"
     }
   },
   {
@@ -3611,7 +4147,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Oregano",
       "tr": "Kekik (oregano)",
       "pt": "Orégano",
-      "zh": "牛至"
+      "zh": "牛至",
+      "ru": "Орегано"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -3638,7 +4175,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "80–120 jours (récolte)",
       "pt": "80–120 dias (colheita)",
       "es": "80–120 días (cosecha)",
-      "tr": "80–120 gün (hasat)"
+      "tr": "80–120 gün (hasat)",
+      "ru": "80–120 дней (сбор урожая)"
     },
     "season": {
       "en": "Mediterranean",
@@ -3648,7 +4186,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen",
       "pt": "Mediterrâneo",
       "es": "mediterráneo",
-      "tr": "Akdeniz iklimi"
+      "tr": "Akdeniz iklimi",
+      "ru": "средиземноморский"
     },
     "planting": {
       "en": "Mediterranean/Europe: spring (March–May)",
@@ -3658,7 +4197,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Europe: printemps (mars–mai)",
       "pt": "Mediterrâneo/Europa: primavera (março–maio)",
       "es": "mediterráneo/Europa: primavera (marzo–mayo)",
-      "tr": "Akdeniz iklimi/Avrupa: ilkbahar (Mart–Mayıs)"
+      "tr": "Akdeniz iklimi/Avrupa: ilkbahar (Mart–Mayıs)",
+      "ru": "Средиземноморье/Европа: весна (март–май)"
     }
   },
   {
@@ -3674,7 +4214,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Knollenkapuzinerkresse",
       "tr": "Oxalis tuberosa",
       "pt": "Oca",
-      "zh": "块茎酢浆草"
+      "zh": "块茎酢浆草",
+      "ru": "Ока"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -3701,7 +4242,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "150–200 jours",
       "pt": "150–200 dias",
       "es": "150–200 días",
-      "tr": "150–200 gün"
+      "tr": "150–200 gün",
+      "ru": "150–200 дней"
     },
     "season": {
       "en": "spring/summer (Andes)",
@@ -3711,7 +4253,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été (Andes)",
       "pt": "primavera/verão (Andes)",
       "es": "primaveral/estival (los Andes)",
-      "tr": "İlkbahar/yaz (And Dağları)"
+      "tr": "İlkbahar/yaz (And Dağları)",
+      "ru": "весна/лето (Анды)"
     },
     "planting": {
       "en": "Peru/Bolivia: September–November",
@@ -3721,7 +4264,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Pérou/Bolivie: septembre–novembre",
       "pt": "Peru/Bolívia: setembro–novembro",
       "es": "Perú/Bolivia: septiembre–noviembre",
-      "tr": "Peru/Bolivya: Eylül–Kasım"
+      "tr": "Peru/Bolivya: Eylül–Kasım",
+      "ru": "Перу/Боливия: сентябрь–ноябрь"
     }
   },
   {
@@ -3737,7 +4281,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Ulluco",
       "tr": "Ullucus tuberosus",
       "pt": "Ulluco",
-      "zh": "乌鲁库块茎"
+      "zh": "乌鲁库块茎",
+      "ru": "Уллюко"
     },
     "temp_min": 6.0,
     "temp_optimal_min": 14.0,
@@ -3764,7 +4309,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "150–180 jours",
       "pt": "150–180 dias",
       "es": "150–180 días",
-      "tr": "150–180 gün"
+      "tr": "150–180 gün",
+      "ru": "150–180 дней"
     },
     "season": {
       "en": "spring/summer (Andes)",
@@ -3774,7 +4320,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été (Andes)",
       "pt": "primavera/verão (Andes)",
       "es": "primaveral/estival (los Andes)",
-      "tr": "İlkbahar/yaz (And Dağları)"
+      "tr": "İlkbahar/yaz (And Dağları)",
+      "ru": "весна/лето (Анды)"
     },
     "planting": {
       "en": "Peru/Bolivia/Ecuador: September–November",
@@ -3784,7 +4331,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Pérou/Bolivie/Équateur: septembre–novembre",
       "pt": "Peru/Bolívia/Equadou: setembro–novembro",
       "es": "Perú/Bolivia/Ecuador: septiembre–noviembre",
-      "tr": "Peru/Bolivya/Ekvador: Eylül–Kasım"
+      "tr": "Peru/Bolivya/Ekvador: Eylül–Kasım",
+      "ru": "Перу/Боливия/Эквадор: сентябрь–ноябрь"
     }
   },
   {
@@ -3800,7 +4348,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Amerikanische Papau",
       "tr": "Asimina triloba",
       "pt": "Pawpaw-americano",
-      "zh": "美洲泡泡果"
+      "zh": "美洲泡泡果",
+      "ru": "Асимина трехлопастная (папау)"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -3827,7 +4376,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "temperate/subtropical",
@@ -3837,7 +4387,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré/subtropical",
       "pt": "temperado/subtropical",
       "es": "templado/subtropical",
-      "tr": "Ilıman/subtropikal"
+      "tr": "Ilıman/subtropikal",
+      "ru": "умеренный/субтропический"
     },
     "planting": {
       "en": "North America: spring (March–April)",
@@ -3847,7 +4398,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique du Nord: printemps (mars–avril)",
       "pt": "América do Noute: primavera (março–abril)",
       "es": "América del Norte: primavera (marzo–abril)",
-      "tr": "Kuzey Amerika: ilkbahar (Mart–Nisan)"
+      "tr": "Kuzey Amerika: ilkbahar (Mart–Nisan)",
+      "ru": "Северная Америка: весна (март–апрель)"
     }
   },
   {
@@ -3863,7 +4415,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Papaya",
       "tr": "Papaya",
       "pt": "Mamão",
-      "zh": "木瓜"
+      "zh": "木瓜",
+      "ru": "Папайя"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -3890,7 +4443,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–250 jours",
       "pt": "180–250 dias",
       "es": "180–250 días",
-      "tr": "180–250 gün"
+      "tr": "180–250 gün",
+      "ru": "180–250 дней"
     },
     "season": {
       "en": "tropical",
@@ -3900,7 +4454,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "June–July or February–March",
@@ -3910,7 +4465,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "juin–juillet ou février–mars",
       "pt": "junho–julho ou fevereiro–março",
       "es": "junio–julio o febrero–marzo",
-      "tr": "Haziran–Temmuz veya Şubat–Mart"
+      "tr": "Haziran–Temmuz veya Şubat–Mart",
+      "ru": "июнь–июль или февраль–март"
     }
   },
   {
@@ -3926,7 +4482,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "afrikanischischer Nachtschatten",
       "tr": "Solanum scabrum",
       "pt": "Erva-moura-africana",
-      "zh": "非洲黑茄"
+      "zh": "非洲黑茄",
+      "ru": "Африканский черный паслён"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -3953,7 +4510,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -3963,7 +4521,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "March–May (Africa)",
@@ -3973,7 +4532,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–mai (Afrique)",
       "pt": "março–maio (África)",
       "es": "marzo–mayo (África)",
-      "tr": "Mart–Mayıs (Afrika)"
+      "tr": "Mart–Mayıs (Afrika)",
+      "ru": "март–май (Африка)"
     }
   },
   {
@@ -3989,7 +4549,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "afrikanischische Aubergine",
       "tr": "Solanum aethiopicum",
       "pt": "Berinjela-africana",
-      "zh": "非洲茄子"
+      "zh": "非洲茄子",
+      "ru": "Африканский баклажан"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -4016,7 +4577,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -4026,7 +4588,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "летний/дождливый"
     },
     "planting": {
       "en": "March–May (Africa)",
@@ -4036,7 +4599,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–mai (Afrique)",
       "pt": "março–maio (África)",
       "es": "marzo–mayo (África)",
-      "tr": "Mart–Mayıs (Afrika)"
+      "tr": "Mart–Mayıs (Afrika)",
+      "ru": "март–май (Африка)"
     }
   },
   {
@@ -4052,7 +4616,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Hühnerhirse",
       "tr": "Pastinaca sativa",
       "pt": "Painço-dos-pântanos",
-      "zh": "稗"
+      "zh": "稗",
+      "ru": "Куриное просо"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -4079,7 +4644,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "100–120 jours",
       "pt": "100–120 dias",
       "es": "100–120 días",
-      "tr": "100–120 gün"
+      "tr": "100–120 gün",
+      "ru": "100–120 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -4089,7 +4655,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "March–May or autumn",
@@ -4099,7 +4666,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–mai ou automne",
       "pt": "março–maio ou outono",
       "es": "marzo–mayo o otoño",
-      "tr": "Mart–Mayıs veya sonbahar"
+      "tr": "Mart–Mayıs veya sonbahar",
+      "ru": "март–май или осень"
     }
   },
   {
@@ -4115,7 +4683,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Paspalum",
       "tr": "Paspalum notatum",
       "pt": "Paspalum",
-      "zh": "雀稗"
+      "zh": "雀稗",
+      "ru": "Паспалум нотатум"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -4142,7 +4711,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne (récoltes répétées)",
       "pt": "cultura perene (colheitas sucessivas)",
       "es": "cultivo perenne (cosecha repetida)",
-      "tr": "Çok yıllık ürün (tekrarlanan hasat)"
+      "tr": "Çok yıllık ürün (tekrarlanan hasat)",
+      "ru": "многолетняя культура (повторный сбор урожая)"
     },
     "season": {
       "en": "subtropical",
@@ -4152,7 +4722,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical",
       "pt": "subtropical",
       "es": "subtropical",
-      "tr": "yarı tropikal"
+      "tr": "yarı tropikal",
+      "ru": "субтропический"
     },
     "planting": {
       "en": "South America: start of the rainy season",
@@ -4162,7 +4733,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique du Sud: début de la saison des pluies",
       "pt": "América do Sul: início da estação chuvosa",
       "es": "América del sur: inicio de las lluvias",
-      "tr": "Güney Amerika: yağışların başlangıcı"
+      "tr": "Güney Amerika: yağışların başlangıcı",
+      "ru": "Южная Америка: начало сезона дождей"
     }
   },
   {
@@ -4178,7 +4750,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Passionsfrucht",
       "tr": "Passiflora edulis",
       "pt": "Maracujá",
-      "zh": "百香果"
+      "zh": "百香果",
+      "ru": "Маракуйя"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -4205,7 +4778,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "plante grimpante pérenne",
       "pt": "trepadeira perene",
       "es": "enredadera perenne",
-      "tr": "asma çok yıllık"
+      "tr": "asma çok yıllık",
+      "ru": "многолетняя лиана"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -4215,7 +4789,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "March–May or September–November",
@@ -4225,7 +4800,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–mai ou septembre–novembre",
       "pt": "março–maio ou setembro–novembro",
       "es": "marzo–mayo o septiembre–noviembre",
-      "tr": "Mart–Mayıs veya Eylül–Kasım"
+      "tr": "Mart–Mayıs veya Eylül–Kasım",
+      "ru": "март–май или сентябрь–ноябрь"
     }
   },
   {
@@ -4241,7 +4817,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Bambara-Erdnuss",
       "tr": "Vigna subterranea",
       "pt": "Feijão-bambara",
-      "zh": "班巴拉花生"
+      "zh": "班巴拉花生",
+      "ru": "Африканский земляной орех"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -4268,7 +4845,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–150 jours",
       "pt": "90–150 dias",
       "es": "90–150 días",
-      "tr": "90–150 gün"
+      "tr": "90–150 gün",
+      "ru": "90–150 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -4278,7 +4856,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "летний/дождливый"
     },
     "planting": {
       "en": "Africa: November–December (after the rains)",
@@ -4288,7 +4867,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique: novembre–décembre (après les pluies)",
       "pt": "África: novembro–dezembro (após as chuvas)",
       "es": "África: noviembre–diciembre (después de las lluvias)",
-      "tr": "Afrika: Kasım–Aralık (yağışlardan sonra)"
+      "tr": "Afrika: Kasım–Aralık (yağışlardan sonra)",
+      "ru": "Африка: ноябрь–декабрь (после дождей)"
     }
   },
   {
@@ -4304,7 +4884,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Okra",
       "tr": "Bamya",
       "pt": "Quiabo",
-      "zh": "秋葵"
+      "zh": "秋葵",
+      "ru": "Окра (бамия)"
     },
     "temp_min": 17.0,
     "temp_optimal_min": 25.0,
@@ -4331,7 +4912,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "summer",
@@ -4341,7 +4923,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "летний"
     },
     "planting": {
       "en": "June–July (Africa/India)",
@@ -4351,7 +4934,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "juin–juillet (Afrique/Inde)",
       "pt": "junho–julho (África/Índia)",
       "es": "junio–julio (África/India)",
-      "tr": "Haziran–Temmuz (Afrika/Hindistan)"
+      "tr": "Haziran–Temmuz (Afrika/Hindistan)",
+      "ru": "июнь–июль (Африка/Индия)"
     }
   },
   {
@@ -4367,7 +4951,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Pandan",
       "tr": "Pandanus amaryllifolius",
       "pt": "Pandan",
-      "zh": "露兜树"
+      "zh": "露兜树",
+      "ru": "Пандан ароматный"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -4394,7 +4979,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "plante pérenne (récolte des feuilles)",
       "pt": "plantaa perene (colheita das folhas)",
       "es": "planta perenne (cosecha de hojas)",
-      "tr": "çok yıllık bitki (yaprak hasadı)"
+      "tr": "çok yıllık bitki (yaprak hasadı)",
+      "ru": "многолетнее растение (сбор листьев)"
     },
     "season": {
       "en": "tropical",
@@ -4404,7 +4990,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "Southeast Asia: start of the rainy season or with irrigation",
@@ -4414,7 +5001,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie du Sud-Est: début de la saison des pluies ou avec irrigation",
       "pt": "Sudeste Asiático: início da estação chuvosa ou com irrigação",
       "es": "sudeste Asia: inicio de las lluvias o con riego",
-      "tr": "Güney Doğu Asya: yağışların başlangıcı veya ile sulama"
+      "tr": "Güney Doğu Asya: yağışların başlangıcı veya ile sulama",
+      "ru": "Юго-Восточная Азия: начало сезона дождей или с орошением"
     }
   },
   {
@@ -4430,7 +5018,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Panicum",
       "tr": "Panicum maximum",
       "pt": "Panicum",
-      "zh": "黍属植物"
+      "zh": "黍属植物",
+      "ru": "Паникум максимальный"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -4457,7 +5046,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne (récoltes répétées)",
       "pt": "cultura perene (colheitas sucessivas)",
       "es": "cultivo perenne (cosecha repetida)",
-      "tr": "Çok yıllık ürün (tekrarlanan hasat)"
+      "tr": "Çok yıllık ürün (tekrarlanan hasat)",
+      "ru": "многолетняя культура (повторный сбор урожая)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -4467,7 +5057,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "Africa/Latin America: start of the rainy season (May–July)",
@@ -4477,7 +5068,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique/Amérique latine: début de la saison des pluies (mai–juillet)",
       "pt": "África/América Latina: início da estação chuvosa (maio–julho)",
       "es": "África/América Latina: inicio de las lluvias (mayo–julio)",
-      "tr": "Afrika/Amerika Latin: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Afrika/Amerika Latin: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Африка/Латинская Америка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -4493,7 +5085,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Baobab",
       "tr": "Baobab",
       "pt": "Baobá",
-      "zh": "猴面包树"
+      "zh": "猴面包树",
+      "ru": "Баобаб"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -4520,7 +5113,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "desert/savanna",
@@ -4530,7 +5124,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "désertique/savane",
       "pt": "desértico/savana",
       "es": "desértico/sabana",
-      "tr": "çöl/savan"
+      "tr": "çöl/savan",
+      "ru": "пустынный/саванна"
     },
     "planting": {
       "en": "Africa: start of the rainy season (May–July)",
@@ -4540,7 +5135,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique: début de la saison des pluies (mai–juillet)",
       "pt": "África: início da estação chuvosa (maio–julho)",
       "es": "África: inicio de las lluvias (mayo–julio)",
-      "tr": "Afrika: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Afrika: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Африка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -4556,7 +5152,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Brachiaria",
       "tr": "Brachiaria brizantha",
       "pt": "Braquiária",
-      "zh": "臂形草"
+      "zh": "臂形草",
+      "ru": "Брахиария бризанта"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -4583,7 +5180,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne (récoltes répétées)",
       "pt": "cultura perene (colheitas sucessivas)",
       "es": "cultivo perenne (cosecha repetida)",
-      "tr": "Çok yıllık ürün (tekrarlanan hasat)"
+      "tr": "Çok yıllık ürün (tekrarlanan hasat)",
+      "ru": "многолетняя культура (повторный сбор урожая)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -4593,7 +5191,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "Latin America/Africa: start of the rainy season (May–July)",
@@ -4603,7 +5202,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique latine/Afrique: début de la saison des pluies (mai–juillet)",
       "pt": "América Latina/África: início da estação chuvosa (maio–julho)",
       "es": "América Latina/África: inicio de las lluvias (mayo–julio)",
-      "tr": "Amerika Latin/Afrika: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Amerika Latin/Afrika: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Латинская Америка/Африка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -4619,7 +5219,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Weißklee",
       "tr": "Ak üçgül",
       "pt": "Trevo-branco",
-      "zh": "白三叶草"
+      "zh": "白三叶草",
+      "ru": "Клевер ползучий"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -4646,7 +5247,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne (cycle annuel)",
       "pt": "cultura perene (ciclo anual)",
       "es": "cultivo perenne (ciclo anual)",
-      "tr": "çok yıllık ürün (yıllık döngü)"
+      "tr": "çok yıllık ürün (yıllık döngü)",
+      "ru": "многолетняя культура (годичный цикл)"
     },
     "season": {
       "en": "spring/autumn",
@@ -4656,7 +5258,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "Europe/North America: March–May",
@@ -4666,7 +5269,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Amérique du Nord: mars–mai",
       "pt": "Europa/América do Noute: março–maio",
       "es": "Europa/América del Norte: marzo–mayo",
-      "tr": "Avrupa/Kuzey Amerika: Mart–Mayıs"
+      "tr": "Avrupa/Kuzey Amerika: Mart–Mayıs",
+      "ru": "Европа/Северная Америка: март–май"
     }
   },
   {
@@ -4682,7 +5286,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Rotklee",
       "tr": "Kırmızı üçgül",
       "pt": "Trevo-vermelho",
-      "zh": "红三叶草"
+      "zh": "红三叶草",
+      "ru": "Клевер луговой"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -4709,7 +5314,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne (cycle annuel)",
       "pt": "cultura perene (ciclo anual)",
       "es": "cultivo perenne (ciclo anual)",
-      "tr": "çok yıllık ürün (yıllık döngü)"
+      "tr": "çok yıllık ürün (yıllık döngü)",
+      "ru": "многолетняя культура (годичный цикл)"
     },
     "season": {
       "en": "spring/autumn",
@@ -4719,7 +5325,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "Europe/North America: April–May or September–October",
@@ -4729,7 +5336,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Amérique du Nord: avril–mai ou septembre–octobre",
       "pt": "Europa/América do Noute: abril–maio ou setembro–outubro",
       "es": "Europa/América del Norte: abril–mayo o septiembre–octubre",
-      "tr": "Avrupa/Kuzey Amerika: Nisan–Mayıs veya Eylül–Ekim"
+      "tr": "Avrupa/Kuzey Amerika: Nisan–Mayıs veya Eylül–Ekim",
+      "ru": "Европа/Северная Америка: апрель–май или сентябрь–октябрь"
     }
   },
   {
@@ -4745,7 +5353,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Inkarnatklee",
       "tr": "Trifolium incarnatum",
       "pt": "Trevo-encarnado",
-      "zh": "绛三叶草"
+      "zh": "绛三叶草",
+      "ru": "Клевер инкарнатный"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -4772,7 +5381,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -4782,7 +5392,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "autumn or spring",
@@ -4792,7 +5403,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "automne ou printemps",
       "pt": "outono ou primavera",
       "es": "otoño o primavera",
-      "tr": "sonbahar veya ilkbahar"
+      "tr": "sonbahar veya ilkbahar",
+      "ru": "осень или весна"
     }
   },
   {
@@ -4808,7 +5420,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Natalpflaume",
       "tr": "Carissa edulis",
       "pt": "Ameixa-de-natal",
-      "zh": "纳塔尔李"
+      "zh": "纳塔尔李",
+      "ru": "Карисса съедобная (натальская слива)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -4835,7 +5448,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste pérenne (cycle annuel)",
       "pt": "arbusto perene (ciclo anual)",
       "es": "arbusto perenne (ciclo anual)",
-      "tr": "çok yıllık çalı (yıllık döngü)"
+      "tr": "çok yıllık çalı (yıllık döngü)",
+      "ru": "многолетний кустарник (годичный цикл)"
     },
     "season": {
       "en": "tropical/subtropical African",
@@ -4845,7 +5459,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical africain",
       "pt": "tropical/subtropical Áfrican",
       "es": "tropical/subtropical africano",
-      "tr": "Tropikal/subtropikal Afrika kökenli"
+      "tr": "Tropikal/subtropikal Afrika kökenli",
+      "ru": "африканский тропический/субтропический"
     },
     "planting": {
       "en": "South Africa: start of the rainy season (November–January)",
@@ -4855,7 +5470,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique du Sud: début de la saison des pluies (novembre–janvier)",
       "pt": "África do Sul: início da estação chuvosa (novembro–janeiro)",
       "es": "Sudáfrica: inicio de las lluvias (noviembre–enero)",
-      "tr": "Güney Afrika: yağışların başlangıcı (Kasım–Ocak)"
+      "tr": "Güney Afrika: yağışların başlangıcı (Kasım–Ocak)",
+      "ru": "Южная Африка: начало сезона дождей (ноябрь–январь)"
     }
   },
   {
@@ -4871,7 +5487,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Japanische Wollmispel",
       "tr": "Eriobotrya japonica",
       "pt": "Nêspera",
-      "zh": "枇杷"
+      "zh": "枇杷",
+      "ru": "Мушмула японская"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -4898,7 +5515,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "winter/spring",
@@ -4908,7 +5526,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "October–November or February–March",
@@ -4918,7 +5537,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "octobre–novembre ou février–mars",
       "pt": "outubro–novembro ou fevereiro–março",
       "es": "octubre–noviembre o febrero–marzo",
-      "tr": "Ekim–Kasım veya Şubat–Mart"
+      "tr": "Ekim–Kasım veya Şubat–Mart",
+      "ru": "октябрь–ноябрь или февраль–март"
     }
   },
   {
@@ -4934,7 +5554,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Süßkartoffel",
       "tr": "Tatlı patates",
       "pt": "Batata-doce",
-      "zh": "甘薯"
+      "zh": "甘薯",
+      "ru": "Батат"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -4961,7 +5582,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/year-round",
@@ -4971,7 +5593,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/toute l’année",
       "pt": "verão/durante todo o ano",
       "es": "estival/perenne",
-      "tr": "Yazlık/kalıcı"
+      "tr": "Yazlık/kalıcı",
+      "ru": "летний/круглогодичный"
     },
     "planting": {
       "en": "May–June (China/Africa)",
@@ -4981,7 +5604,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mai–juin (Chine/Afrique)",
       "pt": "maio–junho (China/África)",
       "es": "mayo–junio (China/África)",
-      "tr": "Mayıs–Haziran (Çin/Afrika)"
+      "tr": "Mayıs–Haziran (Çin/Afrika)",
+      "ru": "май–июнь (Китай/Африка)"
     }
   },
   {
@@ -4997,7 +5621,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Pekannuss",
       "tr": "Pekan cevizi",
       "pt": "Noz-pecã",
-      "zh": "碧根果"
+      "zh": "碧根果",
+      "ru": "Пекан"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -5024,7 +5649,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "subtropical",
@@ -5034,7 +5660,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical",
       "pt": "subtropical",
       "es": "subtropical",
-      "tr": "yarı tropikal"
+      "tr": "yarı tropikal",
+      "ru": "субтропический"
     },
     "planting": {
       "en": "United States/Mexico: spring (March–April)",
@@ -5044,7 +5671,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "États-Unis/Mexique: printemps (mars–avril)",
       "pt": "Estados Unidos/México: primavera (março–abril)",
       "es": "Estados Unidos/México: primavera (marzo–abril)",
-      "tr": "Amerika Birleşik Devletleri Birleşik/Meksika: ilkbahar (Mart–Nisan)"
+      "tr": "Amerika Birleşik Devletleri Birleşik/Meksika: ilkbahar (Mart–Nisan)",
+      "ru": "США/Мексика: весна (март–апрель)"
     }
   },
   {
@@ -5060,7 +5688,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Petersilie",
       "tr": "Maydanoz",
       "pt": "Salsa",
-      "zh": "欧芹"
+      "zh": "欧芹",
+      "ru": "Петрушка"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -5087,7 +5716,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "70–90 jours (récolte des feuilles)",
       "pt": "70–90 dias (colheita das folhas)",
       "es": "70–90 días (cosecha de hojas)",
-      "tr": "70–90 gün (yaprak hasadı)"
+      "tr": "70–90 gün (yaprak hasadı)",
+      "ru": "70–90 дней (сбор листьев)"
     },
     "season": {
       "en": "spring/autumn",
@@ -5097,7 +5727,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "Mediterranean/Europe: March–May or September–October",
@@ -5107,7 +5738,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Europe: mars–mai ou septembre–octobre",
       "pt": "Mediterrâneo/Europa: março–maio ou setembro–outubro",
       "es": "mediterráneo/Europa: marzo–mayo o septiembre–octubre",
-      "tr": "Akdeniz iklimi/Avrupa: Mart–Mayıs veya Eylül–Ekim"
+      "tr": "Akdeniz iklimi/Avrupa: Mart–Mayıs veya Eylül–Ekim",
+      "ru": "Средиземноморье/Европа: март–май или сентябрь–октябрь"
     }
   },
   {
@@ -5123,7 +5755,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Plajak",
       "tr": "Bidens pilosa",
       "pt": "Plajak",
-      "zh": "普拉贾克"
+      "zh": "普拉贾克",
+      "ru": "Чёрная череда"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -5150,7 +5783,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "40–60 jours (récolte des feuilles)",
       "pt": "40–60 dias (colheita das folhas)",
       "es": "40–60 días (cosecha de hojas)",
-      "tr": "40–60 gün (yaprak hasadı)"
+      "tr": "40–60 gün (yaprak hasadı)",
+      "ru": "40–60 дней (сбор листьев)"
     },
     "season": {
       "en": "temperate/subtropical",
@@ -5160,7 +5794,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré/subtropical",
       "pt": "temperado/subtropical",
       "es": "templado/subtropical",
-      "tr": "Ilıman/subtropikal"
+      "tr": "Ilıman/subtropikal",
+      "ru": "умеренный/субтропический"
     },
     "planting": {
       "en": "Africa/Latin America: can planting year-round with moisture",
@@ -5170,7 +5805,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique/Amérique latine: peut être planté toute l’année en présence d’humidité",
       "pt": "África/América Latina: pode ser plantaada durante todo o ano com umidade",
       "es": "África/América Latina: puede siembra durante todo el año con la humedad",
-      "tr": "Afrika/Amerika Latin: ...ebilir tarım yıl boyunca ile nem"
+      "tr": "Afrika/Amerika Latin: ...ebilir tarım yıl boyunca ile nem",
+      "ru": "Африка/Латинская Америка: возможна посадка круглый год при наличии влаги"
     }
   },
   {
@@ -5186,7 +5822,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Bilimbi",
       "tr": "Averrhoa bilimbi",
       "pt": "Bilimbi",
-      "zh": "酸豆果"
+      "zh": "酸豆果",
+      "ru": "Билимби"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -5213,7 +5850,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -5223,7 +5861,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "Southeast Asia: start of the rainy season",
@@ -5233,7 +5872,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie du Sud-Est: début de la saison des pluies",
       "pt": "Sudeste Asiático: início da estação chuvosa",
       "es": "sudeste Asia: inicio de las lluvias",
-      "tr": "Güney Doğu Asya: yağışların başlangıcı"
+      "tr": "Güney Doğu Asya: yağışların başlangıcı",
+      "ru": "Юго-Восточная Азия: начало сезона дождей"
     }
   },
   {
@@ -5249,7 +5889,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Haselnuss",
       "tr": "Fındık",
       "pt": "Avelã",
-      "zh": "榛子"
+      "zh": "榛子",
+      "ru": "Фундук"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -5276,7 +5917,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "winter/spring",
@@ -5286,7 +5928,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "December–February (Mediterranean/Turkey)",
@@ -5296,7 +5939,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "décembre–février (méditerranéen/Turquie)",
       "pt": "dezembro–fevereiro (Mediterrâneo/Turkey)",
       "es": "diciembre–febrero (mediterráneo/Turquía)",
-      "tr": "Aralık–Şubat (Akdeniz iklimi/Türkiye)"
+      "tr": "Aralık–Şubat (Akdeniz iklimi/Türkiye)",
+      "ru": "декабрь–февраль (Средиземноморье/Турция)"
     }
   },
   {
@@ -5312,7 +5956,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Saatwicke",
       "tr": "Vicia sativa",
       "pt": "Ervilhaca-comum",
-      "zh": "普通野豌豆"
+      "zh": "普通野豌豆",
+      "ru": "Вика посевная"
     },
     "temp_min": 4.0,
     "temp_optimal_min": 12.0,
@@ -5339,7 +5984,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "100–150 jours",
       "pt": "100–150 dias",
       "es": "100–150 días",
-      "tr": "100–150 gün"
+      "tr": "100–150 gün",
+      "ru": "100–150 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -5349,7 +5995,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "Mediterranean/Europe: October–November or March–April",
@@ -5359,7 +6006,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Europe: octobre–novembre ou mars–avril",
       "pt": "Mediterrâneo/Europa: outubro–novembro ou março–abril",
       "es": "mediterráneo/Europa: octubre–noviembre o marzo–abril",
-      "tr": "Akdeniz iklimi/Avrupa: Ekim–Kasım veya Mart–Nisan"
+      "tr": "Akdeniz iklimi/Avrupa: Ekim–Kasım veya Mart–Nisan",
+      "ru": "Средиземноморье/Европа: октябрь–ноябрь или март–апрель"
     }
   },
   {
@@ -5375,7 +6023,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Bitterwicke",
       "tr": "Vicia ervilia",
       "pt": "Ervilhaca-amarga",
-      "zh": "苦野豌豆"
+      "zh": "苦野豌豆",
+      "ru": "Вика эрвилия"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -5402,7 +6051,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "winter/spring (Mediterranean)",
@@ -5412,7 +6062,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps (méditerranéen)",
       "pt": "inverno/primavera (Mediterrâneo)",
       "es": "invernal/primaveral (mediterráneo)",
-      "tr": "kışlık/ilkbaharlık (Akdeniz iklimi)"
+      "tr": "kışlık/ilkbaharlık (Akdeniz iklimi)",
+      "ru": "зима/весна (Средиземноморье)"
     },
     "planting": {
       "en": "Mediterranean Basin/West Asia: autumn (October–November)",
@@ -5422,7 +6073,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "bassin méditerranéen/Asie occidentale: automne (octobre–novembre)",
       "pt": "Bacia do Mediterrâneo/Ásia Ocidental: outono (outubro–novembro)",
       "es": "cuenca mediterránea/oeste Asia: otoño (octubre–noviembre)",
-      "tr": "Akdeniz Havzası/Batı Asya: sonbahar (Ekim–Kasım)"
+      "tr": "Akdeniz Havzası/Batı Asya: sonbahar (Ekim–Kasım)",
+      "ru": "Средиземноморский бассейн/Западная Азия: осень (октябрь–ноябрь)"
     }
   },
   {
@@ -5438,7 +6090,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Zottige Wicke",
       "tr": "Vicia villosa",
       "pt": "Ervilhaca-peluda",
-      "zh": "毛野豌豆"
+      "zh": "毛野豌豆",
+      "ru": "Вика мохнатая"
     },
     "temp_min": 0.0,
     "temp_optimal_min": 8.0,
@@ -5465,7 +6118,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–150 jours",
       "pt": "90–150 dias",
       "es": "90–150 días",
-      "tr": "90–150 gün"
+      "tr": "90–150 gün",
+      "ru": "90–150 дней"
     },
     "season": {
       "en": "spring/autumn",
@@ -5475,7 +6129,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "spring or autumn",
@@ -5485,7 +6140,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps ou automne",
       "pt": "primavera ou outono",
       "es": "primavera o otoño",
-      "tr": "ilkbahar veya sonbahar"
+      "tr": "ilkbahar veya sonbahar",
+      "ru": "весна или осень"
     }
   },
   {
@@ -5501,7 +6157,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Hellerkraut",
       "tr": "Thlaspi arvense",
       "pt": "Tlaspi",
-      "zh": "独行菜"
+      "zh": "独行菜",
+      "ru": "Ярутка полевая"
     },
     "temp_min": -3.0,
     "temp_optimal_min": 5.0,
@@ -5528,7 +6185,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -5538,7 +6196,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "United States/Europe: September–October or March–April",
@@ -5548,7 +6207,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "États-Unis/Europe: septembre–octobre ou mars–avril",
       "pt": "Estados Unidos/Europa: setembro–outubro ou março–abril",
       "es": "Estados Unidos/Europa: septiembre–octubre o marzo–abril",
-      "tr": "Amerika Birleşik Devletleri Birleşik/Avrupa: Eylül–Ekim veya Mart–Nisan"
+      "tr": "Amerika Birleşik Devletleri Birleşik/Avrupa: Eylül–Ekim veya Mart–Nisan",
+      "ru": "США/Европа: сентябрь–октябрь или март–апрель"
     }
   },
   {
@@ -5564,7 +6224,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Tania",
       "tr": "Xanthosoma sagittifolium",
       "pt": "Tania",
-      "zh": "芋头（塔尼亚）"
+      "zh": "芋头（塔尼亚）",
+      "ru": "Тания"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -5591,7 +6252,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–240 jours",
       "pt": "180–240 dias",
       "es": "180–240 días",
-      "tr": "180–240 gün"
+      "tr": "180–240 gün",
+      "ru": "180–240 дней"
     },
     "season": {
       "en": "tropical/rainy",
@@ -5601,7 +6263,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический/дождливый"
     },
     "planting": {
       "en": "Latin America/Africa: start of the rainy season (April–June)",
@@ -5611,7 +6274,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique latine/Afrique: début de la saison des pluies (avril–juin)",
       "pt": "América Latina/África: início da estação chuvosa (abril–junho)",
       "es": "América Latina/África: inicio de las lluvias (abril–junio)",
-      "tr": "Amerika Latin/Afrika: yağışların başlangıcı (Nisan–Haziran)"
+      "tr": "Amerika Latin/Afrika: yağışların başlangıcı (Nisan–Haziran)",
+      "ru": "Латинская Америка/Африка: начало сезона дождей (апрель–июнь)"
     }
   },
   {
@@ -5627,7 +6291,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Tamarinde",
       "tr": "Demirhindi",
       "pt": "Tamarindo",
-      "zh": "罗望子"
+      "zh": "罗望子",
+      "ru": "Тамаринд"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -5654,7 +6319,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -5664,7 +6330,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "India/Africa: start of the rainy season (June–July)",
@@ -5674,7 +6341,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Afrique: début de la saison des pluies (juin–juillet)",
       "pt": "Índia/África: início da estação chuvosa (junho–julho)",
       "es": "India/África: inicio de las lluvias (junio–julio)",
-      "tr": "Hindistan/Afrika: yağışların başlangıcı (Haziran–Temmuz)"
+      "tr": "Hindistan/Afrika: yağışların başlangıcı (Haziran–Temmuz)",
+      "ru": "Индия/Африка: начало сезона дождей (июнь–июль)"
     }
   },
   {
@@ -5690,7 +6358,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kaktusfeige",
       "tr": "Morus alba",
       "pt": "Figo-da-índia",
-      "zh": "仙人掌果"
+      "zh": "仙人掌果",
+      "ru": "Опунция"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -5717,7 +6386,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "winter/spring",
@@ -5727,7 +6397,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "January–March (Asia/Mediterranean)",
@@ -5737,7 +6408,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "janvier–mars (Asie/méditerranéen)",
       "pt": "janeiro–março (Ásia/Mediterrâneo)",
       "es": "enero–marzo (Asia/mediterráneo)",
-      "tr": "Ocak–Mart (Asya/Akdeniz iklimi)"
+      "tr": "Ocak–Mart (Asya/Akdeniz iklimi)",
+      "ru": "январь–март (Азия/Средиземноморье)"
     }
   },
   {
@@ -5753,7 +6425,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Wunderbeere",
       "tr": "Synsepalum dulcificum",
       "pt": "Fruta-milagrosa",
-      "zh": "神秘果"
+      "zh": "神秘果",
+      "ru": "Чудо-ягода"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -5780,7 +6453,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste pérenne (cycle annuel)",
       "pt": "arbusto perene (ciclo anual)",
       "es": "arbusto perenne (ciclo anual)",
-      "tr": "çok yıllık çalı (yıllık döngü)"
+      "tr": "çok yıllık çalı (yıllık döngü)",
+      "ru": "многолетниий кустарник (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -5790,7 +6464,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "West Africa: start of the rainy season (April–June)",
@@ -5800,7 +6475,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique de l’Ouest: début de la saison des pluies (avril–juin)",
       "pt": "África Ocidental: início da estação chuvosa (abril–junho)",
       "es": "África occidental: inicio de las lluvias (abril–junio)",
-      "tr": "Batı Afrika: yağışların başlangıcı (Nisan–Haziran)"
+      "tr": "Batı Afrika: yağışların başlangıcı (Nisan–Haziran)",
+      "ru": "Западная Африка: начало сезона дождей (апрель–июнь)"
     }
   },
   {
@@ -5816,7 +6492,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Teff",
       "tr": "Teff",
       "pt": "Teff",
-      "zh": "苔麸"
+      "zh": "苔麸",
+      "ru": "Тефф"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -5843,7 +6520,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–120 jours",
       "pt": "60–120 dias",
       "es": "60–120 días",
-      "tr": "60–120 gün"
+      "tr": "60–120 gün",
+      "ru": "60–120 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -5853,7 +6531,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "лето/дождливый"
     },
     "planting": {
       "en": "July–November (Ethiopia)",
@@ -5863,7 +6542,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "juillet–novembre (Éthiopie)",
       "pt": "julho–novembro (Etiópia)",
       "es": "julio–noviembre (Etiopía)",
-      "tr": "Temmuz–Kasım (Etiyopya)"
+      "tr": "Temmuz–Kasım (Etiyopya)",
+      "ru": "июль–ноябрь (Эфиопия)"
     }
   },
   {
@@ -5879,7 +6559,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Jaboticaba",
       "tr": "Plinia cauliflora",
       "pt": "Jabuticaba",
-      "zh": "嘉宝果"
+      "zh": "嘉宝果",
+      "ru": "Жаботикаба"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -5906,7 +6587,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "subtropical (Brazil)",
@@ -5916,7 +6598,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical (Brésil)",
       "pt": "subtropical (Brasil)",
       "es": "subtropical (Brasil)",
-      "tr": "yarı tropikal (Brezilya)"
+      "tr": "yarı tropikal (Brezilya)",
+      "ru": "субтропический (Бразилия)"
     },
     "planting": {
       "en": "Brazil: spring (September–November)",
@@ -5926,7 +6609,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Brésil: printemps (septembre–novembre)",
       "pt": "Brasil: primavera (setembro–novembro)",
       "es": "Brasil: primavera (septiembre–noviembre)",
-      "tr": "Brezilya: ilkbahar (Eylül–Kasım)"
+      "tr": "Brezilya: ilkbahar (Eylül–Kasım)",
+      "ru": "Бразилия: весна (сентябрь–ноябрь)"
     }
   },
   {
@@ -5942,7 +6626,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Jackfrucht",
       "tr": "Jackfruit",
       "pt": "Jaca",
-      "zh": "菠萝蜜"
+      "zh": "菠萝蜜",
+      "ru": "Джекфрут"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -5969,7 +6654,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -5979,7 +6665,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "South/Southeast Asia: start of the rainy season (May–July)",
@@ -5989,7 +6676,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie du Sud et du Sud-Est : début de la saison des pluies (mai–juillet)",
       "pt": "Sul/Sudeste Asiático: início da estação chuvosa (maio–julho)",
       "es": "sur/sudeste Asia: inicio de las lluvias (mayo–julio)",
-      "tr": "Güney/Güney Doğu Asya: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Güney/Güney Doğu Asya: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Южная/Юго-Восточная Азия: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -6005,7 +6693,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Galangal",
       "tr": "Alpinia galanga",
       "pt": "Galanga",
-      "zh": "高良姜"
+      "zh": "高良姜",
+      "ru": "Калган"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -6032,7 +6721,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–240 jours (récolte du rhizome)",
       "pt": "180–240 dias (colheita dos rizomas)",
       "es": "180–240 días (cosecha rizomas)",
-      "tr": "180–240 gün (hasat rizom)"
+      "tr": "180–240 gün (hasat rizom)",
+      "ru": "180–240 дней (сбор корневищ)"
     },
     "season": {
       "en": "tropical/rainy",
@@ -6042,7 +6732,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический/дождливый"
     },
     "planting": {
       "en": "Southeast Asia: start of the rainy season (April–June)",
@@ -6052,7 +6743,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie du Sud-Est: début de la saison des pluies (avril–juin)",
       "pt": "Sudeste Asiático: início da estação chuvosa (abril–junho)",
       "es": "sudeste Asia: inicio de las lluvias (abril–junio)",
-      "tr": "Güney Doğu Asya: yağışların başlangıcı (Nisan–Haziran)"
+      "tr": "Güney Doğu Asya: yağışların başlangıcı (Nisan–Haziran)",
+      "ru": "Юго-Восточная Азия: начало сезона дождей (апрель–июнь)"
     }
   },
   {
@@ -6068,7 +6760,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sauersack",
       "tr": "Annona muricata",
       "pt": "Graviola",
-      "zh": "刺果番荔枝"
+      "zh": "刺果番荔枝",
+      "ru": "Сметанное яблоко"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -6095,7 +6788,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -6105,7 +6799,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "Latin America/Africa: start of the rainy season (May–July)",
@@ -6115,7 +6810,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique latine/Afrique: début de la saison des pluies (mai–juillet)",
       "pt": "América Latina/África: início da estação chuvosa (maio–julho)",
       "es": "América Latina/África: inicio de las lluvias (mayo–julio)",
-      "tr": "Amerika Latin/Afrika: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Amerika Latin/Afrika: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Латинская Америка/Африка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -6131,7 +6827,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Urdbohne",
       "tr": "Vigna mungo",
       "pt": "Feijão-preto-indiano",
-      "zh": "黑绿豆"
+      "zh": "黑绿豆",
+      "ru": "Урд"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -6158,7 +6855,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -6168,7 +6866,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "лето/дождливый"
     },
     "planting": {
       "en": "India/Bangladesh: June–July or March with irrigation",
@@ -6178,7 +6877,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Bangladesh: juin–juillet ou mars avec irrigation",
       "pt": "Índia/Bangladesh: junho–julho ou março com irrigação",
       "es": "India/Bangladesh: junio–julio o marzo con riego",
-      "tr": "Hindistan/Bangladeş: Haziran–Temmuz veya Mart ile sulama"
+      "tr": "Hindistan/Bangladeş: Haziran–Temmuz veya Mart ile sulama",
+      "ru": "Индия/Бангладеш: июнь–июль или март с орошением"
     }
   },
   {
@@ -6194,7 +6894,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Rucola",
       "tr": "Roka",
       "pt": "Rúcula",
-      "zh": "芝麻菜"
+      "zh": "芝麻菜",
+      "ru": "Руккола"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -6221,7 +6922,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "30–50 jours",
       "pt": "30–50 dias",
       "es": "30–50 días",
-      "tr": "30–50 gün"
+      "tr": "30–50 gün",
+      "ru": "30–50 дней"
     },
     "season": {
       "en": "winter/spring (fast-growing)",
@@ -6231,7 +6933,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps (à croissance rapide)",
       "pt": "inverno/primavera (de crescimento rápido)",
       "es": "invernal/primaveral (de crecimiento rápido)",
-      "tr": "kışlık/ilkbaharlık (hızlı büyüme)"
+      "tr": "kışlık/ilkbaharlık (hızlı büyüme)",
+      "ru": "зима/весна (быстрорастущая)"
     },
     "planting": {
       "en": "Mediterranean/Europe: March–May or September–October",
@@ -6241,7 +6944,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Europe: mars–mai ou septembre–octobre",
       "pt": "Mediterrâneo/Europa: março–maio ou setembro–outubro",
       "es": "mediterráneo/Europa: marzo–mayo o septiembre–octubre",
-      "tr": "Akdeniz iklimi/Avrupa: Mart–Mayıs veya Eylül–Ekim"
+      "tr": "Akdeniz iklimi/Avrupa: Mart–Mayıs veya Eylül–Ekim",
+      "ru": "Средиземноморье/Европа: март–май или сентябрь–октябрь"
     }
   },
   {
@@ -6257,7 +6961,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Wilde Rauke",
       "tr": "Yabani roka",
       "pt": "Rúcula-silvestre",
-      "zh": "野芝麻菜"
+      "zh": "野芝麻菜",
+      "ru": "Двурядка тонколистная"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -6284,7 +6989,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "30–50 jours (récolte des feuilles)",
       "pt": "30–50 dias (colheita das folhas)",
       "es": "30–50 días (cosecha de hojas)",
-      "tr": "30–50 gün (yaprak hasadı)"
+      "tr": "30–50 gün (yaprak hasadı)",
+      "ru": "30–50 дней (сбор листьев)"
     },
     "season": {
       "en": "winter/spring (temperate)",
@@ -6294,7 +7000,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps (tempéré)",
       "pt": "inverno/primavera (temperado)",
       "es": "invernal/primaveral (templado)",
-      "tr": "Kışlık/ilkbaharlık (ılıman)"
+      "tr": "Kışlık/ilkbaharlık (ılıman)",
+      "ru": "зима/весна (умеренный)"
     },
     "planting": {
       "en": "Mediterranean/Europe: March–May or September–October",
@@ -6304,7 +7011,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Europe: mars–mai ou septembre–octobre",
       "pt": "Mediterrâneo/Europa: março–maio ou setembro–outubro",
       "es": "mediterráneo/Europa: marzo–mayo o septiembre–octubre",
-      "tr": "Akdeniz iklimi/Avrupa: Mart–Mayıs veya Eylül–Ekim"
+      "tr": "Akdeniz iklimi/Avrupa: Mart–Mayıs veya Eylül–Ekim",
+      "ru": "Средиземноморье/Европа: март–май или сентябрь–октябрь"
     }
   },
   {
@@ -6320,7 +7028,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "GrapeFrucht",
       "tr": "Greyfurt",
       "pt": "Toranja",
-      "zh": "葡萄柚"
+      "zh": "葡萄柚",
+      "ru": "Грейпфрут"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -6347,7 +7056,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "subtropical/Mediterranean",
@@ -6357,7 +7067,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical/méditerranéen",
       "pt": "subtropical/Mediterrâneo",
       "es": "subtropical/mediterráneo",
-      "tr": "yarı tropikal/Akdeniz iklimi"
+      "tr": "yarı tropikal/Akdeniz iklimi",
+      "ru": "субтропический/Средиземноморье"
     },
     "planting": {
       "en": "March–June (seedlings)",
@@ -6367,7 +7078,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–juin (jeunes plants)",
       "pt": "março–junho (mudas)",
       "es": "marzo–junio (plántulas)",
-      "tr": "Mart–Haziran (fideler)"
+      "tr": "Mart–Haziran (fideler)",
+      "ru": "март–июнь (саженцы)"
     }
   },
   {
@@ -6383,7 +7095,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Platterbse",
       "tr": "Lathyrus sativus",
       "pt": "Chícharo",
-      "zh": "草豌豆"
+      "zh": "草豌豆",
+      "ru": "Чина посевная"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -6410,7 +7123,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -6420,7 +7134,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "India/Mediterranean: October–November or March–April",
@@ -6430,7 +7145,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/méditerranéen: octobre–novembre ou mars–avril",
       "pt": "Índia/Mediterrâneo: outubro–novembro ou março–abril",
       "es": "India/mediterráneo: octubre–noviembre o marzo–abril",
-      "tr": "Hindistan/Akdeniz iklimi: Ekim–Kasım veya Mart–Nisan"
+      "tr": "Hindistan/Akdeniz iklimi: Ekim–Kasım veya Mart–Nisan",
+      "ru": "Индия/Средиземноморье: октябрь–ноябрь или март–апрель"
     }
   },
   {
@@ -6446,7 +7162,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Guave",
       "tr": "Guava",
       "pt": "Goiaba",
-      "zh": "番石榴"
+      "zh": "番石榴",
+      "ru": "Гуава"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -6473,7 +7190,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -6483,7 +7201,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "February–March or July–August",
@@ -6493,7 +7212,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "février–mars ou juillet–août",
       "pt": "fevereiro–março ou julho–agosto",
       "es": "febrero–marzo o julio–agosto",
-      "tr": "Şubat–Mart veya Temmuz–Ağustos"
+      "tr": "Şubat–Mart veya Temmuz–Ağustos",
+      "ru": "февраль–март или июль–август"
     }
   },
   {
@@ -6509,7 +7229,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Weißer Jute",
       "tr": "Corchorus capsularis",
       "pt": "Juta-branca",
-      "zh": "白黄麻"
+      "zh": "白黄麻",
+      "ru": "Джут длинноплодный"
     },
     "temp_min": 17.0,
     "temp_optimal_min": 25.0,
@@ -6536,7 +7257,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "100–130 jours",
       "pt": "100–130 dias",
       "es": "100–130 días",
-      "tr": "100–130 gün"
+      "tr": "100–130 gün",
+      "ru": "100–130 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -6546,7 +7268,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "лето/дождливый"
     },
     "planting": {
       "en": "India/Bangladesh: start of the monsoon (May–June)",
@@ -6556,7 +7279,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Bangladesh: début de la mousson (mai–juin)",
       "pt": "Índia/Bangladesh: início da monções (maio–junho)",
       "es": "India/Bangladesh: inicio del monzón (mayo–junio)",
-      "tr": "Hindistan/Bangladeş: musonların başlangıcı (Mayıs–Haziran)"
+      "tr": "Hindistan/Bangladeş: musonların başlangıcı (Mayıs–Haziran)",
+      "ru": "Индия/Бангладеш: начало муссона (май–июнь)"
     }
   },
   {
@@ -6572,7 +7296,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Jojoba",
       "tr": "Simmondsia chinensis",
       "pt": "Jojoba",
-      "zh": "荷荷巴"
+      "zh": "荷荷巴",
+      "ru": "Жожоба"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -6599,7 +7324,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste pérenne",
       "pt": "arbusto perene",
       "es": "arbusto perenne",
-      "tr": "çok yıllık çalı"
+      "tr": "çok yıllık çalı",
+      "ru": "многолетниий кустарник"
     },
     "season": {
       "en": "desert/semi-desert",
@@ -6609,7 +7335,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "désertique/semi-désertique",
       "pt": "desértico/semi-desértico",
       "es": "desértico/semi desértico",
-      "tr": "çöl/yarı çöl"
+      "tr": "çöl/yarı çöl",
+      "ru": "пустынный/полупустынный"
     },
     "planting": {
       "en": "Mexico/Israel: spring (March–May)",
@@ -6619,7 +7346,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Mexique/Israel: printemps (mars–mai)",
       "pt": "México/Israel: primavera (março–maio)",
       "es": "México/Israel: primavera (marzo–mayo)",
-      "tr": "Meksika/İsrail: ilkbahar (Mart–Mayıs)"
+      "tr": "Meksika/İsrail: ilkbahar (Mart–Mayıs)",
+      "ru": "Мексика/Израиль: весна (март–май)"
     }
   },
   {
@@ -6635,7 +7363,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Walnuss",
       "tr": "Ceviz",
       "pt": "Noz",
-      "zh": "核桃"
+      "zh": "核桃",
+      "ru": "Грецкий орех"
     },
     "temp_min": 4.0,
     "temp_optimal_min": 12.0,
@@ -6662,7 +7391,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "spring",
@@ -6672,7 +7402,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps",
       "pt": "primavera",
       "es": "primaveral",
-      "tr": "ilkbaharlık"
+      "tr": "ilkbaharlık",
+      "ru": "весна"
     },
     "planting": {
       "en": "March–April (Europe/North America)",
@@ -6682,7 +7413,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–avril (Europe/Amérique du Nord)",
       "pt": "março–abril (Europa/América do Noute)",
       "es": "marzo–abril (Europa/América)",
-      "tr": "Mart–Nisan (Avrupa/Amerika)"
+      "tr": "Mart–Nisan (Avrupa/Amerika)",
+      "ru": "март–апрель (Европа/Северная Америка)"
     }
   },
   {
@@ -6698,7 +7430,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Erdmandel",
       "tr": "Kaplan cevizi",
       "pt": "Chufa",
-      "zh": "油莎豆"
+      "zh": "油莎豆",
+      "ru": "Чуфа"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -6725,7 +7458,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/warm",
@@ -6735,7 +7469,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/chaud",
       "pt": "verão/quente",
       "es": "estival/cálido",
-      "tr": "Yazlık/sıcak"
+      "tr": "Yazlık/sıcak",
+      "ru": "лето/теёлыий"
     },
     "planting": {
       "en": "March–May or summer",
@@ -6745,7 +7480,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–mai ou été",
       "pt": "março–maio ou verão",
       "es": "marzo–mayo o verano",
-      "tr": "Mart–Mayıs veya yaz"
+      "tr": "Mart–Mayıs veya yaz",
+      "ru": "март–май или лето"
     }
   },
   {
@@ -6761,7 +7497,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Ginseng",
       "tr": "Panax ginseng",
       "pt": "Ginseng",
-      "zh": "人参"
+      "zh": "人参",
+      "ru": "Женьшень"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -6788,7 +7525,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "3–5 ans (pérenne)",
       "pt": "3–5 anos (perene)",
       "es": "3–5 años (perenne)",
-      "tr": "3–5 yıl (çok yıllık)"
+      "tr": "3–5 yıl (çok yıllık)",
+      "ru": "3–5 лет (многолетнее)"
     },
     "season": {
       "en": "temperate cool",
@@ -6798,7 +7536,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré frais",
       "pt": "temperado frio",
       "es": "templado frío",
-      "tr": "ılıman soğuk"
+      "tr": "ılıman soğuk",
+      "ru": "прохладный умеренный"
     },
     "planting": {
       "en": "East Asia/North America: autumn (September–October)",
@@ -6808,7 +7547,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie de l’Est/Amérique du Nord: automne (septembre–octobre)",
       "pt": "Ásia ouiental/América do Noute: outono (setembro–outubro)",
       "es": "este Asia/América del Norte: otoño (septiembre–octubre)",
-      "tr": "Doğu Asya/Kuzey Amerika: sonbahar (Eylül–Ekim)"
+      "tr": "Doğu Asya/Kuzey Amerika: sonbahar (Eylül–Ekim)",
+      "ru": "Восточная Азия/Северная Америка: осень (сентябрь–октябрь)"
     }
   },
   {
@@ -6824,7 +7564,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Schwarzkümmel",
       "tr": "Çörek otu",
       "pt": "Cominho-preto",
-      "zh": "黑种草籽"
+      "zh": "黑种草籽",
+      "ru": "Черный тмин"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -6851,7 +7592,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "winter/spring (warm)",
@@ -6861,7 +7603,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps (chaud)",
       "pt": "inverno/primavera (quente)",
       "es": "invernal/primaveral (cálido)",
-      "tr": "Kışlık/ilkbaharlık (ılık)"
+      "tr": "Kışlık/ilkbaharlık (ılık)",
+      "ru": "зима/весна (теёлыий)"
     },
     "planting": {
       "en": "India/Middle East: October–November or March",
@@ -6871,7 +7614,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Moyen-Orient: octobre–novembre ou mars",
       "pt": "Índia/ouiente Médio: outubro–novembro ou março",
       "es": "India/Oriente Medio: octubre–noviembre o marzo",
-      "tr": "Hindistan/Orta Doğu: Ekim–Kasım veya Mart"
+      "tr": "Hindistan/Orta Doğu: Ekim–Kasım veya Mart",
+      "ru": "Индия/Ближний Восток: октябрь–ноябрь или март"
     }
   },
   {
@@ -6887,7 +7631,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Bockshornklee",
       "tr": "Çemen otu",
       "pt": "Feno-grego",
-      "zh": "葫芦巴"
+      "zh": "葫芦巴",
+      "ru": "Пажитник"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -6914,7 +7659,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -6924,7 +7670,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "India/Mediterranean: October–November or spring",
@@ -6934,7 +7681,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/méditerranéen: octobre–novembre ou printemps",
       "pt": "Índia/Mediterrâneo: outubro–novembro ou primavera",
       "es": "India/mediterráneo: octubre–noviembre o primavera",
-      "tr": "Hindistan/Akdeniz iklimi: Ekim–Kasım veya ilkbahar"
+      "tr": "Hindistan/Akdeniz iklimi: Ekim–Kasım veya ilkbahar",
+      "ru": "Индия/Средиземноморье: октябрь–ноябрь или весна"
     }
   },
   {
@@ -6950,7 +7698,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sauerampfer",
       "tr": "Rumex acetosa",
       "pt": "Azedinha",
-      "zh": "酸模"
+      "zh": "酸模",
+      "ru": "Щавель"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -6977,7 +7726,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte des feuilles)",
       "pt": "60–90 dias (colheita das folhas)",
       "es": "60–90 días (cosecha de hojas)",
-      "tr": "60–90 gün (yaprak hasadı)"
+      "tr": "60–90 gün (yaprak hasadı)",
+      "ru": "60–90 дней (сбор листьев)"
     },
     "season": {
       "en": "spring/autumn (temperate)",
@@ -6987,7 +7737,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne (tempéré)",
       "pt": "primavera/outono (temperado)",
       "es": "primaveral/otoñal (templado)",
-      "tr": "İlkbahar/sonbahar (ılıman)"
+      "tr": "İlkbahar/sonbahar (ılıman)",
+      "ru": "весна/осень (умеренный)"
     },
     "planting": {
       "en": "Europe/Asia: spring (March–May) or autumn",
@@ -6997,7 +7748,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Asie: printemps (mars–mai) ou automne",
       "pt": "Europa/Ásia: primavera (março–maio) ou outono",
       "es": "Europa/Asia: primavera (marzo–mayo) o otoño",
-      "tr": "Avrupa/Asya: ilkbahar (Mart–Mayıs) veya sonbahar"
+      "tr": "Avrupa/Asya: ilkbahar (Mart–Mayıs) veya sonbahar",
+      "ru": "Европа/Азия: весна (март–май) или осень"
     }
   },
   {
@@ -7013,7 +7765,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Buchweizen",
       "tr": "Karabuğday",
       "pt": "Trigo-sarraceno",
-      "zh": "荞麦"
+      "zh": "荞麦",
+      "ru": "Гречиха"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -7040,7 +7793,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "70–90 jours",
       "pt": "70–90 dias",
       "es": "70–90 días",
-      "tr": "70–90 gün"
+      "tr": "70–90 gün",
+      "ru": "70–90 дней"
     },
     "season": {
       "en": "summer",
@@ -7050,7 +7804,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "лето"
     },
     "planting": {
       "en": "May–July (Europe/Asia)",
@@ -7060,7 +7815,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mai–juillet (Europe/Asie)",
       "pt": "maio–julho (Europa/Ásia)",
       "es": "mayo–julio (Europa/Asia)",
-      "tr": "Mayıs–Temmuz (Avrupa/Asya)"
+      "tr": "Mayıs–Temmuz (Avrupa/Asya)",
+      "ru": "май–июль (Европа/Азия)"
     }
   },
   {
@@ -7076,7 +7832,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Felsenbirne",
       "tr": "Amelanchier alnifolia",
       "pt": "Amelanchier",
-      "zh": "唐棣"
+      "zh": "唐棣",
+      "ru": "Ирга ольхолистная"
     },
     "temp_min": -3.0,
     "temp_optimal_min": 5.0,
@@ -7103,7 +7860,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste pérenne (cycle annuel)",
       "pt": "arbusto perene (ciclo anual)",
       "es": "arbusto perenne (ciclo anual)",
-      "tr": "çok yıllık çalı (yıllık döngü)"
+      "tr": "çok yıllık çalı (yıllık döngü)",
+      "ru": "многолетниий кустарник (годичный цикл)"
     },
     "season": {
       "en": "temperate cool",
@@ -7113,7 +7871,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré frais",
       "pt": "temperado frio",
       "es": "templado frío",
-      "tr": "ılıman soğuk"
+      "tr": "ılıman soğuk",
+      "ru": "прохладный умеренный"
     },
     "planting": {
       "en": "North America: spring (March–May)",
@@ -7123,7 +7882,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique du Nord: printemps (mars–mai)",
       "pt": "América do Noute: primavera (março–maio)",
       "es": "América del Norte: primavera (marzo–mayo)",
-      "tr": "Kuzey Amerika: ilkbahar (Mart–Mayıs)"
+      "tr": "Kuzey Amerika: ilkbahar (Mart–Mayıs)",
+      "ru": "Северная Америка: весна (март–май)"
     }
   },
   {
@@ -7139,7 +7899,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Äthiopischer Senf",
       "tr": "Brassica carinata",
       "pt": "Mostarda-etíope",
-      "zh": "埃塞俄比亚芥菜"
+      "zh": "埃塞俄比亚芥菜",
+      "ru": "Горчица абиссинская"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -7166,7 +7927,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "100–130 jours",
       "pt": "100–130 dias",
       "es": "100–130 días",
-      "tr": "100–130 gün"
+      "tr": "100–130 gün",
+      "ru": "100–130 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -7176,7 +7938,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "Ethiopia/India: October–November or March–April",
@@ -7186,7 +7949,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Éthiopie/Inde: octobre–novembre ou mars–avril",
       "pt": "Etiópia/Índia: outubro–novembro ou março–abril",
       "es": "Etiopía/India: octubre–noviembre o marzo–abril",
-      "tr": "Etiyopya/Hindistan: Ekim–Kasım veya Mart–Nisan"
+      "tr": "Etiyopya/Hindistan: Ekim–Kasım veya Mart–Nisan",
+      "ru": "Эфиопия/Индия: октябрь–ноябрь или март–апрель"
     }
   },
   {
@@ -7202,7 +7966,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Johannisbrot",
       "tr": "Keçiboynuzu",
       "pt": "Alfarroba",
-      "zh": "角豆"
+      "zh": "角豆",
+      "ru": "Рожковое дерево"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -7229,7 +7994,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "Mediterranean",
@@ -7239,7 +8005,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen",
       "pt": "Mediterrâneo",
       "es": "mediterráneo",
-      "tr": "Akdeniz iklimi"
+      "tr": "Akdeniz iklimi",
+      "ru": "Средиземноморье"
     },
     "planting": {
       "en": "Mediterranean Basin: spring (March–May) or autumn",
@@ -7249,7 +8016,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "bassin méditerranéen: printemps (mars–mai) ou automne",
       "pt": "Bacia do Mediterrâneo: primavera (março–maio) ou outono",
       "es": "cuenca mediterránea: primavera (marzo–mayo) o otoño",
-      "tr": "Akdeniz Havzası: ilkbahar (Mart–Mayıs) veya sonbahar"
+      "tr": "Akdeniz Havzası: ilkbahar (Mart–Mayıs) veya sonbahar",
+      "ru": "Средиземноморский бассейн: весна (март–май) или осень"
     }
   },
   {
@@ -7265,7 +8033,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Rizinus",
       "tr": "Hint yağı bitkisi",
       "pt": "Mamona",
-      "zh": "蓖麻"
+      "zh": "蓖麻",
+      "ru": "Клещевина"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -7292,7 +8061,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours",
       "pt": "120–150 dias",
       "es": "120–150 días",
-      "tr": "120–150 gün"
+      "tr": "120–150 gün",
+      "ru": "120–150 дней"
     },
     "season": {
       "en": "summer",
@@ -7302,7 +8072,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "лето"
     },
     "planting": {
       "en": "India/Brazil/Africa: start of the rainy season (June–July)",
@@ -7312,7 +8083,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Brésil/Afrique: début de la saison des pluies (juin–juillet)",
       "pt": "Índia/Brasil/África: início da estação chuvosa (junho–julho)",
       "es": "India/Brasil/África: inicio de las lluvias (junio–julio)",
-      "tr": "Hindistan/Brezilya/Afrika: yağışların başlangıcı (Haziran–Temmuz)"
+      "tr": "Hindistan/Brezilya/Afrika: yağışların başlangıcı (Haziran–Temmuz)",
+      "ru": "Индия/Бразилия/Африка: начало сезона дождей (июнь–июль)"
     }
   },
   {
@@ -7328,7 +8100,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Stachelmohn",
       "tr": "Argemone mexicana",
       "pt": "Papoula-espinhosa",
-      "zh": "刺罂粟"
+      "zh": "刺罂粟",
+      "ru": "Мак колючий"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -7355,7 +8128,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours (oilseed/medicinal)",
       "pt": "90–120 dias (oleaginosa/medicinal)",
       "es": "90–120 días (oleaginosa/medicinal)",
-      "tr": "90–120 gün (yağlık/tıbbi)"
+      "tr": "90–120 gün (yağlık/tıbbi)",
+      "ru": "90–120 дней (масличная/лекарственная)"
     },
     "season": {
       "en": "summer/winter (depending on the region)",
@@ -7365,7 +8139,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/hiver (selon la région)",
       "pt": "verão/inverno (dependendo da região)",
       "es": "estival/invernal (según la región)",
-      "tr": "Yazlık/kışlık (göre bölge)"
+      "tr": "Yazlık/kışlık (göre bölge)",
+      "ru": "лето/зима (в зависимости от региона)"
     },
     "planting": {
       "en": "Mexico/India: October–November (winter) or June–July (summer)",
@@ -7375,7 +8150,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Mexique/Inde: octobre–novembre (hiver) ou juin–juillet (été)",
       "pt": "México/Índia: outubro–novembro (inverno) ou junho–julho (verão)",
       "es": "México/India: octubre–noviembre (invernal) o junio–julio (estival)",
-      "tr": "Meksika/Hindistan: Ekim–Kasım (kışlık) veya Haziran–Temmuz (Yazlık)"
+      "tr": "Meksika/Hindistan: Ekim–Kasım (kışlık) veya Haziran–Temmuz (Yazlık)",
+      "ru": "Мексика/Индия: октябрь–ноябрь (зима) или июнь–июль (лето)"
     }
   },
   {
@@ -7391,7 +8167,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Pfirsich",
       "tr": "Şeftali",
       "pt": "Pêssego",
-      "zh": "桃"
+      "zh": "桃",
+      "ru": "Персик"
     },
     "temp_min": 4.0,
     "temp_optimal_min": 12.0,
@@ -7418,7 +8195,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "древесный многолетник"
     },
     "season": {
       "en": "winter/spring",
@@ -7428,7 +8206,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "January–March (seedlings)",
@@ -7438,7 +8217,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "janvier–mars (jeunes plants)",
       "pt": "janeiro–março (mudas)",
       "es": "enero–marzo (plántulas)",
-      "tr": "Ocak–Mart (fideler)"
+      "tr": "Ocak–Mart (fideler)",
+      "ru": "январь–март (саженцы)"
     }
   },
   {
@@ -7454,7 +8234,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "afrikanischische Horngurke",
       "tr": "Kiwano",
       "pt": "Pepino-africano",
-      "zh": "非洲角黄瓜"
+      "zh": "非洲角黄瓜",
+      "ru": "Африканский рогатый огурец"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -7481,7 +8262,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "70–180 jours (selon la variété)",
       "pt": "70–180 dias (dependendo da variedade)",
       "es": "70–180 días (según la variedad)",
-      "tr": "70–180 gün (göre çeşit)"
+      "tr": "70–180 gün (göre çeşit)",
+      "ru": "70–180 дней (в зависимости от сорта)"
     },
     "season": {
       "en": "summer/rainy",
@@ -7491,7 +8273,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "лето/сезон дождей"
     },
     "planting": {
       "en": "Africa: start of the rainy season (November–January in South)",
@@ -7501,7 +8284,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique: début de la saison des pluies (novembre–janvier dans l’hémisphère sud)",
       "pt": "África: início da estação chuvosa (novembro–janeiro no sul)",
       "es": "África: inicio de las lluvias (noviembre–enero en el sur)",
-      "tr": "Afrika: yağışların başlangıcı (Kasım–Ocak  Güney)"
+      "tr": "Afrika: yağışların başlangıcı (Kasım–Ocak  Güney)",
+      "ru": "Африка: начало сезона дождей (ноябрь–январь на юге)"
     }
   },
   {
@@ -7517,7 +8301,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Wilde Gurke",
       "tr": "Cucumis anguria",
       "pt": "Pepino-silvestre",
-      "zh": "野黄瓜"
+      "zh": "野黄瓜",
+      "ru": "Дикий огурец"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -7544,7 +8329,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–80 jours",
       "pt": "60–80 dias",
       "es": "60–80 días",
-      "tr": "60–80 gün"
+      "tr": "60–80 gün",
+      "ru": "60–80 дней"
     },
     "season": {
       "en": "summer/tropical",
@@ -7554,7 +8340,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/tropical",
       "pt": "verão/tropical",
       "es": "estival/tropical",
-      "tr": "Yazlık/Tropikal"
+      "tr": "Yazlık/Tropikal",
+      "ru": "лето/тропики"
     },
     "planting": {
       "en": "start of the rainy season (Brazil/Africa)",
@@ -7564,7 +8351,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "début de la saison des pluies (Brésil/Afrique)",
       "pt": "início da estação chuvosa (Brasil/África)",
       "es": "inicio de las lluvias (Brasil/África)",
-      "tr": "yağışların başlangıcı (Brezilya/Afrika)"
+      "tr": "yağışların başlangıcı (Brezilya/Afrika)",
+      "ru": "начало сезона дождей (Бразилия/Африка)"
     }
   },
   {
@@ -7580,7 +8368,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Fingerhirse",
       "tr": "Eleusine coracana",
       "pt": "Painço-digitado",
-      "zh": "穇子"
+      "zh": "穇子",
+      "ru": "Матхи, или элевзина"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -7607,7 +8396,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -7617,7 +8407,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "лето/сезон дождей"
     },
     "planting": {
       "en": "India/Africa: June–July (Kharif)",
@@ -7627,7 +8418,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Afrique: juin–juillet (Kharif)",
       "pt": "Índia/África: junho–julho (Kharif)",
       "es": "India/África: junio–julio (Kharif)",
-      "tr": "Hindistan/Afrika: Haziran–Temmuz (Kharif)"
+      "tr": "Hindistan/Afrika: Haziran–Temmuz (Kharif)",
+      "ru": "Индия/Африка: июнь–июль (хариф)"
     }
   },
   {
@@ -7643,7 +8435,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kolbenhirse",
       "tr": "Setaria italica",
       "pt": "Painço-inglês",
-      "zh": "英格兰黍"
+      "zh": "英格兰黍",
+      "ru": "Могар (итальянское просо)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -7670,7 +8463,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "summer",
@@ -7680,7 +8474,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "лето"
     },
     "planting": {
       "en": "Asia/Europe: May–June (after temperatures rise)",
@@ -7690,7 +8485,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie/Europe: mai–juin (après la hausse des températures)",
       "pt": "Ásia/Europa: maio–junho (após a elevação das temperaturas)",
       "es": "Asia/Europa: mayo–junio (después de aumento temperaturas)",
-      "tr": "Asya/Avrupa: Mayıs–Haziran (sonra yükseklik sıcaklık)"
+      "tr": "Asya/Avrupa: Mayıs–Haziran (sonra yükseklik sıcaklık)",
+      "ru": "Азия/Европа: май–июнь (после повышения температуры)"
     }
   },
   {
@@ -7706,7 +8502,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Ramie",
       "tr": "Boehmeria nivea",
       "pt": "Rami",
-      "zh": "苎麻"
+      "zh": "苎麻",
+      "ru": "Рами"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -7733,7 +8530,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours (repeated récolte)",
       "pt": "120–150 dias (colheitas sucessivas)",
       "es": "120–150 días (cosecha repetida)",
-      "tr": "120–150 gün (hasat tekrarlanan)"
+      "tr": "120–150 gün (hasat tekrarlanan)",
+      "ru": "120–150 дней (повторный сбор урожая)"
     },
     "season": {
       "en": "subtropical",
@@ -7743,7 +8541,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical",
       "pt": "subtropical",
       "es": "subtropical",
-      "tr": "yarı tropikal"
+      "tr": "yarı tropikal",
+      "ru": "субтропики"
     },
     "planting": {
       "en": "China/Brazil: spring (March–April)",
@@ -7753,7 +8552,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Chine/Brésil: printemps (mars–avril)",
       "pt": "China/Brasil: primavera (março–abril)",
       "es": "China/Brasil: primavera (marzo–abril)",
-      "tr": "Çin/Brezilya: ilkbahar (Mart–Nisan)"
+      "tr": "Çin/Brezilya: ilkbahar (Mart–Nisan)",
+      "ru": "Китай/Бразилия: весна (март–апрель)"
     }
   },
   {
@@ -7769,7 +8569,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Weidelgras",
       "tr": "Lolium perenne",
       "pt": "Azevém",
-      "zh": "黑麦草"
+      "zh": "黑麦草",
+      "ru": "Райграс"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -7796,7 +8597,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne",
       "pt": "cultura perene",
       "es": "cultivo perenne",
-      "tr": "çok yıllık ürün"
+      "tr": "çok yıllık ürün",
+      "ru": "многолетняя культура"
     },
     "season": {
       "en": "spring/autumn",
@@ -7806,7 +8608,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "Europe/North America: March–May",
@@ -7816,7 +8619,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Amérique du Nord: mars–mai",
       "pt": "Europa/América do Noute: março–maio",
       "es": "Europa/América del Norte: marzo–mayo",
-      "tr": "Avrupa/Kuzey Amerika: Mart–Mayıs"
+      "tr": "Avrupa/Kuzey Amerika: Mart–Mayıs",
+      "ru": "Европа/Северная Америка: март–май"
     }
   },
   {
@@ -7832,7 +8636,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Reisbohne",
       "tr": "Vigna umbellata",
       "pt": "Feijão-arroz",
-      "zh": "饭豆"
+      "zh": "饭豆",
+      "ru": "Фасоль рисовая"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -7859,7 +8664,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -7869,7 +8675,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "лето/сезон дождей"
     },
     "planting": {
       "en": "Asia (India/Nepal): June–July (Kharif)",
@@ -7879,7 +8686,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie (Inde/Nepal): juin–juillet (Kharif)",
       "pt": "Ásia (Índia/Nepal): junho–julho (Kharif)",
       "es": "Asia (India/Nepal): junio–julio (Kharif)",
-      "tr": "Asya (Hindistan/Nepal): Haziran–Temmuz (Kharif)"
+      "tr": "Asya (Hindistan/Nepal): Haziran–Temmuz (Kharif)",
+      "ru": "Азия (Индия/Непал): июнь–июль (хариф)"
     }
   },
   {
@@ -7895,7 +8703,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Portulak",
       "tr": "Portulaca oleracea",
       "pt": "Beldroega",
-      "zh": "马齿苋"
+      "zh": "马齿苋",
+      "ru": "Портулак"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -7922,7 +8731,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "30–50 jours (récolte des feuilles)",
       "pt": "30–50 dias (colheita das folhas)",
       "es": "30–50 días (cosecha de hojas)",
-      "tr": "30–50 gün (yaprak hasadı)"
+      "tr": "30–50 gün (yaprak hasadı)",
+      "ru": "30–50 дней (сбор листьев)"
     },
     "season": {
       "en": "summer",
@@ -7932,7 +8742,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "лето"
     },
     "planting": {
       "en": "Asia/Europe: spring–summer (May–July)",
@@ -7942,7 +8753,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie/Europe: printemps–été (mai–juillet)",
       "pt": "Ásia/Europa: primavera–verão (maio–julho)",
       "es": "Asia/Europa: primavera–verano (mayo–julio)",
-      "tr": "Asya/Avrupa: ilkbahar–yaz (Mayıs–Temmuz)"
+      "tr": "Asya/Avrupa: ilkbahar–yaz (Mayıs–Temmuz)",
+      "ru": "Азия/Европа: весна–лето (май–июль)"
     }
   },
   {
@@ -7958,7 +8770,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Basilikum",
       "tr": "Fesleğen",
       "pt": "Manjericão",
-      "zh": "罗勒"
+      "zh": "罗勒",
+      "ru": "Базилик"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -7985,7 +8798,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "summer (warm)",
@@ -7995,7 +8809,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été (chaud)",
       "pt": "verão (quente)",
       "es": "estival (cálido)",
-      "tr": "Yazlık (sıcak)"
+      "tr": "Yazlık (sıcak)",
+      "ru": "лето (тепло)"
     },
     "planting": {
       "en": "Mediterranean/Asia: spring–summer (after frost)",
@@ -8005,7 +8820,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Asie: printemps–été (après les gelées)",
       "pt": "Mediterrâneo/Ásia: primavera–verão (após a geada)",
       "es": "mediterráneo/Asia: primavera–verano (después de heladas)",
-      "tr": "Akdeniz iklimi/Asya: ilkbahar–yaz (sonra don)"
+      "tr": "Akdeniz iklimi/Asya: ilkbahar–yaz (sonra don)",
+      "ru": "Средиземноморье/Азия: весна–лето (после заморозков)"
     }
   },
   {
@@ -8021,7 +8837,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Thymian",
       "tr": "Kekik",
       "pt": "Tomilho",
-      "zh": "百里香"
+      "zh": "百里香",
+      "ru": "Тимьян (чабрец)"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -8048,7 +8865,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "80–120 jours (récolte)",
       "pt": "80–120 dias (colheita)",
       "es": "80–120 días (cosecha)",
-      "tr": "80–120 gün (hasat)"
+      "tr": "80–120 gün (hasat)",
+      "ru": "80–120 дней (сбор урожая)"
     },
     "season": {
       "en": "Mediterranean/temperate",
@@ -8058,7 +8876,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/tempéré",
       "pt": "Mediterrâneo/temperado",
       "es": "mediterráneo/templado",
-      "tr": "Akdeniz iklimi/ılıman"
+      "tr": "Akdeniz iklimi/ılıman",
+      "ru": "Средиземноморье/умеренный климат"
     },
     "planting": {
       "en": "Mediterranean/Europe: spring (March–May)",
@@ -8068,7 +8887,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Europe: printemps (mars–mai)",
       "pt": "Mediterrâneo/Europa: primavera (março–maio)",
       "es": "mediterráneo/Europa: primavera (marzo–mayo)",
-      "tr": "Akdeniz iklimi/Avrupa: ilkbahar (Mart–Mayıs)"
+      "tr": "Akdeniz iklimi/Avrupa: ilkbahar (Mart–Mayıs)",
+      "ru": "Средиземноморье/Европа: весна (март–май)"
     }
   },
   {
@@ -8084,7 +8904,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Safran",
       "tr": "Safran",
       "pt": "Açafrão",
-      "zh": "藏红花"
+      "zh": "藏红花",
+      "ru": "Шафран"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -8111,7 +8932,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours",
       "pt": "120–150 dias",
       "es": "120–150 días",
-      "tr": "120–150 gün"
+      "tr": "120–150 gün",
+      "ru": "120–150 дней"
     },
     "season": {
       "en": "winter",
@@ -8121,7 +8943,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver",
       "pt": "inverno",
       "es": "invernal",
-      "tr": "kışlık"
+      "tr": "kışlık",
+      "ru": "зима"
     },
     "planting": {
       "en": "October–November (bulb planting)",
@@ -8131,7 +8954,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "octobre–novembre (plantation des bulbes)",
       "pt": "outubro–novembro (plantaio de bulbos)",
       "es": "octubre–noviembre (siembra bulbos)",
-      "tr": "Ekim–Kasım (dikim soğanlar)"
+      "tr": "Ekim–Kasım (dikim soğanlar)",
+      "ru": "октябрь–ноябрь (посадка луковиц)"
     }
   },
   {
@@ -8147,7 +8971,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Ingwer",
       "tr": "Zencefil",
       "pt": "Gengibre",
-      "zh": "生姜"
+      "zh": "生姜",
+      "ru": "Имбирь"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -8174,7 +8999,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–250 jours",
       "pt": "180–250 dias",
       "es": "180–250 días",
-      "tr": "180–250 gün"
+      "tr": "180–250 gün",
+      "ru": "180–250 дней"
     },
     "season": {
       "en": "tropical/summer",
@@ -8184,7 +9010,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/été",
       "pt": "tropical/verão",
       "es": "tropical/estival",
-      "tr": "Tropikal/Yazlık"
+      "tr": "Tropikal/Yazlık",
+      "ru": "тропики/лето"
     },
     "planting": {
       "en": "April–May (before the rains)",
@@ -8194,7 +9021,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "avril–mai (avant les pluies)",
       "pt": "abril–maio (antes das chuvas)",
       "es": "abril–mayo (antes de lluvias)",
-      "tr": "Nisan–Mayıs (önce yağış)"
+      "tr": "Nisan–Mayıs (önce yağış)",
+      "ru": "апрель–май (перед дождями)"
     }
   },
   {
@@ -8210,7 +9038,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Ysop",
       "tr": "Hyssopus officinalis",
       "pt": "Hissopo",
-      "zh": "牛膝草"
+      "zh": "牛膝草",
+      "ru": "Иссоп"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -8237,7 +9066,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "80–120 jours (récolte des feuilles)",
       "pt": "80–120 dias (colheita das folhas)",
       "es": "80–120 días (cosecha de hojas)",
-      "tr": "80–120 gün (yaprak hasadı)"
+      "tr": "80–120 gün (yaprak hasadı)",
+      "ru": "80–120 дней (сбор листьев)"
     },
     "season": {
       "en": "Mediterranean/temperate",
@@ -8247,7 +9077,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/tempéré",
       "pt": "Mediterrâneo/temperado",
       "es": "mediterráneo/templado",
-      "tr": "Akdeniz iklimi/ılıman"
+      "tr": "Akdeniz iklimi/ılıman",
+      "ru": "Средиземноморье/умеренный климат"
     },
     "planting": {
       "en": "Mediterranean/Europe: spring (March–May)",
@@ -8257,7 +9088,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Europe: printemps (mars–mai)",
       "pt": "Mediterrâneo/Europa: primavera (março–maio)",
       "es": "mediterráneo/Europa: primavera (marzo–mayo)",
-      "tr": "Akdeniz iklimi/Avrupa: ilkbahar (Mart–Mayıs)"
+      "tr": "Akdeniz iklimi/Avrupa: ilkbahar (Mart–Mayıs)",
+      "ru": "Средиземноморье/Европа: весна (март–май)"
     }
   },
   {
@@ -8273,7 +9105,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Salak",
       "tr": "Salacca zalacca",
       "pt": "Salak",
-      "zh": "蛇皮果"
+      "zh": "蛇皮果",
+      "ru": "Салак"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -8300,7 +9133,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "palmier pérenne (récolte annuelle)",
       "pt": "palmeira perene (colheita anual)",
       "es": "palmera perenne (cosecha anual)",
-      "tr": "palmiye çok yıllık (hasat yıllık)"
+      "tr": "palmiye çok yıllık (hasat yıllık)",
+      "ru": "пальмовый многолетник (ежегодный сбор)"
     },
     "season": {
       "en": "tropical",
@@ -8310,7 +9144,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропики"
     },
     "planting": {
       "en": "Indonesia: start of the rainy season (November–January)",
@@ -8320,7 +9155,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Indonésie: début de la saison des pluies (novembre–janvier)",
       "pt": "Indonesia: início da estação chuvosa (novembro–janeiro)",
       "es": "Indonesia: inicio de las lluvias (noviembre–enero)",
-      "tr": "Endonezya: yağışların başlangıcı (Kasım–Ocak)"
+      "tr": "Endonezya: yağışların başlangıcı (Kasım–Ocak)",
+      "ru": "Индонезия: начало сезона дождей (ноябрь–январь)"
     }
   },
   {
@@ -8336,7 +9172,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Haferwurzel",
       "tr": "Tragopogon porrifolius",
       "pt": "Salsífia",
-      "zh": "婆罗门参"
+      "zh": "婆罗门参",
+      "ru": "Козлобородник"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -8363,7 +9200,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours",
       "pt": "120–150 dias",
       "es": "120–150 días",
-      "tr": "120–150 gün"
+      "tr": "120–150 gün",
+      "ru": "120–150 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -8373,7 +9211,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "March–April or autumn",
@@ -8383,7 +9222,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–avril ou automne",
       "pt": "março–abril ou outono",
       "es": "marzo–abril o otoño",
-      "tr": "Mart–Nisan veya sonbahar"
+      "tr": "Mart–Nisan veya sonbahar",
+      "ru": "март–апрель или осень"
     }
   },
   {
@@ -8399,7 +9239,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Malabarspinat",
       "tr": "Malabar ıspanağı",
       "pt": "Espinafre-de-malabar",
-      "zh": "落葵"
+      "zh": "落葵",
+      "ru": "Базелла белая (малабарский шпинат)"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -8426,7 +9267,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "50–70 jours",
       "pt": "50–70 dias",
       "es": "50–70 días",
-      "tr": "50–70 gün"
+      "tr": "50–70 gün",
+      "ru": "50–70 дней"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -8436,7 +9278,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропики/субтропики"
     },
     "planting": {
       "en": "start of the rainy season or spring",
@@ -8446,7 +9289,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "début de la saison des pluies ou printemps",
       "pt": "início da estação chuvosa ou primavera",
       "es": "inicio de las lluvias o primavera",
-      "tr": "yağışların başlangıcı veya ilkbahar"
+      "tr": "yağışların başlangıcı veya ilkbahar",
+      "ru": "начало сезона дождей или весна"
     }
   },
   {
@@ -8462,7 +9306,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Stevia",
       "tr": "Stevia",
       "pt": "Estévia",
-      "zh": "甜菊"
+      "zh": "甜菊",
+      "ru": "Стевия"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -8489,7 +9334,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours (récolte des feuilles)",
       "pt": "90–120 dias (colheita das folhas)",
       "es": "90–120 días (cosecha de hojas)",
-      "tr": "90–120 gün (yaprak hasadı)"
+      "tr": "90–120 gün (yaprak hasadı)",
+      "ru": "90–120 дней (сбор листьев)"
     },
     "season": {
       "en": "summer/warm",
@@ -8499,7 +9345,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/chaud",
       "pt": "verão/quente",
       "es": "estival/cálido",
-      "tr": "Yazlık/sıcak"
+      "tr": "Yazlık/sıcak",
+      "ru": "лето/тепло"
     },
     "planting": {
       "en": "Paraguay/Asia: spring (after the last frost)",
@@ -8509,7 +9356,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Paraguay/Asie: printemps (après les dernières gelées)",
       "pt": "Paraguay/Ásia: primavera (após as última geada)",
       "es": "Paraguay/Asia: primavera (después de fin de heladas)",
-      "tr": "Paraguay/Asya: ilkbahar (don tehlikesi geçtikten sonra)"
+      "tr": "Paraguay/Asya: ilkbahar (don tehlikesi geçtikten sonra)",
+      "ru": "Парагвай/Азия: весна (после последних заморозков)"
     }
   },
   {
@@ -8525,7 +9373,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Quitte",
       "tr": "Ayva",
       "pt": "Marmelo",
-      "zh": "榅桲"
+      "zh": "榅桲",
+      "ru": "Айва"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -8552,7 +9401,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "temperate/Mediterranean",
@@ -8562,7 +9412,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré/méditerranéen",
       "pt": "temperado/Mediterrâneo",
       "es": "templado/mediterráneo",
-      "tr": "ılıman/Akdeniz iklimi"
+      "tr": "ılıman/Akdeniz iklimi",
+      "ru": "умеренный/Средиземноморье"
     },
     "planting": {
       "en": "Mediterranean/Asia: spring (February–April) (transplanting seedlings)",
@@ -8572,7 +9423,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Asie: printemps (février–avril) (transplanting jeunes plants)",
       "pt": "Mediterrâneo/Ásia: primavera (fevereiro–abril) (transplantaio mudas)",
       "es": "mediterráneo/Asia: primavera (febrero–abril) (siembra plántulas)",
-      "tr": "Akdeniz iklimi/Asya: ilkbahar (Şubat–Nisan) (dikim fideler)"
+      "tr": "Akdeniz iklimi/Asya: ilkbahar (Şubat–Nisan) (dikim fideler)",
+      "ru": "Средиземноморье/Азия: весна (февраль–апрель) (пересадка саженцев)"
     }
   },
   {
@@ -8588,7 +9440,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sumach",
       "tr": "Sumak",
       "pt": "Sumagre",
-      "zh": "漆树"
+      "zh": "漆树",
+      "ru": "Сумах"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -8615,7 +9468,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste pérenne (cycle annuel)",
       "pt": "arbusto perene (ciclo anual)",
       "es": "arbusto perenne (ciclo anual)",
-      "tr": "çok yıllık çalı (yıllık döngü)"
+      "tr": "çok yıllık çalı (yıllık döngü)",
+      "ru": "кустарниковый многолетник (годичный цикл)"
     },
     "season": {
       "en": "Mediterranean/temperate",
@@ -8625,7 +9479,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/tempéré",
       "pt": "Mediterrâneo/temperado",
       "es": "mediterráneo/templado",
-      "tr": "Akdeniz iklimi/ılıman"
+      "tr": "Akdeniz iklimi/ılıman",
+      "ru": "Средиземноморье/умеренный климат"
     },
     "planting": {
       "en": "Mediterranean Basin/Middle East: spring (March–April)",
@@ -8635,7 +9490,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "bassin méditerranéen/Moyen-Orient: printemps (mars–avril)",
       "pt": "Bacia do Mediterrâneo/ouiente Médio: primavera (março–abril)",
       "es": "cuenca mediterránea/Oriente Medio: primavera (marzo–abril)",
-      "tr": "Akdeniz Havzası/Orta Doğu: ilkbahar (Mart–Nisan)"
+      "tr": "Akdeniz Havzası/Orta Doğu: ilkbahar (Mart–Nisan)",
+      "ru": "Средиземноморский бассейн / Ближний Восток: весна (март–апрель)"
     }
   },
   {
@@ -8651,7 +9507,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Centrosema",
       "tr": "Centrosema pubescens",
       "pt": "Centrosema",
-      "zh": "山黧豆属植物"
+      "zh": "山黧豆属植物",
+      "ru": "Центросема"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -8678,7 +9535,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "légumineuse pérenne (fourrage/couverture végétale)",
       "pt": "leguminosa perene (fouragem/cobertura)",
       "es": "leguminosa perenne (forraje/cobertura)",
-      "tr": "baklagil çok yıllık (yem/örtü)"
+      "tr": "baklagil çok yıllık (yem/örtü)",
+      "ru": "бобовый многолетник (кормовое/покровное)"
     },
     "season": {
       "en": "tropical",
@@ -8688,7 +9546,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропики"
     },
     "planting": {
       "en": "Latin America/Africa: start of the rainy season (May–July)",
@@ -8698,7 +9557,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique latine/Afrique: début de la saison des pluies (mai–juillet)",
       "pt": "América Latina/África: início da estação chuvosa (maio–julho)",
       "es": "América Latina/África: inicio de las lluvias (mayo–julio)",
-      "tr": "Amerika Latin/Afrika: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Amerika Latin/Afrika: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Латинская Америка/Африка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -8714,7 +9574,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sisal",
       "tr": "Agave sisalana",
       "pt": "Sisal",
-      "zh": "剑麻"
+      "zh": "剑麻",
+      "ru": "Сизаль"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -8741,7 +9602,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–250 jours (récolte des fibres)",
       "pt": "180–250 dias (colheita de fibras)",
       "es": "180–250 días (cosecha de fibra)",
-      "tr": "180–250 gün (lif hasadı)"
+      "tr": "180–250 gün (lif hasadı)",
+      "ru": "180–250 дней (сбор волокна)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -8751,7 +9613,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропики/субтропики"
     },
     "planting": {
       "en": "Tanzania/Brazil: start of the rainy season (March–May)",
@@ -8761,7 +9624,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Tanzania/Brésil: début de la saison des pluies (mars–mai)",
       "pt": "Tanzania/Brasil: início da estação chuvosa (março–maio)",
       "es": "Tanzania/Brasil: inicio de las lluvias (marzo–mayo)",
-      "tr": "Tanzanya/Brezilya: yağışların başlangıcı (Mart–Mayıs)"
+      "tr": "Tanzanya/Brezilya: yağışların başlangıcı (Mart–Mayıs)",
+      "ru": "Танзания/Бразилия: начало сезона дождей (март–май)"
     }
   },
   {
@@ -8777,7 +9641,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Esparsette",
       "tr": "Onobrychis viciifolia",
       "pt": "Esparceta",
-      "zh": "红豆草"
+      "zh": "红豆草",
+      "ru": "Эспарцет"
     },
     "temp_min": 4.0,
     "temp_optimal_min": 12.0,
@@ -8804,7 +9669,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne",
       "pt": "cultura perene",
       "es": "cultivo perenne",
-      "tr": "çok yıllık ürün"
+      "tr": "çok yıllık ürün",
+      "ru": "многолетняя культура"
     },
     "season": {
       "en": "spring/summer",
@@ -8814,7 +9680,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été",
       "pt": "primavera/verão",
       "es": "primaveral/estival",
-      "tr": "ilkbaharlık/Yazlık"
+      "tr": "ilkbaharlık/Yazlık",
+      "ru": "весна/лето"
     },
     "planting": {
       "en": "March–May",
@@ -8824,7 +9691,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–mai",
       "pt": "março–maio",
       "es": "marzo–mayo",
-      "tr": "Mart–Mayıs"
+      "tr": "Mart–Mayıs",
+      "ru": "март–май"
     }
   },
   {
@@ -8840,7 +9708,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Synchros",
       "tr": "Cenchrus ciliaris",
       "pt": "Synchros",
-      "zh": "辛克罗斯"
+      "zh": "辛克罗斯",
+      "ru": "Ценхрус реснитчатый"
     },
     "temp_min": 17.0,
     "temp_optimal_min": 25.0,
@@ -8867,7 +9736,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne (récoltes répétées)",
       "pt": "cultura perene (colheitas sucessivas)",
       "es": "cultivo perenne (cosecha repetida)",
-      "tr": "Çok yıllık ürün (tekrarlanan hasat)"
+      "tr": "Çok yıllık ürün (tekrarlanan hasat)",
+      "ru": "многолетняя культура (повторный сбор)"
     },
     "season": {
       "en": "dry/semi-arid regions",
@@ -8877,7 +9747,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "sec/semi-aride régions",
       "pt": "regiões secas/semiáridas",
       "es": "regiones secas/semiáridas",
-      "tr": "bölgeler kurak/yarı kurak"
+      "tr": "bölgeler kurak/yarı kurak",
+      "ru": "засушливые/полузасушливые регионы"
     },
     "planting": {
       "en": "Africa/India/Australia: after the rains (July–September)",
@@ -8887,7 +9758,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique/Inde/Australie: après les pluies (juillet–septembre)",
       "pt": "África/Índia/Austrália: após as chuvas (julho–setembro)",
       "es": "África/India/Australia: después de las lluvias (julio–septiembre)",
-      "tr": "Afrika/Hindistan/Avustralya: yağışlardan sonra (Temmuz–Eylül)"
+      "tr": "Afrika/Hindistan/Avustralya: yağışlardan sonra (Temmuz–Eylül)",
+      "ru": "Африка/Индия/Австралия: после дождей (июль–сентябрь)"
     }
   },
   {
@@ -8903,7 +9775,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Blauer Tee",
       "tr": "Clitoria ternatea",
       "pt": "Blue Tea",
-      "zh": "蓝茶"
+      "zh": "蓝茶",
+      "ru": "Клитория тройчатая (синий чай)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -8930,7 +9803,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–180 jours (plante pérenne short-lived)",
       "pt": "120–180 dias (plantaa perene de vida curta)",
       "es": "120–180 días (planta perenne de vida corta)",
-      "tr": "120–180 gün (çok yıllık bitki kısa ömür)"
+      "tr": "120–180 gün (çok yıllık bitki kısa ömür)",
+      "ru": "120–180 дней (малолетник)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -8940,7 +9814,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропики/субтропики"
     },
     "planting": {
       "en": "Southeast Asia/Egypt: spring (March–April) or start of the rainy season",
@@ -8950,7 +9825,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie du Sud-Est/Égypte: printemps (mars–avril) ou début de la saison des pluies",
       "pt": "Sudeste Asiático/Egito: primavera (março–abril) ou início da estação chuvosa",
       "es": "sudeste Asia/Egipto: primavera (marzo–abril) o inicio de las lluvias",
-      "tr": "Güney Doğu Asya/Mısır: ilkbahar (Mart–Nisan) veya yağışların başlangıcı"
+      "tr": "Güney Doğu Asya/Mısır: ilkbahar (Mart–Nisan) veya yağışların başlangıcı",
+      "ru": "Юго-Восточная Азия/Египет: весна (март–апрель) или начало сезона дождей"
     }
   },
   {
@@ -8966,7 +9842,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Dill",
       "tr": "Dereotu",
       "pt": "Endro",
-      "zh": "莳萝"
+      "zh": "莳萝",
+      "ru": "Укроп"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -8993,7 +9870,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "spring/autumn",
@@ -9003,7 +9881,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "Asia/Mediterranean: March–April or autumn",
@@ -9013,7 +9892,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie/méditerranéen: mars–avril ou automne",
       "pt": "Ásia/Mediterrâneo: março–abril ou outono",
       "es": "Asia/mediterráneo: marzo–abril o otoño",
-      "tr": "Asya/Akdeniz iklimi: Mart–Nisan veya sonbahar"
+      "tr": "Asya/Akdeniz iklimi: Mart–Nisan veya sonbahar",
+      "ru": "Азия/Средиземноморье: март–апрель или осень"
     }
   },
   {
@@ -9029,7 +9909,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Melone",
       "tr": "Kavun",
       "pt": "Melão",
-      "zh": "甜瓜"
+      "zh": "甜瓜",
+      "ru": "Дыня"
     },
     "temp_min": 16.0,
     "temp_optimal_min": 24.0,
@@ -9056,7 +9937,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "80–110 jours",
       "pt": "80–110 dias",
       "es": "80–110 días",
-      "tr": "80–110 gün"
+      "tr": "80–110 gün",
+      "ru": "80–110 дней"
     },
     "season": {
       "en": "summer",
@@ -9066,7 +9948,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "лето"
     },
     "planting": {
       "en": "April–May (Mediterranean/United States)",
@@ -9076,7 +9959,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "avril–mai (méditerranéen/États-Unis)",
       "pt": "abril–maio (Mediterrâneo/Estados Unidos)",
       "es": "abril–mayo (mediterráneo/Estados Unidos)",
-      "tr": "Nisan–Mayıs (Akdeniz iklimi/Amerika Birleşik Devletleri Birleşik)"
+      "tr": "Nisan–Mayıs (Akdeniz iklimi/Amerika Birleşik Devletleri Birleşik)",
+      "ru": "апрель–май (Средиземноморье/США)"
     }
   },
   {
@@ -9092,7 +9976,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Fenchel",
       "tr": "Rezene",
       "pt": "Funcho",
-      "zh": "茴香"
+      "zh": "茴香",
+      "ru": "Фенхель"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -9119,7 +10004,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "spring/autumn",
@@ -9129,7 +10015,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "Mediterranean/Europe: March–April or autumn",
@@ -9139,7 +10026,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Europe: mars–avril ou automne",
       "pt": "Mediterrâneo/Europa: março–abril ou outono",
       "es": "mediterráneo/Europa: marzo–abril o otoño",
-      "tr": "Akdeniz iklimi/Avrupa: Mart–Nisan veya sonbahar"
+      "tr": "Akdeniz iklimi/Avrupa: Mart–Nisan veya sonbahar",
+      "ru": "Средиземноморье/Европа: март–апрель или осень"
     }
   },
   {
@@ -9155,7 +10043,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Meeresfenchel",
       "tr": "Crithmum maritimum",
       "pt": "Funcho-marítimo",
-      "zh": "海茴香"
+      "zh": "海茴香",
+      "ru": "Критмум морской"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -9182,7 +10071,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours (récolte des feuilles/seeds)",
       "pt": "90–120 dias (colheita de folhas/sementes)",
       "es": "90–120 días (cosecha de hojas/semillas)",
-      "tr": "90–120 gün (yaprak hasadı/tohum)"
+      "tr": "90–120 gün (yaprak hasadı/tohum)",
+      "ru": "90–120 дней (сбор листьев/семян)"
     },
     "season": {
       "en": "Mediterranean/coastal",
@@ -9192,7 +10082,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/côtier",
       "pt": "Mediterrâneo/costeiro",
       "es": "mediterráneo/costero",
-      "tr": "Akdeniz iklimi/kıyısal"
+      "tr": "Akdeniz iklimi/kıyısal",
+      "ru": "Средиземноморье/побережье"
     },
     "planting": {
       "en": "Mediterranean Basin: spring (March–May) or autumn",
@@ -9202,7 +10093,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "bassin méditerranéen: printemps (mars–mai) ou automne",
       "pt": "Bacia do Mediterrâneo: primavera (março–maio) ou outono",
       "es": "cuenca mediterránea: primavera (marzo–mayo) o otoño",
-      "tr": "Akdeniz Havzası: ilkbahar (Mart–Mayıs) veya sonbahar"
+      "tr": "Akdeniz Havzası: ilkbahar (Mart–Mayıs) veya sonbahar",
+      "ru": "Средиземноморский бассейн: весна (март–май) или осень"
     }
   },
   {
@@ -9218,7 +10110,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Cherimoya",
       "tr": "Annona cherimola",
       "pt": "Cherimoia",
-      "zh": "番荔枝"
+      "zh": "番荔枝",
+      "ru": "Черимойя"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -9245,7 +10138,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "subtropical (Andes)",
@@ -9255,7 +10149,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical (Andes)",
       "pt": "subtropical (Andes)",
       "es": "subtropical (los Andes)",
-      "tr": "yarı tropikal (And Dağları)"
+      "tr": "yarı tropikal (And Dağları)",
+      "ru": "субтропики (Анды)"
     },
     "planting": {
       "en": "Peru/Ecuador/Spain: spring (March–May)",
@@ -9265,7 +10160,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Pérou/Équateur/Espagne: printemps (mars–mai)",
       "pt": "Peru/Equadou/Espanha: primavera (março–maio)",
       "es": "Perú/Ecuador/España: primavera (marzo–mayo)",
-      "tr": "Peru/Ekvador/İspanya: ilkbahar (Mart–Mayıs)"
+      "tr": "Peru/Ekvador/İspanya: ilkbahar (Mart–Mayıs)",
+      "ru": "Перу/Эквадор/Испания: весна (март–май)"
     }
   },
   {
@@ -9281,7 +10177,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Safu",
       "tr": "Dacryodes edulis",
       "pt": "Safou",
-      "zh": "非洲梨"
+      "zh": "非洲梨",
+      "ru": "Дакродес съедобный (сафу)"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -9308,7 +10205,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "tropical (West/Central Africa)",
@@ -9318,7 +10216,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical (Afrique de l’Ouest et centrale)",
       "pt": "tropical (África Ocidental/Central)",
       "es": "tropical (oeste/África central)",
-      "tr": "Tropikal (Batı/Orta Afrika)"
+      "tr": "Tropikal (Batı/Orta Afrika)",
+      "ru": "тропики (Западная/Центральная Африка)"
     },
     "planting": {
       "en": "Nigeria/Cameroon: start of the rainy season (March–May)",
@@ -9328,7 +10227,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Nigéria/Cameroun: début de la saison des pluies (mars–mai)",
       "pt": "Nigeria/Cameroon: início da estação chuvosa (março–maio)",
       "es": "Nigeria/Camerún: inicio de las lluvias (marzo–mayo)",
-      "tr": "Nijerya/Kamerun: yağışların başlangıcı (Mart–Mayıs)"
+      "tr": "Nijerya/Kamerun: yağışların başlangıcı (Mart–Mayıs)",
+      "ru": "Нигерия/Камерун: начало сезона дождей (март–май)"
     }
   },
   {
@@ -9344,7 +10244,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Aloe",
       "tr": "Aloe vera",
       "pt": "Babosa",
-      "zh": "芦荟"
+      "zh": "芦荟",
+      "ru": "Алоэ вера"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -9371,7 +10272,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "plante pérenne (récolte des feuilles)",
       "pt": "plantaa perene (colheita das folhas)",
       "es": "planta perenne (cosecha de hojas)",
-      "tr": "çok yıllık bitki (yaprak hasadı)"
+      "tr": "çok yıllık bitki (yaprak hasadı)",
+      "ru": "многолетнее растение (сбор листьев)"
     },
     "season": {
       "en": "desert/Mediterranean",
@@ -9381,7 +10283,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "désertique/méditerranéen",
       "pt": "desértico/Mediterrâneo",
       "es": "desértico/mediterráneo",
-      "tr": "çöl/Akdeniz iklimi"
+      "tr": "çöl/Akdeniz iklimi",
+      "ru": "пустыня/Средиземноморье"
     },
     "planting": {
       "en": "regions warm: spring (March–May)",
@@ -9391,7 +10294,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "régions chaud: printemps (mars–mai)",
       "pt": "regiões quente: primavera (março–maio)",
       "es": "Regiones cálidas: primavera (marzo–mayo)",
-      "tr": "bölgeler sıcak: ilkbahar (Mart–Mayıs)"
+      "tr": "bölgeler sıcak: ilkbahar (Mart–Mayıs)",
+      "ru": "теплые регионы: весна (март–май)"
     }
   },
   {
@@ -9407,7 +10311,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Pinie",
       "tr": "Pinus pinea",
       "pt": "Pinheiro-manso",
-      "zh": "意大利石松"
+      "zh": "意大利石松",
+      "ru": "Сосна пиния"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -9434,7 +10339,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "Mediterranean",
@@ -9444,7 +10350,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen",
       "pt": "Mediterrâneo",
       "es": "mediterráneo",
-      "tr": "Akdeniz iklimi"
+      "tr": "Akdeniz iklimi",
+      "ru": "Средиземноморье"
     },
     "planting": {
       "en": "Mediterranean Basin: spring (February–April)",
@@ -9454,7 +10361,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "bassin méditerranéen: printemps (février–avril)",
       "pt": "Bacia do Mediterrâneo: primavera (fevereiro–abril)",
       "es": "cuenca mediterránea: primavera (febrero–abril)",
-      "tr": "Akdeniz Havzası: ilkbahar (Şubat–Nisan)"
+      "tr": "Akdeniz Havzası: ilkbahar (Şubat–Nisan)",
+      "ru": "Средиземноморский бассейн: весна (февраль–апрель)"
     }
   },
   {
@@ -9470,7 +10378,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Estragon",
       "tr": "Artemisia dracunculus",
       "pt": "Estragão",
-      "zh": "龙蒿"
+      "zh": "龙蒿",
+      "ru": "Эстрагон (тархун)"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -9497,7 +10406,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "80–120 jours (récolte des feuilles)",
       "pt": "80–120 dias (colheita das folhas)",
       "es": "80–120 días (cosecha de hojas)",
-      "tr": "80–120 gün (yaprak hasadı)"
+      "tr": "80–120 gün (yaprak hasadı)",
+      "ru": "80–120 дней (сбор листьев)"
     },
     "season": {
       "en": "temperate/Mediterranean",
@@ -9507,7 +10417,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré/méditerranéen",
       "pt": "temperado/Mediterrâneo",
       "es": "templado/mediterráneo",
-      "tr": "ılıman/Akdeniz iklimi"
+      "tr": "ılıman/Akdeniz iklimi",
+      "ru": "умеренный/Средиземноморье"
     },
     "planting": {
       "en": "Europe/Asia: spring (March–May)",
@@ -9517,7 +10428,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Asie: printemps (mars–mai)",
       "pt": "Europa/Ásia: primavera (março–maio)",
       "es": "Europa/Asia: primavera (marzo–mayo)",
-      "tr": "Avrupa/Asya: ilkbahar (Mart–Mayıs)"
+      "tr": "Avrupa/Asya: ilkbahar (Mart–Mayıs)",
+      "ru": "Европа/Азия: весна (март–май)"
     }
   },
   {
@@ -9533,7 +10445,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Meerestraube",
       "tr": "Coccoloba uvifera",
       "pt": "Uva-da-praia",
-      "zh": "海葡萄"
+      "zh": "海葡萄",
+      "ru": "Морской виноград"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -9560,7 +10473,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical coastal",
@@ -9570,7 +10484,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical côtier",
       "pt": "tropical costeiro",
       "es": "tropical costero",
-      "tr": "kıyısal tropikal"
+      "tr": "kıyısal tropikal",
+      "ru": "тропический прибрежный"
     },
     "planting": {
       "en": "Caribbean/Florida: spring (March–May)",
@@ -9580,7 +10495,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Caraïbes/Floride: printemps (mars–mai)",
       "pt": "Caribbean/Flouida: primavera (março–maio)",
       "es": "Caribe/Florida: primavera (marzo–mayo)",
-      "tr": "Karayipler/Florida: ilkbahar (Mart–Mayıs)"
+      "tr": "Karayipler/Florida: ilkbahar (Mart–Mayıs)",
+      "ru": "Карибский бассейн/Флорида: весна (март–май)"
     }
   },
   {
@@ -9596,7 +10512,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Schwertbohne",
       "tr": "Canavalia gladiata",
       "pt": "Feijão-espada",
-      "zh": "刀豆"
+      "zh": "刀豆",
+      "ru": "Мечевидная фасоль"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -9623,7 +10540,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–180 jours",
       "pt": "120–180 dias",
       "es": "120–180 días",
-      "tr": "120–180 gün"
+      "tr": "120–180 gün",
+      "ru": "120–180 дней"
     },
     "season": {
       "en": "tropical/rainy",
@@ -9633,7 +10551,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический/дождливый"
     },
     "planting": {
       "en": "Asia/Africa: start of the rainy season (May–July)",
@@ -9643,7 +10562,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie/Afrique: début de la saison des pluies (mai–juillet)",
       "pt": "Ásia/África: início da estação chuvosa (maio–julho)",
       "es": "Asia/África: inicio de las lluvias (mayo–julio)",
-      "tr": "Asya/Afrika: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Asya/Afrika: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Азия/Африка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -9659,7 +10579,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Limabohne",
       "tr": "Lima fasulyesi",
       "pt": "Feijão-de-lima",
-      "zh": "利马豆"
+      "zh": "利马豆",
+      "ru": "Лимская фасоль"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -9686,7 +10607,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/warm",
@@ -9696,7 +10618,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/chaud",
       "pt": "verão/quente",
       "es": "estival/cálido",
-      "tr": "Yazlık/sıcak"
+      "tr": "Yazlık/sıcak",
+      "ru": "летний/теплая"
     },
     "planting": {
       "en": "Africa/Latin America: start of the rainy season or spring",
@@ -9706,7 +10629,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique/Amérique latine: début de la saison des pluies ou printemps",
       "pt": "África/América Latina: início da estação chuvosa ou primavera",
       "es": "África/América Latina: inicio de las lluvias o primavera",
-      "tr": "Afrika/Amerika Latin: yağışların başlangıcı veya ilkbahar"
+      "tr": "Afrika/Amerika Latin: yağışların başlangıcı veya ilkbahar",
+      "ru": "Африка/Латинская Америка: начало сезона дождей или весна"
     }
   },
   {
@@ -9722,7 +10646,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Flügelbohne",
       "tr": "Psophocarpus tetragonolobus",
       "pt": "Feijão-alado",
-      "zh": "翼豆"
+      "zh": "翼豆",
+      "ru": "Психокарпус четырехгранный (крылатая фасоль)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -9749,7 +10674,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours",
       "pt": "120–150 dias",
       "es": "120–150 días",
-      "tr": "120–150 gün"
+      "tr": "120–150 gün",
+      "ru": "120–150 дней"
     },
     "season": {
       "en": "tropical/rainy",
@@ -9759,7 +10685,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический/дождливый"
     },
     "planting": {
       "en": "Southeast Asia: May–June (start of the rainy season)",
@@ -9769,7 +10696,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie du Sud-Est: mai–juin (début de la saison des pluies)",
       "pt": "Sudeste Asiático: maio–junho (início da estação chuvosa)",
       "es": "sudeste Asia: mayo–junio (inicio de las lluvias)",
-      "tr": "Güney Doğu Asya: Mayıs–Haziran (yağışların başlangıcı)"
+      "tr": "Güney Doğu Asya: Mayıs–Haziran (yağışların başlangıcı)",
+      "ru": "Юго-Восточная Азия: май–июнь (начало сезона дождей)"
     }
   },
   {
@@ -9785,7 +10713,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Meerrettich",
       "tr": "Armoracia rusticana",
       "pt": "Raiz-forte",
-      "zh": "辣根"
+      "zh": "辣根",
+      "ru": "Хрен"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -9812,7 +10741,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours (récolte des racines)",
       "pt": "120–150 dias (colheita das raízes)",
       "es": "120–150 días (cosecha de raíces)",
-      "tr": "120–150 gün (kök hasadı)"
+      "tr": "120–150 gün (kök hasadı)",
+      "ru": "120–150 дней (сбор корнеплодов)"
     },
     "season": {
       "en": "temperate/cool",
@@ -9822,7 +10752,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré/frais",
       "pt": "temperado/frio",
       "es": "templado/frío",
-      "tr": "ılıman/soğuk"
+      "tr": "ılıman/soğuk",
+      "ru": "умеренный/прохладный"
     },
     "planting": {
       "en": "Europe/North America: spring (March–May) or autumn",
@@ -9832,7 +10763,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Amérique du Nord: printemps (mars–mai) ou automne",
       "pt": "Europa/América do Noute: primavera (março–maio) ou outono",
       "es": "Europa/América del Norte: primavera (marzo–mayo) o otoño",
-      "tr": "Avrupa/Kuzey Amerika: ilkbahar (Mart–Mayıs) veya sonbahar"
+      "tr": "Avrupa/Kuzey Amerika: ilkbahar (Mart–Mayıs) veya sonbahar",
+      "ru": "Европа/Северная Америка: весна (март–май) или осень"
     }
   },
   {
@@ -9848,7 +10780,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Schwingel",
       "tr": "Festuca arundinacea",
       "pt": "Festuca",
-      "zh": "羊茅"
+      "zh": "羊茅",
+      "ru": "Овсяница тростниковая"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -9875,7 +10808,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne",
       "pt": "cultura perene",
       "es": "cultivo perenne",
-      "tr": "çok yıllık ürün"
+      "tr": "çok yıllık ürün",
+      "ru": "многолетняя культура"
     },
     "season": {
       "en": "spring/autumn",
@@ -9885,7 +10819,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "Europe/North America: March–May",
@@ -9895,7 +10830,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Amérique du Nord: mars–mai",
       "pt": "Europa/América do Noute: março–maio",
       "es": "Europa/América del Norte: marzo–mayo",
-      "tr": "Avrupa/Kuzey Amerika: Mart–Mayıs"
+      "tr": "Avrupa/Kuzey Amerika: Mart–Mayıs",
+      "ru": "Европа/Северная Америка: март–май"
     }
   },
   {
@@ -9911,7 +10847,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Schwarzer Pfeffer",
       "tr": "Piper nigrum",
       "pt": "Pimenta-do-reino",
-      "zh": "黑胡椒"
+      "zh": "黑胡椒",
+      "ru": "Черный перец"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -9938,7 +10875,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "plante grimpante pérenne",
       "pt": "trepadeira perene",
       "es": "enredadera perenne",
-      "tr": "asma çok yıllık"
+      "tr": "asma çok yıllık",
+      "ru": "многолетняя лиана"
     },
     "season": {
       "en": "tropical",
@@ -9948,7 +10886,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "May–June (start of the monsoon)",
@@ -9958,7 +10897,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mai–juin (début de la mousson)",
       "pt": "maio–junho (início da monções)",
       "es": "mayo–junio (inicio del monzón)",
-      "tr": "Mayıs–Haziran (musonların başlangıcı)"
+      "tr": "Mayıs–Haziran (musonların başlangıcı)",
+      "ru": "май–июнь (начало муссонов)"
     }
   },
   {
@@ -9974,7 +10914,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sichuanpfeffer",
       "tr": "Zanthoxylum bungeanum",
       "pt": "Pimenta-de-sichuan",
-      "zh": "花椒"
+      "zh": "花椒",
+      "ru": "Сычуаньский перец"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -10001,7 +10942,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste/arbre pérenne (cycle annuel)",
       "pt": "arbusto/árvore perene (ciclo anual)",
       "es": "arbusto/árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık çalı/ağaç (yıllık döngü)"
+      "tr": "Çok yıllık çalı/ağaç (yıllık döngü)",
+      "ru": "многолетнее кустарниковое/древесное растение (годичный цикл)"
     },
     "season": {
       "en": "subtropical/temperate",
@@ -10011,7 +10953,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical/tempéré",
       "pt": "subtropical/temperado",
       "es": "subtropical/templado",
-      "tr": "yarı tropikal/ılıman"
+      "tr": "yarı tropikal/ılıman",
+      "ru": "субтропический/умеренный"
     },
     "planting": {
       "en": "China/Himalayas: spring (March–April)",
@@ -10021,7 +10964,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Chine/Himalayas: printemps (mars–avril)",
       "pt": "China/Himalaia: primavera (março–abril)",
       "es": "China/Himalaya: primavera (marzo–abril)",
-      "tr": "Çin/Himalayalar: ilkbahar (Mart–Nisan)"
+      "tr": "Çin/Himalayalar: ilkbahar (Mart–Nisan)",
+      "ru": "Китай/Гималаи: весна (март–апрель)"
     }
   },
   {
@@ -10037,7 +10981,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Langer Pfeffer",
       "tr": "Piper longum",
       "pt": "Pimenta-longa",
-      "zh": "荜拨"
+      "zh": "荜拨",
+      "ru": "Длинный перец"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -10064,7 +11009,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "plante grimpante pérenne (cycle annuel)",
       "pt": "trepadeira perene (ciclo anual)",
       "es": "enredadera perenne (ciclo anual)",
-      "tr": "asma çok yıllık (yıllık döngü)"
+      "tr": "asma çok yıllık (yıllık döngü)",
+      "ru": "многолетняя лиана (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -10074,7 +11020,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "India/Southeast Asia: start of the rainy season (May–June)",
@@ -10084,7 +11031,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Asie du Sud-Est: début de la saison des pluies (mai–juin)",
       "pt": "Índia/Sudeste Asiático: início da estação chuvosa (maio–junho)",
       "es": "India/sudeste Asia: inicio de las lluvias (mayo–junio)",
-      "tr": "Hindistan/Güney Doğu Asya: yağışların başlangıcı (Mayıs–Haziran)"
+      "tr": "Hindistan/Güney Doğu Asya: yağışların başlangıcı (Mayıs–Haziran)",
+      "ru": "Индия/Юго-Восточная Азия: начало сезона дождей (май–июнь)"
     }
   },
   {
@@ -10100,7 +11048,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Rosa Pfeffer",
       "tr": "Schinus molle",
       "pt": "Pimenta-rosa",
-      "zh": "粉红胡椒"
+      "zh": "粉红胡椒",
+      "ru": "Розовый перец"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -10127,7 +11076,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "subtropical/Mediterranean",
@@ -10137,7 +11087,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical/méditerranéen",
       "pt": "subtropical/Mediterrâneo",
       "es": "subtropical/mediterráneo",
-      "tr": "yarı tropikal/Akdeniz iklimi"
+      "tr": "yarı tropikal/Akdeniz iklimi",
+      "ru": "субтропический/средиземноморский"
     },
     "planting": {
       "en": "Peru/regions warm: spring (March–May)",
@@ -10147,7 +11098,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Pérou/régions chaud: printemps (mars–mai)",
       "pt": "Peru/regiões quente: primavera (março–maio)",
       "es": "Perú/regiones cálidas: primavera (marzo–mayo)",
-      "tr": "Peru/bölgeler sıcak: ilkbahar (Mart–Mayıs)"
+      "tr": "Peru/bölgeler sıcak: ilkbahar (Mart–Mayıs)",
+      "ru": "Перу/теплые регионы: весна (март–май)"
     }
   },
   {
@@ -10163,7 +11115,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Feijoa",
       "tr": "Acca sellowiana",
       "pt": "Feijoa",
-      "zh": "费约果"
+      "zh": "费约果",
+      "ru": "Фейхоа"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -10190,7 +11143,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste pérenne (cycle annuel)",
       "pt": "arbusto perene (ciclo anual)",
       "es": "arbusto perenne (ciclo anual)",
-      "tr": "çok yıllık çalı (yıllık döngü)"
+      "tr": "çok yıllık çalı (yıllık döngü)",
+      "ru": "многолетний кустарник (годичный цикл)"
     },
     "season": {
       "en": "subtropical/temperate",
@@ -10200,7 +11154,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical/tempéré",
       "pt": "subtropical/temperado",
       "es": "subtropical/templado",
-      "tr": "yarı tropikal/ılıman"
+      "tr": "yarı tropikal/ılıman",
+      "ru": "субтропический/умеренный"
     },
     "planting": {
       "en": "Uruguay/New Zealand: spring (September–November)",
@@ -10210,7 +11165,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Uruguay/Nouvelle-Zélande: printemps (septembre–novembre)",
       "pt": "Uruguay/New Zealand: primavera (setembro–novembro)",
       "es": "Uruguay/Nueva Zelanda: primavera (septiembre–noviembre)",
-      "tr": "veyaUruguay/Yeni Zelanda: ilkbahar (Eylül–Kasım)"
+      "tr": "veyaUruguay/Yeni Zelanda: ilkbahar (Eylül–Kasım)",
+      "ru": "Уругвай/Новая Зеландия: весна (сентябрь–ноябрь)"
     }
   },
   {
@@ -10226,7 +11182,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kürbis",
       "tr": "Kabak",
       "pt": "Abóbora",
-      "zh": "南瓜"
+      "zh": "南瓜",
+      "ru": "Тыква"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -10253,7 +11210,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer",
@@ -10263,7 +11221,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "летний"
     },
     "planting": {
       "en": "May–June (Europe/America)",
@@ -10273,7 +11232,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mai–juin (Europe/Amérique)",
       "pt": "maio–junho (Europa/América)",
       "es": "mayo–junio (Europa/América)",
-      "tr": "Mayıs–Haziran (Avrupa/Amerika)"
+      "tr": "Mayıs–Haziran (Avrupa/Amerika)",
+      "ru": "май–июнь (Европа/Америка)"
     }
   },
   {
@@ -10289,7 +11249,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Flaschenkürbis",
       "tr": "Lagenaria siceraria",
       "pt": "Cabaça-de-garrafa",
-      "zh": "葫芦"
+      "zh": "葫芦",
+      "ru": "Лагенария (горлянка)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -10316,7 +11277,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer",
@@ -10326,7 +11288,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "летний"
     },
     "planting": {
       "en": "spring–summer",
@@ -10336,7 +11299,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps–été",
       "pt": "primavera–verão",
       "es": "primavera–verano",
-      "tr": "ilkbahar–yaz"
+      "tr": "ilkbahar–yaz",
+      "ru": "весна–лето"
     }
   },
   {
@@ -10352,7 +11316,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Wachskürbis",
       "tr": "Benincasa hispida",
       "pt": "Melão-de-inverno",
-      "zh": "冬瓜"
+      "zh": "冬瓜",
+      "ru": "Восковая тыква"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -10379,7 +11344,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/tropical",
@@ -10389,7 +11355,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/tropical",
       "pt": "verão/tropical",
       "es": "estival/tropical",
-      "tr": "Yazlık/Tropikal"
+      "tr": "Yazlık/Tropikal",
+      "ru": "летний/тропический"
     },
     "planting": {
       "en": "Asia: spring–summer (or start of the rainy season)",
@@ -10399,7 +11366,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie: printemps–été (ou début de la saison des pluies)",
       "pt": "Ásia: primavera–verão (ou início da estação chuvosa)",
       "es": "Asia: primavera–verano (o inicio de las lluvias)",
-      "tr": "Asya: ilkbahar–yaz (veya yağışların başlangıcı)"
+      "tr": "Asya: ilkbahar–yaz (veya yağışların başlangıcı)",
+      "ru": "Азия: весна–лето (или начало сезона дождей)"
     }
   },
   {
@@ -10415,7 +11383,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Bittermelone",
       "tr": "Kudret narı",
       "pt": "Melão-amargo",
-      "zh": "苦瓜"
+      "zh": "苦瓜",
+      "ru": "Момордика (горькая тыква)"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -10442,7 +11411,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours (vine)",
       "pt": "90–120 dias (vine)",
       "es": "90–120 días (enredadera)",
-      "tr": "90–120 gün (asma)"
+      "tr": "90–120 gün (asma)",
+      "ru": "90–120 дней (лиана)"
     },
     "season": {
       "en": "summer/tropical",
@@ -10452,7 +11422,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/tropical",
       "pt": "verão/tropical",
       "es": "estival/tropical",
-      "tr": "Yazlık/Tropikal"
+      "tr": "Yazlık/Tropikal",
+      "ru": "летний/тропический"
     },
     "planting": {
       "en": "Asia/Africa: spring–summer or start of the rainy season",
@@ -10462,7 +11433,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie/Afrique: printemps–été ou début de la saison des pluies",
       "pt": "Ásia/África: primavera–verão ou início da estação chuvosa",
       "es": "Asia/África: primavera–verano o inicio de las lluvias",
-      "tr": "Asya/Afrika: ilkbahar–yaz veya yağışların başlangıcı"
+      "tr": "Asya/Afrika: ilkbahar–yaz veya yağışların başlangıcı",
+      "ru": "Азия/Африка: весна–лето или начало сезона дождей"
     }
   },
   {
@@ -10478,7 +11450,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Zimt",
       "tr": "Tarçın",
       "pt": "Canela",
-      "zh": "肉桂"
+      "zh": "肉桂",
+      "ru": "Коричное дерево"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -10505,7 +11478,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "tropical",
@@ -10515,7 +11489,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "October–December (start of the rainy season)",
@@ -10525,7 +11500,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "octobre–décembre (début de la saison des pluies)",
       "pt": "outubro–dezembro (início da estação chuvosa)",
       "es": "octubre–diciembre (inicio de las lluvias)",
-      "tr": "Ekim–Aralık (yağışların başlangıcı)"
+      "tr": "Ekim–Aralık (yağışların başlangıcı)",
+      "ru": "октябрь–декабрь (начало сезона дождей)"
     }
   },
   {
@@ -10541,7 +11517,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Gewürznelke",
       "tr": "Karanfil",
       "pt": "Cravo-da-índia",
-      "zh": "丁香"
+      "zh": "丁香",
+      "ru": "Гвоздичное дерево"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -10568,7 +11545,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "tropical",
@@ -10578,7 +11556,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "November–January (start of the rainy season)",
@@ -10588,7 +11567,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "novembre–janvier (début de la saison des pluies)",
       "pt": "novembro–janeiro (início da estação chuvosa)",
       "es": "noviembre–enero (inicio de las lluvias)",
-      "tr": "Kasım–Ocak (yağışların başlangıcı)"
+      "tr": "Kasım–Ocak (yağışların başlangıcı)",
+      "ru": "ноябрь–январь (начало сезона дождей)"
     }
   },
   {
@@ -10604,7 +11584,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Zimtapfel",
       "tr": "Annona squamosa",
       "pt": "Pinha",
-      "zh": "番荔枝"
+      "zh": "番荔枝",
+      "ru": "Сахарное яблоко"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -10631,7 +11612,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "tropical",
@@ -10641,7 +11623,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "May–July (start of the rainy season)",
@@ -10651,7 +11634,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mai–juillet (début de la saison des pluies)",
       "pt": "maio–julho (início da estação chuvosa)",
       "es": "mayo–julio (inicio de las lluvias)",
-      "tr": "Mayıs–Temmuz (yağışların başlangıcı)"
+      "tr": "Mayıs–Temmuz (yağışların başlangıcı)",
+      "ru": "май–июль (начало сезона дождей)"
     }
   },
   {
@@ -10667,7 +11651,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Taro",
       "tr": "Taro",
       "pt": "Taro",
-      "zh": "芋头"
+      "zh": "芋头",
+      "ru": "Таро"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -10694,7 +11679,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "150–200 jours",
       "pt": "150–200 dias",
       "es": "150–200 días",
-      "tr": "150–200 gün"
+      "tr": "150–200 gün",
+      "ru": "150–200 дней"
     },
     "season": {
       "en": "tropical/rainy",
@@ -10704,7 +11690,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический/дождливый"
     },
     "planting": {
       "en": "West Africa/Asia: start of the rainy season (April–June)",
@@ -10714,7 +11701,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique de l’Ouest/Asie: début de la saison des pluies (avril–juin)",
       "pt": "África Ocidental/Ásia: início da estação chuvosa (abril–junho)",
       "es": "África occidental/Asia: inicio de las lluvias (abril–junio)",
-      "tr": "Batı Afrika/Asya: yağışların başlangıcı (Nisan–Haziran)"
+      "tr": "Batı Afrika/Asya: yağışların başlangıcı (Nisan–Haziran)",
+      "ru": "Западная Африка/Азия: начало сезона дождей (апрель–июнь)"
     }
   },
   {
@@ -10730,7 +11718,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Chinesischer Taro",
       "tr": "Alocasia macrorrhizos",
       "pt": "Taro-chinês",
-      "zh": "中国芋"
+      "zh": "中国芋",
+      "ru": "Гигантское таро"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -10757,7 +11746,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "210–365 jours (récolte corms)",
       "pt": "210–365 dias (colheita coumos)",
       "es": "210–365 días (cosecha cormos)",
-      "tr": "210–365 gün (hasat korm)"
+      "tr": "210–365 gün (hasat korm)",
+      "ru": "210–365 дней (сбор клубнелуковиц)"
     },
     "season": {
       "en": "tropical/rainy",
@@ -10767,7 +11757,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический/дождливый"
     },
     "planting": {
       "en": "Asia/Pacific Ocean: start of the rainy season (May–July)",
@@ -10777,7 +11768,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie/Pacific Ocean: début de la saison des pluies (mai–juillet)",
       "pt": "Ásia/Oceano Pacífico: início da estação chuvosa (maio–julho)",
       "es": "Asia/océano Pacífico: inicio de las lluvias (mayo–julio)",
-      "tr": "Asya/Okyanus Pasifik: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Asya/Okyanus Pasifik: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Азия/Тихий океан: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -10793,7 +11785,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kapok",
       "tr": "Ceiba pentandra",
       "pt": "sumaúma",
-      "zh": "木棉"
+      "zh": "木棉",
+      "ru": "Сейба (капок)"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -10820,7 +11813,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -10830,7 +11824,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "Asia/Africa/Latin America: start of the rainy season (May–July)",
@@ -10840,7 +11835,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie/Afrique/Amérique latine: début de la saison des pluies (mai–juillet)",
       "pt": "Ásia/África/América Latina: início da estação chuvosa (maio–julho)",
       "es": "Asia/África/América Latina: inicio de las lluvias (mayo–julio)",
-      "tr": "Asya/Afrika/Amerika Latin: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Asya/Afrika/Amerika Latin: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Азия/Африка/Латинская Америка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -10856,7 +11852,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sternfrucht",
       "tr": "Averrhoa carambola",
       "pt": "Carambola",
-      "zh": "杨桃"
+      "zh": "杨桃",
+      "ru": "Карамбола"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -10883,7 +11880,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -10893,7 +11891,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "Southeast Asia/Brazil: start of the rainy season",
@@ -10903,7 +11902,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie du Sud-Est/Brésil: début de la saison des pluies",
       "pt": "Sudeste Asiático/Brasil: início da estação chuvosa",
       "es": "sudeste Asia/Brasil: inicio de las lluvias",
-      "tr": "Güney Doğu Asya/Brezilya: yağışların başlangıcı"
+      "tr": "Güney Doğu Asya/Brezilya: yağışların başlangıcı",
+      "ru": "Юго-Восточная Азия/Бразилия: начало сезона дождей"
     }
   },
   {
@@ -10919,7 +11919,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kaki",
       "tr": "Diospyros kaki",
       "pt": "Caqui",
-      "zh": "柿子"
+      "zh": "柿子",
+      "ru": "Хурма"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -10946,7 +11947,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "spring",
@@ -10956,7 +11958,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps",
       "pt": "primavera",
       "es": "primaveral",
-      "tr": "ilkbaharlık"
+      "tr": "ilkbaharlık",
+      "ru": "весенний"
     },
     "planting": {
       "en": "February–March (Mediterranean/Asia)",
@@ -10966,7 +11969,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "février–mars (méditerranéen/Asie)",
       "pt": "fevereiro–março (Mediterrâneo/Ásia)",
       "es": "febrero–marzo (mediterráneo/Asia)",
-      "tr": "Şubat–Mart (Akdeniz iklimi/Asya)"
+      "tr": "Şubat–Mart (Akdeniz iklimi/Asya)",
+      "ru": "февраль–март (Средиземноморье/Азия)"
     }
   },
   {
@@ -10982,7 +11986,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Jackfrucht",
       "tr": "Theobroma grandiflorum",
       "pt": "Jaca",
-      "zh": "菠萝蜜"
+      "zh": "菠萝蜜",
+      "ru": "Купуасу"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -11009,7 +12014,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical (Amazon Basin)",
@@ -11019,7 +12025,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical (bassin amazonien)",
       "pt": "tropical (Bacia Amazônica)",
       "es": "tropical (cuenca amazónica)",
-      "tr": "Tropikal (havza Amazon)"
+      "tr": "Tropikal (havza Amazon)",
+      "ru": "тропический (бассейн Амазонки)"
     },
     "planting": {
       "en": "Brazil: start of the rainy season (November–January)",
@@ -11029,7 +12036,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Brésil: début de la saison des pluies (novembre–janvier)",
       "pt": "Brasil: início da estação chuvosa (novembro–janeiro)",
       "es": "Brasil: inicio de las lluvias (noviembre–enero)",
-      "tr": "Brezilya: yağışların başlangıcı (Kasım–Ocak)"
+      "tr": "Brezilya: yağışların başlangıcı (Kasım–Ocak)",
+      "ru": "Бразилия: начало сезона дождей (ноябрь–январь)"
     }
   },
   {
@@ -11045,7 +12053,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kalamag",
       "tr": "Andrographis paniculata",
       "pt": "Kalamag",
-      "zh": "卡拉马格"
+      "zh": "卡拉马格",
+      "ru": "Андрографис метельчатый"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -11072,7 +12081,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours (récolte des feuilles)",
       "pt": "90–120 dias (colheita das folhas)",
       "es": "90–120 días (cosecha de hojas)",
-      "tr": "90–120 gün (yaprak hasadı)"
+      "tr": "90–120 gün (yaprak hasadı)",
+      "ru": "90–120 дней (сбор листьев)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -11082,7 +12092,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "India/Southeast Asia: start of the rainy season",
@@ -11092,7 +12103,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Asie du Sud-Est: début de la saison des pluies",
       "pt": "Índia/Sudeste Asiático: início da estação chuvosa",
       "es": "India/sudeste Asia: inicio de las lluvias",
-      "tr": "Hindistan/Güney Doğu Asya: yağışların başlangıcı"
+      "tr": "Hindistan/Güney Doğu Asya: yağışların başlangıcı",
+      "ru": "Индия/Юго-Восточная Азия: начало сезона дождей"
     }
   },
   {
@@ -11108,7 +12120,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kampuk",
       "tr": "Campomanesia phaea",
       "pt": "Kampuk",
-      "zh": "坎普克"
+      "zh": "坎普克",
+      "ru": "Кампоманезия фея"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -11135,7 +12148,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "subtropical (Brazil)",
@@ -11145,7 +12159,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical (Brésil)",
       "pt": "subtropical (Brasil)",
       "es": "subtropical (Brasil)",
-      "tr": "yarı tropikal (Brezilya)"
+      "tr": "yarı tropikal (Brezilya)",
+      "ru": "субтропический (Бразилия)"
     },
     "planting": {
       "en": "Brazil: spring (September–November)",
@@ -11155,7 +12170,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Brésil: printemps (septembre–novembre)",
       "pt": "Brasil: primavera (setembro–novembro)",
       "es": "Brasil: primavera (septiembre–noviembre)",
-      "tr": "Brezilya: ilkbahar (Eylül–Kasım)"
+      "tr": "Brezilya: ilkbahar (Eylül–Kasım)",
+      "ru": "Бразилия: весна (сентябрь–ноябрь)"
     }
   },
   {
@@ -11171,7 +12187,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Camu-Camu",
       "tr": "Myrciaria dubia",
       "pt": "Camu-camu",
-      "zh": "卡姆果"
+      "zh": "卡姆果",
+      "ru": "Каму-каму"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -11198,7 +12215,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste/arbre pérenne (cycle annuel)",
       "pt": "arbusto/árvore perene (ciclo anual)",
       "es": "arbusto/árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık çalı/ağaç (yıllık döngü)"
+      "tr": "Çok yıllık çalı/ağaç (yıllık döngü)",
+      "ru": "многолетний кустарник/дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical (Amazon)",
@@ -11208,7 +12226,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical (Amazonie)",
       "pt": "tropical (Amazon)",
       "es": "tropical (Amazonas)",
-      "tr": "Tropikal (Amazon)"
+      "tr": "Tropikal (Amazon)",
+      "ru": "тропический (Амазония)"
     },
     "planting": {
       "en": "Peru/Brazil: start of the rainy season (November–January)",
@@ -11218,7 +12237,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Pérou/Brésil: début de la saison des pluies (novembre–janvier)",
       "pt": "Peru/Brasil: início da estação chuvosa (novembro–janeiro)",
       "es": "Perú/Brasil: inicio de las lluvias (noviembre–enero)",
-      "tr": "Peru/Brezilya: yağışların başlangıcı (Kasım–Ocak)"
+      "tr": "Peru/Brezilya: yağışların başlangıcı (Kasım–Ocak)",
+      "ru": "Перу/Бразилия: начало сезона дождей (ноябрь–январь)"
     }
   },
   {
@@ -11234,7 +12254,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Leindotter",
       "tr": "Camelina sativa",
       "pt": "Camelina",
-      "zh": "亚麻荠"
+      "zh": "亚麻荠",
+      "ru": "Рыжик посевной"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -11261,7 +12282,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "80–110 jours",
       "pt": "80–110 dias",
       "es": "80–110 días",
-      "tr": "80–110 gün"
+      "tr": "80–110 gün",
+      "ru": "80–110 дней"
     },
     "season": {
       "en": "spring/winter (depending on the species)",
@@ -11271,7 +12293,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/hiver (selon l’espèce)",
       "pt": "primavera/inverno (dependendo da espécie)",
       "es": "primaveral/invernal (según la especie)",
-      "tr": "ilkbaharlık/kışlık (göre tür)"
+      "tr": "ilkbaharlık/kışlık (göre tür)",
+      "ru": "яровой/озимый (в зависимости от вида)"
     },
     "planting": {
       "en": "Europe/Canada: spring (March–April) or autumn",
@@ -11281,7 +12304,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Canada: printemps (mars–avril) ou automne",
       "pt": "Europa/Canada: primavera (março–abril) ou outono",
       "es": "Europa/Canadá: primavera (marzo–abril) u otoño",
-      "tr": "Avrupa/Kanada: ilkbahar (Mart–Nisan) veya sonbahar"
+      "tr": "Avrupa/Kanada: ilkbahar (Mart–Nisan) veya sonbahar",
+      "ru": "Европа/Канада: весна (март–апрель) или осень"
     }
   },
   {
@@ -11297,7 +12321,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Rosa Canavalia",
       "tr": "Canavalia rosea",
       "pt": "Canavalia-rosa",
-      "zh": "粉红刀豆"
+      "zh": "粉红刀豆",
+      "ru": "Канавалия розовая"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -11324,7 +12349,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–180 jours (couverture végétale/ornamental)",
       "pt": "120–180 dias (cobertura/ounamental)",
       "es": "120–180 días (cobertura/ornamental)",
-      "tr": "120–180 gün (örtü/süs)"
+      "tr": "120–180 gün (örtü/süs)",
+      "ru": "120–180 дней (покровная/декоративная)"
     },
     "season": {
       "en": "tropical coastal",
@@ -11334,7 +12360,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical côtier",
       "pt": "tropical costeiro",
       "es": "tropical costero",
-      "tr": "kıyısal tropikal"
+      "tr": "kıyısal tropikal",
+      "ru": "тропический прибрежный"
     },
     "planting": {
       "en": "regions coastal tropical: start of the rainy season",
@@ -11344,7 +12371,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "régions côtières tropicales : début de la saison des pluies",
       "pt": "regiões costeiro tropical: início da estação chuvosa",
       "es": "Regiones tropicales costeras: inicio de las lluvias",
-      "tr": "kıyı bölgeleri Tropikal: yağışların başlangıcı"
+      "tr": "kıyı bölgeleri Tropikal: yağışların başlangıcı",
+      "ru": "тропические прибрежные регионы: начало сезона дождей"
     }
   },
   {
@@ -11360,7 +12388,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Zuckermelone",
       "tr": "Agave cantala",
       "pt": "Melão-cantalupo",
-      "zh": "哈密瓜"
+      "zh": "哈密瓜",
+      "ru": "Агава кантала"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -11387,7 +12416,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "3–5 ans (culture pérenne à fibres)",
       "pt": "3–5 anos (cultura de fibra perene)",
       "es": "3–5 años (cultivo fibra perenne)",
-      "tr": "3–5 yıl (ürün lif çok yıllık)"
+      "tr": "3–5 yıl (ürün lif çok yıllık)",
+      "ru": "3–5 лет (многолетняя волокнистая культура)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -11397,7 +12427,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "Mexico/Philippines: start of the rainy season (May–July) or planting suckers",
@@ -11407,7 +12438,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Mexique/Philippines: début de la saison des pluies (mai–juillet) ou lors de la plantation des rejets",
       "pt": "México/Filipinas: início da estação chuvosa (maio–julho) ou plantaio de rebentos",
       "es": "México/Filipinas: inicio de las lluvias (mayo–julio) o siembra esquejes",
-      "tr": "Meksika/Filipinler: yağışların başlangıcı (Mayıs–Temmuz) veya sürgün çeliğiyle dikim"
+      "tr": "Meksika/Filipinler: yağışların başlangıcı (Mayıs–Temmuz) veya sürgün çeliğiyle dikim",
+      "ru": "Мексика/Филиппины: начало сезона дождей (май–июль) или посадка отпрысками"
     }
   },
   {
@@ -11423,7 +12455,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kaniwa",
       "tr": "Chenopodium pallidicaule",
       "pt": "Cañihua",
-      "zh": "藜麦（卡尼瓦）"
+      "zh": "藜麦（卡尼瓦）",
+      "ru": "Канива"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -11450,7 +12483,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "100–130 jours",
       "pt": "100–130 dias",
       "es": "100–130 días",
-      "tr": "100–130 gün"
+      "tr": "100–130 gün",
+      "ru": "100–130 дней"
     },
     "season": {
       "en": "spring/summer (Andes)",
@@ -11460,7 +12494,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été (Andes)",
       "pt": "primavera/verão (Andes)",
       "es": "primaveral/estival (los Andes)",
-      "tr": "İlkbahar/yaz (And Dağları)"
+      "tr": "İlkbahar/yaz (And Dağları)",
+      "ru": "весна/лето (Анды)"
     },
     "planting": {
       "en": "Peru/Bolivia: September–November",
@@ -11470,7 +12505,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Pérou/Bolivie: septembre–novembre",
       "pt": "Peru/Bolívia: setembro–novembro",
       "es": "Perú/Bolivia: septiembre–noviembre",
-      "tr": "Peru/Bolivya: Eylül–Kasım"
+      "tr": "Peru/Bolivya: Eylül–Kasım",
+      "ru": "Перу/Боливия: сентябрь–ноябрь"
     }
   },
   {
@@ -11486,7 +12522,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Lauch",
       "tr": "Pırasa",
       "pt": "Alho-poró",
-      "zh": "韭葱"
+      "zh": "韭葱",
+      "ru": "Лук-порей"
     },
     "temp_min": -1.0,
     "temp_optimal_min": 7.0,
@@ -11513,7 +12550,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "100–120 jours",
       "pt": "100–120 dias",
       "es": "100–120 días",
-      "tr": "100–120 gün"
+      "tr": "100–120 gün",
+      "ru": "100–120 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -11523,7 +12561,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зимний/весенний"
     },
     "planting": {
       "en": "Europe/Mediterranean: spring (March–April) or autumn",
@@ -11533,7 +12572,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/méditerranéen: printemps (mars–avril) ou automne",
       "pt": "Europa/Mediterrâneo: primavera (março–abril) ou outono",
       "es": "Europa/mediterráneo: primavera (marzo–abril) o otoño",
-      "tr": "Avrupa/Akdeniz iklimi: ilkbahar (Mart–Nisan) veya sonbahar"
+      "tr": "Avrupa/Akdeniz iklimi: ilkbahar (Mart–Nisan) veya sonbahar",
+      "ru": "Европа/Средиземноморье: весна (март–апрель) или осень"
     }
   },
   {
@@ -11549,7 +12589,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Chinesischer Schnittlauch",
       "tr": "Çin frenk soğanı",
       "pt": "Nirá",
-      "zh": "韭菜"
+      "zh": "韭菜",
+      "ru": "Джусай (лук ветвистый)"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -11576,7 +12617,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "spring/autumn",
@@ -11586,7 +12628,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "March–May or autumn",
@@ -11596,7 +12639,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–mai ou automne",
       "pt": "março–maio ou outono",
       "es": "marzo–mayo o otoño",
-      "tr": "Mart–Mayıs veya sonbahar"
+      "tr": "Mart–Mayıs veya sonbahar",
+      "ru": "март–май или осень"
     }
   },
   {
@@ -11612,7 +12656,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Krambe",
       "tr": "Crambe abyssinica",
       "pt": "Crambe",
-      "zh": "海甘蓝"
+      "zh": "海甘蓝",
+      "ru": "Катран абиссинский"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -11639,7 +12684,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "spring/winter (Mediterranean)",
@@ -11649,7 +12695,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/hiver (méditerranéen)",
       "pt": "primavera/inverno (Mediterrâneo)",
       "es": "primaveral/invernal (mediterráneo)",
-      "tr": "ilkbaharlık/kışlık (Akdeniz iklimi)"
+      "tr": "ilkbaharlık/kışlık (Akdeniz iklimi)",
+      "ru": "яровой/озимый (Средиземноморье)"
     },
     "planting": {
       "en": "Europe/Mediterranean: March–April or October–November",
@@ -11659,7 +12706,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/méditerranéen: mars–avril ou octobre–novembre",
       "pt": "Europa/Mediterrâneo: março–abril ou outubro–novembro",
       "es": "Europa/mediterráneo: marzo–abril o octubre–noviembre",
-      "tr": "Avrupa/Akdeniz iklimi: Mart–Nisan veya Ekim–Kasım"
+      "tr": "Avrupa/Akdeniz iklimi: Mart–Nisan veya Ekim–Kasım",
+      "ru": "Европа/Средиземноморье: март–апрель или октябрь–ноябрь"
     }
   },
   {
@@ -11675,7 +12723,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kümmel",
       "tr": "Kimyon (karaman kimyonu)",
       "pt": "Alcarávia",
-      "zh": "葛缕子"
+      "zh": "葛缕子",
+      "ru": "Тмин обыкновенный"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -11702,7 +12751,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours (seed récolte)",
       "pt": "90–120 dias (colheita das sementes)",
       "es": "90–120 días (cosecha semillas)",
-      "tr": "90–120 gün (hasat tohum)"
+      "tr": "90–120 gün (hasat tohum)",
+      "ru": "90–120 дней (сбор семян)"
     },
     "season": {
       "en": "winter/spring (temperate)",
@@ -11712,7 +12762,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps (tempéré)",
       "pt": "inverno/primavera (temperado)",
       "es": "invernal/primaveral (templado)",
-      "tr": "Kışlık/ilkbaharlık (ılıman)"
+      "tr": "Kışlık/ilkbaharlık (ılıman)",
+      "ru": "озимый/яровой (умеренный)"
     },
     "planting": {
       "en": "Europe/Mediterranean: March–April or September–October",
@@ -11722,7 +12773,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/méditerranéen: mars–avril ou septembre–octobre",
       "pt": "Europa/Mediterrâneo: março–abril ou setembro–outubro",
       "es": "Europa/mediterráneo: marzo–abril o septiembre–octubre",
-      "tr": "Avrupa/Akdeniz iklimi: Mart–Nisan veya Eylül–Ekim"
+      "tr": "Avrupa/Akdeniz iklimi: Mart–Nisan veya Eylül–Ekim",
+      "ru": "Европа/Средиземноморье: март–апрель или сентябрь–октябрь"
     }
   },
   {
@@ -11738,7 +12790,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Süßkirsche",
       "tr": "Kiraz",
       "pt": "Cereja-doce",
-      "zh": "甜樱桃"
+      "zh": "甜樱桃",
+      "ru": "Черешня"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -11765,7 +12818,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "spring",
@@ -11775,7 +12829,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps",
       "pt": "primavera",
       "es": "primaveral",
-      "tr": "ilkbaharlık"
+      "tr": "ilkbaharlık",
+      "ru": "весна"
     },
     "planting": {
       "en": "March–April (seedlings)",
@@ -11785,7 +12840,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–avril (jeunes plants)",
       "pt": "março–abril (mudas)",
       "es": "marzo–abril (plántulas)",
-      "tr": "Mart–Nisan (fideler)"
+      "tr": "Mart–Nisan (fideler)",
+      "ru": "март–апрель (саженцы)"
     }
   },
   {
@@ -11801,7 +12857,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sauerkirsche",
       "tr": "Prunus cerasus",
       "pt": "Cereja-ácida",
-      "zh": "酸樱桃"
+      "zh": "酸樱桃",
+      "ru": "Вишня"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -11828,7 +12885,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "temperate",
@@ -11838,7 +12896,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré",
       "pt": "temperado",
       "es": "templado",
-      "tr": "ılıman"
+      "tr": "ılıman",
+      "ru": "умеренный"
     },
     "planting": {
       "en": "Europe/North America: spring (March–April)",
@@ -11848,7 +12907,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Amérique du Nord: printemps (mars–avril)",
       "pt": "Europa/América do Noute: primavera (março–abril)",
       "es": "Europa/América del Norte: primavera (marzo–abril)",
-      "tr": "Avrupa/Kuzey Amerika: ilkbahar (Mart–Nisan)"
+      "tr": "Avrupa/Kuzey Amerika: ilkbahar (Mart–Nisan)",
+      "ru": "Европа/Северная Америка: весна (март–апрель)"
     }
   },
   {
@@ -11864,7 +12924,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kornelkirsche",
       "tr": "Cornus mas",
       "pt": "Corniso",
-      "zh": "欧洲酸樱桃"
+      "zh": "欧洲酸樱桃",
+      "ru": "Кизил"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -11891,7 +12952,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "temperate",
@@ -11901,7 +12963,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré",
       "pt": "temperado",
       "es": "templado",
-      "tr": "ılıman"
+      "tr": "ılıman",
+      "ru": "умеренный"
     },
     "planting": {
       "en": "Europe/Asia: spring (March–April)",
@@ -11911,7 +12974,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Asie: printemps (mars–avril)",
       "pt": "Europa/Ásia: primavera (março–abril)",
       "es": "Europa/Asia: primavera (marzo–abril)",
-      "tr": "Avrupa/Asya: ilkbahar (Mart–Nisan)"
+      "tr": "Avrupa/Asya: ilkbahar (Mart–Nisan)",
+      "ru": "Европа/Азия: весна (март–апрель)"
     }
   },
   {
@@ -11927,7 +12991,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sellerie",
       "tr": "Kereviz",
       "pt": "Aipo",
-      "zh": "芹菜"
+      "zh": "芹菜",
+      "ru": "Сельдерей"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -11954,7 +13019,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -11964,7 +13030,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "Europe/America: March–May or autumn",
@@ -11974,7 +13041,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Amérique: mars–mai ou automne",
       "pt": "Europa/América: março–maio ou outono",
       "es": "Europa/América: marzo–mayo o otoño",
-      "tr": "Avrupa/Amerika: Mart–Mayıs veya sonbahar"
+      "tr": "Avrupa/Amerika: Mart–Mayıs veya sonbahar",
+      "ru": "Европа/Америка: март–май или осень"
     }
   },
   {
@@ -11990,7 +13058,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Roselle",
       "tr": "Hibiskus",
       "pt": "Vinagreira",
-      "zh": "洛神花"
+      "zh": "洛神花",
+      "ru": "Розелла"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -12017,7 +13086,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours",
       "pt": "120–150 dias",
       "es": "120–150 días",
-      "tr": "120–150 gün"
+      "tr": "120–150 gün",
+      "ru": "120–150 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -12027,7 +13097,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "лето/сезон дождей"
     },
     "planting": {
       "en": "Sudan/Egypt/India: July–August (start of the rainy season)",
@@ -12037,7 +13108,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Soudan/Égypte/Inde: juillet–août (début de la saison des pluies)",
       "pt": "Sudan/Egito/Índia: julho–agosto (início da estação chuvosa)",
       "es": "Sudán/Egipto/India: julio–agosto (inicio de las lluvias)",
-      "tr": "Sudan/Mısır/Hindistan: Temmuz–Ağustos (yağışların başlangıcı)"
+      "tr": "Sudan/Mısır/Hindistan: Temmuz–Ağustos (yağışların başlangıcı)",
+      "ru": "Судан/Египет/Индия: июль–август (начало сезона дождей)"
     }
   },
   {
@@ -12053,7 +13125,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kurkuma",
       "tr": "Zerdeçal",
       "pt": "Cúrcuma",
-      "zh": "姜黄"
+      "zh": "姜黄",
+      "ru": "Куркума"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -12080,7 +13153,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–250 jours",
       "pt": "180–250 dias",
       "es": "180–250 días",
-      "tr": "180–250 gün"
+      "tr": "180–250 gün",
+      "ru": "180–250 дней"
     },
     "season": {
       "en": "tropical/summer",
@@ -12090,7 +13164,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/été",
       "pt": "tropical/verão",
       "es": "tropical/estival",
-      "tr": "Tropikal/Yazlık"
+      "tr": "Tropikal/Yazlık",
+      "ru": "тропический/лето"
     },
     "planting": {
       "en": "May–June (start of the monsoon)",
@@ -12100,7 +13175,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mai–juin (début de la mousson)",
       "pt": "maio–junho (início da monções)",
       "es": "mayo–junio (inicio del monzón)",
-      "tr": "Mayıs–Haziran (musonların başlangıcı)"
+      "tr": "Mayıs–Haziran (musonların başlangıcı)",
+      "ru": "май–июнь (начало муссонов)"
     }
   },
   {
@@ -12116,7 +13192,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Koriander",
       "tr": "Kişniş",
       "pt": "Coentro",
-      "zh": "芫荽"
+      "zh": "芫荽",
+      "ru": "Кориандр"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -12143,7 +13220,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "45–70 jours (leaves)",
       "pt": "45–70 dias (folhas)",
       "es": "45–70 días (hojas)",
-      "tr": "45–70 gün (veyayaprak)"
+      "tr": "45–70 gün (veyayaprak)",
+      "ru": "45–70 дней (листья)"
     },
     "season": {
       "en": "spring/autumn",
@@ -12153,7 +13231,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "India/Mediterranean: spring or autumn",
@@ -12163,7 +13242,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/méditerranéen: printemps ou automne",
       "pt": "Índia/Mediterrâneo: primavera ou outono",
       "es": "India/mediterráneo: primavera o otoño",
-      "tr": "Hindistan/Akdeniz iklimi: ilkbahar veya sonbahar"
+      "tr": "Hindistan/Akdeniz iklimi: ilkbahar veya sonbahar",
+      "ru": "Индия/Средиземноморье: весна или осень"
     }
   },
   {
@@ -12179,7 +13259,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Mexikanischer Koriander",
       "tr": "Eryngium foetidum",
       "pt": "Coentro-bravo",
-      "zh": "刺芫荽"
+      "zh": "刺芫荽",
+      "ru": "Эрингиум пахучий"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -12206,7 +13287,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte des feuilles)",
       "pt": "60–90 dias (colheita das folhas)",
       "es": "60–90 días (cosecha de hojas)",
-      "tr": "60–90 gün (yaprak hasadı)"
+      "tr": "60–90 gün (yaprak hasadı)",
+      "ru": "60–90 дней (сбор листьев)"
     },
     "season": {
       "en": "tropical/rainy",
@@ -12216,7 +13298,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический/сезон дождей"
     },
     "planting": {
       "en": "Amazon/Brazil: start of the rainy season",
@@ -12226,7 +13309,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amazon/Brésil: début de la saison des pluies",
       "pt": "Amazon/Brasil: início da estação chuvosa",
       "es": "Amazonas/Brasil: inicio de las lluvias",
-      "tr": "Amazon/Brezilya: yağışların başlangıcı"
+      "tr": "Amazon/Brezilya: yağışların başlangıcı",
+      "ru": "Амазония/Бразилия: начало сезона дождей"
     }
   },
   {
@@ -12242,7 +13326,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Maniok",
       "tr": "Manyok",
       "pt": "Mandioca",
-      "zh": "木薯"
+      "zh": "木薯",
+      "ru": "Маниок"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -12269,7 +13354,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–250 jours",
       "pt": "180–250 dias",
       "es": "180–250 días",
-      "tr": "180–250 gün"
+      "tr": "180–250 gün",
+      "ru": "180–250 дней"
     },
     "season": {
       "en": "tropical",
@@ -12279,7 +13365,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "South America/Africa: start of the rainy season (April–June)",
@@ -12289,7 +13376,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique du Sud/Afrique: début de la saison des pluies (avril–juin)",
       "pt": "América do Sul/África: início da estação chuvosa (abril–junho)",
       "es": "América del sur/África: inicio de las lluvias (abril–junio)",
-      "tr": "Güney Amerika/Afrika: yağışların başlangıcı (Nisan–Haziran)"
+      "tr": "Güney Amerika/Afrika: yağışların başlangıcı (Nisan–Haziran)",
+      "ru": "Южная Америка/Африка: начало сезона дождей (апрель–июнь)"
     }
   },
   {
@@ -12305,7 +13393,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Esskastanie",
       "tr": "Kestane",
       "pt": "Castanha",
-      "zh": "栗子"
+      "zh": "栗子",
+      "ru": "Каштан"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -12332,7 +13421,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "temperate",
@@ -12342,7 +13432,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré",
       "pt": "temperado",
       "es": "templado",
-      "tr": "ılıman"
+      "tr": "ılıman",
+      "ru": "умеренный"
     },
     "planting": {
       "en": "March–April (Europe/Asia)",
@@ -12352,7 +13443,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–avril (Europe/Asie)",
       "pt": "março–abril (Europa/Ásia)",
       "es": "marzo–abril (Europa/Asia)",
-      "tr": "Mart–Nisan (Avrupa/Asya)"
+      "tr": "Mart–Nisan (Avrupa/Asya)",
+      "ru": "март–апрель (Европа/Азия)"
     }
   },
   {
@@ -12368,7 +13460,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Chloris",
       "tr": "Chloris gayana",
       "pt": "Clóris",
-      "zh": "虎尾草"
+      "zh": "虎尾草",
+      "ru": "Хлорис гайская"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -12395,7 +13488,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne (récoltes répétées)",
       "pt": "cultura perene (colheitas sucessivas)",
       "es": "cultivo perenne (cosecha repetida)",
-      "tr": "Çok yıllık ürün (tekrarlanan hasat)"
+      "tr": "Çok yıllık ürün (tekrarlanan hasat)",
+      "ru": "многолетняя культура (повторный сбор урожая)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -12405,7 +13499,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "Africa/Australia: start of the rainy season (November–January in South)",
@@ -12415,7 +13510,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique/Australie: début de la saison des pluies (novembre–janvier dans l’hémisphère sud)",
       "pt": "África/Austrália: início da estação chuvosa (novembro–janeiro no sul)",
       "es": "África/Australia: inicio de las lluvias (noviembre–enero en el sur)",
-      "tr": "Afrika/Avustralya: yağışların başlangıcı (Kasım–Ocak  Güney)"
+      "tr": "Afrika/Avustralya: yağışların başlangıcı (Kasım–Ocak  Güney)",
+      "ru": "Африка/Австралия: начало сезона дождей (ноябрь–январь на юге)"
     }
   },
   {
@@ -12431,7 +13527,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kreuzkümmel",
       "tr": "Kimyon",
       "pt": "Cominho",
-      "zh": "孜然"
+      "zh": "孜然",
+      "ru": "Кумин"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -12458,7 +13555,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "100–120 jours",
       "pt": "100–120 dias",
       "es": "100–120 días",
-      "tr": "100–120 gün"
+      "tr": "100–120 gün",
+      "ru": "100–120 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -12468,7 +13566,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "India/Middle East: October–November",
@@ -12478,7 +13577,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Moyen-Orient: octobre–novembre",
       "pt": "Índia/ouiente Médio: outubro–novembro",
       "es": "India/Oriente Medio: octubre–noviembre",
-      "tr": "Hindistan/Orta Doğu: Ekim–Kasım"
+      "tr": "Hindistan/Orta Doğu: Ekim–Kasım",
+      "ru": "Индия/Ближний Восток: октябрь–ноябрь"
     }
   },
   {
@@ -12494,7 +13594,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kenaf",
       "tr": "Hibiscus cannabinus",
       "pt": "Quenafe",
-      "zh": "红麻"
+      "zh": "红麻",
+      "ru": "Кенаф"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -12521,7 +13622,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours",
       "pt": "120–150 dias",
       "es": "120–150 días",
-      "tr": "120–150 gün"
+      "tr": "120–150 gün",
+      "ru": "120–150 дней"
     },
     "season": {
       "en": "summer",
@@ -12531,7 +13633,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "лето"
     },
     "planting": {
       "en": "India/Africa: start of the rainy season (May–July)",
@@ -12541,7 +13644,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Afrique: début de la saison des pluies (mai–juillet)",
       "pt": "Índia/África: início da estação chuvosa (maio–julho)",
       "es": "India/África: inicio de las lluvias (mayo–julio)",
-      "tr": "Hindistan/Afrika: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Hindistan/Afrika: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Индия/Африка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -12557,7 +13661,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Zucchini",
       "tr": "Sakız kabağı",
       "pt": "Abobrinha",
-      "zh": "西葫芦"
+      "zh": "西葫芦",
+      "ru": "Кабачок"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -12584,7 +13689,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "50–70 jours",
       "pt": "50–70 dias",
       "es": "50–70 días",
-      "tr": "50–70 gün"
+      "tr": "50–70 gün",
+      "ru": "50–70 дней"
     },
     "season": {
       "en": "summer",
@@ -12594,7 +13700,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "лето"
     },
     "planting": {
       "en": "March–May (Mediterranean/America)",
@@ -12604,7 +13711,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–mai (méditerranéen/Amérique)",
       "pt": "março–maio (Mediterrâneo/América)",
       "es": "marzo–mayo (mediterráneo/América)",
-      "tr": "Mart–Mayıs (Akdeniz iklimi/Amerika)"
+      "tr": "Mart–Mayıs (Akdeniz iklimi/Amerika)",
+      "ru": "март–май (Средиземноморье/Америка)"
     }
   },
   {
@@ -12620,7 +13728,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kokum",
       "tr": "Garcinia indica",
       "pt": "Kokum",
-      "zh": "山竹"
+      "zh": "山竹",
+      "ru": "Кокум"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -12647,7 +13756,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical (West India)",
@@ -12657,7 +13767,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical (Inde occidentale)",
       "pt": "tropical (Índia Ocidental)",
       "es": "tropical (oeste India)",
-      "tr": "Tropikal (Batı Hindistan)"
+      "tr": "Tropikal (Batı Hindistan)",
+      "ru": "тропический (Западная Индия)"
     },
     "planting": {
       "en": "India: start of the rainy season (June–July)",
@@ -12667,7 +13778,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde: début de la saison des pluies (juin–juillet)",
       "pt": "Índia: início da estação chuvosa (junho–julho)",
       "es": "India: inicio de las lluvias (junio–julio)",
-      "tr": "Hindistan: yağışların başlangıcı (Haziran–Temmuz)"
+      "tr": "Hindistan: yağışların başlangıcı (Haziran–Temmuz)",
+      "ru": "Индия: начало сезона дождей (июнь–июль)"
     }
   },
   {
@@ -12683,7 +13795,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kohlrabi",
       "tr": "Brassica oleracea",
       "pt": "Couve-rábano",
-      "zh": "苤蓝"
+      "zh": "苤蓝",
+      "ru": "Кольраби"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -12710,7 +13823,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–80 jours",
       "pt": "60–80 dias",
       "es": "60–80 días",
-      "tr": "60–80 gün"
+      "tr": "60–80 gün",
+      "ru": "60–80 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -12720,7 +13834,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "Europe/Asia: spring (March–May) or autumn (August–September)",
@@ -12730,7 +13845,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Asie: printemps (mars–mai) ou automne (août–septembre)",
       "pt": "Europa/Ásia: primavera (março–maio) ou outono (agosto–setembro)",
       "es": "Europa/Asia: primavera (marzo–mayo) o otoño (agosto–septiembre)",
-      "tr": "Avrupa/Asya: ilkbahar (Mart–Mayıs) veya sonbahar (Ağustos–Eylül)"
+      "tr": "Avrupa/Asya: ilkbahar (Mart–Mayıs) veya sonbahar (Ağustos–Eylül)",
+      "ru": "Европа/Азия: весна (март–май) или осень (август–сентябрь)"
     }
   },
   {
@@ -12746,7 +13862,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kiwi",
       "tr": "Kivi",
       "pt": "Quivi",
-      "zh": "猕猴桃"
+      "zh": "猕猴桃",
+      "ru": "Киви"
     },
     "temp_min": 4.0,
     "temp_optimal_min": 12.0,
@@ -12773,7 +13890,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "plante grimpante pérenne",
       "pt": "trepadeira perene",
       "es": "enredadera perenne",
-      "tr": "asma çok yıllık"
+      "tr": "asma çok yıllık",
+      "ru": "многолетняя лиана"
     },
     "season": {
       "en": "spring",
@@ -12783,7 +13901,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps",
       "pt": "primavera",
       "es": "primaveral",
-      "tr": "ilkbaharlık"
+      "tr": "ilkbaharlık",
+      "ru": "весна"
     },
     "planting": {
       "en": "March–April or September–October",
@@ -12793,7 +13912,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–avril ou septembre–octobre",
       "pt": "março–abril ou setembro–outubro",
       "es": "marzo–abril o septiembre–octubre",
-      "tr": "Mart–Nisan veya Eylül–Ekim"
+      "tr": "Mart–Nisan veya Eylül–Ekim",
+      "ru": "март–апрель или сентябрь–октябрь"
     }
   },
   {
@@ -12809,7 +13929,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Lavendel",
       "tr": "Lavanta",
       "pt": "Lavanda",
-      "zh": "薰衣草"
+      "zh": "薰衣草",
+      "ru": "Лаванда"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -12836,7 +13957,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–180 jours (récolte)",
       "pt": "120–180 dias (colheita)",
       "es": "120–180 días (cosecha)",
-      "tr": "120–180 gün (hasat)"
+      "tr": "120–180 gün (hasat)",
+      "ru": "120–180 дней (сбор урожая)"
     },
     "season": {
       "en": "Mediterranean/temperate",
@@ -12846,7 +13968,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/tempéré",
       "pt": "Mediterrâneo/temperado",
       "es": "mediterráneo/templado",
-      "tr": "Akdeniz iklimi/ılıman"
+      "tr": "Akdeniz iklimi/ılıman",
+      "ru": "средиземноморский/умеренный"
     },
     "planting": {
       "en": "Mediterranean/Europe: March–May or autumn",
@@ -12856,7 +13979,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Europe: mars–mai ou automne",
       "pt": "Mediterrâneo/Europa: março–maio ou outono",
       "es": "mediterráneo/Europa: marzo–mayo o otoño",
-      "tr": "Akdeniz iklimi/Avrupa: Mart–Mayıs veya sonbahar"
+      "tr": "Akdeniz iklimi/Avrupa: Mart–Mayıs veya sonbahar",
+      "ru": "Средиземноморье/Европа: март–май или осень"
     }
   },
   {
@@ -12872,7 +13996,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Adzukibohne",
       "tr": "Adzuki fasulyesi",
       "pt": "Feijão-azuki",
-      "zh": "赤小豆"
+      "zh": "赤小豆",
+      "ru": "Адзуки"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -12899,7 +14024,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer (in regions temperate)",
@@ -12909,7 +14035,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été (in régions tempéré)",
       "pt": "verão (em regiões temperadas)",
       "es": "estival (en regiones templadas)",
-      "tr": "Yazlık ( bölgeler ılıman)"
+      "tr": "Yazlık ( bölgeler ılıman)",
+      "ru": "лето (в регионах с умеренным климатом)"
     },
     "planting": {
       "en": "East Asia: June–July",
@@ -12919,7 +14046,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie de l’Est: juin–juillet",
       "pt": "Ásia ouiental: junho–julho",
       "es": "este Asia: junio–julio",
-      "tr": "Doğu Asya: Haziran–Temmuz"
+      "tr": "Doğu Asya: Haziran–Temmuz",
+      "ru": "Восточная Азия: июнь–июль"
     }
   },
   {
@@ -12935,7 +14063,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Mungbohne",
       "tr": "Maş fasulyesi",
       "pt": "Feijão-mungo",
-      "zh": "绿豆"
+      "zh": "绿豆",
+      "ru": "Маш"
     },
     "temp_min": 20.0,
     "temp_optimal_min": 28.0,
@@ -12962,7 +14091,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer",
@@ -12972,7 +14102,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "лето"
     },
     "planting": {
       "en": "Asia/Australia: May–July",
@@ -12982,7 +14113,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie/Australie: mai–juillet",
       "pt": "Ásia/Austrália: maio–julho",
       "es": "Asia/Australia: mayo–julio",
-      "tr": "Asya/Avustralya: Mayıs–Temmuz"
+      "tr": "Asya/Avustralya: Mayıs–Temmuz",
+      "ru": "Азия/Австралия: май–июль"
     }
   },
   {
@@ -12998,7 +14130,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Weiße Lupine",
       "tr": "Beyaz acı bakla",
       "pt": "Tremoço-branco",
-      "zh": "白羽扇豆"
+      "zh": "白羽扇豆",
+      "ru": "Люпин белый"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -13025,7 +14158,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours",
       "pt": "120–150 dias",
       "es": "120–150 días",
-      "tr": "120–150 gün"
+      "tr": "120–150 gün",
+      "ru": "120–150 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -13035,7 +14169,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "November–December (Mediterranean)",
@@ -13045,7 +14180,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "novembre–décembre (méditerranéen)",
       "pt": "novembro–dezembro (Mediterrâneo)",
       "es": "noviembre–diciembre (mediterráneo)",
-      "tr": "Kasım–Aralık (Akdeniz iklimi)"
+      "tr": "Kasım–Aralık (Akdeniz iklimi)",
+      "ru": "ноябрь–декабрь (Средиземноморье)"
     }
   },
   {
@@ -13061,7 +14197,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Blaue Lupine",
       "tr": "Mavi acı bakla",
       "pt": "Tremoço-azul",
-      "zh": "蓝羽扇豆"
+      "zh": "蓝羽扇豆",
+      "ru": "Люпин узколистный"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -13088,7 +14225,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "110–140 jours",
       "pt": "110–140 dias",
       "es": "110–140 días",
-      "tr": "110–140 gün"
+      "tr": "110–140 gün",
+      "ru": "110–140 дней"
     },
     "season": {
       "en": "spring/winter",
@@ -13098,7 +14236,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/hiver",
       "pt": "primavera/inverno",
       "es": "primaveral/invernal",
-      "tr": "ilkbaharlık/kışlık"
+      "tr": "ilkbaharlık/kışlık",
+      "ru": "весна/зима"
     },
     "planting": {
       "en": "April–May (Australia)",
@@ -13108,7 +14247,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "avril–mai (Australie)",
       "pt": "abril–maio (Austrália)",
       "es": "abril–mayo (Australia)",
-      "tr": "Nisan–Mayıs (Avustralya)"
+      "tr": "Nisan–Mayıs (Avustralya)",
+      "ru": "апрель–май (Австралия)"
     }
   },
   {
@@ -13124,7 +14264,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Lotus",
       "tr": "Lotus corniculatus",
       "pt": "Lótus",
-      "zh": "莲"
+      "zh": "莲",
+      "ru": "Лядвенец рогатый"
     },
     "temp_min": 4.0,
     "temp_optimal_min": 12.0,
@@ -13151,7 +14292,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne",
       "pt": "cultura perene",
       "es": "cultivo perenne",
-      "tr": "çok yıllık ürün"
+      "tr": "çok yıllık ürün",
+      "ru": "многолетняя культура"
     },
     "season": {
       "en": "spring/summer",
@@ -13161,7 +14303,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été",
       "pt": "primavera/verão",
       "es": "primaveral/estival",
-      "tr": "ilkbaharlık/Yazlık"
+      "tr": "ilkbaharlık/Yazlık",
+      "ru": "весна/лето"
     },
     "planting": {
       "en": "March–May",
@@ -13171,7 +14314,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–mai",
       "pt": "março–maio",
       "es": "marzo–mayo",
-      "tr": "Mart–Mayıs"
+      "tr": "Mart–Mayıs",
+      "ru": "март–май"
     }
   },
   {
@@ -13187,7 +14331,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Leucaena",
       "tr": "Leucaena leucocephala",
       "pt": "Leucena",
-      "zh": "银合欢"
+      "zh": "银合欢",
+      "ru": "Леукаена"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -13214,7 +14359,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre légumineux pérenne (fourrage/ombrage)",
       "pt": "árvore leguminosa perene (fouragem/sombra)",
       "es": "árbol leguminosa perenne (forraje/sombra)",
-      "tr": "çok yıllık baklagil ağacı (yem/gölgeleme)"
+      "tr": "çok yıllık baklagil ağacı (yem/gölgeleme)",
+      "ru": "многолетнее бобовое дерево (корм/тень)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -13224,7 +14370,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "Mexico/Asia: start of the rainy season (May–July)",
@@ -13234,7 +14381,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Mexique/Asie: début de la saison des pluies (mai–juillet)",
       "pt": "México/Ásia: início da estação chuvosa (maio–julho)",
       "es": "México/Asia: inicio de las lluvias (mayo–julio)",
-      "tr": "Meksika/Asya: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Meksika/Asya: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Мексика/Азия: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -13250,7 +14398,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Litschi",
       "tr": "Liçi",
       "pt": "Lichia",
-      "zh": "荔枝"
+      "zh": "荔枝",
+      "ru": "Личи"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -13277,7 +14426,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -13287,7 +14437,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "June–July (start of the rainy season)",
@@ -13297,7 +14448,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "juin–juillet (début de la saison des pluies)",
       "pt": "junho–julho (início da estação chuvosa)",
       "es": "junio–julio (inicio de las lluvias)",
-      "tr": "Haziran–Temmuz (yağışların başlangıcı)"
+      "tr": "Haziran–Temmuz (yağışların başlangıcı)",
+      "ru": "июнь–июль (начало сезона дождей)"
     }
   },
   {
@@ -13313,7 +14465,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Leski",
       "tr": "Carthamus lanatus",
       "pt": "Leski",
-      "zh": "莱斯基"
+      "zh": "莱斯基",
+      "ru": "Сафлор ланцетолистный"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -13340,7 +14493,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "100–130 jours",
       "pt": "100–130 dias",
       "es": "100–130 días",
-      "tr": "100–130 gün"
+      "tr": "100–130 gün",
+      "ru": "100–130 дней"
     },
     "season": {
       "en": "spring/winter (Mediterranean)",
@@ -13350,7 +14504,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/hiver (méditerranéen)",
       "pt": "primavera/inverno (Mediterrâneo)",
       "es": "primaveral/invernal (mediterráneo)",
-      "tr": "ilkbaharlık/kışlık (Akdeniz iklimi)"
+      "tr": "ilkbaharlık/kışlık (Akdeniz iklimi)",
+      "ru": "весна/зима (Средиземноморье)"
     },
     "planting": {
       "en": "Mediterranean/West Asia: spring (March–April) or autumn",
@@ -13360,7 +14515,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Asie occidentale: printemps (mars–avril) ou automne",
       "pt": "Mediterrâneo/Ásia Ocidental: primavera (março–abril) ou outono",
       "es": "mediterráneo/oeste Asia: primavera (marzo–abril) o otoño",
-      "tr": "Akdeniz iklimi/Batı Asya: ilkbahar (Mart–Nisan) veya sonbahar"
+      "tr": "Akdeniz iklimi/Batı Asya: ilkbahar (Mart–Nisan) veya sonbahar",
+      "ru": "Средиземноморье/Западная Азия: весна (март–апрель) или осень"
     }
   },
   {
@@ -13376,7 +14532,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Liskirella",
       "tr": "Lesquerella fendleri",
       "pt": "Liskirella",
-      "zh": "利斯基雷拉"
+      "zh": "利斯基雷拉",
+      "ru": "Лескерилла Фендлера"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -13403,7 +14560,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "winter/spring (regions dry)",
@@ -13413,7 +14571,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps (régions sec)",
       "pt": "inverno/primavera (regiões seco)",
       "es": "invernal/primaveral (regiones secas)",
-      "tr": "kışlık/ilkbaharlık (bölgeler kurak)"
+      "tr": "kışlık/ilkbaharlık (bölgeler kurak)",
+      "ru": "зима/весна (сухие регионы)"
     },
     "planting": {
       "en": "United States (Arizona): September–October or March–April",
@@ -13423,7 +14582,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "États-Unis (Arizona): septembre–octobre ou mars–avril",
       "pt": "Estados Unidos (Arizona): setembro–outubro ou março–abril",
       "es": "Estados Unidos (Arizona): septiembre–octubre o marzo–abril",
-      "tr": "Amerika Birleşik Devletleri Birleşik (Arizona): Eylül–Ekim veya Mart–Nisan"
+      "tr": "Amerika Birleşik Devletleri Birleşik (Arizona): Eylül–Ekim veya Mart–Nisan",
+      "ru": "США (Аризона): сентябрь–октябрь или март–апрель"
     }
   },
   {
@@ -13439,7 +14599,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kaffirlimette",
       "tr": "Kafir lime",
       "pt": "Combava",
-      "zh": "卡菲尔酸橙"
+      "zh": "卡菲尔酸橙",
+      "ru": "Каффир-лайм"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -13466,7 +14627,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -13476,7 +14638,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "Southeast Asia: start of the rainy season (May–July)",
@@ -13486,7 +14649,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie du Sud-Est: début de la saison des pluies (mai–juillet)",
       "pt": "Sudeste Asiático: início da estação chuvosa (maio–julho)",
       "es": "sudeste Asia: inicio de las lluvias (mayo–julio)",
-      "tr": "Güney Doğu Asya: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Güney Doğu Asya: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Юго-Восточная Азия: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -13502,7 +14666,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Maramabohne",
       "tr": "Tylosema esculentum",
       "pt": "Feijão-marama",
-      "zh": "马拉马豆"
+      "zh": "马拉马豆",
+      "ru": "Марама"
     },
     "temp_min": 17.0,
     "temp_optimal_min": 25.0,
@@ -13529,7 +14694,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–180 jours",
       "pt": "120–180 dias",
       "es": "120–180 días",
-      "tr": "120–180 gün"
+      "tr": "120–180 gün",
+      "ru": "120–180 дней"
     },
     "season": {
       "en": "desert/semi-desert (tolerates drought)",
@@ -13539,7 +14705,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "désertique/semi-désertique (tolère la sécheresse)",
       "pt": "desértico/semi-desértico (tolera a seca)",
       "es": "desértico/semi desértico (tolera la sequía)",
-      "tr": "çöl/yarı çöl (kuraklığa dayanıklı)"
+      "tr": "çöl/yarı çöl (kuraklığa dayanıklı)",
+      "ru": "пустынный/полупустынный (засухоустойчивый)"
     },
     "planting": {
       "en": "South Africa (Botswana/Namibia): after the rains (January–March)",
@@ -13549,7 +14716,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique du Sud (Botswana/Namibie): après les pluies (janvier–mars)",
       "pt": "África do Sul (Botswana/Namibia): após as chuvas (janeiro–março)",
       "es": "Sudáfrica (Botsuana/Namibia): después de las lluvias (enero–marzo)",
-      "tr": "Güney Afrika (Botsvana/Namibya): yağışlardan sonra (Ocak–Mart)"
+      "tr": "Güney Afrika (Botsvana/Namibya): yağışlardan sonra (Ocak–Mart)",
+      "ru": "Южная Африка (Ботсвана/Намибия): после дождей (январь–март)"
     }
   },
   {
@@ -13565,7 +14733,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Mashua",
       "tr": "Tropaeolum tuberosum",
       "pt": "Mashua",
-      "zh": "玛舒阿"
+      "zh": "玛舒阿",
+      "ru": "Машуа"
     },
     "temp_min": 0.0,
     "temp_optimal_min": 8.0,
@@ -13592,7 +14761,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "150–200 jours",
       "pt": "150–200 dias",
       "es": "150–200 días",
-      "tr": "150–200 gün"
+      "tr": "150–200 gün",
+      "ru": "150–200 дней"
     },
     "season": {
       "en": "spring/summer (Andes)",
@@ -13602,7 +14772,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été (Andes)",
       "pt": "primavera/verão (Andes)",
       "es": "primaveral/estival (los Andes)",
-      "tr": "İlkbahar/yaz (And Dağları)"
+      "tr": "İlkbahar/yaz (And Dağları)",
+      "ru": "весна/лето (Анды)"
     },
     "planting": {
       "en": "Peru/Bolivia: September–November",
@@ -13612,7 +14783,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Pérou/Bolivie: septembre–novembre",
       "pt": "Peru/Bolívia: setembro–novembro",
       "es": "Perú/Bolivia: septiembre–noviembre",
-      "tr": "Peru/Bolivya: Eylül–Kasım"
+      "tr": "Peru/Bolivya: Eylül–Kasım",
+      "ru": "Перу/Боливия: сентябрь–ноябрь"
     }
   },
   {
@@ -13628,7 +14800,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Maca",
       "tr": "Maka",
       "pt": "Maca",
-      "zh": "玛咖"
+      "zh": "玛咖",
+      "ru": "Мака"
     },
     "temp_min": -3.0,
     "temp_optimal_min": 5.0,
@@ -13655,7 +14828,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "240–300 jours",
       "pt": "240–300 dias",
       "es": "240–300 días",
-      "tr": "240–300 gün"
+      "tr": "240–300 gün",
+      "ru": "240–300 дней"
     },
     "season": {
       "en": "spring/summer (Andes)",
@@ -13665,7 +14839,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été (Andes)",
       "pt": "primavera/verão (Andes)",
       "es": "primaveral/estival (los Andes)",
-      "tr": "İlkbahar/yaz (And Dağları)"
+      "tr": "İlkbahar/yaz (And Dağları)",
+      "ru": "весна/лето (Анды)"
     },
     "planting": {
       "en": "Peru: September–November",
@@ -13675,7 +14850,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Pérou: septembre–novembre",
       "pt": "Peru: setembro–novembro",
       "es": "Perú: septiembre–noviembre",
-      "tr": "Peru: Eylül–Kasım"
+      "tr": "Peru: Eylül–Kasım",
+      "ru": "Перу: сентябрь–ноябрь"
     }
   },
   {
@@ -13691,7 +14867,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Salbei",
       "tr": "Adaçayı",
       "pt": "Sálvia",
-      "zh": "鼠尾草"
+      "zh": "鼠尾草",
+      "ru": "Шалфей"
     },
     "temp_min": 4.0,
     "temp_optimal_min": 12.0,
@@ -13718,7 +14895,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "80–120 jours (récolte)",
       "pt": "80–120 dias (colheita)",
       "es": "80–120 días (cosecha)",
-      "tr": "80–120 gün (hasat)"
+      "tr": "80–120 gün (hasat)",
+      "ru": "80–120 дней (сбор урожая)"
     },
     "season": {
       "en": "Mediterranean/temperate",
@@ -13728,7 +14906,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/tempéré",
       "pt": "Mediterrâneo/temperado",
       "es": "mediterráneo/templado",
-      "tr": "Akdeniz iklimi/ılıman"
+      "tr": "Akdeniz iklimi/ılıman",
+      "ru": "средиземноморский/умеренный"
     },
     "planting": {
       "en": "Mediterranean/Europe: spring (March–May)",
@@ -13738,7 +14917,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Europe: printemps (mars–mai)",
       "pt": "Mediterrâneo/Europa: primavera (março–maio)",
       "es": "mediterráneo/Europa: primavera (marzo–mayo)",
-      "tr": "Akdeniz iklimi/Avrupa: ilkbahar (Mart–Mayıs)"
+      "tr": "Akdeniz iklimi/Avrupa: ilkbahar (Mart–Mayıs)",
+      "ru": "Средиземноморье/Европа: весна (март–май)"
     }
   },
   {
@@ -13754,7 +14934,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Aprikose",
       "tr": "Kayısı",
       "pt": "Damasco",
-      "zh": "杏"
+      "zh": "杏",
+      "ru": "Абрикос"
     },
     "temp_min": 4.0,
     "temp_optimal_min": 12.0,
@@ -13781,7 +14962,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "winter/spring",
@@ -13791,7 +14973,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "January–February (seedlings)",
@@ -13801,7 +14984,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "janvier–février (jeunes plants)",
       "pt": "janeiro–fevereiro (mudas)",
       "es": "enero–febrero (plántulas)",
-      "tr": "Ocak–Şubat (fideler)"
+      "tr": "Ocak–Şubat (fideler)",
+      "ru": "январь–февраль (саженцы)"
     }
   },
   {
@@ -13817,7 +15001,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Macadamianuss",
       "tr": "Makademya",
       "pt": "Macadâmia",
-      "zh": "澳洲坚果"
+      "zh": "澳洲坚果",
+      "ru": "Макадамия"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -13844,7 +15029,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "subtropical/tropical highland",
@@ -13854,7 +15040,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical/tropical des hautes terres",
       "pt": "subtropical/tropical de altitude",
       "es": "subtropical/tropical de altura",
-      "tr": "Subtropikal/tropikal yüksek"
+      "tr": "Subtropikal/tropikal yüksek",
+      "ru": "субтропический/тропический высокогорный"
     },
     "planting": {
       "en": "Australia/Hawaii/Africa: spring (March–May)",
@@ -13864,7 +15051,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Australie/Hawaii/Afrique: printemps (mars–mai)",
       "pt": "Austrália/Hawaii/África: primavera (março–maio)",
       "es": "Australia/Hawái/África: primavera (marzo–mayo)",
-      "tr": "Avustralya/Hawaii/Afrika: ilkbahar (Mart–Mayıs)"
+      "tr": "Avustralya/Hawaii/Afrika: ilkbahar (Mart–Mayıs)",
+      "ru": "Австралия/Гавайи/Африка: весна (март–май)"
     }
   },
   {
@@ -13880,7 +15068,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Zitronenmelisse",
       "tr": "Oğul otu",
       "pt": "Erva-cidreira",
-      "zh": "香蜂草"
+      "zh": "香蜂草",
+      "ru": "Мелисса"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -13907,7 +15096,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte des feuilles)",
       "pt": "60–90 dias (colheita das folhas)",
       "es": "60–90 días (cosecha de hojas)",
-      "tr": "60–90 gün (yaprak hasadı)"
+      "tr": "60–90 gün (yaprak hasadı)",
+      "ru": "60–90 дней (сбор листьев)"
     },
     "season": {
       "en": "spring/autumn",
@@ -13917,7 +15107,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "Europe/Mediterranean: spring or autumn",
@@ -13927,7 +15118,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/méditerranéen: printemps ou automne",
       "pt": "Europa/Mediterrâneo: primavera ou outono",
       "es": "Europa/mediterráneo: primavera o otoño",
-      "tr": "Avrupa/Akdeniz iklimi: ilkbahar veya sonbahar"
+      "tr": "Avrupa/Akdeniz iklimi: ilkbahar veya sonbahar",
+      "ru": "Европа/Средиземноморье: весна или осень"
     }
   },
   {
@@ -13943,7 +15135,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Mottenbohne",
       "tr": "Vigna aconitifolia",
       "pt": "Feijão-moth",
-      "zh": "蛾豆"
+      "zh": "蛾豆",
+      "ru": "Фасоль мот"
     },
     "temp_min": 17.0,
     "temp_optimal_min": 25.0,
@@ -13970,7 +15163,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–75 jours",
       "pt": "60–75 dias",
       "es": "60–75 días",
-      "tr": "60–75 gün"
+      "tr": "60–75 gün",
+      "ru": "60–75 дней"
     },
     "season": {
       "en": "summer/rainy (Kharif)",
@@ -13980,7 +15174,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux (Kharif)",
       "pt": "verão/estação chuvosa (Kharif)",
       "es": "estival/lluvioso (Kharif)",
-      "tr": "Yazlık/yağışlı (Kharif)"
+      "tr": "Yazlık/yağışlı (Kharif)",
+      "ru": "лето / сезон дождей (хариф)"
     },
     "planting": {
       "en": "India: June–July (regions rain lowland)",
@@ -13990,7 +15185,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde: juin–juillet (régions pluie lowland)",
       "pt": "Índia: junho–julho (regiões rain lowland)",
       "es": "India: junio–julio (regiones lluvias bajas)",
-      "tr": "Hindistan: Haziran–Temmuz (düşük yağışlı bölgeler)"
+      "tr": "Hindistan: Haziran–Temmuz (düşük yağışlı bölgeler)",
+      "ru": "Индия: июнь–июль (в регионах низинного увлажнения)"
     }
   },
   {
@@ -14006,7 +15202,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Moringa",
       "tr": "Moringa",
       "pt": "Moringa",
-      "zh": "辣木"
+      "zh": "辣木",
+      "ru": "Моринга"
     },
     "temp_min": 17.0,
     "temp_optimal_min": 25.0,
@@ -14033,7 +15230,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre à croissance rapide (récolte des feuilles)",
       "pt": "de crescimento rápido árvore (colheita das folhas)",
       "es": "Árbol de crecimiento rápido (cosecha de hojas)",
-      "tr": "ağaç hızlı büyüme (yaprak hasadı)"
+      "tr": "ağaç hızlı büyüme (yaprak hasadı)",
+      "ru": "быстрорастущее дерево (сбор листьев)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -14043,7 +15241,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "India/Africa: start of the rainy season or spring",
@@ -14053,7 +15252,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Afrique: début de la saison des pluies ou printemps",
       "pt": "Índia/África: início da estação chuvosa ou primavera",
       "es": "India/África: inicio de las lluvias o primavera",
-      "tr": "Hindistan/Afrika: yağışların başlangıcı veya ilkbahar"
+      "tr": "Hindistan/Afrika: yağışların başlangıcı veya ilkbahar",
+      "ru": "Индия / Африка: начало сезона дождей или весна"
     }
   },
   {
@@ -14069,7 +15269,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Jujube",
       "tr": "Ziziphus jujuba",
       "pt": "Jujuba",
-      "zh": "枣"
+      "zh": "枣",
+      "ru": "Зизифус"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -14096,7 +15297,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "subtropical",
@@ -14106,7 +15308,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical",
       "pt": "subtropical",
       "es": "subtropical",
-      "tr": "yarı tropikal"
+      "tr": "yarı tropikal",
+      "ru": "субтропический"
     },
     "planting": {
       "en": "China/India: spring (March–April)",
@@ -14116,7 +15319,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Chine/Inde: printemps (mars–avril)",
       "pt": "China/Índia: primavera (março–abril)",
       "es": "China/India: primavera (marzo–abril)",
-      "tr": "Çin/Hindistan: ilkbahar (Mart–Nisan)"
+      "tr": "Çin/Hindistan: ilkbahar (Mart–Nisan)",
+      "ru": "Китай / Индия: весна (март–апрель)"
     }
   },
   {
@@ -14132,7 +15336,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sanddorn",
       "tr": "Hippophae rhamnoides",
       "pt": "Espinheiro-marítimo",
-      "zh": "沙棘"
+      "zh": "沙棘",
+      "ru": "Облепиха"
     },
     "temp_min": -3.0,
     "temp_optimal_min": 5.0,
@@ -14159,7 +15364,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste pérenne (cycle annuel)",
       "pt": "arbusto perene (ciclo anual)",
       "es": "arbusto perenne (ciclo anual)",
-      "tr": "çok yıllık çalı (yıllık döngü)"
+      "tr": "çok yıllık çalı (yıllık döngü)",
+      "ru": "многолетний кустарник (годичный цикл)"
     },
     "season": {
       "en": "temperate cool",
@@ -14169,7 +15375,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré frais",
       "pt": "temperado frio",
       "es": "templado frío",
-      "tr": "ılıman soğuk"
+      "tr": "ılıman soğuk",
+      "ru": "умеренный прохладный"
     },
     "planting": {
       "en": "Asia/Europe: spring (March–May)",
@@ -14179,7 +15386,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie/Europe: printemps (mars–mai)",
       "pt": "Ásia/Europa: primavera (março–maio)",
       "es": "Asia/Europa: primavera (marzo–mayo)",
-      "tr": "Asya/Avrupa: ilkbahar (Mart–Mayıs)"
+      "tr": "Asya/Avrupa: ilkbahar (Mart–Mayıs)",
+      "ru": "Азия / Европа: весна (март–май)"
     }
   },
   {
@@ -14195,7 +15403,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Katzenminze",
       "tr": "Yarpuz",
       "pt": "Erva-dos-gatos",
-      "zh": "猫薄荷"
+      "zh": "猫薄荷",
+      "ru": "Котовник (мята полевая)"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -14222,7 +15431,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte des feuilles)",
       "pt": "60–90 dias (colheita das folhas)",
       "es": "60–90 días (cosecha de hojas)",
-      "tr": "60–90 gün (yaprak hasadı)"
+      "tr": "60–90 gün (yaprak hasadı)",
+      "ru": "60–90 дней (сбор листьев)"
     },
     "season": {
       "en": "spring/autumn",
@@ -14232,7 +15442,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна / осень"
     },
     "planting": {
       "en": "Europe/Asia: spring (March–May) or autumn",
@@ -14242,7 +15453,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Asie: printemps (mars–mai) ou automne",
       "pt": "Europa/Ásia: primavera (março–maio) ou outono",
       "es": "Europa/Asia: primavera (marzo–mayo) o otoño",
-      "tr": "Avrupa/Asya: ilkbahar (Mart–Mayıs) veya sonbahar"
+      "tr": "Avrupa/Asya: ilkbahar (Mart–Mayıs) veya sonbahar",
+      "ru": "Европа / Азия: весна (март–май) или осень"
     }
   },
   {
@@ -14258,7 +15470,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Pfefferminze",
       "tr": "Nane",
       "pt": "Hortelã-pimenta",
-      "zh": "薄荷"
+      "zh": "薄荷",
+      "ru": "Перечная мята"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -14285,7 +15498,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte)",
       "pt": "60–90 dias (colheita)",
       "es": "60–90 días (cosecha)",
-      "tr": "60–90 gün (hasat)"
+      "tr": "60–90 gün (hasat)",
+      "ru": "60–90 дней (сбор урожая)"
     },
     "season": {
       "en": "spring/autumn",
@@ -14295,7 +15509,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна / осень"
     },
     "planting": {
       "en": "Europe/North America: spring (March–May)",
@@ -14305,7 +15520,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Amérique du Nord: printemps (mars–mai)",
       "pt": "Europa/América do Noute: primavera (março–maio)",
       "es": "Europa/América del Norte: primavera (marzo–mayo)",
-      "tr": "Avrupa/Kuzey Amerika: ilkbahar (Mart–Mayıs)"
+      "tr": "Avrupa/Kuzey Amerika: ilkbahar (Mart–Mayıs)",
+      "ru": "Европа / Северная Америка: весна (март–май)"
     }
   },
   {
@@ -14321,7 +15537,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Niem",
       "tr": "Neem",
       "pt": "Nim",
-      "zh": "印楝"
+      "zh": "印楝",
+      "ru": "Ним"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -14348,7 +15565,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -14358,7 +15576,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "India/Africa: start of the rainy season (June–July)",
@@ -14368,7 +15587,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Afrique: début de la saison des pluies (juin–juillet)",
       "pt": "Índia/África: início da estação chuvosa (junho–julho)",
       "es": "India/África: inicio de las lluvias (junio–julio)",
-      "tr": "Hindistan/Afrika: yağışların başlangıcı (Haziran–Temmuz)"
+      "tr": "Hindistan/Afrika: yağışların başlangıcı (Haziran–Temmuz)",
+      "ru": "Индия / Африка: начало сезона дождей (июнь–июль)"
     }
   },
   {
@@ -14384,7 +15604,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Löwenzahn",
       "tr": "Cichorium intybus",
       "pt": "Dente-de-leão",
-      "zh": "蒲公英"
+      "zh": "蒲公英",
+      "ru": "Одуванчик (цикорий)"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -14411,7 +15632,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "spring/autumn",
@@ -14421,7 +15643,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна / осень"
     },
     "planting": {
       "en": "Europe/Asia: spring (March–May) or autumn",
@@ -14431,7 +15654,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Asie: printemps (mars–mai) ou automne",
       "pt": "Europa/Ásia: primavera (março–maio) ou outono",
       "es": "Europa/Asia: primavera (marzo–mayo) o otoño",
-      "tr": "Avrupa/Asya: ilkbahar (Mart–Mayıs) veya sonbahar"
+      "tr": "Avrupa/Asya: ilkbahar (Mart–Mayıs) veya sonbahar",
+      "ru": "Европа / Азия: весна (март–май) или осень"
     }
   },
   {
@@ -14447,7 +15671,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Pferdebohne",
       "tr": "Macrotyloma uniflorum",
       "pt": "Feijão-de-cavalo",
-      "zh": "马豆"
+      "zh": "马豆",
+      "ru": "Конские бобы (долихос двухцветковый)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -14474,7 +15699,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/rainy (Kharif)",
@@ -14484,7 +15710,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux (Kharif)",
       "pt": "verão/estação chuvosa (Kharif)",
       "es": "estival/lluvioso (Kharif)",
-      "tr": "Yazlık/yağışlı (Kharif)"
+      "tr": "Yazlık/yağışlı (Kharif)",
+      "ru": "лето / сезон дождей (хариф)"
     },
     "planting": {
       "en": "India: June–July (with rain)",
@@ -14494,7 +15721,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde: juin–juillet (avec les pluies)",
       "pt": "Índia: junho–julho (com chuva)",
       "es": "India: junio–julio (con lluvias)",
-      "tr": "Hindistan: Haziran–Temmuz (ile yağış)"
+      "tr": "Hindistan: Haziran–Temmuz (ile yağış)",
+      "ru": "Индия: июнь–июль (с началом дождей)"
     }
   },
   {
@@ -14510,7 +15738,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Grüner Kardamom",
       "tr": "Kakule",
       "pt": "Cardamomo-verde",
-      "zh": "绿豆蔻"
+      "zh": "绿豆蔻",
+      "ru": "Зеленый кардамон"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -14537,7 +15766,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne",
       "pt": "cultura perene",
       "es": "cultivo perenne",
-      "tr": "çok yıllık ürün"
+      "tr": "çok yıllık ürün",
+      "ru": "многолетняя культура"
     },
     "season": {
       "en": "tropical highland",
@@ -14547,7 +15777,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical des hautes terres",
       "pt": "tropical de altitude",
       "es": "tropical de altura",
-      "tr": "Yüksek rakımlı tropikal"
+      "tr": "Yüksek rakımlı tropikal",
+      "ru": "тропическое высокогорье"
     },
     "planting": {
       "en": "May–June (start of the rainy season)",
@@ -14557,7 +15788,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mai–juin (début de la saison des pluies)",
       "pt": "maio–junho (início da estação chuvosa)",
       "es": "mayo–junio (inicio de las lluvias)",
-      "tr": "Mayıs–Haziran (yağışların başlangıcı)"
+      "tr": "Mayıs–Haziran (yağışların başlangıcı)",
+      "ru": "май–июнь (начало сезона дождей)"
     }
   },
   {
@@ -14573,7 +15805,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Schwarzer Kardamom",
       "tr": "Amomum subulatum",
       "pt": "Cardamomo-preto",
-      "zh": "黑豆蔻"
+      "zh": "黑豆蔻",
+      "ru": "Черный кардамон"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -14600,7 +15833,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–250 jours (culture pérenne)",
       "pt": "180–250 dias (cultura perene)",
       "es": "180–250 días (cultivo perenne)",
-      "tr": "180–250 gün (çok yıllık ürün)"
+      "tr": "180–250 gün (çok yıllık ürün)",
+      "ru": "180–250 дней (многолетняя культура)"
     },
     "season": {
       "en": "tropical highland",
@@ -14610,7 +15844,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical des hautes terres",
       "pt": "tropical de altitude",
       "es": "tropical de altura",
-      "tr": "Yüksek rakımlı tropikal"
+      "tr": "Yüksek rakımlı tropikal",
+      "ru": "тропическое высокогорье"
     },
     "planting": {
       "en": "Himalayas/India: start of the rainy season (May–June)",
@@ -14620,7 +15855,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Himalayas/Inde: début de la saison des pluies (mai–juin)",
       "pt": "Himalaia/Índia: início da estação chuvosa (maio–junho)",
       "es": "Himalaya/India: inicio de las lluvias (mayo–junio)",
-      "tr": "Himalayalar/Hindistan: yağışların başlangıcı (Mayıs–Haziran)"
+      "tr": "Himalayalar/Hindistan: yağışların başlangıcı (Mayıs–Haziran)",
+      "ru": "Гималаи / Индия: начало сезона дождей (май–июнь)"
     }
   },
   {
@@ -14636,7 +15872,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Yacon",
       "tr": "Smallanthus sonchifolius",
       "pt": "Yacon",
-      "zh": "雪莲果"
+      "zh": "雪莲果",
+      "ru": "Якон"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -14663,7 +15900,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–240 jours",
       "pt": "180–240 dias",
       "es": "180–240 días",
-      "tr": "180–240 gün"
+      "tr": "180–240 gün",
+      "ru": "180–240 дней"
     },
     "season": {
       "en": "spring/summer (Andes)",
@@ -14673,7 +15911,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été (Andes)",
       "pt": "primavera/verão (Andes)",
       "es": "primaveral/estival (los Andes)",
-      "tr": "İlkbahar/yaz (And Dağları)"
+      "tr": "İlkbahar/yaz (And Dağları)",
+      "ru": "весна / лето (Анды)"
     },
     "planting": {
       "en": "Peru/Ecuador: September–November",
@@ -14683,7 +15922,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Pérou/Équateur: septembre–novembre",
       "pt": "Peru/Equadou: setembro–novembro",
       "es": "Perú/Ecuador: septiembre–noviembre",
-      "tr": "Peru/Ekvador: Eylül–Kasım"
+      "tr": "Peru/Ekvador: Eylül–Kasım",
+      "ru": "Перу / Эквадор: сентябрь–ноябрь"
     }
   },
   {
@@ -14699,7 +15939,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Anis",
       "tr": "Anason",
       "pt": "Anis",
-      "zh": "茴芹"
+      "zh": "茴芹",
+      "ru": "Анис"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -14726,7 +15967,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours",
       "pt": "120–150 dias",
       "es": "120–150 días",
-      "tr": "120–150 gün"
+      "tr": "120–150 gün",
+      "ru": "120–150 дней"
     },
     "season": {
       "en": "spring/summer",
@@ -14736,7 +15978,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été",
       "pt": "primavera/verão",
       "es": "primaveral/estival",
-      "tr": "ilkbaharlık/Yazlık"
+      "tr": "ilkbaharlık/Yazlık",
+      "ru": "весна / лето"
     },
     "planting": {
       "en": "Mediterranean/Middle East: March–April",
@@ -14746,7 +15989,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Moyen-Orient: mars–avril",
       "pt": "Mediterrâneo/ouiente Médio: março–abril",
       "es": "mediterráneo/Oriente Medio: marzo–abril",
-      "tr": "Akdeniz iklimi/Orta Doğu: Mart–Nisan"
+      "tr": "Akdeniz iklimi/Orta Doğu: Mart–Nisan",
+      "ru": "Средиземноморье / Ближний Восток: март–апрель"
     }
   },
   {
@@ -14762,7 +16006,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Mandarine",
       "tr": "Mandalina",
       "pt": "Tangerina",
-      "zh": "橘子"
+      "zh": "橘子",
+      "ru": "Мандарин"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -14789,7 +16034,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne",
       "pt": "árvore perene",
       "es": "árbol perenne",
-      "tr": "Çok yıllık ağaç"
+      "tr": "Çok yıllık ağaç",
+      "ru": "многолетнее дерево"
     },
     "season": {
       "en": "subtropical/Mediterranean",
@@ -14799,7 +16045,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical/méditerranéen",
       "pt": "subtropical/Mediterrâneo",
       "es": "subtropical/mediterráneo",
-      "tr": "yarı tropikal/Akdeniz iklimi"
+      "tr": "yarı tropikal/Akdeniz iklimi",
+      "ru": "субтропический / средиземноморский"
     },
     "planting": {
       "en": "March–April (seedlings)",
@@ -14809,7 +16056,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mars–avril (jeunes plants)",
       "pt": "março–abril (mudas)",
       "es": "marzo–abril (plántulas)",
-      "tr": "Mart–Nisan (fideler)"
+      "tr": "Mart–Nisan (fideler)",
+      "ru": "март–апрель (саженцы)"
     }
   },
   {
@@ -14825,7 +16073,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Römische Kamille",
       "tr": "Chamaemelum nobile",
       "pt": "Camomila-romana",
-      "zh": "罗马洋甘菊"
+      "zh": "罗马洋甘菊",
+      "ru": "Римская ромашка"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -14852,7 +16101,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte fleurs)",
       "pt": "60–90 dias (colheita de floues)",
       "es": "60–90 días (cosecha flores)",
-      "tr": "60–90 gün (hasat çiçek)"
+      "tr": "60–90 gün (hasat çiçek)",
+      "ru": "60–90 дней (сбор цветков)"
     },
     "season": {
       "en": "spring/summer (temperate)",
@@ -14862,7 +16112,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été (tempéré)",
       "pt": "primavera/verão (temperado)",
       "es": "primaveral/estival (templado)",
-      "tr": "İlkbahar/yaz (ılıman)"
+      "tr": "İlkbahar/yaz (ılıman)",
+      "ru": "весна / лето (умеренный)"
     },
     "planting": {
       "en": "Europe/Mediterranean: spring (March–May)",
@@ -14872,7 +16123,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/méditerranéen: printemps (mars–mai)",
       "pt": "Europa/Mediterrâneo: primavera (março–maio)",
       "es": "Europa/mediterráneo: primavera (marzo–mayo)",
-      "tr": "Avrupa/Akdeniz iklimi: ilkbahar (Mart–Mayıs)"
+      "tr": "Avrupa/Akdeniz iklimi: ilkbahar (Mart–Mayıs)",
+      "ru": "Европа / Средиземноморье: весна (март–май)"
     }
   },
   {
@@ -14888,7 +16140,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Straucherbse",
       "tr": "Cajanus cajan",
       "pt": "Feijão-guandu",
-      "zh": "木豆"
+      "zh": "木豆",
+      "ru": "Горох голубиный"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -14915,7 +16168,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–180 jours",
       "pt": "120–180 dias",
       "es": "120–180 días",
-      "tr": "120–180 gün"
+      "tr": "120–180 gün",
+      "ru": "120–180 дней"
     },
     "season": {
       "en": "summer/rainy (Kharif)",
@@ -14925,7 +16179,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux (Kharif)",
       "pt": "verão/estação chuvosa (Kharif)",
       "es": "estival/lluvioso (Kharif)",
-      "tr": "Yazlık/yağışlı (Kharif)"
+      "tr": "Yazlık/yağışlı (Kharif)",
+      "ru": "лето / сезон дождей (хариф)"
     },
     "planting": {
       "en": "India/Africa: June–July (start of the monsoon)",
@@ -14935,7 +16190,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Afrique: juin–juillet (début de la mousson)",
       "pt": "Índia/África: junho–julho (início da monções)",
       "es": "India/África: junio–julio (inicio del monzón)",
-      "tr": "Hindistan/Afrika: Haziran–Temmuz (musonların başlangıcı)"
+      "tr": "Hindistan/Afrika: Haziran–Temmuz (musonların başlangıcı)",
+      "ru": "Индия / Африка: июнь–июль (начало муссона)"
     }
   },
   {
@@ -14951,7 +16207,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Knollenerbse",
       "tr": "Lathyrus tuberosus",
       "pt": "Ervilha-tuberosa",
-      "zh": "块茎豌豆"
+      "zh": "块茎豌豆",
+      "ru": "Чина клубненосная"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -14978,7 +16235,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours (récolte tubers)",
       "pt": "120–150 dias (colheita tubérculos)",
       "es": "120–150 días (cosecha tubérculos)",
-      "tr": "120–150 gün (hasat yumru)"
+      "tr": "120–150 gün (hasat yumru)",
+      "ru": "120–150 дней (сбор клубней)"
     },
     "season": {
       "en": "spring/summer (temperate)",
@@ -14988,7 +16246,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été (tempéré)",
       "pt": "primavera/verão (temperado)",
       "es": "primaveral/estival (templado)",
-      "tr": "İlkbahar/yaz (ılıman)"
+      "tr": "İlkbahar/yaz (ılıman)",
+      "ru": "весна / лето (умеренный)"
     },
     "planting": {
       "en": "Europe/West Asia: spring (March–May)",
@@ -14998,7 +16257,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Asie occidentale: printemps (mars–mai)",
       "pt": "Europa/Ásia Ocidental: primavera (março–maio)",
       "es": "Europa/oeste Asia: primavera (marzo–mayo)",
-      "tr": "Avrupa/Batı Asya: ilkbahar (Mart–Mayıs)"
+      "tr": "Avrupa/Batı Asya: ilkbahar (Mart–Mayıs)",
+      "ru": "Европа / Западная Азия: весна (март–май)"
     }
   },
   {
@@ -15014,7 +16274,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Bambangan",
       "tr": "Mangifera pajang",
       "pt": "Bambangan",
-      "zh": "班巴甘果"
+      "zh": "班巴甘果",
+      "ru": "Бамбанган"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -15041,7 +16302,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical (Borneo)",
@@ -15051,7 +16313,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical (Bornéo)",
       "pt": "tropical (Bouneo)",
       "es": "tropical (Borneo)",
-      "tr": "Tropikal (Borneo)"
+      "tr": "Tropikal (Borneo)",
+      "ru": "тропический (Борнео)"
     },
     "planting": {
       "en": "Malaysia/Indonesia: start of the rainy season (October–December)",
@@ -15061,7 +16324,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Malaisie/Indonésie: début de la saison des pluies (octobre–décembre)",
       "pt": "Malaysia/Indonesia: início da estação chuvosa (outubro–dezembro)",
       "es": "Malasia/Indonesia: inicio de las lluvias (octubre–diciembre)",
-      "tr": "Malezya/Endonezya: yağışların başlangıcı (Ekim–Aralık)"
+      "tr": "Malezya/Endonezya: yağışların başlangıcı (Ekim–Aralık)",
+      "ru": "Малайзия / Индонезия: начало сезона дождей (октябрь–декабрь)"
     }
   },
   {
@@ -15077,7 +16341,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Bridou",
       "tr": "Amaranthus deflexus",
       "pt": "Bridou",
-      "zh": "布里杜"
+      "zh": "布里杜",
+      "ru": "Амарант притупленный"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -15104,7 +16369,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "45–70 jours (récolte des feuilles)",
       "pt": "45–70 dias (colheita das folhas)",
       "es": "45–70 días (cosecha de hojas)",
-      "tr": "45–70 gün (yaprak hasadı)"
+      "tr": "45–70 gün (yaprak hasadı)",
+      "ru": "45–70 дней (сбор листьев)"
     },
     "season": {
       "en": "summer/rainy",
@@ -15114,7 +16380,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "лето / сезон дождей"
     },
     "planting": {
       "en": "Brazil: start of the rainy season (September–November)",
@@ -15124,7 +16391,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Brésil: début de la saison des pluies (septembre–novembre)",
       "pt": "Brasil: início da estação chuvosa (setembro–novembro)",
       "es": "Brasil: inicio de las lluvias (septiembre–noviembre)",
-      "tr": "Brezilya: yağışların başlangıcı (Eylül–Kasım)"
+      "tr": "Brezilya: yağışların başlangıcı (Eylül–Kasım)",
+      "ru": "Бразилия: начало сезона дождей (сентябрь–ноябрь)"
     }
   },
   {
@@ -15140,7 +16408,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Livingstone-Kartoffel",
       "tr": "Plectranthus esculentus",
       "pt": "Batata-de-livingstone",
-      "zh": "利文斯通薯"
+      "zh": "利文斯通薯",
+      "ru": "Картофель Ливингстона"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -15167,7 +16436,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "150–180 jours",
       "pt": "150–180 dias",
       "es": "150–180 días",
-      "tr": "150–180 gün"
+      "tr": "150–180 gün",
+      "ru": "150–180 дней"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -15177,7 +16447,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "Africa: start of the rainy season (November–January in South)",
@@ -15187,7 +16458,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique: début de la saison des pluies (novembre–janvier dans l’hémisphère sud)",
       "pt": "África: início da estação chuvosa (novembro–janeiro no sul)",
       "es": "África: inicio de las lluvias (noviembre–enero en el sur)",
-      "tr": "Afrika: yağışların başlangıcı (Kasım–Ocak  Güney)"
+      "tr": "Afrika: yağışların başlangıcı (Kasım–Ocak  Güney)",
+      "ru": "Африка: начало сезона дождей (ноябрь–январь на юге)"
     }
   },
   {
@@ -15203,7 +16475,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Hausa-Kartoffel",
       "tr": "Plectranthus rotundifolius",
       "pt": "Batata-haúça",
-      "zh": "豪萨薯"
+      "zh": "豪萨薯",
+      "ru": "Картофель хауса"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -15230,7 +16503,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours",
       "pt": "120–150 dias",
       "es": "120–150 días",
-      "tr": "120–150 gün"
+      "tr": "120–150 gün",
+      "ru": "120–150 дней"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -15240,7 +16514,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "West Africa/India: start of the rainy season (May–July)",
@@ -15250,7 +16525,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique de l’Ouest/Inde: début de la saison des pluies (mai–juillet)",
       "pt": "África Ocidental/Índia: início da estação chuvosa (maio–julho)",
       "es": "África occidental/India: inicio de las lluvias (mayo–julio)",
-      "tr": "Batı Afrika/Hindistan: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Batı Afrika/Hindistan: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Западная Африка / Индия: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -15266,7 +16542,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Burma-Traube",
       "tr": "Baccaurea ramiflora",
       "pt": "Uva-da-birmânia",
-      "zh": "缅甸葡萄"
+      "zh": "缅甸葡萄",
+      "ru": "Бирманский виноград"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -15293,7 +16570,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -15303,7 +16581,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "Southeast Asia: start of the rainy season (May–July)",
@@ -15313,7 +16592,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie du Sud-Est: début de la saison des pluies (mai–juillet)",
       "pt": "Sudeste Asiático: início da estação chuvosa (maio–julho)",
       "es": "sudeste Asia: inicio de las lluvias (mayo–julio)",
-      "tr": "Güney Doğu Asya: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Güney Doğu Asya: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Юго-Восточная Азия: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -15329,7 +16609,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Büffelkürbis",
       "tr": "Conyza bonariensis",
       "pt": "Abóbora-búfalo",
-      "zh": "水牛葫芦"
+      "zh": "水牛葫芦",
+      "ru": "Дикая тыква (буйволиная тыква)"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -15356,7 +16637,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte des feuilles)",
       "pt": "60–90 dias (colheita das folhas)",
       "es": "60–90 días (cosecha de hojas)",
-      "tr": "60–90 gün (yaprak hasadı)"
+      "tr": "60–90 gün (yaprak hasadı)",
+      "ru": "60–90 дней (сбор листьев)"
     },
     "season": {
       "en": "temperate/subtropical",
@@ -15366,7 +16648,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tempéré/subtropical",
       "pt": "temperado/subtropical",
       "es": "templado/subtropical",
-      "tr": "Ilıman/subtropikal"
+      "tr": "Ilıman/subtropikal",
+      "ru": "умеренный / субтропический"
     },
     "planting": {
       "en": "South America/Europe: spring or autumn",
@@ -15376,7 +16659,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique du Sud/Europe: printemps ou automne",
       "pt": "América do Sul/Europa: primavera ou outono",
       "es": "América del sur/Europa: primavera o otoño",
-      "tr": "Güney Amerika/Avrupa: ilkbahar veya sonbahar"
+      "tr": "Güney Amerika/Avrupa: ilkbahar veya sonbahar",
+      "ru": "Южная Америка / Европа: весна или осень"
     }
   },
   {
@@ -15392,7 +16676,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Pulasan",
       "tr": "Nephelium mutabile",
       "pt": "Pulasan",
-      "zh": "普拉桑果"
+      "zh": "普拉桑果",
+      "ru": "Пуласан"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -15419,7 +16704,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -15429,7 +16715,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "Malaysia/Thailand: start of the rainy season (April–June)",
@@ -15439,7 +16726,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Malaisie/Thaïlande: début de la saison des pluies (avril–juin)",
       "pt": "Malaysia/Thailand: início da estação chuvosa (abril–junho)",
       "es": "Malasia/Tailandia: inicio de las lluvias (abril–junio)",
-      "tr": "Malezya/Tayland: yağışların başlangıcı (Nisan–Haziran)"
+      "tr": "Malezya/Tayland: yağışların başlangıcı (Nisan–Haziran)",
+      "ru": "Малайзия / Таиланд: начало сезона дождей (апрель–июнь)"
     }
   },
   {
@@ -15455,7 +16743,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Bonangani",
       "tr": "Alternanthera sessilis",
       "pt": "Bonangani",
-      "zh": "博南加尼"
+      "zh": "博南加尼",
+      "ru": "Бонаганги (альтернантера сидячая)"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -15482,7 +16771,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "30–50 jours (récolte des feuilles)",
       "pt": "30–50 dias (colheita das folhas)",
       "es": "30–50 días (cosecha de hojas)",
-      "tr": "30–50 gün (yaprak hasadı)"
+      "tr": "30–50 gün (yaprak hasadı)",
+      "ru": "30–50 дней (сбор листьев)"
     },
     "season": {
       "en": "tropical/aquatic",
@@ -15492,7 +16782,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/aquatique",
       "pt": "tropical/aquático",
       "es": "tropical/acuático",
-      "tr": "Tropikal/sucul"
+      "tr": "Tropikal/sucul",
+      "ru": "тропический / водный"
     },
     "planting": {
       "en": "India/Sri Lanka: with moisture (any month temperate)",
@@ -15502,7 +16793,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Sri Lanka: en présence d’humidité (n’importe quel mois tempéré)",
       "pt": "Índia/Sri Lanka: com umidade (qualquer mês temperado)",
       "es": "India/Sri Lanka: con la humedad (cualquier mes templado)",
-      "tr": "Hindistan/Sri Lanka: ile nem (herhangi bir ay ılıman)"
+      "tr": "Hindistan/Sri Lanka: ile nem (herhangi bir ay ılıman)",
+      "ru": "Индия / Шри-Ланка: при наличии влаги (в умеренной зоне в любой месяц)"
     }
   },
   {
@@ -15518,7 +16810,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Pitomba",
       "tr": "Eugenia luschnathiana",
       "pt": "Pitomba",
-      "zh": "皮通巴果"
+      "zh": "皮通巴果",
+      "ru": "Питомба"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -15545,7 +16838,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -15555,7 +16849,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "Brazil: start of the rainy season (September–November)",
@@ -15565,7 +16860,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Brésil: début de la saison des pluies (septembre–novembre)",
       "pt": "Brasil: início da estação chuvosa (setembro–novembro)",
       "es": "Brasil: inicio de las lluvias (septiembre–noviembre)",
-      "tr": "Brezilya: yağışların başlangıcı (Eylül–Kasım)"
+      "tr": "Brezilya: yağışların başlangıcı (Eylül–Kasım)",
+      "ru": "Бразилия: начало сезона дождей (сентябрь–ноябрь)"
     }
   },
   {
@@ -15581,7 +16877,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Piqui",
       "tr": "Boerhavia diffusa",
       "pt": "Piqui",
-      "zh": "皮基果"
+      "zh": "皮基果",
+      "ru": "Пики (борхавия раскидистая)"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -15608,7 +16905,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "50–80 jours (récolte des feuilles)",
       "pt": "50–80 dias (colheita das folhas)",
       "es": "50–80 días (cosecha de hojas)",
-      "tr": "50–80 gün (yaprak hasadı)"
+      "tr": "50–80 gün (yaprak hasadı)",
+      "ru": "50–80 дней (сбор листьев)"
     },
     "season": {
       "en": "summer/rainy",
@@ -15618,7 +16916,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "лето / сезон дождей"
     },
     "planting": {
       "en": "Africa/Asia/Brazil: start of the rainy season or spring",
@@ -15628,7 +16927,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique/Asie/Brésil: début de la saison des pluies ou printemps",
       "pt": "África/Ásia/Brasil: início da estação chuvosa ou primavera",
       "es": "África/Asia/Brasil: inicio de las lluvias o primavera",
-      "tr": "Afrika/Asya/Brezilya: yağışların başlangıcı veya ilkbahar"
+      "tr": "Afrika/Asya/Brezilya: yağışların başlangıcı veya ilkbahar",
+      "ru": "Африка / Азия / Бразилия: начало сезона дождей или весна"
     }
   },
   {
@@ -15644,7 +16944,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Pequi",
       "tr": "Caryocar brasiliense",
       "pt": "Pequi",
-      "zh": "佩基果"
+      "zh": "佩基果",
+      "ru": "Пеки"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -15671,7 +16972,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical (savanna Brazilian)",
@@ -15681,7 +16983,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical (savane brésilienne)",
       "pt": "tropical (savana Brasilian)",
       "es": "tropical (sabana brasileña)",
-      "tr": "Tropikal (savan Brezilya)"
+      "tr": "Tropikal (savan Brezilya)",
+      "ru": "тропический (бразильская саванна)"
     },
     "planting": {
       "en": "Brazil: spring (September–November)",
@@ -15691,7 +16994,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Brésil: printemps (septembre–novembre)",
       "pt": "Brasil: primavera (setembro–novembro)",
       "es": "Brasil: primavera (septiembre–noviembre)",
-      "tr": "Brezilya: ilkbahar (Eylül–Kasım)"
+      "tr": "Brezilya: ilkbahar (Eylül–Kasım)",
+      "ru": "Бразилия: весна (сентябрь–ноябрь)"
     }
   },
   {
@@ -15707,7 +17011,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Bengalische Quitte",
       "tr": "Aegle marmelos",
       "pt": "Bael",
-      "zh": "木苹果"
+      "zh": "木苹果",
+      "ru": "Эгла мармеладная (баэль)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -15734,7 +17039,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "subtropical/tropical",
@@ -15744,7 +17050,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subtropical/tropical",
       "pt": "subtropical/tropical",
       "es": "subtropical/tropical",
-      "tr": "Subtropikal/tropikal"
+      "tr": "Subtropikal/tropikal",
+      "ru": "субтропический / тропический"
     },
     "planting": {
       "en": "India/South Asia: start of the rainy season (June–July)",
@@ -15754,7 +17061,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Asie du Sud: début de la saison des pluies (juin–juillet)",
       "pt": "Índia/Sul da Ásia: início da estação chuvosa (junho–julho)",
       "es": "India/Asia meridional: inicio de las lluvias (junio–julio)",
-      "tr": "Hindistan/Güney Asya: yağışların başlangıcı (Haziran–Temmuz)"
+      "tr": "Hindistan/Güney Asya: yağışların başlangıcı (Haziran–Temmuz)",
+      "ru": "Индия / Южная Азия: начало сезона дождей (июнь–июль)"
     }
   },
   {
@@ -15770,7 +17078,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Cempedak",
       "tr": "Artocarpus integer",
       "pt": "Cempedak",
-      "zh": "尖蜜拉"
+      "zh": "尖蜜拉",
+      "ru": "Чемпедак"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -15797,7 +17106,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -15807,7 +17117,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "Malaysia/Indonesia: start of the rainy season (October–December)",
@@ -15817,7 +17128,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Malaisie/Indonésie: début de la saison des pluies (octobre–décembre)",
       "pt": "Malaysia/Indonesia: início da estação chuvosa (outubro–dezembro)",
       "es": "Malasia/Indonesia: inicio de las lluvias (octubre–diciembre)",
-      "tr": "Malezya/Endonezya: yağışların başlangıcı (Ekim–Aralık)"
+      "tr": "Malezya/Endonezya: yağışların başlangıcı (Ekim–Aralık)",
+      "ru": "Малайзия / Индонезия: начало сезона дождей (октябрь–декабрь)"
     }
   },
   {
@@ -15833,7 +17145,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Putenbeere",
       "tr": "Solanum torvum",
       "pt": "Minitomateiro-bravo",
-      "zh": "土耳其浆果"
+      "zh": "土耳其浆果",
+      "ru": "Паслен индийский (индийский баклажан)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -15860,7 +17173,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours (arbuste)",
       "pt": "90–120 dias (arbusto)",
       "es": "90–120 días (arbusto)",
-      "tr": "90–120 gün (çalı)"
+      "tr": "90–120 gün (çalı)",
+      "ru": "90–120 дней (кустарник)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -15870,7 +17184,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "Africa/Asia: start of the rainy season (May–July)",
@@ -15880,7 +17195,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique/Asie: début de la saison des pluies (mai–juillet)",
       "pt": "África/Ásia: início da estação chuvosa (maio–julho)",
       "es": "África/Asia: inicio de las lluvias (mayo–julio)",
-      "tr": "Afrika/Asya: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Afrika/Asya: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Африка / Азия: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -15896,7 +17212,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Heiliges Basilikum",
       "tr": "Ocimum tenuiflorum",
       "pt": "Manjericão-sagrado",
-      "zh": "圣罗勒"
+      "zh": "圣罗勒",
+      "ru": "Базилик священный (тулси)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -15923,7 +17240,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte des feuilles)",
       "pt": "60–90 dias (colheita das folhas)",
       "es": "60–90 días (cosecha de hojas)",
-      "tr": "60–90 gün (yaprak hasadı)"
+      "tr": "60–90 gün (yaprak hasadı)",
+      "ru": "60–90 дней (сбор листьев)"
     },
     "season": {
       "en": "summer/tropical",
@@ -15933,7 +17251,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/tropical",
       "pt": "verão/tropical",
       "es": "estival/tropical",
-      "tr": "Yazlık/Tropikal"
+      "tr": "Yazlık/Tropikal",
+      "ru": "летний / тропический"
     },
     "planting": {
       "en": "India/Southeast Asia: spring–summer (after the last frost)",
@@ -15943,7 +17262,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Asie du Sud-Est: printemps–été (après les dernières gelées)",
       "pt": "Índia/Sudeste Asiático: primavera–verão (após as última geada)",
       "es": "India/sudeste Asia: primavera–verano (después de fin de heladas)",
-      "tr": "Hindistan/Güney Doğu Asya: ilkbahar–yaz (don tehlikesi geçtikten sonra)"
+      "tr": "Hindistan/Güney Doğu Asya: ilkbahar–yaz (don tehlikesi geçtikten sonra)",
+      "ru": "Индия / Юго-Восточная Азия: весна–лето (после последних заморозков)"
     }
   },
   {
@@ -15959,7 +17279,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Brotfrucht",
       "tr": "Ekmek ağacı meyvesi",
       "pt": "Fruta-pão",
-      "zh": "面包果"
+      "zh": "面包果",
+      "ru": "Хлебное дерево"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -15986,7 +17307,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -15996,7 +17318,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "Oceania/Caribbean: start of the rainy season (May–July)",
@@ -16006,7 +17329,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Océanie/Caraïbes: début de la saison des pluies (mai–juillet)",
       "pt": "Oceania/Caribbean: início da estação chuvosa (maio–julho)",
       "es": "Oceanía/Caribe: inicio de las lluvias (mayo–julio)",
-      "tr": "veyaOkyanusya/Karayipler: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "veyaOkyanusya/Karayipler: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Океания / Карибы: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -16022,7 +17346,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Nangai-Nuss",
       "tr": "Nangai cevizi",
       "pt": "Nangai Nut",
-      "zh": "南盖坚果"
+      "zh": "南盖坚果",
+      "ru": "Нангай (канариум)"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -16049,7 +17374,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical (Pacific Ocean)",
@@ -16059,7 +17385,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical (océan Pacifique)",
       "pt": "tropical (Oceano Pacífico)",
       "es": "tropical (océano Pacífico)",
-      "tr": "Tropikal (Okyanus Pasifik)"
+      "tr": "Tropikal (Okyanus Pasifik)",
+      "ru": "тропический (Тихий океан)"
     },
     "planting": {
       "en": "Papua New Guinea/Solomon Islands: start of the rainy season",
@@ -16069,7 +17396,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Papouasie-Nouvelle-Guinée/Solomon Islands: début de la saison des pluies",
       "pt": "Papua Nova Guiné/Solomon ilhas: início da estação chuvosa",
       "es": "Papúa Nueva Guinea/Islas Salomón: inicio de las lluvias",
-      "tr": "Papua Yeni Gine/adalar Solomon: yağışların başlangıcı"
+      "tr": "Papua Yeni Gine/adalar Solomon: yağışların başlangıcı",
+      "ru": "Папуа — Новая Гвинея / Соломоновы Острова: начало сезона дождей"
     }
   },
   {
@@ -16085,7 +17413,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Dabai",
       "tr": "Canarium odontophyllum",
       "pt": "Dabai",
-      "zh": "达拜果"
+      "zh": "达拜果",
+      "ru": "Дабаи"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -16112,7 +17441,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "многолетнее дерево (годичный цикл)"
     },
     "season": {
       "en": "tropical (Borneo)",
@@ -16122,7 +17452,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical (Bornéo)",
       "pt": "tropical (Bouneo)",
       "es": "tropical (Borneo)",
-      "tr": "Tropikal (Borneo)"
+      "tr": "Tropikal (Borneo)",
+      "ru": "тропический (Борнео)"
     },
     "planting": {
       "en": "Malaysia (Sarawak): start of the rainy season (November–January)",
@@ -16132,7 +17463,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Malaisie (Sarawak): début de la saison des pluies (novembre–janvier)",
       "pt": "Malaysia (Sarawak): início da estação chuvosa (novembro–janeiro)",
       "es": "Malasia (Sarawak): inicio de las lluvias (noviembre–enero)",
-      "tr": "Malezya (Sarawak): yağışların başlangıcı (Kasım–Ocak)"
+      "tr": "Malezya (Sarawak): yağışların başlangıcı (Kasım–Ocak)",
+      "ru": "Малайзия (Саравак): начало сезона дождей (ноябрь–январь)"
     }
   },
   {
@@ -16148,7 +17480,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Hühnerhirse",
       "tr": "Echinochloa frumentacea",
       "pt": "Painço-dos-pântanos",
-      "zh": "稗"
+      "zh": "稗",
+      "ru": "Ежовник хлебный (куриное просо)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -16175,7 +17508,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "summer (fast-growing)",
@@ -16185,7 +17519,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été (à croissance rapide)",
       "pt": "verão (crescimento rápido)",
       "es": "estival (de crecimiento rápido)",
-      "tr": "Yazlık (hızlı büyüme)"
+      "tr": "Yazlık (hızlı büyüme)",
+      "ru": "лето (быстрорастущий)"
     },
     "planting": {
       "en": "India/Asia: June–July (Kharif) or March–April with irrigation",
@@ -16195,7 +17530,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Asie: juin–juillet (Kharif) ou mars–avril avec irrigation",
       "pt": "Índia/Ásia: junho–julho (Kharif) ou março–abril com irrigação",
       "es": "India/Asia: junio–julio (Kharif) o marzo–abril con riego",
-      "tr": "Hindistan/Asya: Haziran–Temmuz (Kharif) veya Mart–Nisan ile sulama"
+      "tr": "Hindistan/Asya: Haziran–Temmuz (Kharif) veya Mart–Nisan ile sulama",
+      "ru": "Индия/Азия: июнь–июль (хариф) или март–апрель с орошением"
     }
   },
   {
@@ -16211,7 +17547,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Rispenhirse",
       "tr": "Panicum miliaceum",
       "pt": "Painço-comum",
-      "zh": "黍米"
+      "zh": "黍米",
+      "ru": "Просо посевное"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -16238,7 +17575,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "summer (short cycle)",
@@ -16248,7 +17586,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été (short cycle)",
       "pt": "verão (ciclo curto)",
       "es": "estival (ciclo corto)",
-      "tr": "Yazlık (kısa döngü)"
+      "tr": "Yazlık (kısa döngü)",
+      "ru": "лето (короткий цикл)"
     },
     "planting": {
       "en": "Asia Central/Europe: May–June",
@@ -16258,7 +17597,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie centrale/Europe: mai–juin",
       "pt": "Ásia Central/Europa: maio–junho",
       "es": "Asia central/Europa: mayo–junio",
-      "tr": "Asya Orta/Avrupa: Mayıs–Haziran"
+      "tr": "Asya Orta/Avrupa: Mayıs–Haziran",
+      "ru": "Центральная Азия / Европа: май–июнь"
     }
   },
   {
@@ -16274,7 +17614,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kodo-Hirse",
       "tr": "Paspalum scrobiculatum",
       "pt": "Painço-kodo",
-      "zh": "库多黍"
+      "zh": "库多黍",
+      "ru": "Просо кодо"
     },
     "temp_min": 17.0,
     "temp_optimal_min": 25.0,
@@ -16301,7 +17642,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/rainy (Kharif)",
@@ -16311,7 +17653,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux (Kharif)",
       "pt": "verão/estação chuvosa (Kharif)",
       "es": "estival/lluvioso (Kharif)",
-      "tr": "Yazlık/yağışlı (Kharif)"
+      "tr": "Yazlık/yağışlı (Kharif)",
+      "ru": "летне-дождливый (хариф)"
     },
     "planting": {
       "en": "India: June–July (with monsoon)",
@@ -16321,7 +17664,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde: juin–juillet (avec la mousson)",
       "pt": "Índia: junho–julho (com as monções)",
       "es": "India: junio–julio (con el monzón)",
-      "tr": "Hindistan: Haziran–Temmuz (ile rüzgâr muson)"
+      "tr": "Hindistan: Haziran–Temmuz (ile rüzgâr muson)",
+      "ru": "Индия: июнь–июль (с началом муссонов)"
     }
   },
   {
@@ -16337,7 +17681,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Brauntop-Hirse",
       "tr": "Brachiaria ramosa",
       "pt": "Painço-browntop",
-      "zh": "棕顶黍"
+      "zh": "棕顶黍",
+      "ru": "Браунтоп миллет (просо браунтоп)"
     },
     "temp_min": 17.0,
     "temp_optimal_min": 25.0,
@@ -16364,7 +17709,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -16374,7 +17720,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "летне-дождливый"
     },
     "planting": {
       "en": "India: June–July (Kharif)",
@@ -16384,7 +17731,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde: juin–juillet (Kharif)",
       "pt": "Índia: junho–julho (Kharif)",
       "es": "India: junio–julio (Kharif)",
-      "tr": "Hindistan: Haziran–Temmuz (Kharif)"
+      "tr": "Hindistan: Haziran–Temmuz (Kharif)",
+      "ru": "Индия: июнь–июль (хариф)"
     }
   },
   {
@@ -16400,7 +17748,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kleine Hirse",
       "tr": "Panicum sumatrense",
       "pt": "Painço-miúdo",
-      "zh": "小米"
+      "zh": "小米",
+      "ru": "Просо малое"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -16427,7 +17776,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "75–100 jours",
       "pt": "75–100 dias",
       "es": "75–100 días",
-      "tr": "75–100 gün"
+      "tr": "75–100 gün",
+      "ru": "75–100 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -16437,7 +17787,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "летне-дождливый"
     },
     "planting": {
       "en": "India: June–July",
@@ -16447,7 +17798,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde: juin–juillet",
       "pt": "Índia: junho–julho",
       "es": "India: junio–julio",
-      "tr": "Hindistan: Haziran–Temmuz"
+      "tr": "Hindistan: Haziran–Temmuz",
+      "ru": "Индия: июнь–июль"
     }
   },
   {
@@ -16463,7 +17815,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Hiobstränen",
       "tr": "Coix lacryma-jobi",
       "pt": "Lágrimas-de-jó",
-      "zh": "薏苡"
+      "zh": "薏苡",
+      "ru": "Коикс (Иовлевы слезы)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -16490,7 +17843,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours",
       "pt": "120–150 dias",
       "es": "120–150 días",
-      "tr": "120–150 gün"
+      "tr": "120–150 gün",
+      "ru": "120–150 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -16500,7 +17854,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "летне-дождливый"
     },
     "planting": {
       "en": "Asia (India/China): May–June (start of the rainy season)",
@@ -16510,7 +17865,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie (Inde/Chine): mai–juin (début de la saison des pluies)",
       "pt": "Ásia (Índia/China): maio–junho (início da estação chuvosa)",
       "es": "Asia (India/China): mayo–junio (inicio de las lluvias)",
-      "tr": "Asya (Hindistan/Çin): Mayıs–Haziran (yağışların başlangıcı)"
+      "tr": "Asya (Hindistan/Çin): Mayıs–Haziran (yağışların başlangıcı)",
+      "ru": "Азия (Индия/Китай): май–июнь (начало сезона дождей)"
     }
   },
   {
@@ -16526,7 +17882,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Dimorphotheca",
       "tr": "Dimorphotheca pluvialis",
       "pt": "Dimorphotheca",
-      "zh": "异色菊"
+      "zh": "异色菊",
+      "ru": "Диморфотека"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -16553,7 +17910,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "spring (Mediterranean)",
@@ -16563,7 +17921,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps (méditerranéen)",
       "pt": "primavera (Mediterrâneo)",
       "es": "primaveral (mediterráneo)",
-      "tr": "ilkbaharlık (Akdeniz iklimi)"
+      "tr": "ilkbaharlık (Akdeniz iklimi)",
+      "ru": "весна (средиземноморский)"
     },
     "planting": {
       "en": "South Africa/Europe: spring (March–April)",
@@ -16573,7 +17932,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique du Sud/Europe: printemps (mars–avril)",
       "pt": "África do Sul/Europa: primavera (março–abril)",
       "es": "Sudáfrica/Europa: primavera (marzo–abril)",
-      "tr": "Güney Afrika/Avrupa: ilkbahar (Mart–Nisan)"
+      "tr": "Güney Afrika/Avrupa: ilkbahar (Mart–Nisan)",
+      "ru": "Южная Африка / Европа: весна (март–апрель)"
     }
   },
   {
@@ -16589,7 +17949,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kanadische Gelbwurz",
       "tr": "Hydrastis canadensis",
       "pt": "Hidraste",
-      "zh": "北美黄连"
+      "zh": "北美黄连",
+      "ru": "Гидрастис канадский (желтокорень)"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -16616,7 +17977,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "4–5 ans (culture pérenne)",
       "pt": "4–5 anos (cultura perene)",
       "es": "4–5 años (cultivo perenne)",
-      "tr": "4–5 yıl (çok yıllık ürün)"
+      "tr": "4–5 yıl (çok yıllık ürün)",
+      "ru": "4–5 лет (многолетняя культура)"
     },
     "season": {
       "en": "cool/shaded (temperate)",
@@ -16626,7 +17988,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "frais/shaded (tempéré)",
       "pt": "frio/sombreado (temperado)",
       "es": "frío/sombreado (templado)",
-      "tr": "soğuk/gölgeli (ılıman)"
+      "tr": "soğuk/gölgeli (ılıman)",
+      "ru": "прохладный / в тени (умеренный)"
     },
     "planting": {
       "en": "North America: autumn (September–October)",
@@ -16636,7 +17999,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique du Nord: automne (septembre–octobre)",
       "pt": "América do Noute: outono (setembro–outubro)",
       "es": "América del Norte: otoño (septiembre–octubre)",
-      "tr": "Kuzey Amerika: sonbahar (Eylül–Ekim)"
+      "tr": "Kuzey Amerika: sonbahar (Eylül–Ekim)",
+      "ru": "Северная Америка: осень (сентябрь–октябрь)"
     }
   },
   {
@@ -16652,7 +18016,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Rosenwurz",
       "tr": "Rhodiola rosea",
       "pt": "Rodiola",
-      "zh": "红景天"
+      "zh": "红景天",
+      "ru": "Родиола розовая"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -16679,7 +18044,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "culture pérenne (3–5 ans to récolte)",
       "pt": "cultura perene (3–5 anos to colheita)",
       "es": "cultivo perenne (3–5 años paracosecha)",
-      "tr": "çok yıllık ürün (3–5 yıl içinhasat)"
+      "tr": "çok yıllık ürün (3–5 yıl içinhasat)",
+      "ru": "многолетняя культура (3–5 лет до сбора урожая)"
     },
     "season": {
       "en": "cool/mountainous",
@@ -16689,7 +18055,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "frais/mountainous",
       "pt": "frio/montanhoso",
       "es": "frío/montañoso",
-      "tr": "soğuk/dağlık"
+      "tr": "soğuk/dağlık",
+      "ru": "прохладный / горный"
     },
     "planting": {
       "en": "Northern Hemisphere (mountains): spring (May–June) or autumn",
@@ -16699,7 +18066,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Northern Hemisphere (mountains): printemps (mai–juin) ou automne",
       "pt": "Nouteern Hemisphere (mountains): primavera (maio–junho) ou outono",
       "es": "hemisferio norte (montañas): primavera (mayo–junio) o otoño",
-      "tr": "yarım yarımküre Kuzey (dağlar): ilkbahar (Mayıs–Haziran) veya sonbahar"
+      "tr": "yarım yarımküre Kuzey (dağlar): ilkbahar (Mayıs–Haziran) veya sonbahar",
+      "ru": "Северное полушарие (горы): весна (май–июнь) или осень"
     }
   },
   {
@@ -16715,7 +18083,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Rungia",
       "tr": "Rungia klossii",
       "pt": "Rungia",
-      "zh": "绒叶菜"
+      "zh": "绒叶菜",
+      "ru": "Рунгия"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -16742,7 +18111,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte des feuilles)",
       "pt": "60–90 dias (colheita das folhas)",
       "es": "60–90 días (cosecha de hojas)",
-      "tr": "60–90 gün (yaprak hasadı)"
+      "tr": "60–90 gün (yaprak hasadı)",
+      "ru": "60–90 дней (сбор листьев)"
     },
     "season": {
       "en": "tropical highland",
@@ -16752,7 +18122,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical des hautes terres",
       "pt": "tropical de altitude",
       "es": "tropical de altura",
-      "tr": "Yüksek rakımlı tropikal"
+      "tr": "Yüksek rakımlı tropikal",
+      "ru": "тропическое высокогорье"
     },
     "planting": {
       "en": "Papua New Guinea: can planting year-round in highlands",
@@ -16762,7 +18133,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Papouasie-Nouvelle-Guinée: peut être planté toute l’année dans les hautes terres",
       "pt": "Papua Nova Guiné: pode ser plantaada durante todo o ano in de altitudes",
       "es": "Papúa Nueva Guinea: puede sembrarse durante todo el año en zonas de altitud",
-      "tr": "Papua Yeni Gine: ...ebilir tarım yıl boyunca  yüksek rakımlar"
+      "tr": "Papua Yeni Gine: ...ebilir tarım yıl boyunca  yüksek rakımlar",
+      "ru": "Папуа — Новая Гвинея: в высокогорьях можно сажать круглый год"
     }
   },
   {
@@ -16778,7 +18150,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Ridan",
       "tr": "Nephelium maingayi",
       "pt": "Ridan",
-      "zh": "里丹"
+      "zh": "里丹",
+      "ru": "Ридан (Нефелиум Мэйнгея)"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -16805,7 +18178,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "tropical (Southeast Asia)",
@@ -16815,7 +18189,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical (Asie du Sud-Est)",
       "pt": "tropical (Sudeste Asiático)",
       "es": "tropical (sudeste Asia)",
-      "tr": "Tropikal (Güney Doğu Asya)"
+      "tr": "Tropikal (Güney Doğu Asya)",
+      "ru": "тропический (Юго-Восточная Азия)"
     },
     "planting": {
       "en": "Malaysia/Indonesia: start of the rainy season (October–December)",
@@ -16825,7 +18200,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Malaisie/Indonésie: début de la saison des pluies (octobre–décembre)",
       "pt": "Malaysia/Indonesia: início da estação chuvosa (outubro–dezembro)",
       "es": "Malasia/Indonesia: inicio de las lluvias (octubre–diciembre)",
-      "tr": "Malezya/Endonezya: yağışların başlangıcı (Ekim–Aralık)"
+      "tr": "Malezya/Endonezya: yağışların başlangıcı (Ekim–Aralık)",
+      "ru": "Малайзия/Индонезия: начало сезона дождей (октябрь–декабрь)"
     }
   },
   {
@@ -16841,7 +18217,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Zebra-Aloe",
       "tr": "Aloe zebrina",
       "pt": "Babosa-zebra",
-      "zh": "斑马芦荟"
+      "zh": "斑马芦荟",
+      "ru": "Алоэ полосатое"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -16868,7 +18245,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "plante succulente pérenne (récolte des feuilles/fleurs)",
       "pt": "plantaa suculenta perene (colheita de folhas/floues)",
       "es": "planta suculenta perenne (cosecha de hojas/flores)",
-      "tr": "çok yıllık sukulent bitki (yaprak hasadı/çiçek)"
+      "tr": "çok yıllık sukulent bitki (yaprak hasadı/çiçek)",
+      "ru": "суккулентный многолетник (сбор листьев/цветов)"
     },
     "season": {
       "en": "desert/semi-desert (South Africa)",
@@ -16878,7 +18256,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "désertique/semi-désertique (Afrique du Sud)",
       "pt": "desértico/semi-desértico (África do Sul)",
       "es": "desértico/semi desértico (Sudáfrica)",
-      "tr": "çöl/yarı çöl (Güney Afrika)"
+      "tr": "çöl/yarı çöl (Güney Afrika)",
+      "ru": "пустынный / полупустынный (Южная Африка)"
     },
     "planting": {
       "en": "South Africa: spring (September–November)",
@@ -16888,7 +18267,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique du Sud: printemps (septembre–novembre)",
       "pt": "África do Sul: primavera (setembro–novembro)",
       "es": "Sudáfrica: primavera (septiembre–noviembre)",
-      "tr": "Güney Afrika: ilkbahar (Eylül–Kasım)"
+      "tr": "Güney Afrika: ilkbahar (Eylül–Kasım)",
+      "ru": "Южная Африка: весна (сентябрь–ноябрь)"
     }
   },
   {
@@ -16904,7 +18284,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Samba",
       "tr": "Cleome monophylla",
       "pt": "Samba",
-      "zh": "桑巴稻"
+      "zh": "桑巴稻",
+      "ru": "Клеома однолистная (самба)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -16931,7 +18312,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "45–70 jours (récolte des feuilles)",
       "pt": "45–70 dias (colheita das folhas)",
       "es": "45–70 días (cosecha de hojas)",
-      "tr": "45–70 gün (yaprak hasadı)"
+      "tr": "45–70 gün (yaprak hasadı)",
+      "ru": "45–70 дней (сбор листьев)"
     },
     "season": {
       "en": "summer/rainy (Africa)",
@@ -16941,7 +18323,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux (Afrique)",
       "pt": "verão/estação chuvosa (África)",
       "es": "estival/lluvioso (África)",
-      "tr": "Yazlık/yağışlı (Afrika)"
+      "tr": "Yazlık/yağışlı (Afrika)",
+      "ru": "летне-дождливый (Африка)"
     },
     "planting": {
       "en": "Africa (South): start of the rainy season (November–January)",
@@ -16951,7 +18334,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique australe : début de la saison des pluies (novembre–janvier)",
       "pt": "África (Sul): início da estação chuvosa (novembro–janeiro)",
       "es": "África (sur): inicio de las lluvias (noviembre–enero)",
-      "tr": "Afrika (Güney): yağışların başlangıcı (Kasım–Ocak)"
+      "tr": "Afrika (Güney): yağışların başlangıcı (Kasım–Ocak)",
+      "ru": "Южная Африка: начало сезона дождей (ноябрь–январь)"
     }
   },
   {
@@ -16967,7 +18351,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Sägepalme",
       "tr": "Serenoa repens",
       "pt": "Palmeira-anã",
-      "zh": "锯棕榈"
+      "zh": "锯棕榈",
+      "ru": "Сереноа ползучая (со пальметто)"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -16994,7 +18379,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste/palmier pérenne (récolte fruits)",
       "pt": "arbusto/palmeira perene (colheita dos frutos)",
       "es": "arbusto/palmera perenne (cosecha frutos)",
-      "tr": "çalı/palmiye çok yıllık (hasat meyve)"
+      "tr": "çalı/palmiye çok yıllık (hasat meyve)",
+      "ru": "кустарниковый/пальмовый многолетник (сбор плодов)"
     },
     "season": {
       "en": "subtropical (Florida)",
@@ -17004,7 +18390,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subsubtropical (Floride)",
       "pt": "subtropical (Flouida)",
       "es": "subtropical (Florida)",
-      "tr": "yarı tropikal (Florida)"
+      "tr": "yarı tropikal (Florida)",
+      "ru": "субтропический (Флорида)"
     },
     "planting": {
       "en": "North America (Florida): spring (March–May)",
@@ -17014,7 +18401,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique du Nord (Floride): printemps (mars–mai)",
       "pt": "América do Noute (Flouida): primavera (março–maio)",
       "es": "América del Norte (Florida): primavera (marzo–mayo)",
-      "tr": "Kuzey Amerika (Florida): ilkbahar (Mart–Mayıs)"
+      "tr": "Kuzey Amerika (Florida): ilkbahar (Mart–Mayıs)",
+      "ru": "Северная Америка (Флорида): весна (март–май)"
     }
   },
   {
@@ -17030,7 +18418,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Lagos-Spinat",
       "tr": "Celosia argentea",
       "pt": "Espinafre-de-lagos",
-      "zh": "拉各斯菠菜"
+      "zh": "拉各斯菠菜",
+      "ru": "Целозия серебристая (лагосский шпинат)"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -17057,7 +18446,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "45–70 jours (récolte des feuilles)",
       "pt": "45–70 dias (colheita das folhas)",
       "es": "45–70 días (cosecha de hojas)",
-      "tr": "45–70 gün (yaprak hasadı)"
+      "tr": "45–70 gün (yaprak hasadı)",
+      "ru": "45–70 дней (сбор листьев)"
     },
     "season": {
       "en": "summer/rainy",
@@ -17067,7 +18457,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "летне-дождливый"
     },
     "planting": {
       "en": "West Africa: start of the rainy season (April–June)",
@@ -17077,7 +18468,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique de l’Ouest: début de la saison des pluies (avril–juin)",
       "pt": "África Ocidental: início da estação chuvosa (abril–junho)",
       "es": "África occidental: inicio de las lluvias (abril–junio)",
-      "tr": "Batı Afrika: yağışların başlangıcı (Nisan–Haziran)"
+      "tr": "Batı Afrika: yağışların başlangıcı (Nisan–Haziran)",
+      "ru": "Западная Африка: начало сезона дождей (апрель–июнь)"
     }
   },
   {
@@ -17093,7 +18485,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Spinnenpflanze",
       "tr": "Cleome gynandra",
       "pt": "Couve-aranha",
-      "zh": "蜘蛛草"
+      "zh": "蜘蛛草",
+      "ru": "Клеома гиандра (паучье растение)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -17120,7 +18513,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "30–50 jours (récolte des feuilles)",
       "pt": "30–50 dias (colheita das folhas)",
       "es": "30–50 días (cosecha de hojas)",
-      "tr": "30–50 gün (yaprak hasadı)"
+      "tr": "30–50 gün (yaprak hasadı)",
+      "ru": "30–50 дней (сбор листьев)"
     },
     "season": {
       "en": "summer/rainy",
@@ -17130,7 +18524,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "летне-дождливый"
     },
     "planting": {
       "en": "East/South Africa: start of the rainy season (November–January)",
@@ -17140,7 +18535,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique de l’Est et du Sud : début de la saison des pluies (novembre–janvier)",
       "pt": "Leste/África do Sul: início da estação chuvosa (novembro–janeiro)",
       "es": "este/Sudáfrica: inicio de las lluvias (noviembre–enero)",
-      "tr": "Doğu/Güney Afrika: yağışların başlangıcı (Kasım–Ocak)"
+      "tr": "Doğu/Güney Afrika: yağışların başlangıcı (Kasım–Ocak)",
+      "ru": "Восточная и Южная Африка: начало сезона дождей (ноябрь–январь)"
     }
   },
   {
@@ -17156,7 +18552,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Knollenkerbel",
       "tr": "Sium sisarum",
       "pt": "Cenoura-branca",
-      "zh": "根芹"
+      "zh": "根芹",
+      "ru": "Сирийский пастернак (скиррет)"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -17183,7 +18580,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours (récolte des racines)",
       "pt": "120–150 dias (colheita das raízes)",
       "es": "120–150 días (cosecha de raíces)",
-      "tr": "120–150 gün (kök hasadı)"
+      "tr": "120–150 gün (kök hasadı)",
+      "ru": "120–150 дней (сбор корнеплодов)"
     },
     "season": {
       "en": "winter/spring (temperate)",
@@ -17193,7 +18591,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps (tempéré)",
       "pt": "inverno/primavera (temperado)",
       "es": "invernal/primaveral (templado)",
-      "tr": "Kışlık/ilkbaharlık (ılıman)"
+      "tr": "Kışlık/ilkbaharlık (ılıman)",
+      "ru": "зима/весна (умеренный)"
     },
     "planting": {
       "en": "Europe/Asia: spring (March–May)",
@@ -17203,7 +18602,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Asie: printemps (mars–mai)",
       "pt": "Europa/Ásia: primavera (março–maio)",
       "es": "Europa/Asia: primavera (marzo–mayo)",
-      "tr": "Avrupa/Asya: ilkbahar (Mart–Mayıs)"
+      "tr": "Avrupa/Asya: ilkbahar (Mart–Mayıs)",
+      "ru": "Европа/Азия: весна (март–май)"
     }
   },
   {
@@ -17219,7 +18619,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Australischer Zürgelbaum",
       "tr": "Celtis australis",
       "pt": "Celtis-australiano",
-      "zh": "澳洲朴树"
+      "zh": "澳洲朴树",
+      "ru": "Каркас южный (австралийский каркас)"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -17246,7 +18647,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "Mediterranean/temperate",
@@ -17256,7 +18658,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/tempéré",
       "pt": "Mediterrâneo/temperado",
       "es": "mediterráneo/templado",
-      "tr": "Akdeniz iklimi/ılıman"
+      "tr": "Akdeniz iklimi/ılıman",
+      "ru": "средиземноморский / умеренный"
     },
     "planting": {
       "en": "Mediterranean/Europe: spring (February–April)",
@@ -17266,7 +18669,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "méditerranéen/Europe: printemps (février–avril)",
       "pt": "Mediterrâneo/Europa: primavera (fevereiro–abril)",
       "es": "mediterráneo/Europa: primavera (febrero–abril)",
-      "tr": "Akdeniz iklimi/Avrupa: ilkbahar (Şubat–Nisan)"
+      "tr": "Akdeniz iklimi/Avrupa: ilkbahar (Şubat–Nisan)",
+      "ru": "Средиземноморье / Европа: весна (февраль–апрель)"
     }
   },
   {
@@ -17282,7 +18686,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Chaya",
       "tr": "Cnidoscolus aconitifolius",
       "pt": "Chaya",
-      "zh": "树菠菜"
+      "zh": "树菠菜",
+      "ru": "Чая"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -17309,7 +18714,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste pérenne (récolte des feuilles)",
       "pt": "arbusto perene (colheita das folhas)",
       "es": "arbusto perenne (cosecha de hojas)",
-      "tr": "çok yıllık çalı (yaprak hasadı)"
+      "tr": "çok yıllık çalı (yaprak hasadı)",
+      "ru": "кустарниковый многолетник (сбор листьев)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -17319,7 +18725,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "Mexico/Central America: start of the rainy season (May–July)",
@@ -17329,7 +18736,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Mexique/Amérique centrale: début de la saison des pluies (mai–juillet)",
       "pt": "México/América Central: início da estação chuvosa (maio–julho)",
       "es": "México/América Central: inicio de las lluvias (mayo–julio)",
-      "tr": "Meksika/Orta Amerika: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Meksika/Orta Amerika: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Мексика / Центральная Америка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -17345,7 +18753,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Brotmandel",
       "tr": "Ekmek ağacı",
       "pt": "Castanha-do-pão",
-      "zh": "面包坚果"
+      "zh": "面包坚果",
+      "ru": "Артикарпус каманси (хлебный орех)"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -17372,7 +18781,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -17382,7 +18792,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "New Guinea/Caribbean: start of the rainy season",
@@ -17392,7 +18803,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Nouvelle-Guinée/Caraïbes: début de la saison des pluies",
       "pt": "Nova Guiné/Caribbean: início da estação chuvosa",
       "es": "Nueva Guinea/Caribe: inicio de las lluvias",
-      "tr": "Gine Yeni/Karayipler: yağışların başlangıcı"
+      "tr": "Gine Yeni/Karayipler: yağışların başlangıcı",
+      "ru": "Новая Гвинея / Карибы: начало сезона дождей"
     }
   },
   {
@@ -17408,7 +18820,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Chontaduro",
       "tr": "Bactris gasipaes",
       "pt": "pupunha",
-      "zh": "棕榈果（琼塔杜罗）"
+      "zh": "棕榈果（琼塔杜罗）",
+      "ru": "Писибае (чонтадуро / бактрис газопас)"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -17435,7 +18848,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre-palmier pérenne (cycle annuel)",
       "pt": "palmeira arbórea perene (ciclo anual)",
       "es": "árbol palmera perenne (ciclo anual)",
-      "tr": "çok yıllık palmiye ağacı (yıllık döngü)"
+      "tr": "çok yıllık palmiye ağacı (yıllık döngü)",
+      "ru": "пальмовый многолетник (годичный цикл)"
     },
     "season": {
       "en": "tropical (Amazon)",
@@ -17445,7 +18859,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical (Amazonie)",
       "pt": "tropical (Amazon)",
       "es": "tropical (Amazonas)",
-      "tr": "Tropikal (Amazon)"
+      "tr": "Tropikal (Amazon)",
+      "ru": "тропический (Амазония)"
     },
     "planting": {
       "en": "Colombia/Brazil: start of the rainy season (November–January)",
@@ -17455,7 +18870,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Colombie/Brésil: début de la saison des pluies (novembre–janvier)",
       "pt": "Colombia/Brasil: início da estação chuvosa (novembro–janeiro)",
       "es": "Colombia/Brasil: inicio de las lluvias (noviembre–enero)",
-      "tr": "Kolombiya/Brezilya: yağışların başlangıcı (Kasım–Ocak)"
+      "tr": "Kolombiya/Brezilya: yağışların başlangıcı (Kasım–Ocak)",
+      "ru": "Колумбия / Бразилия: начало сезона дождей (ноябрь–январь)"
     }
   },
   {
@@ -17471,7 +18887,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Elefantenapfel",
       "tr": "Dillenia indica",
       "pt": "Maçã-de-elefante",
-      "zh": "象苹果"
+      "zh": "象苹果",
+      "ru": "Дилления индийская (слоновое яблоко)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -17498,7 +18915,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -17508,7 +18926,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "South Asia: start of the rainy season (May–July)",
@@ -17518,7 +18937,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie du Sud: début de la saison des pluies (mai–juillet)",
       "pt": "Sul da Ásia: início da estação chuvosa (maio–julho)",
       "es": "Asia meridional: inicio de las lluvias (mayo–julio)",
-      "tr": "Güney Asya: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Güney Asya: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Южная Азия: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -17534,7 +18954,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Wurzelkerbel",
       "tr": "Chaerophyllum bulbosum",
       "pt": "Cerefólio-de-raiz",
-      "zh": "根茴芹"
+      "zh": "根茴芹",
+      "ru": "Бульбокастет (кервель корневой)"
     },
     "temp_min": 9.0,
     "temp_optimal_min": 17.0,
@@ -17561,7 +18982,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "270–300 jours (9–10 months)",
       "pt": "270–300 dias (9–10 meses)",
       "es": "270–300 días (9–10 meses)",
-      "tr": "270–300 gün (9–10 ay)"
+      "tr": "270–300 gün (9–10 ay)",
+      "ru": "270–300 дней (9–10 месяцев)"
     },
     "season": {
       "en": "winter/cool",
@@ -17571,7 +18993,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/frais",
       "pt": "inverno/frio",
       "es": "invernal/frío",
-      "tr": "kışlık/soğuk"
+      "tr": "kışlık/soğuk",
+      "ru": "зимний / прохладный"
     },
     "planting": {
       "en": "Europe: autumn (September–October) for harvest in summer following",
@@ -17581,7 +19004,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe: automne (septembre–octobre) pour une récolte in été following",
       "pt": "Europa: outono (setembro–outubro) fou colheita in verão following",
       "es": "Europa: otoño (septiembre–octubre) paracosecha en verano siguiente",
-      "tr": "Avrupa: sonbahar (Eylül–Ekim) içinhasat  yaz sonraki"
+      "tr": "Avrupa: sonbahar (Eylül–Ekim) içinhasat  yaz sonraki",
+      "ru": "Европа: осень (сентябрь–октябрь) с уборкой урожая следующим летом"
     }
   },
   {
@@ -17597,7 +19021,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Schwertbohne",
       "tr": "Canavalia ensiformis",
       "pt": "Feijão-de-porco",
-      "zh": "刀豆"
+      "zh": "刀豆",
+      "ru": "Канавалия мечевидная (мочевая фасоль / джек-бин)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -17624,7 +19049,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–180 jours",
       "pt": "120–180 dias",
       "es": "120–180 días",
-      "tr": "120–180 gün"
+      "tr": "120–180 gün",
+      "ru": "120–180 дней"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -17634,7 +19060,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "Central America/Africa: start of the rainy season (May–June)",
@@ -17644,7 +19071,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique centrale/Afrique: début de la saison des pluies (mai–juin)",
       "pt": "América Central/África: início da estação chuvosa (maio–junho)",
       "es": "América Central/África: inicio de las lluvias (mayo–junio)",
-      "tr": "Orta Amerika/Afrika: yağışların başlangıcı (Mayıs–Haziran)"
+      "tr": "Orta Amerika/Afrika: yağışların başlangıcı (Mayıs–Haziran)",
+      "ru": "Центральная Америка / Африка: начало сезона дождей (май–июнь)"
     }
   },
   {
@@ -17660,7 +19088,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Mexikanische Yambohne",
       "tr": "Pachyrhizus erosus",
       "pt": "Jícama",
-      "zh": "墨西哥豆薯"
+      "zh": "墨西哥豆薯",
+      "ru": "Пахиризус эрозус (мексиканская ямная фасоль / хикама)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -17687,7 +19116,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "150–180 jours",
       "pt": "150–180 dias",
       "es": "150–180 días",
-      "tr": "150–180 gün"
+      "tr": "150–180 gün",
+      "ru": "150–180 дней"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -17697,7 +19127,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "Mexico/Central America: start of the rainy season (May–July)",
@@ -17707,7 +19138,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Mexique/Amérique centrale: début de la saison des pluies (mai–juillet)",
       "pt": "México/América Central: início da estação chuvosa (maio–julho)",
       "es": "México/América Central: inicio de las lluvias (mayo–julio)",
-      "tr": "Meksika/Orta Amerika: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Meksika/Orta Amerika: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Мексика / Центральная Америка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -17723,7 +19155,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Elefantenrettich",
       "tr": "Fil turpu",
       "pt": "Rabanete-elefante",
-      "zh": "象萝卜"
+      "zh": "象萝卜",
+      "ru": "Аморфофаллус колокольчатый (слоновый редис / суран)"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -17750,7 +19183,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–240 jours",
       "pt": "180–240 dias",
       "es": "180–240 días",
-      "tr": "180–240 gün"
+      "tr": "180–240 gün",
+      "ru": "180–240 дней"
     },
     "season": {
       "en": "tropical/rainy",
@@ -17760,7 +19194,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический / дождливый"
     },
     "planting": {
       "en": "India/Southeast Asia: start of the rainy season (May–July)",
@@ -17770,7 +19205,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Asie du Sud-Est: début de la saison des pluies (mai–juillet)",
       "pt": "Índia/Sudeste Asiático: início da estação chuvosa (maio–julho)",
       "es": "India/sudeste Asia: inicio de las lluvias (mayo–julio)",
-      "tr": "Hindistan/Güney Doğu Asya: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Hindistan/Güney Doğu Asya: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Индия / Юго-Восточная Азия: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -17786,7 +19222,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Wilde Sojabohne",
       "tr": "Glycine soja",
       "pt": "Soja-silvestre",
-      "zh": "野生大豆"
+      "zh": "野生大豆",
+      "ru": "Соя дикая"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -17813,7 +19250,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer",
@@ -17823,7 +19261,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été",
       "pt": "verão",
       "es": "estival",
-      "tr": "Yazlık"
+      "tr": "Yazlık",
+      "ru": "лето"
     },
     "planting": {
       "en": "May–June (East Asia)",
@@ -17833,7 +19272,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "mai–juin (Asie de l’Est)",
       "pt": "maio–junho (Ásia ouiental)",
       "es": "mayo–junio (este Asia)",
-      "tr": "Mayıs–Haziran (Doğu Asya)"
+      "tr": "Mayıs–Haziran (Doğu Asya)",
+      "ru": "Май–июнь (Восточная Азия)"
     }
   },
   {
@@ -17849,7 +19289,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Vernonia galamensis",
       "tr": "Vernonia galamensis",
       "pt": "Vernonia galamensis",
-      "zh": "大花灰叶"
+      "zh": "大花灰叶",
+      "ru": "Вермония галамская"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -17876,7 +19317,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "120–150 jours",
       "pt": "120–150 dias",
       "es": "120–150 días",
-      "tr": "120–150 gün"
+      "tr": "120–150 gün",
+      "ru": "120–150 дней"
     },
     "season": {
       "en": "summer/rainy (Africa)",
@@ -17886,7 +19328,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux (Afrique)",
       "pt": "verão/estação chuvosa (África)",
       "es": "estival/lluvioso (África)",
-      "tr": "Yazlık/yağışlı (Afrika)"
+      "tr": "Yazlık/yağışlı (Afrika)",
+      "ru": "летне-дождливый (Африка)"
     },
     "planting": {
       "en": "Africa (Ethiopia/Kenya): start of the rainy season (June–July)",
@@ -17896,7 +19339,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique (Éthiopie/Kenya): début de la saison des pluies (juin–juillet)",
       "pt": "África (Etiópia/Kenya): início da estação chuvosa (junho–julho)",
       "es": "África (Etiopía/Kenia): inicio de las lluvias (junio–julio)",
-      "tr": "Afrika (Etiyopya/Kenya): yağışların başlangıcı (Haziran–Temmuz)"
+      "tr": "Afrika (Etiyopya/Kenya): yağışların başlangıcı (Haziran–Temmuz)",
+      "ru": "Африка (Эфиопия/Кения): начало сезона дождей (июнь–июль)"
     }
   },
   {
@@ -17912,7 +19356,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Fieberkraut",
       "tr": "Tanacetum parthenium",
       "pt": "Matricária",
-      "zh": "小白菊"
+      "zh": "小白菊",
+      "ru": "Пижма девичья (невянник / маточная трава)"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -17939,7 +19384,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte fleurs/leaves)",
       "pt": "60–90 dias (colheita de floues/folhas)",
       "es": "60–90 días (cosecha de flores/hojas)",
-      "tr": "60–90 gün (hasat çiçek/veyayaprak)"
+      "tr": "60–90 gün (hasat çiçek/veyayaprak)",
+      "ru": "60–90 дней (сбор цветов/листьев)"
     },
     "season": {
       "en": "spring/summer (temperate)",
@@ -17949,7 +19395,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été (tempéré)",
       "pt": "primavera/verão (temperado)",
       "es": "primaveral/estival (templado)",
-      "tr": "İlkbahar/yaz (ılıman)"
+      "tr": "İlkbahar/yaz (ılıman)",
+      "ru": "весенне-летний (умеренный)"
     },
     "planting": {
       "en": "Europe/North America: spring (March–May)",
@@ -17959,7 +19406,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/Amérique du Nord: printemps (mars–mai)",
       "pt": "Europa/América do Noute: primavera (março–maio)",
       "es": "Europa/América del Norte: primavera (marzo–mayo)",
-      "tr": "Avrupa/Kuzey Amerika: ilkbahar (Mart–Mayıs)"
+      "tr": "Avrupa/Kuzey Amerika: ilkbahar (Mart–Mayıs)",
+      "ru": "Европа / Северная Америка: весна (март–май)"
     }
   },
   {
@@ -17975,7 +19423,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Ochsenherz",
       "tr": "Annona reticulata",
       "pt": "Coração-de-boi",
-      "zh": "牛心果"
+      "zh": "牛心果",
+      "ru": "Аннона сетчатая (бычье сердце)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -18002,7 +19451,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -18012,7 +19462,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "Central America/Caribbean: start of the rainy season",
@@ -18022,7 +19473,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique centrale/Caraïbes: début de la saison des pluies",
       "pt": "América Central/Caribbean: início da estação chuvosa",
       "es": "América Central/Caribe: inicio de las lluvias",
-      "tr": "Orta Amerika/Karayipler: yağışların başlangıcı"
+      "tr": "Orta Amerika/Karayipler: yağışların başlangıcı",
+      "ru": "Центральная Америка / Карибы: начало сезона дождей"
     }
   },
   {
@@ -18038,7 +19490,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kaja",
       "tr": "Spondias mombin",
       "pt": "Kaja",
-      "zh": "卡贾果"
+      "zh": "卡贾果",
+      "ru": "Момбин желтый (кайя / спондиас момбин)"
     },
     "temp_min": 13.0,
     "temp_optimal_min": 21.0,
@@ -18065,7 +19518,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -18075,7 +19529,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "Tropical America: start of the rainy season (May–July)",
@@ -18085,7 +19540,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique tropicale: début de la saison des pluies (mai–juillet)",
       "pt": "tropical América: início da estação chuvosa (maio–julho)",
       "es": "América tropical: inicio de las lluvias (mayo–julio)",
-      "tr": "Amerika Tropikal: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Amerika Tropikal: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Тропическая Америка: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -18101,7 +19557,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Cashewapfel",
       "tr": "Anacardium occidentale",
       "pt": "Caju",
-      "zh": "腰果苹果"
+      "zh": "腰果苹果",
+      "ru": "Анакардиум западный (кешью / кешью яблоко)"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -18128,7 +19585,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "tropical",
@@ -18138,7 +19596,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical",
       "pt": "tropical",
       "es": "tropical",
-      "tr": "Tropikal"
+      "tr": "Tropikal",
+      "ru": "тропический"
     },
     "planting": {
       "en": "Brazil/Africa/India: start of the rainy season (May–July)",
@@ -18148,7 +19607,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Brésil/Afrique/Inde: début de la saison des pluies (mai–juillet)",
       "pt": "Brasil/África/Índia: início da estação chuvosa (maio–julho)",
       "es": "Brasil/África/India: inicio de las lluvias (mayo–julio)",
-      "tr": "Brezilya/Afrika/Hindistan: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Brezilya/Afrika/Hindistan: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Бразилия / Африка / Индия: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -18164,7 +19624,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Karissa",
       "tr": "Carissa carandas",
       "pt": "Carissa",
-      "zh": "卡里萨果"
+      "zh": "卡里萨果",
+      "ru": "Карисса литоральная (карисса / коронда)"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -18191,7 +19652,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbuste pérenne (cycle annuel)",
       "pt": "arbusto perene (ciclo anual)",
       "es": "arbusto perenne (ciclo anual)",
-      "tr": "çok yıllık çalı (yıllık döngü)"
+      "tr": "çok yıllık çalı (yıllık döngü)",
+      "ru": "кустарниковый многолетник (годичный цикл)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -18201,7 +19663,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический / субтропический"
     },
     "planting": {
       "en": "India: start of the rainy season (June–July) or spring",
@@ -18211,7 +19674,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde: début de la saison des pluies (juin–juillet) ou printemps",
       "pt": "Índia: início da estação chuvosa (junho–julho) ou primavera",
       "es": "India: inicio de las lluvias (junio–julio) o primavera",
-      "tr": "Hindistan: yağışların başlangıcı (Haziran–Temmuz) veya ilkbahar"
+      "tr": "Hindistan: yağışların başlangıcı (Haziran–Temmuz) veya ilkbahar",
+      "ru": "Индия: начало сезона дождей (июнь–июль) или весна"
     }
   },
   {
@@ -18227,7 +19691,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Ringelblume",
       "tr": "Aynısafa",
       "pt": "Calêndula",
-      "zh": "金盏花"
+      "zh": "金盏花",
+      "ru": "Календула лекарственная (ноготки)"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -18254,7 +19719,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte fleurs)",
       "pt": "60–90 dias (colheita de floues)",
       "es": "60–90 días (cosecha flores)",
-      "tr": "60–90 gün (hasat çiçek)"
+      "tr": "60–90 gün (hasat çiçek)",
+      "ru": "60–90 дней (сбор цветов)"
     },
     "season": {
       "en": "spring/autumn (temperate)",
@@ -18264,7 +19730,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne (tempéré)",
       "pt": "primavera/outono (temperado)",
       "es": "primaveral/otoñal (templado)",
-      "tr": "İlkbahar/sonbahar (ılıman)"
+      "tr": "İlkbahar/sonbahar (ılıman)",
+      "ru": "весенне-осенний (умеренный)"
     },
     "planting": {
       "en": "Europe/Mediterranean: spring (March–May) or autumn",
@@ -18274,7 +19741,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/méditerranéen: printemps (mars–mai) ou automne",
       "pt": "Europa/Mediterrâneo: primavera (março–maio) ou outono",
       "es": "Europa/mediterráneo: primavera (marzo–mayo) o otoño",
-      "tr": "Avrupa/Akdeniz iklimi: ilkbahar (Mart–Mayıs) veya sonbahar"
+      "tr": "Avrupa/Akdeniz iklimi: ilkbahar (Mart–Mayıs) veya sonbahar",
+      "ru": "Европа / Средиземноморье: весна (март–май) или осень"
     }
   },
   {
@@ -18290,7 +19758,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Canna de Macaco",
       "tr": "Costus amazonicus",
       "pt": "Canna de Macaco",
-      "zh": "猴甘蔗"
+      "zh": "猴甘蔗",
+      "ru": "Костус амазонский"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -18317,7 +19786,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–240 jours (récolte du rhizome)",
       "pt": "180–240 dias (colheita dos rizomas)",
       "es": "180–240 días (cosecha rizomas)",
-      "tr": "180–240 gün (hasat rizom)"
+      "tr": "180–240 gün (hasat rizom)",
+      "ru": "180–240 дней (сбор корневищ)"
     },
     "season": {
       "en": "tropical/rainy",
@@ -18327,7 +19797,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический / дождливый"
     },
     "planting": {
       "en": "Amazon: start of the rainy season",
@@ -18337,7 +19808,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amazon: début de la saison des pluies",
       "pt": "Amazon: início da estação chuvosa",
       "es": "Amazonas: inicio de las lluvias",
-      "tr": "Amazon: yağışların başlangıcı"
+      "tr": "Amazon: yağışların başlangıcı",
+      "ru": "Амазония: начало сезона дождей"
     }
   },
   {
@@ -18353,7 +19825,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Chinesische Artischocke",
       "tr": "Stachys affinis",
       "pt": "Alcachofra-chinesa",
-      "zh": "中国蓟"
+      "zh": "中国蓟",
+      "ru": "Стахис китайский"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -18380,7 +19853,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "150–180 jours (tubers)",
       "pt": "150–180 dias (tubérculos)",
       "es": "150–180 días (tubérculos)",
-      "tr": "150–180 gün (yumru)"
+      "tr": "150–180 gün (yumru)",
+      "ru": "150–180 дней (лубни)"
     },
     "season": {
       "en": "winter/spring (temperate)",
@@ -18390,7 +19864,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps (tempéré)",
       "pt": "inverno/primavera (temperado)",
       "es": "invernal/primaveral (templado)",
-      "tr": "Kışlık/ilkbaharlık (ılıman)"
+      "tr": "Kışlık/ilkbaharlık (ılıman)",
+      "ru": "зима/весна (умеренный климат)"
     },
     "planting": {
       "en": "China/Japan/Europe: spring (March–April)",
@@ -18400,7 +19875,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Chine/Japon/Europe: printemps (mars–avril)",
       "pt": "China/Japão/Europa: primavera (março–abril)",
       "es": "China/Japón/Europa: primavera (marzo–abril)",
-      "tr": "Çin/Japonya/Avrupa: ilkbahar (Mart–Nisan)"
+      "tr": "Çin/Japonya/Avrupa: ilkbahar (Mart–Nisan)",
+      "ru": "Китай/Япония/Европа: весна (март–апрель)"
     }
   },
   {
@@ -18416,7 +19892,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Erdkastanie",
       "tr": "Bunium bulbocastanum",
       "pt": "Castanha-da-terra",
-      "zh": "土栗"
+      "zh": "土栗",
+      "ru": "Земляной каштан"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -18443,7 +19920,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours (récolte tubers)",
       "pt": "90–120 dias (colheita tubérculos)",
       "es": "90–120 días (cosecha tubérculos)",
-      "tr": "90–120 gün (hasat yumru)"
+      "tr": "90–120 gün (hasat yumru)",
+      "ru": "90–120 дней (сбор клубней)"
     },
     "season": {
       "en": "spring/autumn (temperate)",
@@ -18453,7 +19931,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne (tempéré)",
       "pt": "primavera/outono (temperado)",
       "es": "primaveral/otoñal (templado)",
-      "tr": "İlkbahar/sonbahar (ılıman)"
+      "tr": "İlkbahar/sonbahar (ılıman)",
+      "ru": "весна/осень (умеренный климат)"
     },
     "planting": {
       "en": "Europe/Mediterranean: spring (March–April) or autumn",
@@ -18463,7 +19942,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/méditerranéen: printemps (mars–avril) ou automne",
       "pt": "Europa/Mediterrâneo: primavera (março–abril) ou outono",
       "es": "Europa/mediterráneo: primavera (marzo–abril) o otoño",
-      "tr": "Avrupa/Akdeniz iklimi: ilkbahar (Mart–Nisan) veya sonbahar"
+      "tr": "Avrupa/Akdeniz iklimi: ilkbahar (Mart–Nisan) veya sonbahar",
+      "ru": "Европа/Средиземноморье: весна (март–апрель) или осень"
     }
   },
   {
@@ -18479,7 +19959,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Gartenbohne",
       "tr": "Fasulye",
       "pt": "Feijão-comum",
-      "zh": "普通菜豆"
+      "zh": "普通菜豆",
+      "ru": "Фасоль обыкновенная"
     },
     "temp_min": 10.0,
     "temp_optimal_min": 18.0,
@@ -18506,7 +19987,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "spring / summer temperate",
@@ -18516,7 +19998,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps / été tempéré",
       "pt": "primavera/verão temperado",
       "es": "primaveral / estival templado",
-      "tr": "ilkbaharlık/yazlık ılıman"
+      "tr": "ilkbaharlık/yazlık ılıman",
+      "ru": "весна / лето (умеренный климат)"
     },
     "planting": {
       "en": "Egypt: February–March or August–September; East Africa: start of the rainy season",
@@ -18526,7 +20009,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Égypte: février–mars ou août–septembre; Afrique de l’Est: début de la saison des pluies",
       "pt": "Egito: fevereiro–março ou agosto–setembro; África ouiental: início da estação chuvosa",
       "es": "Egipto: febrero–marzo o agosto–septiembre; África oriental: inicio de las lluvias",
-      "tr": "Mısır: Şubat–Mart veya Ağustos–Eylül; Doğu Afrika: yağışların başlangıcı"
+      "tr": "Mısır: Şubat–Mart veya Ağustos–Eylül; Doğu Afrika: yağışların başlangıcı",
+      "ru": "Египет: февраль–март или август–сентябрь; Восточная Африка: начало сезона дождей"
     }
   },
   {
@@ -18542,7 +20026,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Traubensilberkerze",
       "tr": "Actaea racemosa",
       "pt": "Cimicífuga",
-      "zh": "黑升麻"
+      "zh": "黑升麻",
+      "ru": "Клопогон кистевидный"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -18569,7 +20054,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "3–5 ans (culture pérenne)",
       "pt": "3–5 anos (cultura perene)",
       "es": "3–5 años (cultivo perenne)",
-      "tr": "3–5 yıl (çok yıllık ürün)"
+      "tr": "3–5 yıl (çok yıllık ürün)",
+      "ru": "3–5 лет (многолетняя культура)"
     },
     "season": {
       "en": "cool/temperate",
@@ -18579,7 +20065,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "frais/tempéré",
       "pt": "frio/temperado",
       "es": "frío/templado",
-      "tr": "soğuk/ılıman"
+      "tr": "soğuk/ılıman",
+      "ru": "прохладный/умеренный"
     },
     "planting": {
       "en": "North America: autumn (September–October) or spring",
@@ -18589,7 +20076,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Amérique du Nord: automne (septembre–octobre) ou printemps",
       "pt": "América do Noute: outono (setembro–outubro) ou primavera",
       "es": "América del Norte: otoño (septiembre–octubre) o primavera",
-      "tr": "Kuzey Amerika: sonbahar (Eylül–Ekim) veya ilkbahar"
+      "tr": "Kuzey Amerika: sonbahar (Eylül–Ekim) veya ilkbahar",
+      "ru": "Северная Америка: осень (сентябрь–октябрь) или весна"
     }
   },
   {
@@ -18605,7 +20093,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Kersting-Erdnuss",
       "tr": "Macrotyloma geocarpum",
       "pt": "Amendoim-de-kersting",
-      "zh": "克尔斯廷花生"
+      "zh": "克尔斯廷花生",
+      "ru": "Макротилома клубненосная"
     },
     "temp_min": 17.0,
     "temp_optimal_min": 25.0,
@@ -18632,7 +20121,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/rainy (West Africa)",
@@ -18642,7 +20132,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux (Afrique de l’Ouest)",
       "pt": "verão/estação chuvosa (África Ocidental)",
       "es": "estival/lluvioso (África occidental)",
-      "tr": "Yazlık/yağışlı (Batı Afrika)"
+      "tr": "Yazlık/yağışlı (Batı Afrika)",
+      "ru": "лето/дождливый (Западная Африка)"
     },
     "planting": {
       "en": "Benin/Ghana/Togo: start of the rainy season (May–June)",
@@ -18652,7 +20143,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Benin/Ghana/Togo: début de la saison des pluies (mai–juin)",
       "pt": "Benin/Ghana/Togo: início da estação chuvosa (maio–junho)",
       "es": "Benín/Ghana/Togo: inicio de las lluvias (mayo–junio)",
-      "tr": "Benin/Gana/Togo: yağışların başlangıcı (Mayıs–Haziran)"
+      "tr": "Benin/Gana/Togo: yağışların başlangıcı (Mayıs–Haziran)",
+      "ru": "Бенин/Гана/Того: начало сезона дождей (май–июнь)"
     }
   },
   {
@@ -18668,7 +20160,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Anden-Quinoa",
       "tr": "Chenopodium quinoa",
       "pt": "Quinoa-andina",
-      "zh": "安第斯藜麦"
+      "zh": "安第斯藜麦",
+      "ru": "Киноа"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -18695,7 +20188,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "spring/summer",
@@ -18705,7 +20199,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/été",
       "pt": "primavera/verão",
       "es": "primaveral/estival",
-      "tr": "ilkbaharlık/Yazlık"
+      "tr": "ilkbaharlık/Yazlık",
+      "ru": "весна/лето"
     },
     "planting": {
       "en": "Andes: September–November",
@@ -18715,7 +20210,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Andes: septembre–novembre",
       "pt": "Andes: setembro–novembro",
       "es": "los Andes: septiembre–noviembre",
-      "tr": "And Dağları: Eylül–Kasım"
+      "tr": "And Dağları: Eylül–Kasım",
+      "ru": "Анды: сентябрь–ноябрь"
     }
   },
   {
@@ -18731,7 +20227,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Lapsi",
       "tr": "Choerospondias axillaris",
       "pt": "Lapsi",
-      "zh": "拉普西果"
+      "zh": "拉普西果",
+      "ru": "Хоероспондияс пазушный"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -18758,7 +20255,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "subtropical (Himalayas)",
@@ -18768,7 +20266,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "subsubtropical (Himalaya)",
       "pt": "subtropical (Himalaia)",
       "es": "subtropical (Himalaya)",
-      "tr": "yarı tropikal (Himalayalar)"
+      "tr": "yarı tropikal (Himalayalar)",
+      "ru": "субтропический (Гималаи)"
     },
     "planting": {
       "en": "Nepal/India: spring (March–April)",
@@ -18778,7 +20277,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Nepal/Inde: printemps (mars–avril)",
       "pt": "Nepal/Índia: primavera (março–abril)",
       "es": "Nepal/India: primavera (marzo–abril)",
-      "tr": "Nepal/Hindistan: ilkbahar (Mart–Nisan)"
+      "tr": "Nepal/Hindistan: ilkbahar (Mart–Nisan)",
+      "ru": "Непал/Индия: весна (март–апрель)"
     }
   },
   {
@@ -18794,7 +20294,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Borretsch",
       "tr": "Hodan",
       "pt": "Borragem",
-      "zh": "琉璃苣"
+      "zh": "琉璃苣",
+      "ru": "Огуречная трава"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -18821,7 +20322,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "spring/autumn",
@@ -18831,7 +20333,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/automne",
       "pt": "primavera/outono",
       "es": "primaveral/otoñal",
-      "tr": "İlkbahar/sonbahar"
+      "tr": "İlkbahar/sonbahar",
+      "ru": "весна/осень"
     },
     "planting": {
       "en": "Europe/Mediterranean: spring (March–April) or autumn",
@@ -18841,7 +20344,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe/méditerranéen: printemps (mars–avril) ou automne",
       "pt": "Europa/Mediterrâneo: primavera (março–abril) ou outono",
       "es": "Europa/mediterráneo: primavera (marzo–abril) o otoño",
-      "tr": "Avrupa/Akdeniz iklimi: ilkbahar (Mart–Nisan) veya sonbahar"
+      "tr": "Avrupa/Akdeniz iklimi: ilkbahar (Mart–Nisan) veya sonbahar",
+      "ru": "Европа/Средиземноморье: весна (март–апрель) или осень"
     }
   },
   {
@@ -18857,7 +20361,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Zombie-Erbse",
       "tr": "Vigna vexillata",
       "pt": "Zombie Pea",
-      "zh": "僵尸豌豆"
+      "zh": "僵尸豌豆",
+      "ru": "Вигна сомнительная"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -18884,7 +20389,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer/rainy",
@@ -18894,7 +20400,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été/pluvieux",
       "pt": "verão/estação chuvosa",
       "es": "estival/lluvioso",
-      "tr": "Yazlık/yağışlı"
+      "tr": "Yazlık/yağışlı",
+      "ru": "лето/сезон дождей"
     },
     "planting": {
       "en": "Africa/Asia/Australia: start of the rainy season",
@@ -18904,7 +20411,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique/Asie/Australie: début de la saison des pluies",
       "pt": "África/Ásia/Austrália: início da estação chuvosa",
       "es": "África/Asia/Australia: inicio de las lluvias",
-      "tr": "Afrika/Asya/Avustralya: yağışların başlangıcı"
+      "tr": "Afrika/Asya/Avustralya: yağışların başlangıcı",
+      "ru": "Африка/Азия/Австралия: начало сезона дождей"
     }
   },
   {
@@ -18920,7 +20428,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Geldbaum",
       "tr": "Lunaria annua",
       "pt": "Money Plant",
-      "zh": "金钱草"
+      "zh": "金钱草",
+      "ru": "Лунария однолетняя"
     },
     "temp_min": -10.0,
     "temp_optimal_min": -17.0,
@@ -18947,7 +20456,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours (annual/biennial an)",
       "pt": "90–120 dias (ciclo anual/bienal)",
       "es": "90–120 días (anual/bienal)",
-      "tr": "90–120 gün (tek yıllık/iki yıllık yıl)"
+      "tr": "90–120 gün (tek yıllık/iki yıllık yıl)",
+      "ru": "90–120 дней (однолетник/двулетник)"
     },
     "season": {
       "en": "spring/winter (temperate)",
@@ -18957,7 +20467,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "printemps/hiver (tempéré)",
       "pt": "primavera/inverno (temperado)",
       "es": "primaveral/invernal (templado)",
-      "tr": "ilkbaharlık/kışlık (ılıman)"
+      "tr": "ilkbaharlık/kışlık (ılıman)",
+      "ru": "весна/зима (умеренный климат)"
     },
     "planting": {
       "en": "Europe: late summer (July–August) for winter cropping",
@@ -18967,7 +20478,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Europe: fin de l’été (juillet–août) pour une culture hivernale",
       "pt": "Europa: late verão (julho–agosto) fou inverno cropping",
       "es": "Europa: finales del verano (julio–agosto) para cultivo invernal",
-      "tr": "Avrupa: veyason yaz (Temmuz–Ağustos) kışlık ekim için"
+      "tr": "Avrupa: veyason yaz (Temmuz–Ağustos) kışlık ekim için",
+      "ru": "Европа: конец лета (июль–август) для озимого сева"
     }
   },
   {
@@ -18983,7 +20495,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Marang",
       "tr": "Artocarpus odoratissimus",
       "pt": "Marang",
-      "zh": "马朗果"
+      "zh": "马朗果",
+      "ru": "Маранг"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -19010,7 +20523,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "tropical (Borneo)",
@@ -19020,7 +20534,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical (Bornéo)",
       "pt": "tropical (Bouneo)",
       "es": "tropical (Borneo)",
-      "tr": "Tropikal (Borneo)"
+      "tr": "Tropikal (Borneo)",
+      "ru": "тропический (Борнео)"
     },
     "planting": {
       "en": "Malaysia/Philippines: start of the rainy season (May–July)",
@@ -19030,7 +20545,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Malaisie/Philippines: début de la saison des pluies (mai–juillet)",
       "pt": "Malaysia/Filipinas: início da estação chuvosa (maio–julho)",
       "es": "Malasia/Filipinas: inicio de las lluvias (mayo–julio)",
-      "tr": "Malezya/Filipinler: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Malezya/Filipinler: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Малайзия/Филиппины: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -19046,7 +20562,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Mang Ingwer",
       "tr": "Curcuma amada",
       "pt": "Gengibre-manga",
-      "zh": "芒果姜"
+      "zh": "芒果姜",
+      "ru": "Куркума мангковая"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -19073,7 +20590,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "180–250 jours (récolte du rhizome)",
       "pt": "180–250 dias (colheita dos rizomas)",
       "es": "180–250 días (cosecha rizomas)",
-      "tr": "180–250 gün (hasat rizom)"
+      "tr": "180–250 gün (hasat rizom)",
+      "ru": "180–250 дней (сбор корневищ)"
     },
     "season": {
       "en": "tropical/rainy",
@@ -19083,7 +20601,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический/дождливый"
     },
     "planting": {
       "en": "India/Southeast Asia: start of the rainy season (May–June)",
@@ -19093,7 +20612,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Asie du Sud-Est: début de la saison des pluies (mai–juin)",
       "pt": "Índia/Sudeste Asiático: início da estação chuvosa (maio–junho)",
       "es": "India/sudeste Asia: inicio de las lluvias (mayo–junio)",
-      "tr": "Hindistan/Güney Doğu Asya: yağışların başlangıcı (Mayıs–Haziran)"
+      "tr": "Hindistan/Güney Doğu Asya: yağışların başlangıcı (Mayıs–Haziran)",
+      "ru": "Индия/Юго-Восточная Азия: начало сезона дождей (май–июнь)"
     }
   },
   {
@@ -19109,7 +20629,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Mangaba",
       "tr": "Hancornia speciosa",
       "pt": "Mangaba",
-      "zh": "曼加巴果"
+      "zh": "曼加巴果",
+      "ru": "Мангаба"
     },
     "temp_min": 16.0,
     "temp_optimal_min": 24.0,
@@ -19136,7 +20657,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "arbre pérenne (cycle annuel)",
       "pt": "árvore perene (ciclo anual)",
       "es": "árbol perenne (ciclo anual)",
-      "tr": "Çok yıllık ağaç (yıllık döngü)"
+      "tr": "Çok yıllık ağaç (yıllık döngü)",
+      "ru": "древесный многолетник (годичный цикл)"
     },
     "season": {
       "en": "tropical (Brazil)",
@@ -19146,7 +20668,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical (Brésil)",
       "pt": "tropical (Brasil)",
       "es": "tropical (Brasil)",
-      "tr": "Tropikal (Brezilya)"
+      "tr": "Tropikal (Brezilya)",
+      "ru": "тропический (Бразилия)"
     },
     "planting": {
       "en": "Brazil: start of the rainy season (November–January)",
@@ -19156,7 +20679,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Brésil: début de la saison des pluies (novembre–janvier)",
       "pt": "Brasil: início da estação chuvosa (novembro–janeiro)",
       "es": "Brasil: inicio de las lluvias (noviembre–enero)",
-      "tr": "Brezilya: yağışların başlangıcı (Kasım–Ocak)"
+      "tr": "Brezilya: yağışların başlangıcı (Kasım–Ocak)",
+      "ru": "Бразилия: начало сезона дождей (ноябрь–январь)"
     }
   },
   {
@@ -19172,7 +20696,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Senfblätter",
       "tr": "Brassica juncea",
       "pt": "Folhas de mostarda",
-      "zh": "芥菜"
+      "zh": "芥菜",
+      "ru": "Горчичная зелень"
     },
     "temp_min": 2.0,
     "temp_optimal_min": 10.0,
@@ -19199,7 +20724,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours",
       "pt": "60–90 dias",
       "es": "60–90 días",
-      "tr": "60–90 gün"
+      "tr": "60–90 gün",
+      "ru": "60–90 дней"
     },
     "season": {
       "en": "winter/spring",
@@ -19209,7 +20735,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "hiver/printemps",
       "pt": "inverno/primavera",
       "es": "invernal/primaveral",
-      "tr": "kışlık/ilkbaharlık"
+      "tr": "kışlık/ilkbaharlık",
+      "ru": "зима/весна"
     },
     "planting": {
       "en": "India/Europe: spring (March–May) or autumn (September–October)",
@@ -19219,7 +20746,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Inde/Europe: printemps (mars–mai) ou automne (septembre–octobre)",
       "pt": "Índia/Europa: primavera (março–maio) ou outono (setembro–outubro)",
       "es": "India/Europa: primavera (marzo–mayo) o otoño (septiembre–octubre)",
-      "tr": "Hindistan/Avrupa: ilkbahar (Mart–Mayıs) veya sonbahar (Eylül–Ekim)"
+      "tr": "Hindistan/Avrupa: ilkbahar (Mart–Mayıs) veya sonbahar (Eylül–Ekim)",
+      "ru": "Индия/Европа: весна (март–май) или осень (сентябрь–октябрь)"
     }
   },
   {
@@ -19235,7 +20763,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Nara",
       "tr": "Acanthosicyos horridus",
       "pt": "Nara",
-      "zh": "纳拉瓜"
+      "zh": "纳拉瓜",
+      "ru": "Нара"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -19262,7 +20791,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "plante désertique pérenne (récolte fruits)",
       "pt": "planta desértico perene (colheita dos frutos)",
       "es": "planta desértico perenne (cosecha de frutos)",
-      "tr": "çok yıllık çöl bitkisi (meyve hasadı)"
+      "tr": "çok yıllık çöl bitkisi (meyve hasadı)",
+      "ru": "пустынный многолетник (сбор плодов)"
     },
     "season": {
       "en": "desert (Namib)",
@@ -19272,7 +20802,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "désertique (Namib)",
       "pt": "desértico (Namib)",
       "es": "desértico (Namib)",
-      "tr": "çöl (Namib)"
+      "tr": "çöl (Namib)",
+      "ru": "пустынный (Намиб)"
     },
     "planting": {
       "en": "Namibia: after the rains (rare) or with irrigation",
@@ -19282,7 +20813,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Namibie: après les pluies (rare) ou avec irrigation",
       "pt": "Namibia: após as chuvas (raro) ou com irrigação",
       "es": "Namibia: después de las lluvias (rara) o con riego",
-      "tr": "Namibya: yağışlardan sonra (nadir) veya ile sulama"
+      "tr": "Namibya: yağışlardan sonra (nadir) veya ile sulama",
+      "ru": "Намибия: после дождей (редко) или при орошении"
     }
   },
   {
@@ -19298,7 +20830,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Palmyrapalme",
       "tr": "Borassus flabellifer",
       "pt": "Palmeira-de-leque",
-      "zh": "棕榈树"
+      "zh": "棕榈树",
+      "ru": "Пальмира"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -19325,7 +20858,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "palmier pérenne (cycle annuel)",
       "pt": "palmeira perene (ciclo anual)",
       "es": "palmera perenne (ciclo anual)",
-      "tr": "palmiye çok yıllık (yıllık döngü)"
+      "tr": "palmiye çok yıllık (yıllık döngü)",
+      "ru": "пальмовый многолетник (годичный цикл)"
     },
     "season": {
       "en": "tropical/subtropical dry",
@@ -19335,7 +20869,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical sec",
       "pt": "tropical/subtropical seco",
       "es": "tropical/subtropical seco",
-      "tr": "Tropikal/subtropikal kurak"
+      "tr": "Tropikal/subtropikal kurak",
+      "ru": "тропический/субтропический сухой"
     },
     "planting": {
       "en": "South Asia/Southeast Asia: spring (March–May) or start of the rainy season",
@@ -19345,7 +20880,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Asie du Sud/Asie du Sud-Est: printemps (mars–mai) ou début de la saison des pluies",
       "pt": "Sul da Ásia/Sudeste Asiático: primavera (março–maio) ou início da estação chuvosa",
       "es": "Asia meridional/sudeste Asia: primavera (marzo–mayo) o inicio de las lluvias",
-      "tr": "Güney Asya/Güney Doğu Asya: ilkbahar (Mart–Mayıs) veya yağışların başlangıcı"
+      "tr": "Güney Asya/Güney Doğu Asya: ilkbahar (Mart–Mayıs) veya yağışların başlangıcı",
+      "ru": "Южная Азия / Юго-Восточная Азия: весна (март–май) или начало сезона дождей"
     }
   },
   {
@@ -19361,7 +20897,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Hottentottenfeige",
       "tr": "Coleus amboinicus",
       "pt": "Figo-do-hottentote",
-      "zh": "霍屯督无花果"
+      "zh": "霍屯督无花果",
+      "ru": "Плектрантус амбоиникус"
     },
     "temp_min": 12.0,
     "temp_optimal_min": 20.0,
@@ -19388,7 +20925,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "60–90 jours (récolte des feuilles)",
       "pt": "60–90 dias (colheita das folhas)",
       "es": "60–90 días (cosecha de hojas)",
-      "tr": "60–90 gün (yaprak hasadı)"
+      "tr": "60–90 gün (yaprak hasadı)",
+      "ru": "60–90 дней (сбор листьев)"
     },
     "season": {
       "en": "tropical/subtropical",
@@ -19398,7 +20936,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical",
       "pt": "tropical/subtropical",
       "es": "tropical/subtropical",
-      "tr": "Tropikal/subtropikal"
+      "tr": "Tropikal/subtropikal",
+      "ru": "тропический/субтропический"
     },
     "planting": {
       "en": "Brazil/Asia: spring or start of the rainy season",
@@ -19408,7 +20947,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Brésil/Asie: printemps ou début de la saison des pluies",
       "pt": "Brasil/Ásia: primavera ou início da estação chuvosa",
       "es": "Brasil/Asia: primavera o inicio de las lluvias",
-      "tr": "Brezilya/Asya: ilkbahar veya yağışların başlangıcı"
+      "tr": "Brezilya/Asya: ilkbahar veya yağışların başlangıcı",
+      "ru": "Бразилия/Азия: весна или начало сезона дождей"
     }
   },
   {
@@ -19424,7 +20964,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Heneken",
       "tr": "Agave fourcroydes",
       "pt": "Henequém",
-      "zh": "亨尼肯剑麻"
+      "zh": "亨尼肯剑麻",
+      "ru": "Хенекен"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -19451,7 +20992,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "cactus pérenne (récolte des fibres tous les 4–5 ans)",
       "pt": "cacto perene (colheita de fibras a cada 4–5 anos)",
       "es": "Planta suculenta perenne (cosecha de fibra cada 4–5 años)",
-      "tr": "kaktüs çok yıllık (lif hasadı her 4–5 yıl)"
+      "tr": "kaktüs çok yıllık (lif hasadı her 4–5 yıl)",
+      "ru": "многолетник (сбор волокна каждые 4–5 лет)"
     },
     "season": {
       "en": "tropical/subtropical dry",
@@ -19461,7 +21003,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/subtropical sec",
       "pt": "tropical/subtropical seco",
       "es": "tropical/subtropical seco",
-      "tr": "Tropikal/subtropikal kurak"
+      "tr": "Tropikal/subtropikal kurak",
+      "ru": "тропический/субтропический сухой"
     },
     "planting": {
       "en": "Mexico (Yucatan)/Cuba: start of the rainy season (May–July)",
@@ -19471,7 +21014,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Mexique (Yucatan)/Cuba: début de la saison des pluies (mai–juillet)",
       "pt": "México (Yucatán)/Cuba: início da estação chuvosa (maio–julho)",
       "es": "México (Yucatán)/Cuba: inicio de las lluvias (mayo–julio)",
-      "tr": "Meksika (Yukatan)/Küba: yağışların başlangıcı (Mayıs–Temmuz)"
+      "tr": "Meksika (Yukatan)/Küba: yağışların başlangıcı (Mayıs–Temmuz)",
+      "ru": "Мексика (Юкатан) / Куба: начало сезона дождей (май–июль)"
     }
   },
   {
@@ -19487,7 +21031,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "afrikanischische Yambohne",
       "tr": "Sphenostylis stenocarpa",
       "pt": "Feijão-inhame-africano",
-      "zh": "非洲山药豆"
+      "zh": "非洲山药豆",
+      "ru": "Сфеностилис стенокарпа"
     },
     "temp_min": 14.0,
     "temp_optimal_min": 22.0,
@@ -19514,7 +21059,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "150–200 jours (grains + tubercules)",
       "pt": "150–200 dias (grãos + tubérculos)",
       "es": "150–200 días (grano + tubérculos)",
-      "tr": "150–200 gün (tahıl + yumru)"
+      "tr": "150–200 gün (tahıl + yumru)",
+      "ru": "150–200 дней (зерна + клубни)"
     },
     "season": {
       "en": "tropical/rainy",
@@ -19524,7 +21070,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "tropical/pluvieux",
       "pt": "tropical/chuvoso",
       "es": "tropical/lluvioso",
-      "tr": "Tropikal/yağışlı"
+      "tr": "Tropikal/yağışlı",
+      "ru": "тропический/дождливый"
     },
     "planting": {
       "en": "West Africa: start of the rainy season (April–June)",
@@ -19534,7 +21081,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Afrique de l’Ouest: début de la saison des pluies (avril–juin)",
       "pt": "África Ocidental: início da estação chuvosa (abril–junho)",
       "es": "África occidental: inicio de las lluvias (abril–junio)",
-      "tr": "Batı Afrika: yağışların başlangıcı (Nisan–Haziran)"
+      "tr": "Batı Afrika: yağışların başlangıcı (Nisan–Haziran)",
+      "ru": "Западная Африка: начало сезона дождей (апрель–июнь)"
     }
   },
   {
@@ -19550,7 +21098,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "de": "Euphorbia lagascae",
       "tr": "Euphorbia lagascae",
       "pt": "Euphorbia lagascae",
-      "zh": "大戟"
+      "zh": "大戟",
+      "ru": "Молочай лагаска"
     },
     "temp_min": 7.0,
     "temp_optimal_min": 15.0,
@@ -19577,7 +21126,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "90–120 jours",
       "pt": "90–120 dias",
       "es": "90–120 días",
-      "tr": "90–120 gün"
+      "tr": "90–120 gün",
+      "ru": "90–120 дней"
     },
     "season": {
       "en": "summer (warm)",
@@ -19587,7 +21137,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "été (chaud)",
       "pt": "verão (quente)",
       "es": "estival (cálido)",
-      "tr": "Yazlık (sıcak)"
+      "tr": "Yazlık (sıcak)",
+      "ru": "лето (тепло)"
     },
     "planting": {
       "en": "Spain/Europe: spring (March–May)",
@@ -19597,7 +21148,8 @@ export const CROPS_CATALOG: CropCatalogItem[] = [
       "fr": "Espagne/Europe: printemps (mars–mai)",
       "pt": "Espanha/Europa: primavera (março–maio)",
       "es": "España/Europa: primavera (marzo–mayo)",
-      "tr": "İspanya/Avrupa: ilkbahar (Mart–Mayıs)"
+      "tr": "İspanya/Avrupa: ilkbahar (Mart–Mayıs)",
+      "ru": "Испания/Европа: весна (март–май)"
     }
   }
 ];

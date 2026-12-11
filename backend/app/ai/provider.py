@@ -52,7 +52,7 @@ class AIProvider(ABC):
 class TerraGatewayProvider(AIProvider):
     """Primary Cloudflare Worker AI Gateway backed by Google Gemini."""
 
-    SUPPORTED_LANGUAGES = {"en", "ar", "fr", "es", "de", "tr", "pt", "zh"}
+    SUPPORTED_LANGUAGES = {"en", "ar", "fr", "es", "de", "tr", "pt", "zh", "ru"}
 
     def __init__(self):
         self.url = (settings.terra_ai_gateway_url or "").strip()

@@ -10,6 +10,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'E-posta adresi zaten kayıtlı',
     pt: 'E-mail já cadastrado',
     zh: '该邮箱已被注册',
+    ru: 'Этот адрес электронной почты уже зарегистрирован',
   },
   'Username already taken': {
     en: 'Username already taken',
@@ -20,6 +21,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Kullanıcı adı zaten alınmış',
     pt: 'Nome de usuário já em uso',
     zh: '该用户名已被占用',
+    ru: 'Это имя пользователя уже занято',
   },
   'Invalid email/username or password': {
     en: 'Invalid email/username or password',
@@ -30,6 +32,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Geçersiz e-posta/kullanıcı adı veya şifre',
     pt: 'E-mail/usuário ou senha inválidos',
     zh: '邮箱/用户名或密码无效',
+    ru: 'Неверный адрес электронной почты, имя пользователя или пароль',
   },
   'Invalid refresh token': {
     en: 'Invalid refresh token',
@@ -40,6 +43,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Geçersiz yenileme belirteci',
     pt: 'Token de atualização inválido',
     zh: '无效的刷新令牌',
+    ru: 'Недействительный токен обновления',
   },
   'User account inactive or not found': {
     en: 'User account inactive or not found',
@@ -50,6 +54,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Kullanıcı hesabı etkin değil veya bulunamadı',
     pt: 'Conta de usuário inativa ou não encontrada',
     zh: '用户账户未激活或不存在',
+    ru: 'Учётная запись неактивна или не найдена',
   },
   'Invalid or expired reset token': {
     en: 'Invalid or expired reset token',
@@ -60,6 +65,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Geçersiz veya süresi dolmuş sıfırlama belirteci',
     pt: 'Token de redefinição inválido ou expirado',
     zh: '重置令牌无效或已过期',
+    ru: 'Недействительный или просроченный токен сброса',
   },
   'Malformed reset token': {
     en: 'Malformed reset token',
@@ -70,6 +76,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Hatalı biçimlendirilmiş sıfırlama belirteci',
     pt: 'Token de redefinição malformado',
     zh: '重置令牌格式错误',
+    ru: 'Некорректный формат токена сброса',
   },
   'User account not found': {
     en: 'User account not found',
@@ -80,6 +87,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Kullanıcı hesabı bulunamadı',
     pt: 'Conta de usuário não encontrada',
     zh: '未找到用户账户',
+    ru: 'Учётная запись пользователя не найдена',
   },
   'Invalid or expired verification token': {
     en: 'Invalid or expired verification token',
@@ -90,6 +98,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Geçersiz veya süresi dolmuş doğrulama belirteci',
     pt: 'Token de verificação inválido ou expirado',
     zh: '验证令牌无效或已过期',
+    ru: 'Недействительный или просроченный токен подтверждения',
   },
   'Malformed verification token': {
     en: 'Malformed verification token',
@@ -100,6 +109,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Hatalı biçimlendirilmiş doğrulama belirteci',
     pt: 'Token de verificação malformado',
     zh: '验证令牌格式错误',
+    ru: 'Некорректный формат токена подтверждения',
   },
   'User not found': {
     en: 'User not found',
@@ -110,6 +120,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Kullanıcı bulunamadı',
     pt: 'Usuário não encontrado',
     zh: '未找到用户',
+    ru: 'Пользователь не найден',
   },
   'Message cannot be empty': {
     en: 'Message cannot be empty',
@@ -120,6 +131,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Mesaj boş olamaz',
     pt: 'A mensagem não pode estar vazia',
     zh: '消息不能为空',
+    ru: 'Сообщение не может быть пустым',
   },
   'Message exceeds maximum 8000 character limit': {
     en: 'Message exceeds maximum 8000 character limit',
@@ -130,6 +142,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Mesaj maksimum 8000 karakter sınırını aşıyor',
     pt: 'A mensagem excede o limite máximo de 8000 caracteres',
     zh: '消息超过 8000 个字符的最大限制',
+    ru: 'Сообщение превышает максимальный лимит в 8000 символов',
   },
   'Conversation not found': {
     en: 'Conversation not found',
@@ -140,6 +153,7 @@ const API_MESSAGE_MAP: Record<string, Record<string, string>> = {
     tr: 'Sohbet bulunamadı',
     pt: 'Conversa não encontrada',
     zh: '未找到对话',
+    ru: 'Диалог не найден',
   },
 };
 
@@ -152,6 +166,7 @@ const DEFAULT_DEMO_SITE_LABELS: Record<string, string> = {
   tr: 'Kahire, Mısır (Varsayılan Demo Alanı)',
   pt: 'Cairo, Egito (Local de Demonstração Padrão)',
   zh: '埃及开罗（默认演示站点）',
+  ru: 'Каир, Египет (демо-площадка по умолчанию)',
 };
 
 export function getLocalizedLocationName(
@@ -177,6 +192,7 @@ export function getLocalizedMonth(monthIndex: number, language: string): string 
       tr: 'tr-TR',
       pt: 'pt-PT',
       zh: 'zh-CN',
+      ru: 'ru-RU',
     };
     return new Intl.DateTimeFormat(localeMap[language] || 'en-US', {
       month: 'short',

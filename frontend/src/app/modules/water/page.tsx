@@ -116,8 +116,8 @@ export default function WaterModulePage() {
                   <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                   <YAxis tick={{ fontSize: 11 }} />
                   <Tooltip />
-                  <Bar dataKey="precipitation_mm" name="Rainfall (mm)" fill="#3b82f6" />
-                  <Bar dataKey="potential_evapotranspiration_mm" name="Evaporative Demand (mm)" fill="#f59e0b" opacity={0.6} />
+                  <Bar dataKey="precipitation_mm" name={`${em.annualPrecip} (mm)`} fill="#3b82f6" />
+                  <Bar dataKey="potential_evapotranspiration_mm" name={`${em.potentialEvap} (mm)`} fill="#f59e0b" opacity={0.6} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

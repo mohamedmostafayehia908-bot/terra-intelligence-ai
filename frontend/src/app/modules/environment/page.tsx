@@ -162,8 +162,8 @@ export default function EnvironmentModulePage() {
                     <YAxis yAxisId="left" tick={{ fontSize: 11 }} label={{ value: '°C', angle: -90, position: 'insideLeft', fontSize: 10, fill: '#94a3b8' }} />
                     <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11 }} label={{ value: 'mm/d', angle: 90, position: 'insideRight', fontSize: 10, fill: '#94a3b8' }} />
                     <Tooltip />
-                    <Bar yAxisId="right" dataKey="precip" name="Precipitation (mm/day)" fill="#3b82f6" opacity={0.6} />
-                    <Line yAxisId="left" type="monotone" dataKey="temperature" name="Temp (°C)" stroke="#f59e0b" strokeWidth={2.5} dot={false} />
+                    <Bar yAxisId="right" dataKey="precip" name={`${env?.annualPrecip || t.dashboard.annualPrecipitation} (mm/day)`} fill="#3b82f6" opacity={0.6} />
+                    <Line yAxisId="left" type="monotone" dataKey="temperature" name={`${env?.annualMeanTemp || t.dashboard.annualMeanTemp} (°C)`} stroke="#f59e0b" strokeWidth={2.5} dot={false} />
                   </ComposedChart>
                 </ResponsiveContainer>
               </div>
@@ -188,8 +188,8 @@ export default function EnvironmentModulePage() {
                     <XAxis dataKey="month" tick={{ fontSize: 11 }} />
                     <YAxis tick={{ fontSize: 11 }} />
                     <Tooltip />
-                    <Line type="monotone" dataKey="solar" name="Solar GHI (kWh/m²/day)" stroke="#f59e0b" strokeWidth={2.5} />
-                    <Line type="monotone" dataKey="wind" name="Wind Speed (m/s)" stroke="#10b981" strokeWidth={2.5} />
+                    <Line type="monotone" dataKey="solar" name={`${env?.solarGhi || t.dashboard.solarIrradiance} (kWh/m²/day)`} stroke="#f59e0b" strokeWidth={2.5} />
+                    <Line type="monotone" dataKey="wind" name={`${t.dashboard.meanWindVelocity} (m/s)`} stroke="#10b981" strokeWidth={2.5} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>

@@ -37,6 +37,7 @@ export const TopBar: React.FC = () => {
     { code: 'tr', label: 'Türkçe' },
     { code: 'pt', label: 'Português' },
     { code: 'zh', label: '简体中文' },
+    { code: 'ru', label: 'Русский' },
   ];
 
   return (

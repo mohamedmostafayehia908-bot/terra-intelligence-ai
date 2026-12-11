@@ -560,4 +560,167 @@ export const SIMPLIFIED_UX_TRANSLATIONS: Record<string, SimplifiedUxTranslations
       },
     },
   },
+  ru: {
+      "gps": {
+          "btnLabel": "Использовать мое текущее местоположение",
+          "locating": "Определение GPS...",
+          "successToast": "Карта отцентрирована по вашему текущему GPS-положению",
+          "deniedError": "Доступ к геолокации был отклонен. Вместо этого вы можете кликнуть в любом месте на карте.",
+          "unavailableError": "GPS-геолокация недоступна в этом браузере."
+      },
+      "globe": {
+          "title": "Интерактивная 3D-модель Земли",
+          "dragHint": "Перетащите для вращения • Глобальные ноды в реальном времени"
+      },
+      "simpleSidebar": {
+          "aiToolsTitle": "ИИ-инструменты и умные помощники",
+          "myLandTitle": "Моя земля и карта",
+          "farmingWaterTitle": "Земледелие и вода",
+          "reportsClimateTitle": "Отчеты и климат",
+          "items": {
+              "aiAdvisor": {
+                  "label": "ИИ-советник Terra",
+                  "desc": "Задайте любой вопрос о вашем участке"
+              },
+              "leafScanner": {
+                  "label": "Сканер болезней листьев",
+                  "desc": "Определение болезней растений по фотографии"
+              },
+              "digitalTwin": {
+                  "label": "Симулятор цифрового двойника",
+                  "desc": "Тестирование сценариев «Что, если» для фермы"
+              },
+              "soilSensors": {
+                  "label": "ИИ мониторинга почвы и датчиков в реальном времени",
+                  "desc": "Прогнозирование полива и оповещения о состоянии почвы"
+              },
+              "projectGen": {
+                  "label": "Умный генератор проектов",
+                  "desc": "Автоматическое создание планов фермы и солнечной генерации"
+              },
+              "pickLand": {
+                  "label": "Выбрать мой участок на карте",
+                  "desc": "Выберите участок и проверьте почву/погоду"
+              },
+              "satelliteView": {
+                  "label": "Спутниковый вид фермы",
+                  "desc": "Проверка вегетации культур из космоса"
+              },
+              "landProfile": {
+                  "label": "Профиль земли и почвы",
+                  "desc": "Анализ площади и границ участка"
+              },
+              "wateringSchedule": {
+                  "label": "План водоснабжения и полива",
+                  "desc": "Точный расчет суточной потребности в поливе"
+              },
+              "bestCrops": {
+                  "label": "Лучшие культуры для моей почвы",
+                  "desc": "Подбор рентабельных культур для вашего участка"
+              },
+              "waterSupply": {
+                  "label": "Водные ресурсы и водный стресс",
+                  "desc": "Проверка осадков и доступности воды"
+              },
+              "soilCropMatch": {
+                  "label": "Совместимость почвы и культур",
+                  "desc": "Соответствие pH почвы и климата требованиям культур"
+              },
+              "solarEnergy": {
+                  "label": "Солнечная и чистая энергия",
+                  "desc": "Расчет солнечной генерации и экономии"
+              },
+              "weatherRisks": {
+                  "label": "Погодные и засушливые риски",
+                  "desc": "Раннее обнаружение волн тепла и засухи"
+              },
+              "carbonValue": {
+                  "label": "Углерод и ценность отходов",
+                  "desc": "Превращение отходов и углерода в доход"
+              },
+              "savedProjects": {
+                  "label": "Мои сохраненные проекты",
+                  "desc": "Отслеживание планов фермы и солнечной генерации"
+              },
+              "pdfReport": {
+                  "label": "Скачать PDF-отчет",
+                  "desc": "Экспорт готовых для инвесторов PDF-планов"
+              }
+          }
+      },
+      "simpleDash": {
+          "topActionsTitle": "Your Top 3 Next Steps",
+          "exploreMoreTitle": "Explore More Tools",
+          "roleSteps": {
+              "farmer": [
+                  {
+                      "title": "1. Check Today’s Watering",
+                      "desc": "See exact liters per hectare to save up to 45% water.",
+                      "href": "/modules/irrigation"
+                  },
+                  {
+                      "title": "2. Scan a Sick Leaf",
+                      "desc": "Spot fungal blight or nutrient stress in seconds.",
+                      "href": "/modules/plant-health"
+                  },
+                  {
+                      "title": "3. Check Live Soil Moisture",
+                      "desc": "Monitor moisture, salt (EC), and auto-valve status.",
+                      "href": "/modules/iot-telemetry"
+                  }
+              ],
+              "investor": [
+                  {
+                      "title": "1. Calculate Cost & Profit",
+                      "desc": "Build a complete CAPEX, OPEX & ROI feasibility plan.",
+                      "href": "/studio"
+                  },
+                  {
+                      "title": "2. Compare Farm Scenarios",
+                      "desc": "Test conservative vs. high-tech returns before investing.",
+                      "href": "/modules/digital-twin"
+                  },
+                  {
+                      "title": "3. Export Investor PDF",
+                      "desc": "Download a verified report with climate & financial KPIs.",
+                      "href": "/reports"
+                  }
+              ],
+              "planner": [
+                  {
+                      "title": "1. Size Solar & Wind Power",
+                      "desc": "Calculate clean kWh generation and payback years.",
+                      "href": "/modules/energy"
+                  },
+                  {
+                      "title": "2. Estimate Carbon Credits",
+                      "desc": "Measure CO₂ reductions and potential carbon revenue.",
+                      "href": "/modules/carbon"
+                  },
+                  {
+                      "title": "3. Build Sustainability Plan",
+                      "desc": "Unify water, energy, and crops into one roadmap.",
+                      "href": "/planner"
+                  }
+              ],
+              "judge": [
+                  {
+                      "title": "1. Inspect Site & Satellite",
+                      "desc": "Verify real NASA climate, soil & Sentinel-2 NDVI.",
+                      "href": "/map"
+                  },
+                  {
+                      "title": "2. Run AI & Digital Twin",
+                      "desc": "Compare scenarios & auto-build a bankable blueprint.",
+                      "href": "/studio"
+                  },
+                  {
+                      "title": "3. Review Impact & Live Sensors",
+                      "desc": "Check CO₂ savings, ROI & predictive IoT irrigation.",
+                      "href": "/modules/iot-telemetry"
+                  }
+              ]
+          }
+      }
+  },
 };
