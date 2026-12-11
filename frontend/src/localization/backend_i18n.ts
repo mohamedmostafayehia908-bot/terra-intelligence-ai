@@ -1,0 +1,2255 @@
+// Auto-generated 9-language dictionary for backend-generated recommendations, labels, and methodologies
+
+export const BACKEND_STRINGS_I18N: Record<string, Record<string, string>> = {
+  "% (inverter, soiling, thermal derating)": {
+    "en": "% (inverter, soiling, thermal derating)",
+    "ar": "% (الانველიر، الاتساخ، التخفيض الحراري)",
+    "es": "% (inversor, suciedad, reducción térmica por factor de capacidad)",
+    "de": "% (Wechselrichter, Verschmutzung, thermisches Derating)",
+    "tr": "% (inverter, kirlenme, termal verim kaybı)",
+    "pt": "% (inversor, acúmulo de sujeira, redução térmica)",
+    "zh": "%（逆变器、积尘、热降额）",
+    "ru": "% (инвертор, загрязнение, тепловые потери)"
+  },
+  "% of leaf area": {
+    "en": "% of leaf area",
+    "ar": "% من مساحة الورقة",
+    "es": "% del área foliar",
+    "de": "% der Blattfläche",
+    "tr": "% yaprak alanı",
+    "pt": "% da área foliar",
+    "zh": "% 叶面积",
+    "ru": "% площади листьев"
+  },
+  "% of surface area": {
+    "en": "% of surface area",
+    "ar": "% من مساحة السطح",
+    "es": "% de la superficie",
+    "de": "% der Oberfläche",
+    "tr": "% yüzey alanı",
+    "pt": "% da área superficial",
+    "zh": "% 表面积",
+    "ru": "% площади поверхности"
+  },
+  "% vegetative cover)": {
+    "en": "% vegetative cover)",
+    "ar": "% الغطاء النباتي)",
+    "es": "% de cobertura vegetal)",
+    "de": "% vegetative Bedeckung)",
+    "tr": "% bitki örtüsü)",
+    "pt": "% de cobertura vegetal)",
+    "zh": "% 植被覆盖度）",
+    "ru": "% растительного покрова)"
+  },
+  "% water conservation relative to conventional surface inundation.": {
+    "en": "% water conservation relative to conventional surface inundation.",
+    "ar": "% توفير المياه مقارنة بالغمر السطحي التقليدي.",
+    "es": "% de conservación de agua en relación con la inundación superficial convencional.",
+    "de": "% Wassereinsparung im Vergleich zur konventionellen Oberflächenbewässerung.",
+    "tr": "Geleneksel yüzey sulamaya kıyasla % su tasarrufu.",
+    "pt": "% de conservação de água em relação à inundação superficial convencional.",
+    "zh": "% 相比传统地表漫灌的节水率。",
+    "ru": "% экономии воды по сравнению с традиционным затоплением поверхности."
+  },
+  "% water reduction target achieved": {
+    "en": "% water reduction target achieved",
+    "ar": "% من هدف خفض المياه المحقق",
+    "es": "% de objetivo de reducción de agua alcanzado",
+    "de": "% des Wassereinsparungsziels erreicht",
+    "tr": "Hedeflenen % su tasarrufuna ulaşıldı",
+    "pt": "% da meta de redução de água alcançada",
+    "zh": "% 节水目标已达成",
+    "ru": "% выполнения целевого показателя сокращения потребления воды"
+  },
+  "(Hellmann power law)": {
+    "en": "(Hellmann power law)",
+    "ar": "(قانون هيلمان الأسي)",
+    "es": "(Ley de la potencia de Hellmann)",
+    "de": "(Hellmann-Exponentialgesetz)",
+    "tr": "(Hellmann güç yasası)",
+    "pt": "(Lei da potência de Hellmann)",
+    "zh": "（黑尔曼风切变指数定律）",
+    "ru": "(степенной закон Хеллмана)"
+  },
+  ", yielding": {
+    "en": ", yielding",
+    "ar": "، مما ينتج عنه",
+    "es": ", lo que genera",
+    "de": ", ergibt",
+    "tr": ", verim sağlayan",
+    "pt": ", resultando em",
+    "zh": "，产量为",
+    "ru": ", что обеспечивает"
+  },
+  "120 days": {
+    "en": "120 days",
+    "ar": "120 يوماً",
+    "es": "120 días",
+    "de": "120 Tage",
+    "tr": "120 gün",
+    "pt": "120 dias",
+    "zh": "120 天",
+    "ru": "120 дней"
+  },
+  "2035 - 2040 (Near-to-Mid-Term Projection)": {
+    "en": "2035 - 2040 (Near-to-Mid-Term Projection)",
+    "ar": "2035 - 2040 (توقع على المدى القريب إلى المتوسط)",
+    "es": "2035 - 2040 (Proyección a corto y mediano plazo)",
+    "de": "2035 - 2040 (Nah- bis mittelfristige Prognose)",
+    "tr": "2035 - 2040 (Yakın ve Orta Vade Öngörüsü)",
+    "pt": "2035 - 2040 (Projeção de Curto a Médio Prazo)",
+    "zh": "2035 - 2040 年（近期至中期预测）",
+    "ru": "2035–2040 гг. (ближнесрочный и среднесрочный прогноз)"
+  },
+  "30-Year Climatology (NASA POWER)": {
+    "en": "30-Year Climatology (NASA POWER)",
+    "ar": "علم المناخ لمدة 30 عاماً (NASA POWER)",
+    "es": "Climatología a 30 años (NASA POWER)",
+    "de": "30-Jahres-Klimatologie (NASA POWER)",
+    "tr": "30 Yıllık Klimatoloji (NASA POWER)",
+    "pt": "Climatologia de 30 Anos (NASA POWER)",
+    "zh": "30年气候统计数据（NASA POWER）",
+    "ru": "Климатология за 30 лет (NASA POWER)"
+  },
+  "A hybrid configuration stabilizes the intermittent profile, reducing curtailment and battery cycling stress.": {
+    "en": "A hybrid configuration stabilizes the intermittent profile, reducing curtailment and battery cycling stress.",
+    "ar": "يعمل التكوين الهجين على تثبيت ملف الإنتاج المتقطع، مما يقلل من الفاقد وإجهاد دورة البطارية.",
+    "es": "Una configuración híbrida estabiliza el perfil intermitente, reduciendo el recorte de energía y el estrés por ciclos de la batería.",
+    "de": "Eine Hybridkonfiguration glättet das intermittierende Profil, wodurch Abregelungsverluste und die zyklische Belastung der Batterie reduziert werden.",
+    "tr": "Hibrit bir konfigürasyon kesintili profili dengeleyerek üretim kısıtlamasını ve batarya döngü stresini azaltır.",
+    "pt": "Uma configuração híbrida estabiliza o perfil intermitente, reduzindo o corte de geração (curtailment) e o estresse de ciclos das baterias.",
+    "zh": "混合配置稳定了间歇性出力曲线，减少了弃风/弃光率以及电池循环应力。",
+    "ru": "Гибридная конфигурация стабилизирует прерывистый профиль, снижая объем ограничений генерации и нагрузку на циклирование аккумуляторов."
+  },
+  "Absence of significant necrotic lesions or acute chlorotic patches": {
+    "en": "Absence of significant necrotic lesions or acute chlorotic patches",
+    "ar": "غياب الآفات النخرية الكبيرة أو بقع الاصفرار الحادة",
+    "es": "Ausencia de lesiones necróticas significativas o parches cloróticos agudos",
+    "de": "Keine signifikanten nekrotischen Läsionen oder akuten chlorotischen Flecken",
+    "tr": "Önemli nekrotik lezyonların veya akut klorotik lekelerin bulunmaması",
+    "pt": "Ausência de lesões necróticas significativas ou manchas cloróticas agudas",
+    "zh": "无明显坏死斑或急性失绿斑块",
+    "ru": "Отсутствие значительных некротических поражений или острых хлоротичных пятен"
+  },
+  "Agricultural Produce Sales": {
+    "en": "Agricultural Produce Sales",
+    "ar": "مبيعات المنتجات الزراعية",
+    "es": "Venta de productos agrícolas",
+    "de": "Umsatz aus landwirtschaftlichen Erzeugnissen",
+    "tr": "Tarımsal Ürün Satışları",
+    "pt": "Vendas de Produção Agrícola",
+    "zh": "农产品销售",
+    "ru": "Продажи сельскохозяйственной продукции"
+  },
+  "Apply copper-based or bio-fungicidal protective sprays if fungal mycelium spreads.": {
+    "en": "Apply copper-based or bio-fungicidal protective sprays if fungal mycelium spreads.",
+    "ar": "تطبيق رشاشات وقائية تعتمد على النحاس أو مبيدات حيوية فطرية في حال انتشار الميسيليوم الفطري.",
+    "es": "Aplique pulverizaciones protectoras a base de cobre o biofungicidas si el micelio fúngico se propaga.",
+    "de": "Kupferbasierte oder biofungizide Schutzspritzungen vornehmen, falls sich Pilzmyzel ausbreitet.",
+    "tr": "Fungal miçel yayılırsa bakır bazlı veya biyofungisit koruyucu spreyler uygulayın.",
+    "pt": "Aplicar pulverizações protetoras à base de cobre ou biofungicidas caso o micélio fúngico se propague.",
+    "zh": "若真菌菌丝扩散，请喷施铜制剂或生物杀菌保护剂。",
+    "ru": "Применяйте защитные опрыскивания на основе медьсодержащих препаратов или биофунгицидов при распространении грибкового мицелия."
+  },
+  "Apply foliar chelated iron (Fe-EDDHA) or balanced nitrogen fertigation.": {
+    "en": "Apply foliar chelated iron (Fe-EDDHA) or balanced nitrogen fertigation.",
+    "ar": "تطبيق الحديد المخلبي الورقي (Fe-EDDHA) أو التسميد المتوازن بالنيتروجين.",
+    "es": "Aplique hierro quelatado foliar (Fe-EDDHA) o fertirrigación nitrogenada equilibrada.",
+    "de": "Blattapplikation von chelatisiertem Eisen (Fe-EDDHA) oder eine ausgewogene Stickstoff-Fertigation durchführen.",
+    "tr": "Yapraktan şelatlı demir (Fe-EDDHA) veya dengeli azot fertigasyonu uygulayın.",
+    "pt": "Aplicar ferro quelatizado foliar (Fe-EDDHA) ou fertirrigação nitrogenada balanceada.",
+    "zh": "喷施叶面螯合铁（Fe-EDDHA）或平衡氮肥随水滴灌。",
+    "ru": "Внесите листовую подкормку хелатом железа (Fe-EDDHA) или проведите сбалансированную фертигацию азотом."
+  },
+  "Apply split-dose fertigation and nitrification inhibitors to cut N2O by 25%.": {
+    "en": "Apply split-dose fertigation and nitrification inhibitors to cut N2O by 25%.",
+    "ar": "تطبيق التسميد على دفعات مقسمة ومثبطات النترتة لخفض غاز N2O بنسبة 25%.",
+    "es": "Aplique fertirrigación dividida e inhibidores de la nitrificación para reducir el N2O en un 25%.",
+    "de": "Gedüngte Wassergabe in Teilgaben (Split-Dose-Fertigation) und Nitrifikationshemmer anwenden, um N2O um 25 % zu senken.",
+    "tr": "N2O emisyonunu %25 azaltmak için bölünmüş dozda fertigasyon ve nitrifikasyon inhibitörleri uygulayın.",
+    "pt": "Aplicar fertirrigação em doses parceladas e inibidores de nitrificação para reduzir o N2O em 25%.",
+    "zh": "采用分次随水施肥和硝化抑制剂，将氧化亚氮（N2O）排放量减少 25%。",
+    "ru": "Применяйте дробную фертигацию и ингибиторы нитрификации для снижения выбросов N2O на 25%."
+  },
+  "Arid Desert Climate": {
+    "en": "Arid Desert Climate",
+    "ar": "مناخ صحراوي جاف",
+    "es": "Clima desértico árido",
+    "de": "Arides Wüstenklima",
+    "tr": "Kurak Çöl İklimi",
+    "pt": "Clima de Deserto Árido",
+    "zh": "干旱沙漠气候",
+    "ru": "Климат засушливой пустыни"
+  },
+  "Assumes continuous unshaded horizon for solar photovoltaic arrays.": {
+    "en": "Assumes continuous unshaded horizon for solar photovoltaic arrays.",
+    "ar": "يفترض أفقاً مستمراً وخالياً من الظلال لمصفوفات الطاقة الشمسية الكهروضوئية.",
+    "es": "Asume un horizonte continuo y sin sombras para los arreglos fotovoltaicos solares.",
+    "de": "Setzt einen kontinuierlichen, unverschatteten Horizont für Solar-PV-Anlagen voraus.",
+    "tr": "Güneş fotovoltaik dizileri için kesintisiz gölgesiz ufuk varsayar.",
+    "pt": "Assume horizonte contínuo sem sombreamento para arranjos solares fotovoltaicos.",
+    "zh": "假设光伏阵列享有无遮挡的连续地平线。",
+    "ru": "Предполагает непрерывный незатененный горизонт для солнечных фотоэлектрических массивов."
+  },
+  "Avoid overhead sprinkler irrigation; apply water strictly at soil level.": {
+    "en": "Avoid overhead sprinkler irrigation; apply water strictly at soil level.",
+    "ar": "تجنب الري بالرش العلوي؛ وتطبيق المياه حصرياً على مستوى التربة.",
+    "es": "Evite el riego por aspersión elevado; aplique agua estrictamente a nivel del suelo.",
+    "de": "Überkopf-Beregnung vermeiden; Wasser ausschließlich auf Bodenniveau ausbringen.",
+    "tr": "Yağmurlama sulamadan kaçının; suyu kesinlikle toprak seviyesinden uygulayın.",
+    "pt": "Evitar irrigação por aspersão aérea; aplicar água estritamente ao nível do solo.",
+    "zh": "避免顶部喷灌；严格在土壤表面灌溉。",
+    "ru": "Избегайте дождевания сверху; подавайте воду строго на уровень почвы."
+  },
+  "Balanced Recommended": {
+    "en": "Balanced Recommended",
+    "ar": "متوازن وموصى به",
+    "es": "Recomendación equilibrada",
+    "de": "Ausgewogen empfohlen",
+    "tr": "Dengeli Önerilen",
+    "pt": "Recomendação Equilibrada",
+    "zh": "推荐平衡方案",
+    "ru": "Рекомендован сбалансированный подход"
+  },
+  "Barley Straw": {
+    "en": "Barley Straw",
+    "ar": "قش الشعير",
+    "es": "Paja de cebada",
+    "de": "Gerstenstroh",
+    "tr": "Arpa Samanı",
+    "pt": "Palha de Cevada",
+    "zh": "大麦秸秆",
+    "ru": "Ячменная солома"
+  },
+  "Blurry image, improper lighting, or non-plant background": {
+    "en": "Blurry image, improper lighting, or non-plant background",
+    "ar": "صورة ضبابية، أو إضاءة غير مناسبة، أو خلفية غير نباتية",
+    "es": "Imagen borrosa, iluminación inadecuada o fondo sin plantas",
+    "de": "Unscharfes Bild, mangelhafte Beleuchtung oder pflanzenfremder Hintergrund",
+    "tr": "Bulanık görüntü, uygunsuz aydınlatma veya bitki dışı arka plan",
+    "pt": "Imagem embaçada, iluminação inadequada ou fundo sem plantas",
+    "zh": "图像模糊、光照不当或非植物背景",
+    "ru": "Размытое изображение, неправильное освещение или нерастительный фон"
+  },
+  "CMIP6 High-Resolution SSP-aligned Run": {
+    "en": "CMIP6 High-Resolution SSP-aligned Run",
+    "ar": "تشغيل متوافق مع سيناريو SSP عالي الدقة (CMIP6)",
+    "es": "Simulación de alta resolución alineada con SSP de CMIP6",
+    "de": "CMIP6-Hochauflösender, SSP-konformer Lauf",
+    "tr": "CMIP6 Yüksek Çözünürlüklü SSP Uyumlu Çalıştırma",
+    "pt": "Execução alinhada ao SSP de Alta Resolução do CMIP6",
+    "zh": "CMIP6 高分辨率 SSP 对齐运行模拟",
+    "ru": "Высокоразрешающий расчет CMIP6, согласованный со сценариями SSP"
+  },
+  "CMIP6 daily model outputs reflect ~20 km grid resolution and carry inter-model climate sensitivity spread.": {
+    "en": "CMIP6 daily model outputs reflect ~20 km grid resolution and carry inter-model climate sensitivity spread.",
+    "ar": "تعكس مخرجات نماذج CMIP6 اليومية دقة شبكية تبلغ ~20 كم وتحمل تبايناً في الحساسية المناخية بين النماذج.",
+    "es": "Las salidas de los modelos diarios de CMIP6 reflejan una resolución de cuadrícula de ~20 km y conllevan una dispersión de la sensibilidad climática entre modelos.",
+    "de": "Tägliche CMIP6-Modellausgaben spiegeln eine Gitterauflösung von ~20 km wider und beinhalten eine modellübergreifende Klimasensitivitätsstreuung.",
+    "tr": "CMIP6 günlük model çıktıları ~20 km ızgara çözünürlüğünü yansıtır ve modeller arası iklim duyarlılığı dağılımı taşır.",
+    "pt": "As saídas diárias dos modelos CMIP6 refletem uma resolução de malha de ~20 km e carregam a dispersão da sensibilidade climática entre os modelos.",
+    "zh": "CMIP6 日尺度模型输出反映了约 20 公里的网格分辨率，并包含多模型气候敏感度差异。",
+    "ru": "Суточные результаты моделей CMIP6 отражают разрешение сетки ~20 км и имеют разброс климатической чувствительности между моделями."
+  },
+  "Calculates Köppen-Geiger climate classification using standard thermal & precipitation thresholds.": {
+    "en": "Calculates Köppen-Geiger climate classification using standard thermal & precipitation thresholds.",
+    "ar": "يحسب تصنيف كوبن-جيجر المناخي باستخدام عتبات الحرارة والأمطار القياسية.",
+    "es": "Calcula la clasificación climática de Köppen-Geiger utilizando umbrales térmicos y de precipitación estándar.",
+    "de": "Berechnet die Köppen-Geiger-Klimaklassifikation unter Verwendung von Standard-Temperatur- und Niederschlagsschwellenwerten.",
+    "tr": "Standart termal ve yağış eşiklerini kullanarak Köppen-Geiger iklim sınıflandırmasını hesaplar.",
+    "pt": "Calcula a classificação climática de Köppen-Geiger usando limiares térmicos e de precipitação padrão.",
+    "zh": "使用标准热量与降水阈值计算柯本气候分类。",
+    "ru": "Рассчитывает климатическую классификацию Кёппена — Гейгера с использованием стандартных температурных порогов и порогов осадков."
+  },
+  "Carbon Credits & Biomass Valorization": {
+    "en": "Carbon Credits & Biomass Valorization",
+    "ar": "ارصدة الكربون وتثمين الكتلة الحيوية",
+    "es": "Créditos de carbono y valorización de biomasa",
+    "de": "CO2-Zertifikate & Biomasse-Wertschöpfung",
+    "tr": "Karbon Kredileri ve Biyokütle Değerlendirmesi",
+    "pt": "Créditos de Carbono e Valorização de Biomassa",
+    "zh": "碳汇交易与生物质高值化利用",
+    "ru": "Углеродные единицы и переработка биомассы"
+  },
+  "Cellular tissue degradation indicative of fungal or bacterial pathogen activity": {
+    "en": "Cellular tissue degradation indicative of fungal or bacterial pathogen activity",
+    "ar": "تدهور الأنسجة الخلوية المؤشر على نشاط ممرض فطري أو بكتيري",
+    "es": "Degradación del tejido celular indicativa de actividad de patógenos fúngicos o bacterianos",
+    "de": "Zellgewebeabbau als Indikator für Pilz- oder Bakterienpathogene",
+    "tr": "Fungal veya bakteriyel patojen aktivitesinin göstergesi olan hücresel doku bozulması",
+    "pt": "Degradação do tecido celular indicativa de atividade de patógenos fúngicos ou bacterianos",
+    "zh": "细胞组织降解，表征真菌或细菌病原体活动",
+    "ru": "Деградация клеточных тканей, указывающая на активность грибковых или бактериальных патогенов"
+  },
+  "Chronic irrigation deficit requiring pressurized drip & mulching": {
+    "en": "Chronic irrigation deficit requiring pressurized drip & mulching",
+    "ar": "عجز مزمن في الري يتطلب رياً بالتنقيط مضغوطاً والتغطية بالمهاد",
+    "es": "Déficit de riego crónico que requiere goteo presurizado y acolchado (mulching)",
+    "de": "Chronisches Bewässerungsdefizit, das Druckbewässerung (Tropfbewässerung) und Mulchen erfordert",
+    "tr": "Basınçlı damla sulama ve malçlama gerektiren kronik sulama açığı",
+    "pt": "Déficit crônico de irrigação exigindo gotejamento pressurizado e cobertura morta (mulching)",
+    "zh": "长期灌溉亏缺，需采用压力滴灌和地膜覆盖",
+    "ru": "Хронический дефицит орошения, требующий использования напорного капельного полива и мульчирования"
+  },
+  "Class I (High Wind Resource - Excellent)": {
+    "en": "Class I (High Wind Resource - Excellent)",
+    "ar": "الفئة الأولى (مورد رياح عالي - ممتاز)",
+    "es": "Clase I (Alto recurso eólico - Excelente)",
+    "de": "Klasse I (Hohes Windressourcenniveau – Ausgezeichnet)",
+    "tr": "Sınıf I (Yüksek Rüzgar Kaynağı - Mükemmel)",
+    "pt": "Classe I (Alto Recurso Eólico - Excelente)",
+    "zh": "I 级（高风能资源 - 极佳）",
+    "ru": "Класс I (высокий ветровой потенциал — отличный)"
+  },
+  "Class I+ (World Class Wind Resource)": {
+    "en": "Class I+ (World Class Wind Resource)",
+    "ar": "الفئة الأولى+ (مورد رياح عالمي المستوى)",
+    "es": "Clase I+ (Recurso eólico de clase mundial)",
+    "de": "Klasse I+ (Weltklasse-Windressource)",
+    "tr": "Sınıf I+ (Dünya Sınıfı Rüzgar Kaynağı)",
+    "pt": "Classe I+ (Recurso Eólico de Classe Mundial)",
+    "zh": "I+ 级（世界级风能资源）",
+    "ru": "Класс I+ (ветровой потенциал мирового класса)"
+  },
+  "Class II (Medium Wind Resource - Viable)": {
+    "en": "Class II (Medium Wind Resource - Viable)",
+    "ar": "الفئة الثانية (مورد رياح متوسط - مجدٍ)",
+    "es": "Clase II (Recurso eólico medio - Viable)",
+    "de": "Klasse II (Mittleres Windressourcenniveau – Wirtschaftlich)",
+    "tr": "Sınıf II (Orta Rüzgar Kaynağı - Uygun)",
+    "pt": "Classe II (Recurso Eólico Médio - Viável)",
+    "zh": "II 级（中风能资源 - 可行）",
+    "ru": "Класс II (средний ветровой потенциал — рентабельный)"
+  },
+  "Class III (Low Wind Resource)": {
+    "en": "Class III (Low Wind Resource)",
+    "ar": "الفئة الثالثة (مورد رياح منخفض)",
+    "es": "Clase III (Bajo recurso eólico)",
+    "de": "Klasse III (Geringes Windressourcenniveau)",
+    "tr": "Sınıf III (Düşük Rüzgar Kaynağı)",
+    "pt": "Classe III (Baixo Recurso Eólico)",
+    "zh": "III 级（低风能资源）",
+    "ru": "Класс III (низкий ветровой потенциал)"
+  },
+  "Class IV / Marginal (Not commercially viable for utility scale)": {
+    "en": "Class IV / Marginal (Not commercially viable for utility scale)",
+    "ar": "الفئة الرابعة / هامشي (غير مجدٍ تجارياً على نطاق المرافق الكبرى)",
+    "es": "Clase IV / Marginal (No comercialmente viable para escala de servicios públicos)",
+    "de": "Klasse IV / Marginal (Für große Freiflächenanlagen wirtschaftlich nicht rentabel)",
+    "tr": "Sınıf IV / Marjinal (Şebeke ölçeği için ticari olarak uygun değil)",
+    "pt": "Classe IV / Marginal (Comercialmente inviável para escala de utilidade pública)",
+    "zh": "IV 级 / 边缘级（不具备公用事业规模的商业可行性）",
+    "ru": "Класс IV / маргинальный (коммерчески нецелесообразно для коммунального масштаба)"
+  },
+  "Clean thermal energy replacement for fossil fuel drying or heating.": {
+    "en": "Clean thermal energy replacement for fossil fuel drying or heating.",
+    "ar": "استبدال الطاقة الحرارية النظيفة لتجفيف الوقود الأحفوري أو التدفئة.",
+    "es": "Reemplazo de energía térmica limpia para el secado o calefacción con combustibles fósiles.",
+    "de": "Sauberer Ersatz thermischer Energie für fossile Trocknungs- oder Heizprozesse.",
+    "tr": "Fosil yakıtlı kurutma veya ısıtma için temiz termal enerji ikamesi.",
+    "pt": "Substituição de energia térmica limpa para secagem ou aquecimento a combustíveis fósseis.",
+    "zh": "替代化石燃料干燥或供暖的清洁热能。",
+    "ru": "Экологически чистая замена тепловой энергии для сушки или отопления на ископаемом топливе."
+  },
+  "Closed-loop circular farm ecosystem fully certified": {
+    "en": "Closed-loop circular farm ecosystem fully certified",
+    "ar": "نظام بيئي زراعي دائري مغلق الحلقات ومعتمد بالكامل",
+    "es": "Ecosistema agrícola circular de circuito cerrado totalmente certificado",
+    "de": "Vollständig zertifiziertes, geschlossenes kreislauforientiertes Landwirtschaftsökosystem",
+    "tr": "Tamamen sertifikalı kapalı döngü dairesel çiftlik ekosistemi",
+    "pt": "Ecossistema agrícola circular de ciclo fechado totalmente certificado",
+    "zh": "完全通过认证的闭环循环农业生态系统",
+    "ru": "Полностью сертифицированная замкнутая циклическая экосистема фермы"
+  },
+  "Computes monthly crop water requirement (ETc = Kc * ET0) and net irrigation needs.": {
+    "en": "Computes monthly crop water requirement (ETc = Kc * ET0) and net irrigation needs.",
+    "ar": "يحسب الاحتياطي المائي الشهري للمحصول (ETc = Kc * ET0) و صافي احتياجات الري.",
+    "es": "Calcula la necesidad mensual de agua del cultivo (ETc = Kc * ET0) y las necesidades netas de riego.",
+    "de": "Berechnet den monatlichen Bewässerungsbedarf der Kultur (ETc = Kc * ET0) und den Nettobewässerungsbedarf.",
+    "tr": "Aylık bitki su ihtiyacını (ETc = Kc * ET0) ve net sulama gereksinimlerini hesaplar.",
+    "pt": "Calcula a necessidade mensal de água da cultura (ETc = Kc * ET0) e as necessidades líquidas de irrigação.",
+    "zh": "计算月度作物需水量（ETc = Kc * ET0）及净灌溉需求。",
+    "ru": "Вычисляет месячную потребность культур в воде (ETc = Kc * ET0) и чистую потребность в орошении."
+  },
+  "Conduct on-site soil core sampling for pH and organic matter verification.": {
+    "en": "Conduct on-site soil core sampling for pH and organic matter verification.",
+    "ar": "إجراء أخذ عينات من لب التربة في الموقع للتحقق من درجة الحموضة والمادة العضوية.",
+    "es": "Realice un muestreo de núcleos de suelo in situ para la verificación del pH y la materia orgánica.",
+    "de": "Vor-Ort-Bodenkernprobenahme zur Verifizierung von pH-Wert und organischer Substanz durchführen.",
+    "tr": "pH ve organik madde doğrulaması için yerinde toprak karot numunesi alın.",
+    "pt": "Realizar amostragem de núcleo de solo no local para verificação de pH e matéria orgânica.",
+    "zh": "现场采集土壤芯样以验证 pH 值和有机质。",
+    "ru": "Проведите отбор проб керна почвы на участке для проверки pH и органического вещества."
+  },
+  "Conservative / Phased Start": {
+    "en": "Conservative / Phased Start",
+    "ar": "تحفظي / بداية مرحلية",
+    "es": "Inicio conservador / gradual",
+    "de": "Konservativ / Phasenweiser Start",
+    "tr": "Muhafazakar / Kademeli Başlangıç",
+    "pt": "Conservador / Início Faseado",
+    "zh": "保守/分阶段启动",
+    "ru": "Консервативный / поэтапный старт"
+  },
+  "Construct farm-level aerobic composting windrows for crop residues.": {
+    "en": "Construct farm-level aerobic composting windrows for crop residues.",
+    "ar": "إنشاء صفوف سماد عضوي هوائي على مستوى المزرعة لبقايا المحاصيل.",
+    "es": "Construya hileras de compostaje aeróbico a escala de finca para los residuos de cultivos.",
+    "de": "Errichtung betriebseigener aerober Kompostierungsmieten für Ernterückstände.",
+    "tr": "Mahsul artıkları için çiftlik düzeyinde aerobik kompost yığınları oluşturun.",
+    "pt": "Construir leiras de compostagem aeróbica em nível de fazenda para resíduos de culturas.",
+    "zh": "建设农场级好氧堆肥条垛以处理农作物残余。",
+    "ru": "Создайте на уровне фермы бурты аэробного компостирования для пожнивных остатков."
+  },
+  "Construct rainwater harvesting / retention swales to buffer precipitation volatility.": {
+    "en": "Construct rainwater harvesting / retention swales to buffer precipitation volatility.",
+    "ar": "إنشاء خنادق لتجميع وحصاد مياه الأمطار للتخفيف من تقلبات هطول الأمطار.",
+    "fr": "Construire des noues de rétention ou de récolte des eaux de pluie pour amortir la variabilité des précipitations.",
+    "es": "Construir zanjas de infiltración o de retención de agua de lluvia para amortiguar la volatilidad de las precipitaciones.",
+    "tr": "Yağış dalgalanmalarını dengelemek için yağmur suyu hasadı / tutma çukurları (swale) inşa edin.",
+    "pt": "Construir valas de retenção / captação de água da chuva para amortecer a volatilidade da precipitação.",
+    "zh": "修建雨水收集与滞留草沟，以缓和降水波动性。",
+    "ru": "Создайте системы сбора дождевой воды / удерживающие валы для сглаживания колебаний осадков."
+  },
+  "Continue regular scouting for early pest vectors (aphids, mites, whiteflies).": {
+    "en": "Continue regular scouting for early pest vectors (aphids, mites, whiteflies).",
+    "ar": "مواصلة الاستطلاع المنتظم لرصد نواقل الآفات المبكرة (المن، والعث، الذباب الأبيض).",
+    "fr": "Poursuivre la prospection régulière pour détecter les premiers vecteurs de ravageurs (pucerons, acariens, aleurodes).",
+    "es": "Continuar con el monitoreo regular para la detección temprana de vectores de plagas (pulgones, ácaros, moscas blancas).",
+    "tr": "Erken zararlı vektörleri (yaprak bitleri, akarlar, beyaz sinekler) için düzenli arazi kontrollerine devam edin.",
+    "pt": "Continuar o monitoramento regular para detecção precoce de vetores de pragas (pulgões, ácaros, moscas-brancas).",
+    "zh": "继续定期巡查以早期发现害虫媒介（蚜虫、螨虫、粉虱）。",
+    "ru": "Продолжайте регулярный мониторинг для раннего выявления вредителей (тли, клещей, белокрылок)."
+  },
+  "Corn Stover": {
+    "en": "Corn Stover",
+    "ar": "سيقان الذرة",
+    "fr": "Cannes de maïs",
+    "es": "Rastrojo de maíz",
+    "tr": "Mısır Sapı ve Koçanı",
+    "pt": "Palhada de Milho",
+    "zh": "玉米秸秆",
+    "ru": "Кукурузная солома"
+  },
+  "Cotton Stalks": {
+    "en": "Cotton Stalks",
+    "ar": "سيقان القطن",
+    "fr": "Tiges de coton",
+    "es": "Tallos de algodón",
+    "tr": "Pamuk Sapı",
+    "pt": "Talos de Algodão",
+    "zh": "棉花秸秆",
+    "ru": "Стебли хлопчатника"
+  },
+  "Coupled Multi-Objective Physical Modeling (PVPS + FAO-56 + IPCC AR6)": {
+    "en": "Coupled Multi-Objective Physical Modeling (PVPS + FAO-56 + IPCC AR6)",
+    "ar": "النمذجة الفيزيائية المتعددة الأهداف المقترنة (PVPS + FAO-56 + IPCC AR6)",
+    "fr": "Modélisation physique multiobjectif couplée (PVPS + FAO-56 + IPCC AR6)",
+    "es": "Modelado físico multiobjetivo acoplado (PVPS + FAO-56 + IPCC AR6)",
+    "tr": "Çift Yönlü Çok Amaçlı Fiziksel Modelleme (PVPS + FAO-56 + IPCC AR6)",
+    "pt": "Modelagem Física Multiobjetivo Acoplada (PVPS + FAO-56 + IPCC AR6)",
+    "zh": "耦合多目标物理建模（PVPS + FAO-56 + IPCC AR6）",
+    "ru": "Связанное многоцелевое физическое моделирование (PVPS + FAO-56 + IPCC AR6)"
+  },
+  "Crop lodging, structural wind loads, soil sandblasting": {
+    "en": "Crop lodging, structural wind loads, soil sandblasting",
+    "ar": "رقاد المحاصيل، والأحمال الهيكلية للرياح، وسفاري التربة بالرمال",
+    "fr": "Verse des cultures, charges structurelles dues au vent, sablage du sol",
+    "es": "Vuelco de cultivos, cargas de viento estructurales, erosión eólica por abrasión en el suelo",
+    "tr": "Ekin yatması, yapısal rüzgar yükleri, toprak kum fırtınası aşınması",
+    "pt": "Acamamento de culturas, cargas estruturais de vento, abrasão do solo por areia",
+    "zh": "作物倒伏、结构风载荷、土壤风蚀沙化",
+    "ru": "Полегание культур, конструкционные ветровые нагрузки, эрозия почв песком"
+  },
+  "Crop suitability assumes adequate soil tillage and standard agronomic pest control.": {
+    "en": "Crop suitability assumes adequate soil tillage and standard agronomic pest control.",
+    "ar": "تفترض ملاءمة المحاصيل الحرث الكافي للتربة ومكافحة الآفات الزراعية القياسية.",
+    "fr": "L'aptitude culturale suppose un travail du sol adéquat et une lutte antiparasitaire agronomique standard.",
+    "es": "La idoneidad de los cultivos asume unalabranza adecuada del suelo y un control agronómico estándar de plagas.",
+    "tr": "Ürün uygunluğu, yeterli toprak işleme ve standart agronomik zararlı kontrolünü varsayar.",
+    "pt": "A aptidão agrícola pressupõe preparo adequado do solo e controle agronômico padrão de pragas.",
+    "zh": "作物适宜性假设土壤耕作充足且采取标准的农艺病虫害防治。",
+    "ru": "Пригодность культур предполагает проведение надлежащей обработки почвы и стандартную агрономическую борьбу с вредителями."
+  },
+  "Custom Scenario": {
+    "en": "Custom Scenario",
+    "ar": "سينناريو مخصص",
+    "fr": "Scénario personnalisé",
+    "es": "Escenario personalizado",
+    "tr": "Özel Senaryo",
+    "pt": "Cenário Personalizado",
+    "zh": "自定义情景",
+    "ru": "Пользовательский сценарий"
+  },
+  "Deploy perimeter agroforestry windbreaks to reduce evapotranspiration and wind stress.": {
+    "en": "Deploy perimeter agroforestry windbreaks to reduce evapotranspiration and wind stress.",
+    "ar": "نشر مصدات رياح حراجية زراعية محيطية للحد من البخر-نحت وتوتر الرياح.",
+    "fr": "Déployer des brise-vent agroforestiers en périmètre pour réduire l'évapotranspiration et le stress lié au vent.",
+    "es": "Implementar cortavientos agroforestales perimetrales para reducir la evapotranspiración y el estrés por viento.",
+    "tr": "Evapotranspirasyonu ve rüzgar stresini azaltmak için çevreye tarımsal ormancılık rüzgarları kurun.",
+    "pt": "Implantar quebra-ventos agroflorestais perimetrais para reduzir a evapotranspiração e o estresse por vento.",
+    "zh": "部署边界农林复合防风林，以减少蒸散发和风力胁迫。",
+    "ru": "Разместите периметральные агролесоводческие ветрозащитные полосы для снижения уровня эвапотранспирации и ветрового стресса."
+  },
+  "Displace grid electricity with zero-marginal-emission on-site solar.": {
+    "en": "Displace grid electricity with zero-marginal-emission on-site solar.",
+    "ar": "إحلال كهرباء الشبكة بالطاقة الشمسية في الموقع ذات الانبعاثات الصفرية الهامشية.",
+    "fr": "Substituer l'électricité du réseau par de l'énergie solaire sur site à zéro émission marginale.",
+    "es": "Sustituir la electricidad de la red con energía solar in situ de cero emisiones marginales.",
+    "tr": "Marjinal emisyonu sıfır olan yerinde güneş enerjisiyle şebeke elektriğinin yerini alın.",
+    "pt": "Deslocar a eletricidade da rede com energia solar local de emissão zero na margem.",
+    "zh": "利用零边际排放的现场太阳能替代电网电力。",
+    "ru": "Замещайте электроэнергию из сети солнечной энергией на месте установки с нулевыми предельными выбросами."
+  },
+  "Does not replace site-specific met-mast anemometer measurements and lidar wind profiling.": {
+    "en": "Does not replace site-specific met-mast anemometer measurements and lidar wind profiling.",
+    "ar": "لا يحل محل قياسات محطات الأرصاد الجوية في الموقع (الصواري الحركية) وتنميط الرياح بالليدار.",
+    "fr": "Ne remplace pas les mesures par mât météorologique anémométrique et le profilage éolien par lidar spécifiques au site.",
+    "es": "No reemplaza las mediciones con anemómetros en mástiles meteorológicos específicos del sitio ni la perfilería de viento por LiDAR.",
+    "tr": "Sisteme özel meteoroloji direği anemometre ölçümlerinin ve lidar rüzgar profillemesinin yerini almaz.",
+    "pt": "Não substitui medições em torre anemométrica específica do local e perfilagem de vento por lidar.",
+    "zh": "不能替代场地专用的测风塔风速仪测量和激光雷达测风剖面分析。",
+    "ru": "Не заменяет измерения с помощью метеомачты с анемометром и лидарное профилирование ветра на конкретном участке."
+  },
+  "Dry Sub-Humid": {
+    "en": "Dry Sub-Humid",
+    "ar": "شبه رطب جاف",
+    "fr": "Sec subhumide",
+    "es": "Seco subhúmedo",
+    "tr": "Kurak Yarı Nemli",
+    "pt": "Subúmido Seco",
+    "zh": "干旱半湿润",
+    "ru": "Сухие субгумидные условия"
+  },
+  "Early Blight (Alternaria spp.) or Bacterial Spot (Xanthomonas)": {
+    "en": "Early Blight (Alternaria spp.) or Bacterial Spot (Xanthomonas)",
+    "ar": "اللفحة المبكرة (Alternaria spp.) أو البقع البكتيرية (Xanthomonas)",
+    "fr": "Alternariose (Alternaria spp.) ou chancre bactérien (Xanthomonas)",
+    "es": "Tizón temprano (Alternaria spp.) o mancha bacteriana (Xanthomonas)",
+    "tr": "Erken Yanıklık (Alternaria spp.) veya Bakteriyel Benek (Xanthomonas)",
+    "pt": "Requeima / Pinta Preta (Alternaria spp.) ou Mancha Bacteriana (Xanthomonas)",
+    "zh": "早疫病（链格孢属）或细菌性叶斑病（黄单胞菌属）",
+    "ru": "Альтернариоз (ранняя пятнистость) или бактериальная пятнистость (Xanthomonas)"
+  },
+  "Enriches soil microbial diversity and increases water-holding capacity.": {
+    "en": "Enriches soil microbial diversity and increases water-holding capacity.",
+    "ar": "يثري التنوع البيولوجي للتربة ويزيد من قدرتها على الاحتفاظ بالماء.",
+    "fr": "Enrichit la diversité microbienne du sol et augmente la capacité de rétention en eau.",
+    "es": "Enriquece la diversidad microbiana del suelo y aumenta la capacidad de retención de agua.",
+    "tr": "Toprak mikrobiyal çeşitliliğini zenginleştirir ve su tutma kapasitesini artırır.",
+    "pt": "Enriquece a diversidade microbiana do solo e aumenta a capacidade de retenção de água.",
+    "zh": "丰富土壤微生物多样性并提高持水能力。",
+    "ru": "Обогащает микробное разнообразие почвы и увеличивает ее влагоемкость."
+  },
+  "Ensure adequate soil aeration and drainage.": {
+    "en": "Ensure adequate soil aeration and drainage.",
+    "ar": "ضمان التهوية الجيدة للتربة والصرف المناسب.",
+    "fr": "Garantir une aération et un drainage adéquats du sol.",
+    "es": "Garantizar una aireación y drenaje adecuados del suelo.",
+    "tr": "Yeterli toprak havalandırması ve drenajı sağlayın.",
+    "pt": "Garantir a aeração e a drenagem adequadas do solo.",
+    "zh": "确保良好的土壤通气性和排水性。",
+    "ru": "Обеспечьте достаточную аэрацию и дренаж почвы."
+  },
+  "Establish boundary tree windbreaks and access corridors.": {
+    "en": "Establish boundary tree windbreaks and access corridors.",
+    "ar": "إنشاء مصدات رياح شجرية على الحدود وممرات الوصول.",
+    "fr": "Établir des brise-vent arborés en limite de parcelle et des couloirs d'accès.",
+    "es": "Establecer cortavientos arbóreos perimetrales y pasillos de acceso.",
+    "tr": "Sınır ağacı rüzgarları ve erişim koridorları oluşturun.",
+    "pt": "Estabelecer quebra-ventos arbóreos de divisa e corredores de acesso.",
+    "zh": "建立边界树木防风林和通行走廊。",
+    "ru": "Создайте пограничные древесные ветрозащитные полосы и подъездные пути."
+  },
+  "Establish grid-tie net metering agreement or local battery buffer.": {
+    "en": "Establish grid-tie net metering agreement or local battery buffer.",
+    "ar": "إبرام اتفاقية قياس صافي ربط الشبكة أو توفير وحدة تخزين ببطارية محلية.",
+    "fr": "Établir un accord de comptage net (net metering) relié au réseau ou un système de stockage par batterie local.",
+    "es": "Establecer un acuerdo de medición neta interconectada a la red o un sistema local de almacenamiento en baterías.",
+    "tr": "Şebeke bağlantılı mahsuplaşma (net metering) anlaşması veya yerel batarya tamponu kurun.",
+    "pt": "Estabelecer acordo de compensação de energia (net metering) conectado à rede ou armazenamento local em bateria.",
+    "zh": "建立并网计量协议或本地电池缓冲储能。",
+    "ru": "Заключите договор о сетевом учете (net metering) или установите локальный аккумуляторный буфер."
+  },
+  "Evaluates agricultural suitability across all registered crops for a location.": {
+    "en": "Evaluates agricultural suitability across all registered crops for a location.",
+    "ar": "يقيم ملاءمة الزراعة عبر جميع المحاصيل المسجلة لموقع ما.",
+    "fr": "Évalue l'aptitude agricole de toutes les cultures enregistrées pour un emplacement donné.",
+    "es": "Evalúa la idoneidad agrícola de todos los cultivos registrados para una ubicación.",
+    "tr": "Bir konum için kayıtlı tüm ürünlerde tarımsal uygunluğu değerlendirir.",
+    "pt": "Avalia a aptidão agrícola em todas as culturas cadastradas para um local.",
+    "zh": "评估某地点所有登记作物的农业适宜性。",
+    "ru": "Оценивает пригодность сельского хозяйства для всех зарегистрированных культур в заданной локации."
+  },
+  "Excellent Solar Potential (Prime)": {
+    "en": "Excellent Solar Potential (Prime)",
+    "ar": "إمكانيات شمسية ممتازة (ممتازة)",
+    "fr": "Excellent potentiel solaire (optimal)",
+    "es": "Excelente potencial solar (Óptimo)",
+    "tr": "Mükemmel Güneş Enerjisi Potansiyeli (Birincil)",
+    "pt": "Excelente Potencial Solar (Prime)",
+    "zh": "极佳太阳能潜力（优质）",
+    "ru": "Отличный солнечный потенциал (высокий)"
+  },
+  "Executes coupled physical simulations for each scenario configuration.": {
+    "en": "Executes coupled physical simulations for each scenario configuration.",
+    "ar": "ينفذ محاكاة فيزيائية مقترنة لكل تكوين سيناريو.",
+    "fr": "Exécute des simulations physiques couplées pour chaque configuration de scénario.",
+    "es": "Ejecuta simulaciones físicas acopladas para cada configuración de escenario.",
+    "tr": "Her senaryo yapılandırması için eşleştirilmiş fiziksel simülasyonlar yürütür.",
+    "pt": "Executa simulações físicas acopladas para cada configuração de cenário.",
+    "zh": "为每个情景配置执行耦合物理模拟。",
+    "ru": "Выполняет связанные физические симуляции для каждой конфигурации сценария."
+  },
+  "Extreme Water Stress": {
+    "en": "Extreme Water Stress",
+    "ar": "إجهاد مائي شديد",
+    "fr": "Stress hydrique extrême",
+    "es": "Estrés hídrico extremo",
+    "tr": "Aşırı Su Stresi",
+    "pt": "Estresse Hídrico Extremo",
+    "zh": "极端缺水",
+    "ru": "Экстремальный водный стресс"
+  },
+  "FAO Bioenergy and Food Security (BEFS) Residue Assessment Methodology": {
+    "en": "FAO Bioenergy and Food Security (BEFS) Residue Assessment Methodology",
+    "ar": "منهجية تقييم مخلفات الأمن الغذائي والطاقة الحيوية التابعة لمنظمة الأغذية والزراعة (BEFS)",
+    "fr": "Méthodologie d'évaluation des résidus bioénergétiques et de sécurité alimentaire de la FAO (BEFS)",
+    "es": "Metodología de evaluación de residuos de Bioenergía y Seguridad Alimentaria (BEFS) de la FAO",
+    "tr": "FAO Biyoenerji ve Gıda Güvenliği (BEFS) Atık Değerlendirme Metodolojisi",
+    "pt": "Metodologia de Avaliação de Resíduos da Bioenergia e Segurança Alimentar da FAO (BEFS)",
+    "zh": "FAO 生物能源与粮食安全（BEFS）残留物评估方法",
+    "ru": "Методология оценки остатков ФАО по биолотопливу и продовольственной безопасности (BEFS)"
+  },
+  "FAO Global Information and Early Warning System (GIEWS)": {
+    "en": "FAO Global Information and Early Warning System (GIEWS)",
+    "ar": "النظام العالمي للمعلومات والإنذار المبكر (GIEWS) التابع لمنظمة الأغذية والزراعة",
+    "fr": "Système mondial d'information et d'alerte rapide de la FAO (SMIAR / GIEWS)",
+    "es": "Sistema Mundial de Información y Alerta temprana sobre la Agricultura y la Alimentación (GIEWS) de la FAO",
+    "tr": "FAO Küresel Bilgi ve Erken Uyarı Sistemi (GIEWS)",
+    "pt": "Sistema Global de Informação e Alerta Early (GIEWS) da FAO",
+    "zh": "FAO 全球信息和早期预警系统（GIEWS）",
+    "ru": "Глобальная информационная система раннего предупреждения ФАО (GIEWS)"
+  },
+  "FAO-56 Penman-Monteith (ET0) & Dual Crop Coefficient Framework": {
+    "en": "FAO-56 Penman-Monteith (ET0) & Dual Crop Coefficient Framework",
+    "ar": "إطار عمل بانمان-مونتيث (ET0) ومعامل المحصول المزدوج وفقاً لـ FAO-56",
+    "fr": "Cadre de Penman-Monteith de la FAO-56 (ET0) et des coefficients culturaux duaux",
+    "es": "Marco de evapotranspiración de Penman-Monteith (ET0) y coeficiente de cultivo dual de la FAO-56",
+    "tr": "FAO-56 Penman-Monteith (ET0) ve Çift Ürün Katsayısı Çerçevesi",
+    "pt": "Estrutura de Evapotranspiração (ET0) e Coeficiente de Cultivo Dual de FAO-56 Penman-Monteith",
+    "zh": "FAO-56 彭曼-蒙蒂思（ET0）与双作物系数框架",
+    "ru": "Методология Пенмана-Монтейта ФАО-56 (ET0) и структура двойного коэффициента культуры"
+  },
+  "FAO-56 Penman-Monteith Evapotranspiration Framework": {
+    "en": "FAO-56 Penman-Monteith Evapotranspiration Framework",
+    "ar": "إطار عمل البخر-نحت بانمان-مونتيث وفقاً لـ FAO-56",
+    "fr": "Cadre d'évapotranspiration de Penman-Monteith de la FAO-56",
+    "es": "Marco de evapotranspiración de Penman-Monteith de la FAO-56",
+    "tr": "FAO-56 Penman-Monteith Evapotranspirasyon Çerçevesi",
+    "pt": "Estrutura de Evapotranspiração FAO-56 Penman-Monteith",
+    "zh": "FAO-56 彭曼-蒙蒂思蒸散发框架",
+    "ru": "Методология расчета эвапотранспирации Пенмана-Монтейта по стандарту FAO-56"
+  },
+  "Foliar Necrosis & Leaf Blight Symptoms": {
+    "en": "Foliar Necrosis & Leaf Blight Symptoms",
+    "ar": "نخر الأوراق وأعراض لفحة الأوراق",
+    "fr": "Nécrose foliaire et symptômes de brûlure des feuilles",
+    "es": "Síntomas de necrosis foliar y tizón de la hoja",
+    "tr": "Yaprak Nekrozu ve Yaprak Yanıklığı Belirtileri",
+    "pt": "Sintomas de Necrose Foliar e Queima das Folhas",
+    "zh": "叶片坏死与叶枯病症状",
+    "ru": "Листовой некроз и симптомы фитофтороза/пятнистости листьев"
+  },
+  "GHG Protocol Corporate Standard & IPCC 2019 Refinement to 2006 Guidelines": {
+    "en": "GHG Protocol Corporate Standard & IPCC 2019 Refinement to 2006 Guidelines",
+    "ar": "معيار بروتوكول غازات الدفيئة للشركات وتعديلات الهيئة الحكومية الدولية المعنية بتغير المناخ (IPCC) لعام 2019 لإرشادات عام 2006",
+    "fr": "Norme d'entreprise du protocole GES et mise à jour 2019 de l'IPCC pour les lignes directrices de 2006",
+    "es": "Estándar corporativo del Protocolo de GEI y refinamiento del IPCC de 2019 para las directrices de 2006",
+    "tr": "GHG Protokolü Kurumsal Standardı ve 2006 Kılavuzları için 2019 IPCC İyileştirmesi",
+    "pt": "Padrão Corporativo do GHG Protocol & Refinamento de 2019 do IPCC para as Diretrizes de 2006",
+    "zh": "温室气体协议企业标准与 IPCC 2006年指南 2019年修订版",
+    "ru": "Корпоративный стандарт протокола парниковых газов и методологические рекомендации МГЭИК 2019 года к руководящим принципам 2006 года"
+  },
+  "Good Commercial Potential": {
+    "en": "Good Commercial Potential",
+    "ar": "إمكانيات تجارية جيدة",
+    "fr": "Bon potentiel commercial",
+    "es": "Buen potencial comercial",
+    "tr": "İyi Ticari Potansiyel",
+    "pt": "Bom Potencial Comercial",
+    "zh": "良好商业潜力",
+    "ru": "Хороший коммерческий потенциал"
+  },
+  "Healthy Foliage Profile (Normal Vigour)": {
+    "en": "Healthy Foliage Profile (Normal Vigour)",
+    "ar": "ملف أوراق صحي (حيوية طبيعية)",
+    "fr": "Profil foliaire sain (vigueur normale)",
+    "es": "Perfil de follaje sano (vigor normal)",
+    "tr": "Sağlıklı Yaprak Profili (Normal Canlılık)",
+    "pt": "Perfil Foliar Saudável (Vigor Normal)",
+    "zh": "健康叶面积特征（正常长势）",
+    "ru": "Профиль здоровой листвы (нормальная вегетация)"
+  },
+  "Heat stress & evaporative deficit during peak summer": {
+    "en": "Heat stress & evaporative deficit during peak summer",
+    "ar": "الإجهاد الحراري والعجز البخري خلال ذروة الصيف",
+    "fr": "Stress thermique et déficit évaporatif en période estivale de pic",
+    "es": "Estrés térmico y déficit evaporativo durante el pico del verano",
+    "tr": "Yaz zirvesinde ısı stresi ve buharlaşma açığı",
+    "pt": "Estresse térmico e déficit evaporativo durante o pico do verão",
+    "zh": "盛夏期间的热胁迫与蒸发亏缺",
+    "ru": "Тепловой стресс и дефицит испарения в пик летнего периода"
+  },
+  "High": {
+    "en": "High",
+    "ar": "مرتفع",
+    "fr": "Élevé",
+    "es": "Alto",
+    "tr": "Yüksek",
+    "pt": "Alto",
+    "zh": "高",
+    "ru": "Высокая"
+  },
+  "High Vulnerability": {
+    "en": "High Vulnerability",
+    "ar": "عالية الهشاشة",
+    "fr": "Vulnérabilité élevée",
+    "es": "Alta vulnerabilidad",
+    "tr": "Yüksek Hassasiyet",
+    "pt": "Alta Vulnerabilidade",
+    "zh": "高度脆弱",
+    "ru": "Высокая уязвимость"
+  },
+  "High Water Stress": {
+    "en": "High Water Stress",
+    "ar": "إجهاد مائي مرتفع",
+    "fr": "Stress hydrique élevé",
+    "es": "Alto estrés hídrico",
+    "tr": "Yüksek Su Stresi",
+    "pt": "Alto Estresse Hídrico",
+    "zh": "高缺水",
+    "ru": "Высокий водный стресс"
+  },
+  "High-Tech Precision Scale": {
+    "en": "High-Tech Precision Scale",
+    "ar": "مقياس دقيق عالي التقنية",
+    "fr": "Échelle de précision de haute technologie",
+    "es": "Escala de precisión de alta tecnología",
+    "tr": "Yüksek Teknoloji Hassasiyet Ölçeği",
+    "pt": "Escala de Precisão de Alta Tecnologia",
+    "zh": "高科技精准级别",
+    "ru": "Высокотехнологичный прецизионный масштаб"
+  },
+  "Highly Suitable": {
+    "en": "Highly Suitable",
+    "ar": "عالي الملائمة",
+    "fr": "Hautement adapté",
+    "es": "Altamente adecuado",
+    "tr": "Oldukça Uygun",
+    "pt": "Altamente Apto",
+    "zh": "高度适宜",
+    "ru": "Высокая пригодность"
+  },
+  "Humid Continental Climate": {
+    "en": "Humid Continental Climate",
+    "ar": "مناخ قاري رطب",
+    "fr": "Climat continental humide",
+    "es": "Clima continental húmedo",
+    "tr": "Nemli Karasal İklim",
+    "pt": "Clima Continental Úmido",
+    "zh": "湿润大陆性气候",
+    "ru": "Влажный континентальный климат"
+  },
+  "Hybrid Solar PV + Wind + Battery Energy Storage (BESS)": {
+    "en": "Hybrid Solar PV + Wind + Battery Energy Storage (BESS)",
+    "ar": "نظام طاقة شمسية كهروضوئية هجينة + طاقة رياح + تخزين طاقة ببطاريات (BESS)",
+    "fr": "Solaire PV hybride + Éolien + Stockage d'énergie par batterie (BESS)",
+    "es": "Sistema híbrido solar fotovoltaico + eólico + almacenamiento de energía en baterías (BESS)",
+    "tr": "Hibrit Güneş PV + Rüzgar + Batarya Enerji Depolama (BESS)",
+    "pt": "Híbrido Solar FV + Eólica + Armazenamento de Energia em Bateria (BESS)",
+    "zh": "混合太阳能光伏 + 风电 + 电池储能系统（BESS）",
+    "ru": "Гибридная солнечная фотоэлектрическая установка + ветрогенерация + накопитель энергии на батареях (BESS)"
+  },
+  "IPCC AR6 WG3 Emission Coefficients": {
+    "en": "IPCC AR6 WG3 Emission Coefficients",
+    "ar": "معاملات الانبعاثات للفريق العامل الثالث التابع للهيئة الحكومية الدولية المعنية بتغير المناخ IPCC AR6",
+    "fr": "Coefficients d'émission du GT3 du IPCC AR6",
+    "es": "Coeficientes de emisiones del Grupo de Trabajo 3 del AR6 del IPCC",
+    "tr": "IPCC AR6 WG3 Emisyon Katsayıları",
+    "pt": "Coeficientes de Emissão do WG3 do IPCC AR6",
+    "zh": "IPCC AR6 第三工作组排放系数",
+    "ru": "Коэффициенты выбросов Рабочей группы 3 МГЭИК AR6"
+  },
+  "Image analysis failure:": {
+    "en": "Image analysis failure:",
+    "ar": "فشل تحليل الصورة:",
+    "fr": "Échec de l'analyse d'image :",
+    "es": "Fallo en el análisis de la imagen:",
+    "tr": "Görüntü analizi başarısız oldu:",
+    "pt": "Falha na análise da imagem:",
+    "zh": "图像分析失败：",
+    "ru": "Ошибка анализа изображения:"
+  },
+  "Image file not found:": {
+    "en": "Image file not found:",
+    "ar": "ملف الصورة غير موجود:",
+    "fr": "Fichier image introuvable :",
+    "es": "Archivo de imagen no encontrado:",
+    "tr": "Görüntü dosyası bulunamadı:",
+    "pt": "Arquivo de imagem não encontrado:",
+    "zh": "未找到图像文件：",
+    "ru": "Файл изображения не найден:"
+  },
+  "Image quality or resolution insufficient for automated diagnosis": {
+    "en": "Image quality or resolution insufficient for automated diagnosis",
+    "ar": "جودة الصورة أو دقة التشخيص غير كافية للتشخيص الآلي",
+    "fr": "Qualité d'image ou résolution insuffisante pour un diagnostic automatisé",
+    "es": "Calidad de imagen o resolución insuficiente para el diagnóstico automatizado",
+    "tr": "Otomatik teşhis için görüntü kalitesi veya çözünürlüğü yetersiz",
+    "pt": "Qualidade ou resolução da imagem insuficiente para diagnóstico automatizado",
+    "zh": "图像质量或分辨率不足，无法进行自动诊断",
+    "ru": "Качество изображения или разрешение недостаточно для автоматической диагностики"
+  },
+  "Implement localized fertigation injection system to optimize nutrient delivery.": {
+    "en": "Implement localized fertigation injection system to optimize nutrient delivery.",
+    "ar": "تنفيذ نظام حقن تسميد موضعي لتحسين توصيل المغذيات.",
+    "fr": "Mettre en place un système d'injection de fertigation localisée pour optimiser l'apport en nutriments.",
+    "es": "Implementar un sistema de inyección de fertirriego localizado para optimizar la aplicación de nutrientes.",
+    "tr": "Besin maddesi dağılımını optimize etmek için lokalize fertigasyon enjeksiyon sistemi uygulayın.",
+    "pt": "Implementar sistema de fertirrigação localizada para otimizar a distribuição de nutrientes.",
+    "zh": "实施局部水肥一体化注射系统，以优化养分输送。",
+    "ru": "Внедрите локализованную систему фертигации для оптимизации внесения питательных веществ."
+  },
+  "Inconclusive Observation": {
+    "en": "Inconclusive Observation",
+    "ar": "ملاحظة غير حاسمة",
+    "fr": "Observation non concluant",
+    "es": "Observación inconclusa",
+    "tr": "Kesin Olmayan Gözlem",
+    "pt": "Observação Inconclusiva",
+    "zh": "观测结果不确定",
+    "ru": "Неоднозначное наблюдение"
+  },
+  "Install digital water metering and soil moisture capacitance probes.": {
+    "en": "Install digital water metering and soil moisture capacitance probes.",
+    "ar": "تركيب عداد مياه رقمي ومجسات سعوية لرطوبة التربة.",
+    "fr": "Installer des compteurs d'eau numériques et des sondes capacitives d'humidité du sol.",
+    "es": "Instalar medidores de agua digitales y sondas capacitivas de humedad del suelo.",
+    "tr": "Dijital su sayaçları ve toprak nemi kapasitans probları kurun.",
+    "pt": "Instalar medidores de água digitais e sondas capacitivas de umidade do solo.",
+    "zh": "安装数字水表和土壤水分电容探头。",
+    "ru": "Установите цифровые расходомеры воды и емкостные датчики влажности почвы."
+  },
+  "Integrate automated solar variable-frequency pump controllers.": {
+    "en": "Integrate automated solar variable-frequency pump controllers.",
+    "ar": "دمج وحدات تحكم آلية لمضخات التردد المتغير الشمسية.",
+    "fr": "Intégrer des régulateurs de pompe solaires à fréquence variable automatisés.",
+    "es": "Integrar controladores solares automatizados de bombas de frecuencia variable.",
+    "tr": "Otomatik güneş enerjili değişken frekanslı pompalama kontrol cihazlarını entegre edin.",
+    "pt": "Integrar controladores automatizados de bombas solares com inversor de frequência.",
+    "zh": "集成自动化太阳能变频水泵控制器。",
+    "ru": "Интегрируйте автоматические контроллеры солнечных насосов с регулируемой частотой."
+  },
+  "Interveinal Chlorosis (Nutrient Deficiency)": {
+    "en": "Interveinal Chlorosis (Nutrient Deficiency)",
+    "ar": "اصفرار بين العروق (نقص العناصر الغذائية)",
+    "fr": "Chlorose internervaire (Carence en nutriments)",
+    "es": "Clorosis intervenal (Deficiencia de nutrientes)",
+    "tr": "Damarlar Arası Kloroz (Besin Madde Eksikliği)",
+    "pt": "Clorose Intervinal (Deficiência Nutricional)",
+    "zh": "脉间失绿（营养缺乏）",
+    "ru": "Межилковый хлороз (дефицит питательных веществ)"
+  },
+  "Isolate symptomatic leaves to prevent spore dissemination.": {
+    "en": "Isolate symptomatic leaves to prevent spore dissemination.",
+    "ar": "عزل الأوراق المصابة لمنع انتشار الأبواغ.",
+    "fr": "Isoler les feuilles symptomatiques pour empêcher la dissémination des spores.",
+    "es": "Aislar las hojas sintomáticas para prevenir la diseminación de esporas.",
+    "tr": "Spor yayılımını önlemek için semptom gösteren yaprakları izole edin.",
+    "pt": "Isolar folhas sintomáticas para evitar a disseminação de esporos.",
+    "zh": "隔离显症叶片，以防止孢子传播。",
+    "ru": "Изолируйте пораженные листья во избежание распространения спор."
+  },
+  "Land Prep & Soil Conditioning": {
+    "en": "Land Prep & Soil Conditioning",
+    "ar": "تجهيز الأرض وتحسين التربة",
+    "fr": "Préparation du terrain et conditionnement du sol",
+    "es": "Preparación de tierras y acondicionamiento del suelo",
+    "tr": "Arazi Hazırlığı ve Toprak İyileştirme",
+    "pt": "Preparação do Solo e Condicionamento",
+    "zh": "土地准备与土壤调理",
+    "ru": "Подготовка почвы и кондиционирование"
+  },
+  "Lay pressurized pressure-compensating drip lateral lines across": {
+    "en": "Lay pressurized pressure-compensating drip lateral lines across",
+    "ar": "مد خطوط تنقيط فرعية ضاغطة تعوض الضغط عبر",
+    "fr": "Poser des lignes latérales de goutte-à-goutte pressurisées autorégulantes à travers",
+    "es": "Instalar líneas laterales de goteo presurizado autocompensante a través de",
+    "tr": "Basınç ayarlı damla sulama yan hatlarını şu alan boyunca döşeyin",
+    "pt": "Instalar linhas laterais de gotejamento pressurizadas autocompensantes em",
+    "zh": "铺设压力补偿式滴灌毛管，横跨",
+    "ru": "Уложите по всей площади напорные компенсированные капельные линии"
+  },
+  "Lithium Iron Phosphate (LFP) / Flow Battery": {
+    "en": "Lithium Iron Phosphate (LFP) / Flow Battery",
+    "ar": "بطارية فوسفات الحديد الليثيوم (LFP) / بطارية التدفق",
+    "fr": "Batterie lithium-fer-phosphate (LFP) / à flux",
+    "es": "Batería de fosfato de hierro y litio (LFP) / de flujo",
+    "tr": "Lityum Demir Fosfat (LFP) / Akış Bataryası",
+    "pt": "Bateria de Fosfato de Lítio e Ferro (LFP) / Bateria de Fluxo",
+    "zh": "磷酸铁锂（LFP）/ 液流电池",
+    "ru": "Литий-железо-фосфатный (LFP) / проточный аккумулятор"
+  },
+  "Live real-time local agricultural commodity prices are not automatically connected without an authenticated local mercantile exchange API feed. To ensure scientific integrity, synthetic or fabricated prices are strictly prohibited.": {
+    "en": "Live real-time local agricultural commodity prices are not automatically connected without an authenticated local mercantile exchange API feed. To ensure scientific integrity, synthetic or fabricated prices are strictly prohibited.",
+    "ar": "أسعار السلع الزراعية المحلية الفورية والواقعية غير مرتبطة تلقائياً بدون اتصال موثق بواجهة برمجة تطبيقات (API) لبورصة تجارية محلية. ضماناً للسلامة العلمية، تُحظر تماماً الأسعار الاصطناعية أو المصطنعة.",
+    "fr": "Les prix agricoles locaux en temps réel ne sont pas connectés automatiquement sans un flux API d'une bourse marchande locale authentifiée. Pour garantir l'intégrité scientifique, les prix synthétiques ou fabriqués sont strictement interdits.",
+    "es": "Los precios agrícolas locales en tiempo real no se conectan automáticamente sin una interfaz de programación de aplicaciones (API) autenticada de una bolsa mercantil local. Para garantizar la integridad científica, se prohíben estrictamente los precios sintéticos o fabricados.",
+    "tr": "Doğrulanmış bir yerel borsa API akışı olmadan, canlı ve gerçek zamanlı yerel tarımsal emtia fiyatları otomatik olarak bağlanamaz. Bilimsel bütünlüğü sağlamak amacıyla sentetik veya uydurma fiyatlar kesinlikle yasaktır.",
+    "pt": "Os preços agrícolas locais e em tempo real não são conectados automaticamente sem uma API autenticada de bolsa mercantil local. Para garantir a integridade científica, preços sintéticos ou fabricados são estritamente proibidos.",
+    "zh": "在没有经过身份验证的本地商品交易所API接入的情况下，无法自动连接实时本地农产品价格。为确保科学严谨性，严禁使用合成或虚构的价格。",
+    "ru": "Актуальные цены на сельскохозяйственные товары в реальном времени не отображаются автоматически без аутентифицированного API-подключения к местной товарной бирже. В целях обеспечения научной достоверности использование синтетических или сгенерированных цен строго запрещено."
+  },
+  "Local Agritech Suppliers": {
+    "en": "Local Agritech Suppliers",
+    "ar": "مورِدو التكنولوجيا الزراعية المحليون",
+    "fr": "Fournisseurs agrotechnologiques locaux",
+    "es": "Proveedores agrotecnológicos locales",
+    "tr": "Yerel Tarım Teknolojisi Tedarikçileri",
+    "pt": "Fornecedores Locais de Agrotecnologia",
+    "zh": "本地农业科技供应商",
+    "ru": "Местные поставщики агротехнологий"
+  },
+  "Local brown necrotic lesions detected across": {
+    "en": "Local brown necrotic lesions detected across",
+    "ar": "تم اكتشاف آفات نخرية بنية موضعية عبر",
+    "fr": "Lésions nécrotiques brunes locales détectées sur",
+    "es": "Lesiones necróticas marrones locales detectadas en",
+    "tr": "Şu alan genelinde lokal kahverengi nektrotik lezyonlar tespit edildi",
+    "pt": "Lesões necróticas castanhas locais detetadas em",
+    "zh": "检测到局部褐色坏死病斑，分布于",
+    "ru": "Обнаружены локальные бурые некротические пятна на"
+  },
+  "Local microclimate effects (urban heat island, slope aspect, groundwater depth) require site-level verification.": {
+    "en": "Local microclimate effects (urban heat island, slope aspect, groundwater depth) require site-level verification.",
+    "ar": "تؤثر تأثيرات المناخ المحلي الدقيق (جزيرة الحرارة الحضرية، اتجاه المنحدر، عمق المياه الجوفية) وتتطلب تحققاً على مستوى الموقع.",
+    "fr": "Les effets microclimatiques locaux (îlot de chaleur urbain, orientation de la pente, profondeur de la nappe phréatique) nécessitent une vérification à l'échelle du site.",
+    "es": "Los efectos microclimáticos locales (isla de calor urbana, orientación de la pendiente, profundidad del agua subterránea) requieren verificación a nivel de sitio.",
+    "tr": "Yerel mikro iklim etkileri (kentsel ısı adası, yamaç yönü, yeraltı suyu derinliği) sahasal doğrulama gerektirir.",
+    "pt": "Os efeitos microclimáticos locais (ilha de calor urbana, exposição da encosta, profundidade do lençol freático) exigem verificação no local.",
+    "zh": "局部小气候效应（城市热岛效应、坡向、地下水埋深）需要进行场地方验证。",
+    "ru": "Эффекты локального микроклимата (остров городского тепла, крутизна и экспозиция склона, глубина залегания грунтовых вод) требуют проверки на уровне участка."
+  },
+  "Local microclimatic phenomena (e.g. steep valleys, urban heat islands) may deviate from regional grid resolution.": {
+    "en": "Local microclimatic phenomena (e.g. steep valleys, urban heat islands) may deviate from regional grid resolution.",
+    "ar": "قد تحيد ظواهر المناخ المحلي الدقيق (مثل الوديان الوعرة، جزر الحرارة الحضرية) عن دقة الشبكة الإقليمية.",
+    "fr": "Les phénomènes microclimatiques locaux (par ex. vallées encaissées, îlots de chaleur urbains) peuvent s'écarter de la résolution de la grille régionale.",
+    "es": "Los fenómenos microclimáticos locales (por ejemplo, valles pronunciados, islas de calor urbanas) pueden desviarse de la resolución de la cuadrícula regional.",
+    "tr": "Yerel mikro iklim olguları (örn. dik vadiler, kentsel ısı adaları) bölgesel şebeke çözünürlüğünden sapma gösterebilir.",
+    "pt": "Fenómenos microclimáticos locais (ex.: vales encaixados, ilhas de calor urbanas) podem divergir da resolução da grelha regional.",
+    "zh": "局部小气候现象（例如陡峭山谷、城市热岛效应）可能会偏离区域网格分辨率。",
+    "ru": "Местные микроклиматические явления (например, крутые долины, острова городского тепла) могут отличаться от разрешения региональной сетки."
+  },
+  "Locally Calculated Composite Risk Estimate (Not an official IPCC assessment report)": {
+    "en": "Locally Calculated Composite Risk Estimate (Not an official IPCC assessment report)",
+    "ar": "تقدير المخاطر المركبة المحسوب محلياً (ليس تقريراً رسمياً لتقييم IPCC)",
+    "fr": "Estimation du risque composite calculée localement (Pas un rapport d'évaluation officiel du GIEC)",
+    "es": "Estimación de riesgo compuesto calculada localmente (No es un informe de evaluación oficial del IPCC)",
+    "tr": "Yerel Olarak Hesaplanan Bileşik Risk Tahmini (Resmi bir IPCC değerlendirme raporu değildir)",
+    "pt": "Estimativa de Risco Composta Calculada Localmente (Não é um relatório de avaliação oficial do IPCC)",
+    "zh": "局部计算的复合风险估计（非官方IPCC评估报告）",
+    "ru": "Локально рассчитанная комплексная оценка рисков (не является официальным оценочным докладом IPCC)"
+  },
+  "Locally calculated composite climate risk indices informed by IPCC AR6 WG2 hazard-exposure-vulnerability concepts. Historical baseline derives from NASA POWER 30-year climatology; near-term projections derive from Open-Meteo CMIP6 (MRI-AGCM3-2-S).": {
+    "en": "Locally calculated composite climate risk indices informed by IPCC AR6 WG2 hazard-exposure-vulnerability concepts. Historical baseline derives from NASA POWER 30-year climatology; near-term projections derive from Open-Meteo CMIP6 (MRI-AGCM3-2-S).",
+    "ar": "مؤشرات المخاطر المناخية المركبة المحسوبة محلياً مستندة إلى مفاهيم المخاطر-التعرض-الضعف الواردة في تقرير التقييم السادس (AR6) للفريق الحكومي الدولي المعني بتغير المناخ (IPCC) WG2. تستمد خط الأساس التاريخي من بيانات المناخ لـ 30 عاماً من NASA POWER؛ بينما تستمد التوقعات قريب الأجل من Open-Meteo CMIP6 (MRI-AGCM3-2-S).",
+    "fr": "Indices de risque climatique composite calculés localement, fondés sur les concepts d'aléa, d'exposition et de vulnérabilité du GT2 du AR6 du GIEC. La base de référence historique provient de la climatologie sur 30 ans de NASA POWER ; les projections à court terme proviennent d'Open-Meteo CMIP6 (MRI-AGCM3-2-S).",
+    "es": "Índices de riesgo climático compuesto calculados localmente basados en los conceptos de amenaza-exposición-vulnerabilidad del AR6 WG2 del IPCC. La línea base histórica proviene de la climatología de 30 años de NASA POWER; las proyecciones a corto plazo provienen de Open-Meteo CMIP6 (MRI-AGCM3-2-S).",
+    "tr": "IPCC AR6 WG2 tehlike-maruziyet-vulnerabilite kavramlarıyla bilgilenen yerel olarak hesaplanmış bileşik iklim risk endeksleri. Tarihsel taban çizgisi NASA POWER 30 yıllık klimatolojisinden türetilmiştir; yakın vadeli projeksiyonlar Open-Meteo CMIP6 (MRI-AGCM3-2-S) kaynaklıdır.",
+    "pt": "Índices de risco climático composto calculados localmente, baseados nos conceitos de perigo-exposição-vulnerabilidade do IPCC AR6 WG2. A linha de base histórica provém da climatologia de 30 anos da NASA POWER; as projeções a curto prazo provêm do Open-Meteo CMIP6 (MRI-AGCM3-2-S).",
+    "zh": "基于IPCC AR6 WG2危险-暴露-脆弱性概念计算的局地复合气候风险指数。历史基准源自NASA POWER 30年气候学数据；近期预测源自Open-Meteo CMIP6（MRI-AGCM3-2-S）。",
+    "ru": "Локально рассчитанные комплексные индексы климатических рисков, основанные на концепциях опасности-воздействия-уязвимости из доклада IPCC AR6 WG2. Историческая база данных получена на основе 30-летней климатологии NASA POWER; краткосрочные прогнозы получены с использованием Open-Meteo CMIP6 (MRI-AGCM3-2-S)."
+  },
+  "Location demonstrates": {
+    "en": "Location demonstrates",
+    "ar": "يوضح الموقع",
+    "fr": "L'emplacement démontre",
+    "es": "La ubicación demuestra",
+    "tr": "Konum şu özelliği göstermektedir",
+    "pt": "O local demonstra",
+    "zh": "该地点表现出",
+    "ru": "Местоположение демонстрирует"
+  },
+  "Loss of chlorophyll pigments while leaf structure remains intact": {
+    "en": "Loss of chlorophyll pigments while leaf structure remains intact",
+    "ar": "فقدان اصباغ الكلوروفيل مع بقاء هيكل الورقة سليماً",
+    "fr": "Perte de pigments chlorophylliens tandis que la structure de la feuille reste intacte",
+    "es": "Pérdida de pigmentos de clorofila mientras la estructura de la hoja permanece intacta",
+    "tr": "Yaprak yapısı sağlam kalırken klorofil pigmentlerinin kaybolması",
+    "pt": "Perda de pigmentos de clorofila enquanto a estrutura foliar permanece intacta",
+    "zh": "叶绿素色素流失，但叶片结构保持完整",
+    "ru": "Потеря пигментов хлорофилла при сохранении структуры листа"
+  },
+  "Low Suitability": {
+    "en": "Low Suitability",
+    "ar": "ملائمة منخفضة",
+    "fr": "Faible aptitude",
+    "es": "Baja idoneidad",
+    "tr": "Düşük Uygunluk",
+    "pt": "Baixa Aptidão",
+    "zh": "适宜性低",
+    "ru": "Низкая пригодность"
+  },
+  "Low Vulnerability": {
+    "en": "Low Vulnerability",
+    "ar": "ضعف منخفض",
+    "fr": "Faible vulnérabilité",
+    "es": "Baja vulnerabilidad",
+    "tr": "Düşük Vulnerabilite",
+    "pt": "Baixa Vulnerabilidade",
+    "zh": "低脆弱性",
+    "ru": "Низкая уязвимость"
+  },
+  "Low Water Stress (Adequate Moisture)": {
+    "en": "Low Water Stress (Adequate Moisture)",
+    "ar": "إجهاد مائي منخفض (رطوبة كافية)",
+    "fr": "Faible stress hydrique (Humidité adéquate)",
+    "es": "Bajo estrés hídrico (humedad adecuada)",
+    "tr": "Düşük Su Stresi (Yeterli Nem)",
+    "pt": "Baixo Stress Hídrico (Humidade Adequada)",
+    "zh": "低水分胁迫（水分充足）",
+    "ru": "Низкий водный стресс (достаточное увлажнение)"
+  },
+  "Low-to-Medium Water Stress": {
+    "en": "Low-to-Medium Water Stress",
+    "ar": "إجهاد مائي من منخفض إلى متوسط",
+    "fr": "Stress hydrique faible à moyen",
+    "es": "Estrés hídrico de bajo a medio",
+    "tr": "Düşük-Orta Su Stresi",
+    "pt": "Stress Hídrico Baixo a Médio",
+    "zh": "中低水分胁迫",
+    "ru": "Низкий и умеренный водный стресс"
+  },
+  "MWh/yr clean power operational": {
+    "en": "MWh/yr clean power operational",
+    "ar": "MWh/yr من الطاقة النظيفة التشغيلية",
+    "fr": "MWh/an d'énergie propre opérationnelle",
+    "es": "MWh/año de energía limpia operativa",
+    "tr": "MWh/yıl temiz güç faaliyette",
+    "pt": "MWh/ano de energia limpa operacional",
+    "zh": "MWh/年清洁电力运行",
+    "ru": "МВт·ч/год чистой энергии в эксплуатации"
+  },
+  "Maintain current irrigation and nutritional fertigation regimen.": {
+    "en": "Maintain current irrigation and nutritional fertigation regimen.",
+    "ar": "الحفاظ على برنامج الري والتسميد الغذائي الحالي.",
+    "fr": "Maintenir le programme actuel d'irrigation et de fertigation nutritionnelle.",
+    "es": "Mantener el régimen actual de riego y fertirriego nutricional.",
+    "tr": "Mevcut sulama ve besinsel fertigasyon rejimini koruyun.",
+    "pt": "Manter o regime atual de irrigação e fertirrigação nutricional.",
+    "zh": "维持当前的灌溉和营养水肥方案。",
+    "ru": "Поддерживайте текущий режим орошения и питательной фертигации."
+  },
+  "Marginally Suitable": {
+    "en": "Marginally Suitable",
+    "ar": "ملائم هامشياً",
+    "fr": "Marginalement apte",
+    "es": "Marginalmente apto",
+    "tr": "Marjinal Uygun",
+    "pt": "Marginalmente Apto",
+    "zh": "勉强适宜",
+    "ru": "Условно пригоден"
+  },
+  "Mediterranean / Humid Subtropical Climate": {
+    "en": "Mediterranean / Humid Subtropical Climate",
+    "ar": "مناخ متوسطي / شبه استوائي رطب",
+    "fr": "Climat méditerranéen / subtropical humide",
+    "es": "Clima mediterráneo / subtropical húmedo",
+    "tr": "Akdeniz / Nemli Subtropikal İklim",
+    "pt": "Clima Mediterrânico / Subtropical Húmido",
+    "zh": "地中海/湿润亚热带气候",
+    "ru": "Средиземноморский / влажный субтропический климат"
+  },
+  "Medium Water Stress": {
+    "en": "Medium Water Stress",
+    "ar": "إجهاد مائي متوسط",
+    "fr": "Stress hydrique moyen",
+    "es": "Estrés hídrico moderado",
+    "tr": "Orta Su Stresi",
+    "pt": "Stress Hídrico Médio",
+    "zh": "中度水分胁迫",
+    "ru": "Умеренный водный стресс"
+  },
+  "Model-Generated Estimation from Documented Scientific Emission Factors": {
+    "en": "Model-Generated Estimation from Documented Scientific Emission Factors",
+    "ar": "تقدير مُتخلَق بالنموذج مستند إلى عوامل الانبعاثات العلمية الموثقة",
+    "fr": "Estimation générée par modèle à partir de facteurs d'émission scientifiques documentés",
+    "es": "Estimación generada por modelo a partir de factores de emisión científicos documentados",
+    "tr": "Belgelenmiş Bilimsel Emisyon Faktörlerinden Model Tabanlı Tahmin",
+    "pt": "Estimativa Gerada por Modelo a partir de Fatores de Emissão Científicos Documentados",
+    "zh": "根据有据可查的科学排放因子通过模型生成的估计值",
+    "ru": "Сгенерированная моделью оценка на основе документированных научных коэффициентов выбросов"
+  },
+  "Model-Generated Evaluation from NASA Climatology & FAO Boundary Limits": {
+    "en": "Model-Generated Evaluation from NASA Climatology & FAO Boundary Limits",
+    "ar": "تقييم مُتخلَق بالنموذج مستند إلى علم المناخ لـ NASA وحدود منظمة الأغذية والزراعة (FAO)",
+    "fr": "Évaluation générée par modèle à partir de la climatologie NASA et des limites frontières FAO",
+    "es": "Evaluación generada por modelo a partir de la climatología de la NASA y los límites de los 56 de la FAO (FAO-56)",
+    "tr": "NASA Klimatolojisi ve FAO Sınır Limitlerinden Model Tabanlı Değerlendirme",
+    "pt": "Avaliação Gerada por Modelo a partir da Climatologia da NASA e dos Limites de Limiar da FAO",
+    "zh": "基于NASA气候学与FAO边界限制的模型生成评估",
+    "ru": "Сгенерированная моделью оценка на основе климатологии NASA и предельных значений FAO"
+  },
+  "Model-Generated Extrapolation from Satellite/Reanalysis WS10M": {
+    "en": "Model-Generated Extrapolation from Satellite/Reanalysis WS10M",
+    "ar": "استقراء مُتخلَق بالنموذج من بيانات الأقمار الصناعية / إعادة التحليل WS10M",
+    "fr": "Extrapolation générée par modèle à partir des données satellite / de réanalyse WS10M",
+    "es": "Extrapolación generada por modelo a partir de satélite/reanálisis WS10M",
+    "tr": "Uydu/Yeniden Analiz WS10M Verilerinden Model Tabanlı Ekstrapolasyon",
+    "pt": "Extrapolação Gerada por Modelo a partir de Satélite/Reanálise WS10M",
+    "zh": "基于卫星/再分析资料WS10M的模型生成外推值",
+    "ru": "Сгенерированная моделью экстраполяция на основе спутниковых данных и реанализа WS10M"
+  },
+  "Model-Generated Physical Calculation from Observed Satellite GHI": {
+    "en": "Model-Generated Physical Calculation from Observed Satellite GHI",
+    "ar": "حساب فيزيائي مُتخلَق بالنموذج من الإشعاع الشمسي العالمي المرصود (GHI)",
+    "fr": "Calcul physique généré par modèle à partir de l'IRG (GHI) satellite observé",
+    "es": "Cálculo físico generado por modelo a partir de la irradiación horizontal global (GHI) observada por satélite",
+    "tr": "Gözlemlenen Uydu GHI Değerlerinden Model Tabanlı Fiziksel Hesaplama",
+    "pt": "Cálculo Físico Gerado por Modelo a partir de GHI Observado por Satélite",
+    "zh": "基于观测卫星GHI的模型生成物理计算值",
+    "ru": "Сгенерированный моделью физический расчет на основе наблюдаемой спутниковой GHI"
+  },
+  "Modeled Engineering Estimate (Requires local vendor quote verification)": {
+    "en": "Modeled Engineering Estimate (Requires local vendor quote verification)",
+    "ar": "تقدير هندسي مُصاغ بنموذج (يتطلب التحقق من عرض سعر المورّد المحلي)",
+    "fr": "Estimation d'ingénierie modélisée (Nécessite une vérification des devis des fournisseurs locaux)",
+    "es": "Estimación de ingeniería modelada (requiere verificación de cotización de proveedores locales)",
+    "tr": "Modellenmiş Mühendislik Tahmini (Yerel tedarikçi teklifi doğrulaması gerektirir)",
+    "pt": "Estimativa de Engenharia Modelada (Requer verificação de orçamento de fornecedor local)",
+    "zh": "模型生成的工程估算（需要当地供应商报价验证）",
+    "ru": "Моделируемая инженерная оценка (требуется проверка местных коммерческих предложений)"
+  },
+  "Moderate": {
+    "en": "Moderate",
+    "ar": "معتدل",
+    "fr": "Modéré",
+    "es": "Moderado",
+    "tr": "Orta",
+    "pt": "Moderado",
+    "zh": "中等",
+    "ru": "Умеренный"
+  },
+  "Moderate Potential": {
+    "en": "Moderate Potential",
+    "ar": "إمكانيات معتدلة",
+    "fr": "Potentiel modéré",
+    "es": "Potencial moderado",
+    "tr": "Orta Potansiyel",
+    "pt": "Potencial Moderado",
+    "zh": "中等潜力",
+    "ru": "Умеренный потенциал"
+  },
+  "Moderate Vulnerability": {
+    "en": "Moderate Vulnerability",
+    "ar": "ضعف متوسط",
+    "fr": "Vulnérabilité modérée",
+    "es": "Vulnerabilidad moderada",
+    "tr": "Orta Vulnerabilite",
+    "pt": "Vulnerabilidade Moderada",
+    "zh": "中等脆弱性",
+    "ru": "Умеренная уязвимость"
+  },
+  "Moderately Suitable": {
+    "en": "Moderately Suitable",
+    "ar": "ملائم بدرجة معتدلة",
+    "fr": "Moyennement apte",
+    "es": "Moderadamente apto",
+    "tr": "Orta Düzeyde Uygun",
+    "pt": "Moderadamente Apto",
+    "zh": "中度适宜",
+    "ru": "Умеренно пригоден"
+  },
+  "Monitor satellite NDVI greenness trajectories across growing season.": {
+    "en": "Monitor satellite NDVI greenness trajectories across growing season.",
+    "ar": "مراقبة مسارات الاخضرار لمؤشر الاختلاف الغطاء النباتي الطبيعي NDVI عبر موسم النمو.",
+    "fr": "Surveiller les trajectoires de verdure NDVI par satellite tout au long de la saison de croissance.",
+    "es": "Monitorear las trayectorias de verdor del NDVI satelital durante toda la temporada de cultivo.",
+    "tr": "Büyüme sezonu boyunca uydu NDVI yeşillik yörüngelerini izleyin.",
+    "pt": "Monitorizar as trajetórias de verdejamento do NDVI por satélite ao longo da estação de crescimento.",
+    "zh": "监测整个生长季的卫星NDVI植被绿度轨迹。",
+    "ru": "Мониторьте траектории вегетации по спутниковым индексам NDVI в течение вегетационного периода."
+  },
+  "Monthly climatology reflects 30-year NASA MERRA-2 and GEOS reanalysis baselines.": {
+    "en": "Monthly climatology reflects 30-year NASA MERRA-2 and GEOS reanalysis baselines.",
+    "ar": "يعكس علم المناخ الشهري خطوط الأساس لإعادة التحليل MERRA-2 و GEOS لمدة 30 عاماً من ناسا (NASA).",
+    "fr": "La climatologie mensuelle reflète les bases de référence de réanalyse NASA MERRA-2 et GEOS sur 30 ans.",
+    "es": "La climatología mensual refleja las líneas base de reanálisis NASA MERRA-2 y GEOS de 30 años.",
+    "tr": "Aylık klimatoloji, 30 yıllık NASA MERRA-2 ve GEOS yeniden analiz taban çizgilerini yansıtır.",
+    "pt": "A climatologia mensal reflete as linhas de base de reanálise NASA MERRA-2 e GEOS de 30 anos.",
+    "zh": "月度气候学反映了30年的NASA MERRA-2和GEOS再分析基准。",
+    "ru": "Месячная климатология отражает базовые показатели 30-летнего реанализа NASA MERRA-2 и GEOS."
+  },
+  "NASA POWER Climatology": {
+    "en": "NASA POWER Climatology",
+    "ar": "علم المناخ من NASA POWER",
+    "fr": "Climatologie NASA POWER",
+    "es": "Climatología NASA POWER",
+    "tr": "NASA POWER Klimatolojisi",
+    "pt": "Climatologia NASA POWER",
+    "zh": "NASA POWER 气候学",
+    "ru": "Климатология NASA POWER"
+  },
+  "NASA POWER Climatology (30-Year Solar/Wind/Precip)": {
+    "en": "NASA POWER Climatology (30-Year Solar/Wind/Precip)",
+    "ar": "مناخ NASA POWER (بيانات الطاقة الشمسية/الرياح/الهطول لمدة 30 عاماً)",
+    "fr": "Climatologie NASA POWER (Solaire/Vent/Précipitations sur 30 ans)",
+    "es": "Climatología de NASA POWER (Solar/Viento/Precipitación a 30 años)",
+    "de": "NASA POWER Klimatologie (30-jährige Solar-, Wind- und Niederschlagsdaten)",
+    "tr": "NASA POWER Klimatolojisi (30 Yıllık Güneş/Rüzgar/Yağış)",
+    "pt": "Climatologia NASA POWER (Solar/Eólica/Precipitação de 30 Anos)",
+    "zh": "NASA POWER 气候学（30年太阳能/风能/降水）",
+    "ru": "Климатология NASA POWER (30-летние данные по солнечному излучению, ветру и осадкам)"
+  },
+  "Nitrogen or Iron (Fe) deficiency induced by alkaline soil pH (>7.5)": {
+    "en": "Nitrogen or Iron (Fe) deficiency induced by alkaline soil pH (>7.5)",
+    "ar": "نقص النيتروجين أو الحديد (Fe) الناجم عن ارتفاع درجة الحموضة القلوية للتربة (>7.5)",
+    "fr": "Carence en azote ou en fer (Fe) induite par un pH de sol alcalin (>7,5)",
+    "es": "Deficiencia de nitrógeno o hierro (Fe) inducida por un pH de suelo alcalino (>7.5)",
+    "de": "Stickstoff- oder Eisenmangel (Fe), verursacht durch alkalischen Boden-pH-Wert (>7,5)",
+    "tr": "Alkali toprak pH'ı (>7.5) nedeniyle oluşan Azot veya Demir (Fe) noksanlığı",
+    "pt": "Deficiência de Nitrogênio ou Ferro (Fe) induzida por pH de solo alcalino (>7,5)",
+    "zh": "土壤碱性 pH 值（>7.5）诱导的氮素或铁（Fe）缺乏",
+    "ru": "Дефицит азота или железа (Fe), вызванный щелочной реакцией почвы (pH > 7.5)"
+  },
+  "Not Suitable (High Risk)": {
+    "en": "Not Suitable (High Risk)",
+    "ar": "غير مناسب (خطورة عالية)",
+    "fr": "Non adapté (Risque élevé)",
+    "es": "No apto (Alto riesgo)",
+    "de": "Nicht geeignet (Hohes Risiko)",
+    "tr": "Uygun Değil (Yüksek Risk)",
+    "pt": "Não Adequado (Alto Risco)",
+    "zh": "不适宜（高风险）",
+    "ru": "Непригодно (высокий риск)"
+  },
+  "Notice: This analysis is an AI-assisted observational assessment based on computer vision. It does not constitute a certified laboratory phytopathological diagnosis. Confirm with local agricultural extension specialists before applying chemical interventions.": {
+    "en": "Notice: This analysis is an AI-assisted observational assessment based on computer vision. It does not constitute a certified laboratory phytopathological diagnosis. Confirm with local agricultural extension specialists before applying chemical interventions.",
+    "ar": "تنبيه: هذا التحليل هو تقييم رصدي مدعوم بالذكاء الاصطناعي يعتمد على الرؤية الحاسوبية. ولا يُعد تشخيصاً أمراضياً نباتياً مخبرياً معتمداً. يرجى التأكيد مع أخصائيي الإرشاد الزراعي المحليين قبل تطبيق أي تدخلات كيميائية.",
+    "fr": "Avis : Cette analyse est une évaluation d'observation assistée par IA basée sur la vision par ordinateur. Elle ne constitue pas un diagnostic phytopathologique de laboratoire certifié. À confirmer auprès de conseillers agricoles locaux avant toute intervention chimique.",
+    "es": "Aviso: Este análisis es una evaluación observacional asistida por IA basada en visión artificial. No constituye un diagnóstico fitosanitario de laboratorio certificado. Confirme con especialistas de extensión agrícola local antes de aplicar intervenciones químicas.",
+    "de": "Hinweis: Diese Analyse ist eine KI-gestützte Beobachtungseinschätzung auf Basis von Computer Vision. Sie stellt keine zertifizierte laborbasierte phytopathologische Diagnose dar. Bestätigen Sie die Befunde mit lokalen Agrarberatungsstellen, bevor Sie chemische Maßnahmen ergreifen.",
+    "tr": "Bilgilendirme: Bu analiz, bilgisayarlı görü tabanlı yapay zeka destekli bir gözlemsel değerlendirmedir. Sertifikalı bir laboratuvar fitopatolojik tanısı niteliği taşımaz. Kimyasal müdahalelerde bulunmadan önce yerel ziraat odaları veya tarım uzmanlarıyla doğrulayın.",
+    "pt": "Aviso: Esta análise é uma avaliação observacional assistida por IA baseada em visão computacional. Não constitui um diagnóstico fitopatológico laboratorial certificado. Confirme com especialistas de extensão agrícola local antes de aplicar intervenções químicas.",
+    "zh": "注意：本分析是基于计算机视觉的 AI 辅助观测评估，不构成经认证的实验室植物病理学诊断。在采取化学干预措施之前，请与当地农业技术推广专家确认。",
+    "ru": "Внимание: данный анализ представляет собой наблюдательную оценку на базе ИИ с использованием компьютерного зрения. Он не заменяет сертифицированный лабораторный фитопатологический диагноз. Проконсультируйтесь с местными специалистами агрономической службы перед применением химических средств."
+  },
+  "Observed / Model-Derived Hydrological Climatology": {
+    "en": "Observed / Model-Derived Hydrological Climatology",
+    "ar": "المناخ الهيدرولوجي المرصد / المستمد من النماذج",
+    "fr": "Climatologie hydrologique observée / issue de modèles",
+    "es": "Climatología hidrológica observada / derivada de modelos",
+    "de": "Beobachtete / modellbasierte hydrologische Klimatologie",
+    "tr": "Gözlemsel / Model Türevli Hidrolojik Klimatoloji",
+    "pt": "Climatologia Hidrológica Observada / Derivada de Modelos",
+    "zh": "观测/模型衍生水文气候学",
+    "ru": "Наблюдаемая / полученная из моделей гидрологическая климатология"
+  },
+  "Observed / Validated Climatology": {
+    "en": "Observed / Validated Climatology",
+    "ar": "المناخ المرصد / المُحقق",
+    "fr": "Climatologie observée / validée",
+    "es": "Climatología observada / validada",
+    "de": "Beobachtete / validierte Klimatologie",
+    "tr": "Gözlemsel / Doğrulanmış Klimatoloji",
+    "pt": "Climatologia Observada / Validada",
+    "zh": "观测/验证气候学",
+    "ru": "Наблюдаемая / валидированная климатология"
+  },
+  "Olive Pomace & Prunings": {
+    "en": "Olive Pomace & Prunings",
+    "ar": "تفوم وبقايا تقليم الزيتون",
+    "fr": "Grignons d'olive et résidus de taille",
+    "es": "Orujo de aceituna y restos de poda",
+    "de": "Oliventrester und -schnitt",
+    "tr": "Zeytin Prina ve Budama Artıkları",
+    "pt": "Bagaço e Podas de Oliva",
+    "zh": "橄榄果渣与修剪枝条",
+    "ru": "Жмых и обрезки олив"
+  },
+  "Onshore Wind Turbine": {
+    "en": "Onshore Wind Turbine",
+    "ar": "توربينات رياح برية",
+    "fr": "Éolienne terrestre",
+    "es": "Aerogenerador terrestre",
+    "de": "Onshore-Windkraftanlage",
+    "tr": "Kara Tipi (Onshore) Rüzgar Türbini",
+    "pt": "Turbina Eólica Onshore",
+    "zh": "陆上风力发电机",
+    "ru": "Наземная ветроэнергетическая установка"
+  },
+  "Open-Elevation Service": {
+    "en": "Open-Elevation Service",
+    "ar": "خدمة الارتفاعات المفتوحة (Open-Elevation)",
+    "fr": "Service Open-Elevation",
+    "es": "Servicio Open-Elevation",
+    "de": "Open-Elevation-Dienst",
+    "tr": "Open-Elevation Servisi",
+    "pt": "Serviço Open-Elevation",
+    "zh": "Open-Elevation 高程服务",
+    "ru": "Сервис Open-Elevation"
+  },
+  "Open-Meteo & OpenStreetMap Geocoding": {
+    "en": "Open-Meteo & OpenStreetMap Geocoding",
+    "ar": "ترميز جغرافي بواسطة Open-Meteo و OpenStreetMap",
+    "fr": "Géocodage Open-Meteo & OpenStreetMap",
+    "es": "Geocodificación de Open-Meteo y OpenStreetMap",
+    "de": "Open-Meteo & OpenStreetMap Geokodierung",
+    "tr": "Open-Meteo & OpenStreetMap Coğrafi Konum Kodlama (Geocoding)",
+    "pt": "Geocodificação Open-Meteo & OpenStreetMap",
+    "zh": "Open-Meteo 与 OpenStreetMap 地理编码",
+    "ru": "Геокодирование Open-Meteo & OpenStreetMap"
+  },
+  "Open-Meteo API": {
+    "en": "Open-Meteo API",
+    "ar": "واجهة برمجة التطبيقات Open-Meteo API",
+    "fr": "API Open-Meteo",
+    "es": "API de Open-Meteo",
+    "de": "Open-Meteo API",
+    "tr": "Open-Meteo API",
+    "pt": "API Open-Meteo",
+    "zh": "Open-Meteo API",
+    "ru": "API Open-Meteo"
+  },
+  "Open-Meteo CMIP6 Climate API (MRI-AGCM3-2-S High-Res)": {
+    "en": "Open-Meteo CMIP6 Climate API (MRI-AGCM3-2-S High-Res)",
+    "ar": "واجهة برمجة تطبيقات المناخ Open-Meteo CMIP6 (MRI-AGCM3-2-S عالي الدقة)",
+    "fr": "API climatique Open-Meteo CMIP6 (MRI-AGCM3-2-S Haute Résolution)",
+    "es": "API climática CMIP6 de Open-Meteo (MRI-AGCM3-2-S de alta resolución)",
+    "de": "Open-Meteo CMIP6 Klima-API (MRI-AGCM3-2-S High-Res)",
+    "tr": "Open-Meteo CMIP6 İklim API (MRI-AGCM3-2-S Yüksek Çözünürlüklü)",
+    "pt": "API Climática Open-Meteo CMIP6 (MRI-AGCM3-2-S de Alta Resolução)",
+    "zh": "Open-Meteo CMIP6 气候 API（MRI-AGCM3-2-S 高分辨率）",
+    "ru": "Климатический API Open-Meteo CMIP6 (MRI-AGCM3-2-S высокого разрешения)"
+  },
+  "Open-Meteo CMIP6 Climate API (Unavailable)": {
+    "en": "Open-Meteo CMIP6 Climate API (Unavailable)",
+    "ar": "واجهة برمجة تطبيقات المناخ Open-Meteo CMIP6 (غير متاحة)",
+    "fr": "API climatique Open-Meteo CMIP6 (Indisponible)",
+    "es": "API climática CMIP6 de Open-Meteo (No disponible)",
+    "de": "Open-Meteo CMIP6 Klima-API (Nicht verfügbar)",
+    "tr": "Open-Meteo CMIP6 İklim API (Kullanılamıyor)",
+    "pt": "API Climática Open-Meteo CMIP6 (Indisponível)",
+    "zh": "Open-Meteo CMIP6 气候 API（不可用）",
+    "ru": "Климатический API Open-Meteo CMIP6 (недоступно)"
+  },
+  "OpenStreetMap Nominatim": {
+    "en": "OpenStreetMap Nominatim",
+    "ar": "OpenStreetMap Nominatim",
+    "fr": "OpenStreetMap Nominatim",
+    "es": "Nominatim de OpenStreetMap",
+    "de": "OpenStreetMap Nominatim",
+    "tr": "OpenStreetMap Nominatim",
+    "pt": "OpenStreetMap Nominatim",
+    "zh": "OpenStreetMap Nominatim",
+    "ru": "OpenStreetMap Nominatim"
+  },
+  "Optimal vegetative photosynthetic functioning": {
+    "en": "Optimal vegetative photosynthetic functioning",
+    "ar": "أداء التمثيل الضوئي الخضري الأمثل",
+    "fr": "Fonctionnement photosynthétique végétatif optimal",
+    "es": "Funcionamiento fotosintético vegetativo óptimo",
+    "de": "Optimales vegetatives photosynthetisches Funktionieren",
+    "tr": "Optimal bitkisel fotosentetik işleyiş",
+    "pt": "Funcionamento fotossintético vegetativo ideal",
+    "zh": "最佳营养体光合功能",
+    "ru": "Оптимальное вегетативное фотосинтетическое функционирование"
+  },
+  "P / PET ratio": {
+    "en": "P / PET ratio",
+    "ar": "نسبة الهطول (P) إلى التبخر والنتَح المرجعي (PET)",
+    "fr": "Rapport P / ETP",
+    "es": "Relación P / PET",
+    "de": "Niederschlags-Verdunstungs-Verhältnis (P / PET)",
+    "tr": "P / PET oranı",
+    "pt": "Razão P / ETP",
+    "zh": "P / PET 比率",
+    "ru": "Соотношение осадков к испаряемости (P / PET)"
+  },
+  "PV Module Efficiency:": {
+    "en": "PV Module Efficiency:",
+    "ar": "كفاءة وحدة الخلايا الكهروضوئية:",
+    "fr": "Rendement du module PV :",
+    "es": "Eficiencia del módulo fotovoltaico:",
+    "de": "PV-Modulwirkungsgrad:",
+    "tr": "PV Modül Verimi:",
+    "pt": "Eficiência do Módulo FV:",
+    "zh": "光伏组件效率：",
+    "ru": "КПД фотоэлектрического модуля:"
+  },
+  "Performance Ratio (PR):": {
+    "en": "Performance Ratio (PR):",
+    "ar": "نسبة الأداء (PR):",
+    "fr": "Rapport de performance (PR) :",
+    "es": "Ratio de rendimiento (PR):",
+    "de": "Performance Ratio (PR):",
+    "tr": "Performans Oranı (PR):",
+    "pt": "Taxa de Desempenho (PR):",
+    "zh": "性能比（PR）：",
+    "ru": "Коэффициент производительности (PR):"
+  },
+  "Permanent century-scale recalcitrant soil carbon sink, enhances cation exchange capacity.": {
+    "en": "Permanent century-scale recalcitrant soil carbon sink, enhances cation exchange capacity.",
+    "ar": "مصرف كربوني دائم للتربة ومقاوم للتحلل على نطاق قرني، يعزز قدرة تبادل الكاتيونات.",
+    "fr": "Puits de carbone du sol récalcitrant permanent à l'échelle séculaire, améliore la capacité d'échange cationique.",
+    "es": "Sumidero de carbono en el suelo recalcitrante y permanente a escala centenaria, mejora la capacidad de intercambio catiónico.",
+    "de": "Permanente, jahrhundertealte, stabile Bodenkohlenstoffsenke, verbessert die Kationenaustauschkapazität.",
+    "tr": "Yüzyıllık kalıcı, dirençli toprak karbon yutağı; katyon değişim kapasitesini artırır.",
+    "pt": "Sumidouro de carbono do solo recalcitrante permanente em escala centenária, melhora a capacidade de troca catiônica.",
+    "zh": "永久性百年尺度难降解土壤碳汇，增强阳离子交换量。",
+    "ru": "Постоянный сток почвенного углерода векового масштаба, повышает емкость катионного обмена."
+  },
+  "Phase 1: Foundation & Soil Preparation (Months 1 - 3)": {
+    "en": "Phase 1: Foundation & Soil Preparation (Months 1 - 3)",
+    "ar": "المرحلة 1: التأسيس وإعداد التربة (الشهر 1 - 3)",
+    "fr": "Phase 1 : Fondation et préparation du sol (Mois 1 à 3)",
+    "es": "Fase 1: Cimientos y preparación del suelo (Meses 1 - 3)",
+    "de": "Phase 1: Grundlagen und Bodenvorbereitung (Monate 1 – 3)",
+    "tr": "Aşama 1: Temel & Toprak Hazırlığı (1 - 3. Aylar)",
+    "pt": "Fase 1: Fundação & Preparação do Solo (Meses 1 - 3)",
+    "zh": "第一阶段：基础与土壤准备（第 1 - 3 个月）",
+    "ru": "Этап 1: Закладка и подготовка почвы (месяцы 1–3)"
+  },
+  "Phase 2: Renewable Energy & Clean Pumping (Months 4 - 6)": {
+    "en": "Phase 2: Renewable Energy & Clean Pumping (Months 4 - 6)",
+    "ar": "المرحلة 2: الطاقة المتجددة وضخ المياه النظيف (الشهر 4 - 6)",
+    "fr": "Phase 2 : Énergie renouvelable et pompage propre (Mois 4 à 6)",
+    "es": "Fase 2: Energías renovables y bombeo limpio (Meses 4 - 6)",
+    "de": "Phase 2: Erneuerbare Energien und saubere Bewässerung (Monate 4 – 6)",
+    "tr": "Aşama 2: Yenilenebilir Enerji & Temiz Pompalama (4 - 6. Aylar)",
+    "pt": "Fase 2: Energia Renovável & Bombeamento Limpo (Meses 4 - 6)",
+    "zh": "第二阶段：可再生能源与清洁抽水（第 4 - 6 个月）",
+    "ru": "Этап 2: Возобновляемая энергетика и экологичное насосное оборудование (месяцы 4–6)"
+  },
+  "Phase 3: High-Efficiency Drip Irrigation & Planting (Months 7 - 9)": {
+    "en": "Phase 3: High-Efficiency Drip Irrigation & Planting (Months 7 - 9)",
+    "ar": "المرحلة 3: الري بالتنقيط عالي الكفاءة والزراعة (الشهر 7 - 9)",
+    "fr": "Phase 3 : Irrigation goutte-à-goutte haute efficacité et plantation (Mois 7 à 9)",
+    "es": "Fase 3: Riego por goteo de alta eficiencia y plantación (Meses 7 - 9)",
+    "de": "Phase 3: Hocheffiziente Tröpfchenbewässerung und Pflanzung (Monate 7 – 9)",
+    "tr": "Aşama 3: Yüksek Verimli Damla Sulama & Dikim (7 - 9. Aylar)",
+    "pt": "Fase 3: Irrigação por Gotejamento de Alta Eficiência & Plantio (Meses 7 - 9)",
+    "zh": "第三阶段：高效滴灌与种植（第 7 - 9 个月）",
+    "ru": "Этап 3: Высокоэффективное капельное орошение и посадка (месяцы 7–9)"
+  },
+  "Phase 4: Circular Biomass Valorization & Monitoring (Months 10 - 12)": {
+    "en": "Phase 4: Circular Biomass Valorization & Monitoring (Months 10 - 12)",
+    "ar": "المرحلة 4: تثمين الكتلة الحيوية الدائرية والرصد (الشهر 10 - 12)",
+    "fr": "Phase 4 : Valorisation de la biomasse circulaire et suivi (Mois 10 à 12)",
+    "es": "Fase 4: Valorización de biomasa circular y seguimiento (Meses 10 - 12)",
+    "de": "Phase 4: Kreislauforientierte Biomasseverwertung und Monitoring (Monate 10 – 12)",
+    "tr": "Aşama 4: Döngüsel Biyokütle Değerlendirme & İzleme (10 - 12. Aylar)",
+    "pt": "Fase 4: Valorização de Biomassa Circular & Monitoramento (Meses 10 - 12)",
+    "zh": "第四阶段：循环生物质高值化利用与监测（第 10 - 12 个月）",
+    "ru": "Этап 4: Утилизация циркулярной биомассы и мониторинг (месяцы 10–12)"
+  },
+  "Photosynthetic inhibition, thermal crop stress, elevated evaporative demand": {
+    "en": "Photosynthetic inhibition, thermal crop stress, elevated evaporative demand",
+    "ar": "تثبيط التمثيل الضوئي، الإجهاد الحراري للمحاصيل، ارتفاع الطلب التبخيري",
+    "fr": "Inhibition photosynthétique, stress thermique des cultures, demande évaporative élevée",
+    "es": "Inhibición fotosintética, estrés térmico en cultivos, demanda evaporativa elevada",
+    "de": "Photosynthesehemmung, thermischer Kulturpflanzenstress, erhöhter Verdunstungsbedarf",
+    "tr": "Fotosentetik inhibisyon, bitkide termal stres, yükselen buharlaşma talebi",
+    "pt": "Inibição fotossintética, estresse térmico na cultura, demanda evaporativa elevada",
+    "zh": "光合抑制、作物热胁迫、蒸发需求增加",
+    "ru": "Ингибирование фотосинтеза, термический стресс культур, повышенный спрос на испарение"
+  },
+  "Precision Drip Irrigation": {
+    "en": "Precision Drip Irrigation",
+    "ar": "الري بالتنقيط الدقيق",
+    "fr": "Irrigation goutte-à-goutte de précision",
+    "es": "Riego por goteo de precisión",
+    "de": "Präzisions-Tröpfchenbewässerung",
+    "tr": "Hassas Damla Sulama",
+    "pt": "Irrigação por Gotejamento de Precisão",
+    "zh": "精准滴灌",
+    "ru": "Точное капельное орошение"
+  },
+  "Precision Nitrogen Management": {
+    "en": "Precision Nitrogen Management",
+    "ar": "الإدارة الدقيقة للنيتروجين",
+    "fr": "Gestion azotée de précision",
+    "es": "Gestión de nitrógeno de precisión",
+    "de": "Präzises Stickstoffmanagement",
+    "tr": "Hassas Azot Yönetimi",
+    "pt": "Manejo de Nitrogênio de Precisão",
+    "zh": "精准氮肥管理",
+    "ru": "Точное управление азотным питанием"
+  },
+  "Procure and commission": {
+    "en": "Procure and commission",
+    "ar": "توريد وتشغيل",
+    "fr": "Acquérir et mettre en service",
+    "es": "Adquirir y poner en marcha",
+    "de": "Beschaffen und in Betrieb nehmen",
+    "tr": "Tedarik edin ve devreye alın",
+    "pt": "Adquirir e comissionar",
+    "zh": "采购与调试",
+    "ru": "Закупить и ввести в эксплуатацию"
+  },
+  "Protected Greenhouse Structure": {
+    "en": "Protected Greenhouse Structure",
+    "ar": "هيكل بيت محمي",
+    "fr": "Structure de serre protégée",
+    "es": "Estructura de invernadero protegido",
+    "de": "Geschützte Gewächshausstruktur",
+    "tr": "Korumalı Sera Yapısı",
+    "pt": "Estrutura de Casa de Vegetação Protegida",
+    "zh": "保护性温室结构",
+    "ru": "Защищенная теплично-парниковая конструкция"
+  },
+  "Re-upload a clear, well-focused close-up photograph of the leaf surface.": {
+    "en": "Re-upload a clear, well-focused close-up photograph of the leaf surface.",
+    "ar": "إعادة تحميل صورة مقربة واضحة ومركزة بدقة لسطح الورقة.",
+    "fr": "Téléchargez à nouveau une photographie rapprochée, claire et nette de la surface de la feuille.",
+    "es": "Vuelva a cargar una fotografía en primer plano de la superficie de la hoja que sea clara y esté bien enfocada.",
+    "de": "Laden Sie ein scharfes, gut fokussiertes Nahaufnahmefoto der Blattoberfläche erneut hoch.",
+    "tr": "Yaprak yüzeyinin net, iyi odaklanmış yakın plan fotoğrafını yeniden yükleyin.",
+    "pt": "Reenvie uma fotografia de close-up nítida e bem focada da superfície da folha.",
+    "zh": "重新上传一张清晰、对焦准确的叶面特写照片。",
+    "ru": "Повторно загрузите четкую, сфокусированную крупным планом фотографию поверхности листа."
+  },
+  "Regional Produce Off-takers": {
+    "en": "Regional Produce Off-takers",
+    "ar": "المشترون الإقليميون للمنتجات الزراعية",
+    "fr": "Acheteurs régionaux de produits agricoles",
+    "es": "Compradores regionales de productos agrícolas",
+    "de": "Regionale Abnehmer für landwirtschaftliche Produkte",
+    "tr": "Bölgesel Ürün Alıcıları",
+    "pt": "Compradores Regionais de Produtos Agrícolas",
+    "zh": "区域农产品采购商",
+    "ru": "Региональные закупщики сельскохозяйственной продукции"
+  },
+  "Replace diesel water pumping gensets with direct DC solar pumps.": {
+    "en": "Replace diesel water pumping gensets with direct DC solar pumps.",
+    "ar": "استبدال مولدات ضخ المياه التي تعمل بالديزل بمضخات شمسية تعمل بالتيار المستمر (DC) مباشرة.",
+    "fr": "Remplacer les groupes électrogènes diesel de pompage d'eau par des pompes solaires CC directes.",
+    "es": "Sustituir los generadores diésel de bombeo de agua por bombas solares de CC directas.",
+    "de": "Ersetzen Sie Diesel-Wasserpumpaggregate durch direkte DC-Solarpumpen.",
+    "tr": "Dizel su pompalama jeneratör setlerini doğrudan DC güneş enerjili pompalarla değiştirin.",
+    "pt": "Substituir grupos geradores de bombeamento de água a diesel por bombas solares CC diretas.",
+    "zh": "用直流太阳能水泵直接替代柴油抽水发电机组。",
+    "ru": "Заменить дизельные насосные генераторные установки на прямые солнечные насосы постоянного тока."
+  },
+  "Result inconclusive. Photographic quality standards not met.": {
+    "en": "Result inconclusive. Photographic quality standards not met.",
+    "ar": "النتيجة غير حاسمة. لم يتم استيفاء معايير جودة التصوير.",
+    "fr": "Résultat non concluant. Normes de qualité photographique non respectées.",
+    "es": "Resultado inconcluyente. No se cumplen los estándares de calidad fotográfica.",
+    "de": "Ergebnis nicht eindeutig. Die Qualitätsstandards für Fotos wurden nicht erfüllt.",
+    "tr": "Sonuç belirsiz. Fotoğraf kalitesi standartları karşılanmadı.",
+    "pt": "Resultado inconclusivo. Padrões de qualidade fotográfica não atendidos.",
+    "zh": "结果不确定。未达到摄影质量标准。",
+    "ru": "Результат неопределенный. Стандарты качества фотографии не соблюдены."
+  },
+  "Rice Husk / Straw": {
+    "en": "Rice Husk / Straw",
+    "ar": "قش / قشور الأرز",
+    "fr": "Balle / Paille de riz",
+    "es": "Cascarilla / Paja de arroz",
+    "de": "Reisschalen / -stroh",
+    "tr": "Pirinç Kabuğu / Samanı",
+    "pt": "Casca / Palha de Arroz",
+    "zh": "稻壳/稻草",
+    "ru": "Рисовая шелуха / солома"
+  },
+  "Risk scores are locally calculated heuristic indices, not official IPCC country or regional assessments.": {
+    "en": "Risk scores are locally calculated heuristic indices, not official IPCC country or regional assessments.",
+    "ar": "درجات المخاطر هي مؤشرات استدلالية محسوبة محلياً، وليست تقييمات رسمية للبلدان أو المناطق صادرة عن الهيئة الحكومية الدولية المعنية بتغير المناخ (IPCC).",
+    "fr": "Les scores de risque sont des indices heuristiques calculés localement, et non des évaluations officielles par pays ou régionales du GIEC.",
+    "es": "Las puntuaciones de riesgo son índices heurísticos calculados localmente, no evaluaciones oficiales por país o regionales del IPCC.",
+    "de": "Risikobewertungen sind lokal berechnete heuristische Indizes, keine offiziellen IPCC-Länder- oder Regionalbewertungen.",
+    "tr": "Risk skorları resmi IPCC ülke veya bölgesel değerlendirmeleri değil, yerel olarak hesaplanan sezgisel indekslerdir.",
+    "pt": "As pontuações de risco são índices heurísticos calculados localmente, não avaliações oficiais de países ou regiões do IPCC.",
+    "zh": "风险评分是本地计算的启发式指数，并非官方的 IPCC 国家或地区评估。",
+    "ru": "Оценки рисков представляют собой локально рассчитываемые эвристические индексы, а не официальные страновые или региональные оценки IPCC."
+  },
+  "Root asphyxiation from saturated waterlogged soil": {
+    "en": "Root asphyxiation from saturated waterlogged soil",
+    "ar": "اختناق الجذور الناتج عن التربة المشبعة بالمياه",
+    "fr": "Asphyxie racinaire due à un sol gorgé d'eau",
+    "es": "Asfixia radicular por suelo saturado y encharcado",
+    "de": "Wurzelasphyxie durch gesättigten, staunassen Boden",
+    "tr": "Su doygunluğundaki suya doymuş topraktan kaynaklanan kök boğulması",
+    "pt": "Asfixia radicular devido a solo saturado e encharcado",
+    "zh": "土壤过饱和渍水导致的根系窒息",
+    "ru": "Асфиксия корней из-за переувлажненной заболоченной почвы"
+  },
+  "Rule-Based Agronomic Boundary Suitability Model v1.0": {
+    "en": "Rule-Based Agronomic Boundary Suitability Model v1.0",
+    "ar": "نموذج ملاءمة الحدود الزراعية القائم على القواعد الإصدار 1.0",
+    "fr": "Modèle d'aptitude agronomique des limites fondé sur des règles v1.0",
+    "es": "Modelo de idoneidad de límites agronómicos basados en reglas v1.0",
+    "de": "Regelbasiertes agronomisches Grenz-Eignungsmodell v1.0",
+    "tr": "Kural Tabanlı Tarımsal Sınır Uygunluk Modeli v1.0",
+    "pt": "Modelo de Adequação de Limites Agronômicos Baseado em Regras v1.0",
+    "zh": "基于规则的农艺边界适宜性模型 v1.0",
+    "ru": "Модель агрономической пригодности границ на основе правил v1.0"
+  },
+  "SIMULATED SCENARIO — Physical Model Estimates, Not Guaranteed Outcomes": {
+    "en": "SIMULATED SCENARIO — Physical Model Estimates, Not Guaranteed Outcomes",
+    "ar": "سيناريو محاكى — تقديرات نموذجية فيزيائية، وليست نتائج مضمونة",
+    "fr": "SCÉNARIO SIMULÉ — Estimations de modèles physiques, résultats non garantis",
+    "es": "ESCENARIO SIMULADO — Estimaciones de modelos físicos, resultados no garantizados",
+    "de": "SIMULIERTes SZENARIO — Physikalische Modellschätzungen, keine garantierten Ergebnisse",
+    "tr": "SİMÜLE EDİLMİŞ SENARYO — Fiziksel Model Tahminleridir, Garantili Sonuçlar Değildir",
+    "pt": "CENÁRIO SIMULADO — Estimativas de Modelos Físicos, Não Resultados Garantidos",
+    "zh": "模拟情景 — 物理模型估算，不保证结果",
+    "ru": "СИМУЛИРУЕМЫЙ СЦЕНАРИЙ — Оценки физической модели, а не гарантированные результаты"
+  },
+  "Schedule irrigation events in early morning or late evening to minimize direct atmospheric evaporation.": {
+    "en": "Schedule irrigation events in early morning or late evening to minimize direct atmospheric evaporation.",
+    "ar": "جدولة عمليات الري في الصباح الباكر أو وقت متأخر من المساء لتقليل التبخر الجوي المباشر.",
+    "fr": "Planifier les irrigations tôt le matin ou tard le soir pour minimiser l'évaporation atmosphérique directe.",
+    "es": "Programe los riegos temprano por la mañana o al Anochecer para minimizar la evaporación atmosférica directa.",
+    "de": "Planen Sie Bewässerungsmaßnahmen in den frühen Morgen- oder späten Abendstunden, um die direkte atmosphärische Verdunstung zu minimieren.",
+    "tr": "Doğrudan atmosferik buharlaşmayı en aza indirmek için sulama programlarını sabah erken veya akşam geç saatlere planlayın.",
+    "pt": "Programe os eventos de irrigação no início da manhã ou no final da tarde para minimizar a evaporação atmosférica direta.",
+    "zh": "安排在清晨或傍晚进行灌溉，以最大程度减少直接大气蒸发。",
+    "ru": "Планируйте полив на раннее утро или поздно вечером, чтобы минимизировать прямое испарение в атмосферу."
+  },
+  "Select heat-tolerant and drought-resilient crop varieties matched to projected warming.": {
+    "en": "Select heat-tolerant and drought-resilient crop varieties matched to projected warming.",
+    "ar": "اختيار أصناف محاصيل متحملة للحرارة ومقاومة للجفاف تتلاءم مع الاحترار المتوقع.",
+    "fr": "Sélectionner des variétés de cultures tolérantes à la chaleur et résistantes à la sécheresse adaptées au réchauffement prévu.",
+    "es": "Seleccione variedades de cultivos tolerantes al calor y resistentes a la sequía adaptadas al calentamiento proyectado.",
+    "de": "Wählen Sie hitzetolerante und trockenheitsresistente Pflanzensorten, die auf die prognostizierte Erwärmung abgestimmt sind.",
+    "tr": "Öngörülen ısınmaya uyumlu, sıcaklığa dayanıklı ve kuraklığa dirençli ürün çeşitlerini seçin.",
+    "pt": "Selecione variedades de culturas tolerantes ao calor e resilientes à seca adaptadas ao aquecimento projetado.",
+    "zh": "选择与预计变暖相适应的耐热和抗旱作物品种。",
+    "ru": "Выбирайте устойчивые к жаре и засухе сорта культур, соответствующие прогнозируемому потеплению."
+  },
+  "Semi-Arid Steppe Climate": {
+    "en": "Semi-Arid Steppe Climate",
+    "ar": "مناخ السهوب شبه الجافة",
+    "fr": "Climat de steppe semi-aride",
+    "es": "Clima de estepa semiárida",
+    "de": "Semiarides Steppenklima",
+    "tr": "Yarı Kurak Bozkır İklimi",
+    "pt": "Clima Estepe Semiárido",
+    "zh": "半干旱草原气候",
+    "ru": "Климат полузасушливых степей"
+  },
+  "Severe": {
+    "en": "Severe",
+    "ar": "شديد",
+    "fr": "Sévère",
+    "es": "Severo",
+    "de": "Schwerwiegend",
+    "tr": "Şiddetli",
+    "pt": "Severo",
+    "zh": "严重",
+    "ru": "Высокая"
+  },
+  "Severe Vulnerability": {
+    "en": "Severe Vulnerability",
+    "ar": "ضعف شديد",
+    "fr": "Vulnérabilité sévère",
+    "es": "Vulnerabilidad severa",
+    "de": "Schwere Vulnerabilität",
+    "tr": "Şiddetli Hassasiyet",
+    "pt": "Vulnerabilidade Severa",
+    "zh": "严重脆弱性",
+    "ru": "Высокая уязвимость"
+  },
+  "Severe localized water stress or salt burn": {
+    "en": "Severe localized water stress or salt burn",
+    "ar": "إجهاد مائي موضعي حاد أو احتراق ملحي",
+    "fr": "Stress hydrique localisé sévère ou brûlure saline",
+    "es": "Estrés hídrico localizado severo o quemadura por sales",
+    "de": "Starker lokaler Wassermangel oder Salzschäden",
+    "tr": "Şiddetli bölgesel su stresi veya tuz yanığı",
+    "pt": "Estresse hídrico localizado severo ou queimadura por sais",
+    "zh": "严重的局部水分胁迫或盐分灼伤",
+    "ru": "Сильный локальный дефицит воды или солевой ожог"
+  },
+  "Site characterization & boundary infrastructure ready": {
+    "en": "Site characterization & boundary infrastructure ready",
+    "ar": "توصيف الموقع والبنية التحتية للحدود جاهزان",
+    "fr": "Caractérisation du site et infrastructure de délimitation prêts",
+    "es": "Caracterización del sitio e infraestructura fronteriza listas",
+    "de": "Standortcharakterisierung und Begrenzungsinfrastruktur vorbereitet",
+    "tr": "Alan karakterizasyonu ve sınır altyapısı hazır",
+    "pt": "Caracterização do local e infraestrutura de delimitação prontos",
+    "zh": "场地特征及边界基础设施就绪",
+    "ru": "Характеристика участка и граничная инфраструктура готовы"
+  },
+  "Soil moisture exhaustion, crop yield penalty, aquifer drawdown": {
+    "en": "Soil moisture exhaustion, crop yield penalty, aquifer drawdown",
+    "ar": "استنفاد رطوبة التربة، انخفاض إنتاجية المحاصيل، استنزاف طبقات المياه الجوفية",
+    "fr": "Épuisement de l'humidité du sol, pénalité de rendement des cultures, rabattement de la nappe phréatique",
+    "es": "Agotamiento de la humedad del suelo, penalización en el rendimiento de los cultivos, abatimiento del acuífero",
+    "de": "Bodenfeuchteerschöpfung, Ertragseinbußen, Absenkung des Grundwasserspiegels",
+    "tr": "Toprak nemi tükenmesi, mahsul verim kaybı, akifer düşüşü",
+    "pt": "Esgotamento da umidade do solo, quebra de produtividade das culturas, rebaixamento do aquífero",
+    "zh": "土壤水分耗尽、作物产量损失、含水层水位下降",
+    "ru": "Истощение влаги в почве, снижение урожайности культур, истощение водоносного горизонта"
+  },
+  "Solar EPC Contractor": {
+    "en": "Solar EPC Contractor",
+    "ar": "مقاول الهندسة والمشتريات والبناء للطاقة الشمسية",
+    "fr": "Entrepreneur EPC Solaire",
+    "es": "Contratista EPC Solar",
+    "de": "Solar-EPC-Unternehmen",
+    "tr": "Solar EPC Yüklenicisi",
+    "pt": "Empreiteiro EPC Solar",
+    "zh": "光伏EPC承包商",
+    "ru": "Подрядчик по EPC для солнечных электростанций"
+  },
+  "Solar Energy Generation / Savings": {
+    "en": "Solar Energy Generation / Savings",
+    "ar": "توليد / توفير الطاقة الشمسية",
+    "fr": "Production / Économies d'énergie solaire",
+    "es": "Generación de Energía Solar / Ahorros",
+    "de": "Solarenergieerzeugung / Einsparungen",
+    "tr": "Güneş Enerjisi Üretimi / Tasarrufu",
+    "pt": "Geração / Economia de Energia Solar",
+    "zh": "太阳能发电量 / 节能量",
+    "ru": "Генерация / экономия солнечной энергии"
+  },
+  "Solar Irradiance: NASA POWER 30-Year Satellite GHI Climatology": {
+    "en": "Solar Irradiance: NASA POWER 30-Year Satellite GHI Climatology",
+    "ar": "الإشعاع الشمسي: بيانات المناخ الإشعاعي السطحي العالمي (GHI) عبر الأقمار الصناعية لـ 30 عاماً من NASA POWER",
+    "fr": "Irradiation solaire : Climatologie GHI par satellite NASA POWER sur 30 ans",
+    "es": "Irradianción Solar: Climatología GHI Satelital de 30 Años de NASA POWER",
+    "de": "Solareinstrahlung: NASA POWER 30-Jahres-Satelliten-GHI-Klimatologie",
+    "tr": "Güneş Işınımı: NASA POWER 30 Yıllık Uydu GHI Klimatolojisi",
+    "pt": "Irradiância Solar: Climatologia GHI de Satélite de 30 Anos da NASA POWER",
+    "zh": "太阳辐照度：NASA POWER 30年卫星GHI气候统计数据",
+    "ru": "Солнечная инсоляция: 30-летняя спутниковая климатология GHI NASA POWER"
+  },
+  "Solar PV & Pumping": {
+    "en": "Solar PV & Pumping",
+    "ar": "الطاقة الشمسية الكهروضوئية والضخ",
+    "fr": "PV Solaire & Pompage",
+    "es": "Fotovoltaica Solar y Bombeo",
+    "de": "Solar-PV und Pumpen",
+    "tr": "Solar PV ve Pompalama",
+    "pt": "FV Solar e Bombeamento",
+    "zh": "光伏与光伏扬水",
+    "ru": "Солнечные фотоэлектрические системы и насосное оборудование"
+  },
+  "Solar PV Microgrid Replacement": {
+    "en": "Solar PV Microgrid Replacement",
+    "ar": "استبدال الشبكة المصغرة بالطاقة الشمسية الكهروضوئية",
+    "fr": "Remplacement par microréseau PV solaire",
+    "es": "Reemplazo por Microrred Fotovoltaica Solar",
+    "de": "Ersatz durch Solar-PV-Mikronetz",
+    "tr": "Solar PV Mikroşebeke Değişimi",
+    "pt": "Substituição por Microrrede Solar FV",
+    "zh": "光伏微电网替代",
+    "ru": "Замена на солнечную фотоэлектрическую микросеть"
+  },
+  "Solar Photovoltaic (Ground-Mounted / Rooftop)": {
+    "en": "Solar Photovoltaic (Ground-Mounted / Rooftop)",
+    "ar": "الطاقة الكهروضوئية الشمسية (مثبتة على الأرض / على الأسطح)",
+    "fr": "Solaire photovoltaïque (Au sol / Toiture)",
+    "es": "Solar Fotovoltaica (Montaje en Suelo / En Techo)",
+    "de": "Solarphotovoltaik (Freifläche / Aufdach)",
+    "tr": "Güneş Paneli (Arazi Tipi / Çatı Tipi)",
+    "pt": "Solar Fotovoltaica (Solo / Telhado)",
+    "zh": "太阳能光伏（地面式 / 屋顶式）",
+    "ru": "Солнечные фотоэлектрические панели (наземные / крышные)"
+  },
+  "Solar-Powered Drip Irrigation": {
+    "en": "Solar-Powered Drip Irrigation",
+    "ar": "الري بالتنقيط يعمل بالطاقة الشمسية",
+    "fr": "Irrigation goutte-à-goutte alimentée à l'énergie solaire",
+    "es": "Riego por Goteo Alimentado por Energía Solar",
+    "de": "Solarbetriebene Tröpfchenbewässerung",
+    "tr": "Güneş Enerjili Damla Sulama",
+    "pt": "Irrigação por Gotejamento Alimentada por Energia Solar",
+    "zh": "太阳能驱动滴灌",
+    "ru": "Капельное орошение на солнечных батареях"
+  },
+  "Sow primary recommended crop:": {
+    "en": "Sow primary recommended crop:",
+    "ar": "بذر المحصول الأساسي الموصى به:",
+    "fr": "Semer la culture principale recommandée :",
+    "es": "Sembrar el cultivo principal recomendado:",
+    "de": "Hauptempfohlente Kulturpflanze aussäen:",
+    "tr": "Birincil önerilen mahsulü ekin:",
+    "pt": "Semear a cultura primária recomendada:",
+    "zh": "播种主要推荐作物：",
+    "ru": "Посейте основную рекомендованную культуру:"
+  },
+  "Standard Air Density:": {
+    "en": "Standard Air Density:",
+    "ar": "كثافة الهواء القياسية:",
+    "fr": "Densité de l'air standard :",
+    "es": "Densidad del Aire Estándar:",
+    "de": "Standard-Luftdichte:",
+    "tr": "Standart Hava Yoğunluğu:",
+    "pt": "Densidade do Ar Padrão:",
+    "zh": "标准空气密度：",
+    "ru": "Стандартная плотность воздуха:"
+  },
+  "Standardized Köppen-Geiger Ruleset based on 30-year monthly T2M and Precipitation": {
+    "en": "Standardized Köppen-Geiger Ruleset based on 30-year monthly T2M and Precipitation",
+    "ar": "قواعد كوبن-جيجر المعيارية استناداً إلى درجات الحرارة على ارتفاع مترين (T2M) والهطول المطري الشهري لمدة 30 عاماً",
+    "fr": "Règles de classification de Köppen-Geiger normalisées basées sur les données mensuelles de T2M et de précipitations sur 30 ans",
+    "es": "Conjunto de Reglas Estándar de Köppen-Geiger basado en T2M mensual y Precipitación a 30 años",
+    "de": "Standardisiertes Köppen-Geiger-Regelwerk basierend auf 30-jährigen monatlichen T2M- und Niederschlagswerten",
+    "tr": "30 yıllık aylık T2M ve Yağış verilerine dayanan Standartlaştırılmış Köppen-Geiger Kural Seti",
+    "pt": "Conjunto de Regras Padronizado de Köppen-Geiger baseado em T2M mensal e Precipitação de 30 anos",
+    "zh": "基于30年月均2米气温（T2M）和降水量的标准化柯本-盖革规则集",
+    "ru": "Стандартизированный набор правил Кёппена — Гейгера на основе 30-летних среднемесячных данных T2M и осадков"
+  },
+  "Successfully registered market price entry for": {
+    "en": "Successfully registered market price entry for",
+    "ar": "تم تسجيل إدخال سعر السوق بنجاح لـ",
+    "fr": "Entrée de prix de marché enregistrée avec succès pour",
+    "es": "Entrada de precio de mercado registrada exitosamente para",
+    "de": "Erfolgreich registrierter Marktpreiseintrag für",
+    "tr": "Şunun için piyasa fiyatı girdisi başarıyla kaydedildi:",
+    "pt": "Entrada de preço de mercado registrada com sucesso para",
+    "zh": "成功登记的市场价格条目：",
+    "ru": "Успешно зарегистрирована рыночная цена для"
+  },
+  "Sugarcane Bagasse": {
+    "en": "Sugarcane Bagasse",
+    "ar": "مصاصة قصب السكر",
+    "fr": "Bagasse de canne à sucre",
+    "es": "Bagazo de Caña de Azúcar",
+    "de": "Zuckerrohrbagasse",
+    "tr": "Şeker Kamışı Küspesi",
+    "pt": "Bagaço de Cana-de-Açúcar",
+    "zh": "甘蔗渣",
+    "ru": "Жом сахарного тростника"
+  },
+  "Suitability scores are decision-support estimates. Field validation, pest pressures, and local micro-soils must be confirmed prior to planting.": {
+    "en": "Suitability scores are decision-support estimates. Field validation, pest pressures, and local micro-soils must be confirmed prior to planting.",
+    "ar": "درجات الملائمة هي تقديرات لدعم القرار. يجب تأكيد التحقق الميداني وضغوط الآفات والتربة الدقيقة المحلية قبل الزراعة.",
+    "fr": "Les scores d'adéquation sont des estimations d'aide à la décision. La validation sur le terrain, la pression des ravageurs et les micro-sols locaux doivent être confirmés avant la plantation.",
+    "es": "Las puntuaciones de idoneidad son estimaciones de apoyo a la decisión. Se debe confirmar la validación en campo, las presiones de plagas y los microsuelos locales antes de la siembra.",
+    "de": "Eignungswerte sind entscheidungsunterstützende Schätzwerte. Feldvalidierung, Schädlingsdruck und lokale Mikro-Böden müssen vor der Pflanzung bestätigt werden.",
+    "tr": "Uygunluk puanları karar destek tahminleridir. Dikim öncesinde saha doğrulaması, zararlı baskısı ve yerel mikro toprak yapıları teyit edilmelidir.",
+    "pt": "As pontuações de adequação são estimativas de apoio à decisão. Validação de campo, pressões de pragas e microssolos locais devem ser confirmados antes do plantio.",
+    "zh": "适宜性评分仅作为决策支持估计。种植前必须进行实地验证、病虫害压力评估以及当地微观土壤确认。",
+    "ru": "Оценки пригодности носят рекомендательный характер. Перед посадкой необходимо подтвердить полевые данные, наличие вредителей и особенности местных микропочв."
+  },
+  "Surface runoff, topsoil erosion, nutrient leaching": {
+    "en": "Surface runoff, topsoil erosion, nutrient leaching",
+    "ar": "الجريان السطحي، تعرية التربة السطحية، ترشيح المغذيات",
+    "fr": "Ruissellement de surface, érosion de la couche arable, lixiviation des nutriments",
+    "es": "Escorrentía superficial, erosión de la capa arable, lixiviación de nutrientes",
+    "de": "Oberflächenabfluss, Oberbodenerosion, Nährstoffauswaschung",
+    "tr": "Yüzey akışı, üst toprak erozyonu, besin maddesi sızıntısı",
+    "pt": "Escoamento superficial, erosão do solo superficial, lixiviação de nutrientes",
+    "zh": "地表径流、表土侵蚀、养分淋溶",
+    "ru": "Поверхностный сток, эрозия верхнего слоя почвы, вымывание питательных веществ"
+  },
+  "Temperate Oceanic Climate": {
+    "en": "Temperate Oceanic Climate",
+    "ar": "مناخ محيطي معتدل",
+    "fr": "Climat océanique tempéré",
+    "es": "Clima Oceánico Templado",
+    "de": "Gemäßigtes ozeanisches Klima",
+    "tr": "Ilıman Okyanusal İklim",
+    "pt": "Clima Oceânico Temperado",
+    "zh": "温带海洋性气候",
+    "ru": "Умеренный океанический климат"
+  },
+  "Temperature is sub-optimal (cool for this crop)": {
+    "en": "Temperature is sub-optimal (cool for this crop)",
+    "ar": "درجة الحرارة دون المستوى الأمثل (باردة لهذا المحصول)",
+    "fr": "La température est sous-optimale (fraîche pour cette culture)",
+    "es": "La temperatura es subóptima (fresca para este cultivo)",
+    "de": "Temperatur ist suboptimal (zu kühl für diese Kulturpflanze)",
+    "tr": "Sıcaklık optimalin altında (bu mahsul için serin)",
+    "pt": "A temperatura está abaixo do ideal (fria para esta cultura)",
+    "zh": "温度处于次优状态（对该作物偏凉）",
+    "ru": "Субоптимальная температура (прохладно для данной культуры)"
+  },
+  "Temperature is supra-optimal (heat stress risk)": {
+    "en": "Temperature is supra-optimal (heat stress risk)",
+    "ar": "درجة الحرارة فوق المستوى الأمثل (خطر الإجهاد الحراري)",
+    "fr": "La température est supra-optimale (risque de stress thermique)",
+    "es": "La temperatura es supraóptima (riesgo de estrés térmico)",
+    "de": "Temperatur ist supraoptimal (Hitzestressrisiko)",
+    "tr": "Sıcaklık optimalin üzerinde (ısı stresi riski)",
+    "pt": "A temperatura está acima do ideal (risco de estresse térmico)",
+    "zh": "温度超标（存在热胁迫风险）",
+    "ru": "Супраоптимальная температура (риск теплового стресса)"
+  },
+  "Terra Integrated Sustainability Master Plan": {
+    "en": "Terra Integrated Sustainability Master Plan",
+    "ar": "المخطط الرئيسي المتكامل للاستدامة من تيرا",
+    "fr": "Plan directeur de durabilité intégrée Terra",
+    "es": "Plan Maestro de Sostenibilidad Integrada Terra",
+    "de": "Terra Integrated Sustainability Master Plan",
+    "tr": "Terra Entegre Sürdürülebilirlik Ana Planı",
+    "pt": "Plano Diretor de Sustentabilidade Integrada Terra",
+    "zh": "Terra综合可持续发展总体规划",
+    "ru": "Генеральный план комплексной устойчивости Terra"
+  },
+  "Test root-zone soil pH and electrical conductivity (EC).": {
+    "en": "Test root-zone soil pH and electrical conductivity (EC).",
+    "ar": "اختبر درجة الحموضة (pH) والتوصيل الكهربائي (EC) لتربة منطقة الجذور.",
+    "fr": "Tester le pH du sol de la zone racinaire et la conductivité électrique (CE).",
+    "es": "Analizar el pH del suelo en la zona radicular y la conductividad eléctrica (CE).",
+    "de": "pH-Wert der Wurzelzone und elektrische Leitfähigkeit (EC) testen.",
+    "tr": "Kök bölgesi toprak pH değerini ve elektriksel iletkenliğini (EC) test edin.",
+    "pt": "Testar o pH e a condutividade elétrica (EC) do solo na zona radicular.",
+    "zh": "检测根际土壤pH值和电导率（EC）。",
+    "ru": "Проверьте pH почвы в корневой зоне и электрическую проводимость (EC)."
+  },
+  "Transition to subsurface or surface drip irrigation with soil moisture sensors.": {
+    "en": "Transition to subsurface or surface drip irrigation with soil moisture sensors.",
+    "ar": "الانتقال إلى الري بالتنقيط تحت السطحي أو السطحي باستخدام مستشعرات رطوبة التربة.",
+    "fr": "Passer à l'irrigation goutte-à-goutte souterraine ou de surface avec des capteurs d'humidité du sol.",
+    "es": "Transición a riego por goteo subsuperficial o superficial con sensores de humedad del suelo.",
+    "de": "Umstellung auf Unterflur- oder oberirdische Tröpfchenbewässerung mit Bodenfeuchtesensoren.",
+    "tr": "Toprak nem sensörleri ile yer altı veya yüzey damla sulama sistemine geçin.",
+    "pt": "Fazer a transição para irrigação por gotejamento subterrânea ou superficial com sensores de umidade do solo.",
+    "zh": "转为采用配备土壤水分传感器的地下或地表滴灌系统。",
+    "ru": "Перейдите на подпочвенное или поверхностное капельное орошение с датчиками влажности почвы."
+  },
+  "Tropical Monsoon Climate": {
+    "en": "Tropical Monsoon Climate",
+    "ar": "مناخ موسمي مداري",
+    "fr": "Climat de mousson tropicale",
+    "es": "Clima Monzónico Tropical",
+    "de": "Tropisches Monsunklima",
+    "tr": "Tropikal Muson İklimi",
+    "pt": "Clima de Monção Tropical",
+    "zh": "热带季风气候",
+    "ru": "Тропический муссонный климат"
+  },
+  "Tropical Rainforest Climate": {
+    "en": "Tropical Rainforest Climate",
+    "ar": "مناخ غابات استوائية مطيرة",
+    "fr": "Climat de forêt tropicale humide",
+    "es": "Clima de Selva Tropical",
+    "de": "Tropisches Regenwaldklima",
+    "tr": "Tropikal Yağmur Ormanı İklimi",
+    "pt": "Clima Tropical Úmido",
+    "zh": "热带雨林气候",
+    "ru": "Климат тропических дождевых лесов"
+  },
+  "Tropical Savanna Climate": {
+    "en": "Tropical Savanna Climate",
+    "ar": "مناخ السافانا الاستوائية",
+    "fr": "Climat de savane tropicale",
+    "es": "Clima de Sabana Tropical",
+    "de": "Tropisches Savannenklima",
+    "tr": "Tropikal Savan İklimi",
+    "pt": "Clima de Savana Tropical",
+    "zh": "热带草原气候",
+    "ru": "Тропический саванный климат"
+  },
+  "Tundra Climate": {
+    "en": "Tundra Climate",
+    "ar": "مناخ التندرا",
+    "fr": "Climat de toundra",
+    "es": "Clima de Tundra",
+    "de": "Tundrenklima",
+    "tr": "Tundra İklimi",
+    "pt": "Clima de Tundra",
+    "zh": "苔原气候",
+    "ru": "Тундровый климат"
+  },
+  "Turbine Power Curve: Standard IEC Class II/III commercial profile": {
+    "en": "Turbine Power Curve: Standard IEC Class II/III commercial profile",
+    "ar": "منحنى قدرة التوربينات: الملف التجاري القياسي للفئة IEC II/III",
+    "fr": "Courbe de puissance de l'éolienne : profil commercial standard IEC Classe II/III",
+    "es": "Curva de Potencia de la Turbina: Perfil comercial estándar IEC Clase II/III",
+    "de": "Turbinen-Leistungskurve: Standard IEC Class II/III kommerzielles Profil",
+    "tr": "Türbin Güç Eğrisi: Standart IEC Sınıf II/III ticari profili",
+    "pt": "Curva de Potência da Turbina: Perfil comercial padrão IEC Classe II/III",
+    "zh": "风机功率曲线：标准IEC II/III类商业机组配置文件",
+    "ru": "Кривая мощности ветрогенератора: стандартный коммерческий профиль IEC Класс II/III"
+  },
+  "UNEP Aridity Classification": {
+    "en": "UNEP Aridity Classification",
+    "ar": "تصنيف القاحلية لبرنامج الأمم المتحدة للبيئة (UNEP)",
+    "fr": "Classification d'aridité du PNUE",
+    "es": "Clasificación de Aridez del PNUMA",
+    "de": "UNEP-Ariditätsklassifizierung",
+    "tr": "UNEP Kuraklık Sınıflandırması",
+    "pt": "Classificação de Aridez do UNEP",
+    "zh": "UNEP干旱指数分类",
+    "ru": "Классификация засушливости ЮНЕП (UNEP)"
+  },
+  "USDA Agricultural Marketing Service": {
+    "en": "USDA Agricultural Marketing Service",
+    "ar": "خدمة التسويق الزراعي التابعة لوزارة الزراعة الأمريكية (USDA)",
+    "fr": "USDA Agricultural Marketing Service",
+    "es": "Servicio de Comercialización Agrícola del USDA",
+    "de": "USDA Agricultural Marketing Service",
+    "tr": "USDA Tarımsal Pazarlama Hizmeti",
+    "pt": "Serviço de Marketing Agrícola do USDA",
+    "zh": "美国农业部农业营销局",
+    "ru": "Служба сельскохозяйственного маркетинга USDA"
+  },
+  "Uniform yellowing / chlorosis detected across": {
+    "en": "Uniform yellowing / chlorosis detected across",
+    "ar": "تم اكتشاف اصفرار / كلوروز موحد عبر",
+    "fr": "Jaunissement uniforme / chlorose détecté(e) sur",
+    "es": "Amarillamiento uniforme / clorosis detectada en",
+    "de": "Gleichmäßige Vergilbung / Chlorose erkannt bei",
+    "tr": "Genelinde düzgün sararma / kloroz tespit edildi",
+    "pt": "Amarelamento uniforme / clorose detectada em",
+    "zh": "检测到均匀黄化 / 失绿：",
+    "ru": "Обнаружено равномерное пожелтение / хлороз на"
+  },
+  "User-Provided Input (Verified Local Entry)": {
+    "en": "User-Provided Input (Verified Local Entry)",
+    "ar": "مدخلات مقدمة من المستخدم (إدخال محلي متحقق منه)",
+    "fr": "Entrée fournie par l'utilisateur (Entrée locale vérifiée)",
+    "es": "Entrada Proporcionada por el Usuario (Registro Local Verificado)",
+    "de": "Vom Benutzer bereitgestellte Eingabe (verifizierter lokaler Eintrag)",
+    "tr": "Kullanıcı Tarafından Sağlanan Veri (Doğrulanmış Yerel Giriş)",
+    "pt": "Entrada Fornecida pelo Usuário (Registro Local Verificado)",
+    "zh": "用户提供的数据（已验证的本地录入）",
+    "ru": "Введенные пользователем данные (проверенная локальная запись)"
+  },
+  "Users and farm cooperatives can log localized market price records below.": {
+    "en": "Users and farm cooperatives can log localized market price records below.",
+    "ar": "يمكن للمستخدمين والتعاونيات الزراعية تسجيل سجلات أسعار السوق المحلية أدناه.",
+    "fr": "Les utilisateurs et les coopératives agricoles peuvent enregistrer les prix de marché localisés ci-dessous.",
+    "es": "Los usuarios y cooperativas agrícolas pueden registrar registros de precios de mercado localizados a continuación.",
+    "de": "Benutzer und landwirtschaftliche Genossenschaften können unten lokalisierte Marktpreisdatensätze erfassen.",
+    "tr": "Kullanıcılar ve çiftçi kooperatifleri aşağıda yerel piyasa fiyatı kayıtları oluşturabilir.",
+    "pt": "Usuários e cooperativas agrícolas podem registrar registros de preços de mercado localizados abaixo.",
+    "zh": "用户和农场合作社可在下方记录本地市场价格数据。",
+    "ru": "Пользователи и фермерские кооперативы могут регистрировать локальные данные о рыночных ценах ниже."
+  },
+  "Verify carbon offset and prepare annual sustainability ESG report.": {
+    "en": "Verify carbon offset and prepare annual sustainability ESG report.",
+    "ar": "التحقق من تعويض الكربون وإعداد تقرير الاستدامة والحوكمة البيئية والاجتماعية (ESG) السنوي.",
+    "fr": "Vérifier la compensation carbone et préparer le rapport ESG de durabilité annuel.",
+    "es": "Verificar la compensación de carbono y preparar el informe anual de sostenibilidad ESG.",
+    "de": "Kohlenstoffkompensation verifizieren und jährlichen Nachhaltigkeits-ESG-Bericht vorbereiten.",
+    "tr": "Karbon denkleştirmesini doğrulayın ve yıllık sürdürülebilirlik ESG raporunu hazırlayın.",
+    "pt": "Verificar a compensação de carbono e preparar o relatório anual de sustentabilidade ESG.",
+    "zh": "核实碳抵消并编制年度ESG可持续发展报告。",
+    "ru": "Проверьте углеродные единицы и подготовьте ежегодный ESG-отчет об устойчивом развитии."
+  },
+  "Water availability assumes local groundwater or canal rights match calculated volumetric demand.": {
+    "en": "Water availability assumes local groundwater or canal rights match calculated volumetric demand.",
+    "ar": "توفر المياه يفترض أن المياه الجوفية المحلية أو حقوق القنوات تتطابق مع الطلب الحجمي المحسوب.",
+    "fr": "La disponibilité en l'eau suppose que les droits sur les eaux souterraines locales ou les canaux correspondent à la demande volumétrique calculée.",
+    "es": "La disponibilidad de agua asume que los derechos de aguas subterráneas locales o de canales coinciden con la demanda volumétrica calculada.",
+    "de": "Die Wasserverfügbarkeit setzt voraus, dass die lokalen Grundwasser- oder Kanalrechte dem berechneten volumetrischen Bedarf entsprechen.",
+    "tr": "Su mevcudiyeti, yerel yeraltı suyu veya kanal haklarının hesaplanan hacimsel taleple eşleştiğini varsayar.",
+    "pt": "A disponibilidade de água assume que os direitos de águas subterrrâneas locais ou de canais correspondem à demanda volumétrica calculada.",
+    "zh": "水资源供应假设当地地下水或渠道水权与计算出的体积需求相匹配。",
+    "ru": "Доступность воды предполагает, что местные права на грунтовые воды или каналы соответствуют расчетному объемному спросу."
+  },
+  "Water availability matches optimal seasonal water requirements": {
+    "en": "Water availability matches optimal seasonal water requirements",
+    "ar": "توفر المياه يتطابق مع المتطلبات المائية الموسمية المثلى",
+    "fr": "La disponibilité de l'eau correspond aux besoins en eau saisonniers optimaux",
+    "es": "La disponibilidad de agua coincide con los requisitos hídricos estacionales óptimos",
+    "de": "Die Wasserverfügbarkeit entspricht den optimalen saisonalen Wasseranforderungen",
+    "tr": "Su mevcudiyeti optimal mevsimsel su gereksinimleriyle eşleşmektedir",
+    "pt": "A disponibilidade de água atende aos requisitos hídricos sazonais ideais",
+    "zh": "水资源供应符合最佳季节性需水量",
+    "ru": "Доступность воды соответствует оптимальным сезонным потребностям в поливе"
+  },
+  "Water deficit:": {
+    "en": "Water deficit:",
+    "ar": "العجز المائي:",
+    "fr": "Déficit hydrique :",
+    "es": "Déficit hídrico:",
+    "de": "Wassergewinn/-defizit:",
+    "tr": "Su açığı:",
+    "pt": "Déficit hídrico:",
+    "zh": "水分亏缺：",
+    "ru": "Дефицит воды:"
+  },
+  "Wheat Straw": {
+    "en": "Wheat Straw",
+    "ar": "قش القمح",
+    "fr": "Paille de blé",
+    "es": "Paja de Trigo",
+    "de": "Weizenstroh",
+    "tr": "Buğday Samanı",
+    "pt": "Palha de Trigo",
+    "zh": "小麦秸秆",
+    "ru": "Пшеничная солома"
+  },
+  "Wind Shear Exponent (alpha):": {
+    "en": "Wind Shear Exponent (alpha):",
+    "ar": "أس اجهاد قص الرياح (ألفا):",
+    "fr": "Exposant de cisaillement du vent (alpha) :",
+    "es": "Exponente de cizalladura del viento (alfa):",
+    "de": "Windschäfungs-Exponent (alpha):",
+    "tr": "Rüzgar Kayması Üssü (alfa):",
+    "pt": "Expoente de Cisalhamento do Vento (alfa):",
+    "zh": "风切变指数 (alpha):",
+    "ru": "Коэффициент сдвига ветра (альфа):"
+  },
+  "World Bank Commodity Markets (Pink Sheet)": {
+    "en": "World Bank Commodity Markets (Pink Sheet)",
+    "ar": "أسواق السلع العالمية للبنك الدولي (النشرة الورقية الورديّة)",
+    "fr": "Marchés des matières premières de la Banque Mondiale (Pink Sheet)",
+    "es": "Mercados de materias primas del Banco Mundial (Hoja Rosa)",
+    "de": "World Bank Commodity Markets (Pink Sheet)",
+    "tr": "Dünya Bankası Emtia Piyasaları (Pink Sheet)",
+    "pt": "Mercados de Commodities do Banco Mundial (Pink Sheet)",
+    "zh": "世界银行大宗商品市场 (Pink Sheet)",
+    "ru": "Товарные рынки Всемирного банка (Pink Sheet)"
+  },
+  "kW Solar PV System": {
+    "en": "kW Solar PV System",
+    "ar": "نظام طاقة شمسية كهروضوئية قدرة kW",
+    "fr": "Système PV solaire de kW",
+    "es": "Sistema fotovoltaico solar de kW",
+    "de": "kW-Solar-PV-System",
+    "tr": "kW Güneş Enerjisi (PV) Sistemi",
+    "pt": "Sistema Solar FV de kW",
+    "zh": "kW 光伏系统",
+    "ru": "солнечная фотоэлектрическая система мощностью кВт"
+  },
+  "kW solar PV installation with precision drip irrigation dedicated to": {
+    "en": "kW solar PV installation with precision drip irrigation dedicated to",
+    "ar": "محطة طاقة شمسية كهروضوئية قدرة kW مع نظام ري بالتنقيط الدقيق مخصص لـ",
+    "fr": "Installation photovoltaïque solaire de kW avec irrigation au goutte-à-goutte de précision dédiée à",
+    "es": "Instalación fotovoltaica solar de kW con riego por goteo de precisión dedicado a",
+    "de": "kW-Solar-PV-Anlage mit Präzisions-Tröpfchenbewässerung, ausgelegt für",
+    "tr": "şuna ayrılmış hassas damla sulama sistemli kW güneş enerjisi (PV) kurulumu",
+    "pt": "instalação solar FV em kW com irrigação por gotejamento de alta precisão dedicada a",
+    "zh": "kW 太阳能光伏发电系统，配备专用的精密滴灌系统，适用于",
+    "ru": "солнечная фотоэлектрическая установка мощностью кВт с системой точного капельного орошения, предназначенная для"
+  },
+  "kWh/m² annual solar potential and": {
+    "en": "kWh/m² annual solar potential and",
+    "ar": "إمكانات شمسية سنوية تبلغ kWh/m² و",
+    "fr": "potentiel solaire annuel de kWh/m² et",
+    "es": "potencial solar anual de kWh/m² y",
+    "de": "kWh/m² jährliches Solarspotenzial und",
+    "tr": "kWh/m² yıllık güneş potansiyeli ve",
+    "pt": "potencial solar anual de kWh/m² e",
+    "zh": "kWh/m² 年太阳能潜势和",
+    "ru": "годовой солнечный потенциал кВт·ч/м² и"
+  },
+  "kWp solar PV array.": {
+    "en": "kWp solar PV array.",
+    "ar": "مصفوفة ألواح شمسية كهروضوئية قدرة kWp.",
+    "fr": "champ photovoltaïque solaire de kWp.",
+    "es": "arreglo fotovoltaico solar de kWp.",
+    "de": "kWp Solar-PV-Anlage.",
+    "tr": "kWp güneş enerjisi (PV) paneli.",
+    "pt": "conjunto solar FV de kWp.",
+    "zh": "kWp 太阳能光伏阵列。",
+    "ru": "солнечная фотоэлектрическая установка мощностью кВтп."
+  },
+  "mm precipitation. The optimal strategy pairs a": {
+    "en": "mm precipitation. The optimal strategy pairs a",
+    "ar": "مم من الأمطار. وتعتمد الاستراتيجية المثلى على دمج نظام",
+    "fr": "mm de précipitation. La stratégie optimale associe un",
+    "es": "mm de precipitación. La estrategia óptima combina un",
+    "de": "mm Niederschlag. Die optimale Strategie kombiniert ein",
+    "tr": "mm yağış. En uygun strateji şununla eşleştirilir:",
+    "pt": "mm de precipitação. A estratégia ideal combina um",
+    "zh": "mm 降水量。最佳策略是将",
+    "ru": "мм осадков. Оптимальная стратегия предполагает сочетание"
+  },
+  "mm vs minimum required": {
+    "en": "mm vs minimum required",
+    "ar": "مم مقابل الحد الأدنى المطلوب",
+    "fr": "mm vs minimum requis",
+    "es": "mm frente al mínimo requerido",
+    "de": "mm gegenüber dem Mindestbedarf von",
+    "tr": "mm ve minimum gerekli olan",
+    "pt": "mm vs mínimo exigido",
+    "zh": "mm，而最低要求为",
+    "ru": "мм по сравнению с минимально необходимым"
+  },
+  "system with soil moisture tension sensors to avoid deep percolation.": {
+    "en": "system with soil moisture tension sensors to avoid deep percolation.",
+    "ar": "مع أجهزة استشعار توتر رطوبة التربة لتجنب التخسيس العميق للمياه.",
+    "fr": "système doté de capteurs de tension d'humidité du sol pour éviter la percolation profonde.",
+    "es": "sistema con sensores de tensión de humedad del suelo para evitar la percolación profunda.",
+    "de": "System mit Bodenfeuchtesensoren zur Vermeidung von Sickerverlusten.",
+    "tr": "derin sızmayı önlemek için toprak nem gerilimi sensörlerine sahip sistem.",
+    "pt": "sistema com sensores de tensão de umidade do solo para evitar a percolação profunda.",
+    "zh": "系统与土壤水分张力传感器相结合，以避免深层渗漏。",
+    "ru": "системы с датчиками натяжения почвенной влаги во избежание глубокой фильтрации."
+  },
+  "t CO2e annual avoidance.": {
+    "en": "t CO2e annual avoidance.",
+    "ar": "طن من المكافئ الكربوني (t CO2e) من الانبعاثات التي تم تجنبها سنوياً.",
+    "fr": "t CO2e d'évitement annuel.",
+    "es": "t CO2e de reducción anual.",
+    "de": "t CO2e jährliche Einsparung.",
+    "tr": "t CO2e yıllık azaltım.",
+    "pt": "t CO2e de abatimento anual.",
+    "zh": "t CO2e 年减排量。",
+    "ru": "т экв. CO2 годового предотвращенного выброса."
+  },
+  "السيناريو الاقتصادي (بداية مرحلية)": {
+    "en": "السيناريو الاقتصادي (بداية مرحلية)",
+    "ar": "السيناريو الاقتصادي (بداية مرحلية)",
+    "fr": "Scénario économique (Démarrage progressif)",
+    "es": "Escenario económico (inicio gradual)",
+    "de": "Wirtschaftliches Szenario (schrittweiser Start)",
+    "tr": "Ekonomik Senaryo (Kademeli Başlangıç)",
+    "pt": "Cenário Econômico (Início Faseado)",
+    "zh": "经济情景（分阶段启动）",
+    "ru": "السيناريو الاقتصادي (بداية مرحلية)"
+  },
+  "السيناريو المتقدم (تقنيات ذكية)": {
+    "en": "السيناريو المتقدم (تقنيات ذكية)",
+    "ar": "السيناريو المتقدم (تقنيات ذكية)",
+    "fr": "Scénario avancé (Technologies intelligentes)",
+    "es": "Escenario avanzado (tecnologías inteligentes)",
+    "de": "Fortgeschrittenes Szenario (intelligente Technologien)",
+    "tr": "Gelişmiş Senaryo (Akıllı Teknolojiler)",
+    "pt": "Cenário Avançado (Tecnologias Inteligentes)",
+    "zh": "先进情景（智能技术）",
+    "ru": "السيناريو المتقدم (تقنيات ذكية)"
+  },
+  "السيناريو المتوازن (موصى به)": {
+    "en": "السيناريو المتوازن (موصى به)",
+    "ar": "السيناريو المتوازن (موصى به)",
+    "fr": "Scénario équilibré (Recommandé)",
+    "es": "Escenario equilibrado (recomendado)",
+    "de": "Ausgewogenes Szenario (empfohlen)",
+    "tr": "Dengeli Senaryo (Önerilen)",
+    "pt": "Cenário Equilibrado (Recomendado)",
+    "zh": "平衡情景（推荐）",
+    "ru": "السيناريو المتوازن (موصى به)"
+  },
+  "متوسط إلى مرتفع": {
+    "en": "متوسط إلى مرتفع",
+    "ar": "متوسط إلى مرتفع",
+    "fr": "Moyen à élevé",
+    "es": "De moderado a alto",
+    "de": "Mittel bis hoch",
+    "tr": "Orta - Yüksek",
+    "pt": "Moderado a Alto",
+    "zh": "中到高",
+    "ru": "متوسط إلى مرتفع"
+  }
+};
+
+export function localizeBackendText(text: string | undefined | null, language: string): string {
+  if (!text) return '';
+  if (language === 'en') return text;
+  const trimmed = text.trim();
+  const exact = BACKEND_STRINGS_I18N[trimmed];
+  if (exact && exact[language]) return exact[language];
+
+  // Partial/embedded phrase fallback for composite backend sentences
+  let out = trimmed;
+  for (const [enKey, langMap] of Object.entries(BACKEND_STRINGS_I18N)) {
+    if (enKey.length >= 16 && out.includes(enKey) && langMap[language]) {
+      out = out.replace(enKey, langMap[language]);
+    }
+  }
+  return out;
+}

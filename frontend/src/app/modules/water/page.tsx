@@ -8,6 +8,7 @@ import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { waterApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
+import { localizeBackendText } from '@/localization/backend_i18n';
 import { Waves, Droplet, AlertTriangle, ShieldCheck, RefreshCw } from 'lucide-react';
 import {
   BarChart,
@@ -88,11 +89,11 @@ export default function WaterModulePage() {
               unit="P/PET"
               icon={AlertTriangle}
               color="amber"
-              subtext={data?.unep_climate_zone || t.modulesExtra.semiAridZone}
+              subtext={localizeBackendText(data?.unep_climate_zone, language) || t.modulesExtra.semiAridZone}
             />
             <StatCard
               label={em.waterStressLevel}
-              value={data?.water_stress_level?.split(' ')[0] || t.modulesExtra.mediumLevel}
+              value={localizeBackendText(data?.water_stress_level, language) || t.modulesExtra.mediumLevel}
               unit="/ 4.0"
               icon={ShieldCheck}
               color="emerald"

@@ -6,6 +6,7 @@ import { TopBar } from '@/components/TopBar';
 import { plantHealthApi } from '@/services/api';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
+import { localizeBackendText } from '@/localization/backend_i18n';
 import { PlantHealthResult } from '@/types';
 import {
   UploadCloud,
@@ -461,7 +462,7 @@ export default function PlantHealthPage() {
               {/* Mandatory Scientific Disclaimer */}
               <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-3">
                 <ShieldAlert className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                <p className="leading-relaxed">{result.scientific_disclaimer}</p>
+                <p className="leading-relaxed">{localizeBackendText(result.scientific_disclaimer, language)}</p>
               </div>
             </div>
           )}

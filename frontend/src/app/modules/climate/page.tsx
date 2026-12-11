@@ -8,6 +8,7 @@ import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { climateApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
+import { localizeBackendText } from '@/localization/backend_i18n';
 import {
   AlertTriangle,
   Thermometer,
@@ -261,7 +262,7 @@ export default function ClimateRiskPage() {
                     {data.adaptation_recommendations?.map((rec: string, idx: number) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
-                        <span>{rec}</span>
+                        <span>{localizeBackendText(rec, language)}</span>
                       </div>
                     ))}
                   </div>
@@ -272,23 +273,23 @@ export default function ClimateRiskPage() {
                     <Info className="w-4 h-4 text-blue-500" />
                     <span>{cl?.methodologyTitle || 'Methodology, Data Provenance & Uncertainty'}</span>
                   </h3>
-                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{data.methodology}</p>
+                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{localizeBackendText(data.methodology, language)}</p>
                   {data.provenance_breakdown && (
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-dark-surface space-y-1 text-[11px]">
                       <div>
-                        <strong>{t.modulesExtra.historicalLabel}</strong> {data.provenance_breakdown.historical_observations}
+                        <strong>{t.modulesExtra.historicalLabel}</strong> {localizeBackendText(data.provenance_breakdown.historical_observations, language)}
                       </div>
                       <div>
-                        <strong>{t.modulesExtra.projectionsLabel}</strong> {data.provenance_breakdown.climate_projections}
+                        <strong>{t.modulesExtra.projectionsLabel}</strong> {localizeBackendText(data.provenance_breakdown.climate_projections, language)}
                       </div>
                       <div>
-                        <strong>{t.modulesExtra.riskIndexLabel}</strong> {data.provenance_breakdown.risk_scoring}
+                        <strong>{t.modulesExtra.riskIndexLabel}</strong> {localizeBackendText(data.provenance_breakdown.risk_scoring, language)}
                       </div>
                     </div>
                   )}
                   <div className="space-y-1 text-[11px] text-slate-500">
                     {data.uncertainty_and_limitations?.map((u: string, idx: number) => (
-                      <div key={idx}>• {u}</div>
+                      <div key={idx}>• {localizeBackendText(u, language)}</div>
                     ))}
                   </div>
                 </div>

@@ -8,6 +8,7 @@ import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { sustainabilityApi, reportsApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
+import { localizeBackendText } from '@/localization/backend_i18n';
 import { SustainabilityPlan } from '@/types';
 import {
   Leaf,
@@ -222,18 +223,18 @@ export default function SustainabilityPlannerPage() {
                       className="p-4 rounded-xl bg-slate-50 dark:bg-dark-surface border border-slate-200 dark:border-dark-border"
                     >
                       <span className="font-extrabold text-xs text-emerald-600 dark:text-emerald-400 block mb-1">
-                        {stage.phase}
+                        {localizeBackendText(stage.phase, language)}
                       </span>
                       <ul className="space-y-1 mb-2">
                         {stage.actions.map((act, aIdx) => (
                           <li key={aIdx} className="text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />
-                            <span>{act}</span>
+                            <span>{localizeBackendText(act, language)}</span>
                           </li>
                         ))}
                       </ul>
                       <span className="text-[11px] font-semibold text-slate-500 italic block">
-                        Target Milestone: {stage.milestone}
+                        {localizeBackendText(stage.milestone, language)}
                       </span>
                     </div>
                   ))}

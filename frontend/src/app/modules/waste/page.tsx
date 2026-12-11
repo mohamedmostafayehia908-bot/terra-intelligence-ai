@@ -7,6 +7,7 @@ import { StatCard } from '@/components/StatCard';
 import { wasteApi } from '@/services/api';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
+import { localizeBackendText } from '@/localization/backend_i18n';
 import { Recycle, Flame, Sprout, ShieldCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -86,7 +87,7 @@ export default function WasteToResourcePage() {
                 {em.aerobicComposting}
               </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
-                {data?.valorization_pathways?.composting?.benefit}
+                {localizeBackendText(data?.valorization_pathways?.composting?.benefit, language)}
               </p>
             </div>
 
@@ -96,7 +97,7 @@ export default function WasteToResourcePage() {
                 {em.biocharPyrolysis}
               </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
-                {data?.valorization_pathways?.biochar_pyrolysis?.benefit}
+                {localizeBackendText(data?.valorization_pathways?.biochar_pyrolysis?.benefit, language)}
               </p>
             </div>
 
@@ -106,7 +107,7 @@ export default function WasteToResourcePage() {
                 {em.thermalPellets}
               </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
-                {data?.valorization_pathways?.bioenergy_pellets?.benefit}
+                {localizeBackendText(data?.valorization_pathways?.bioenergy_pellets?.benefit, language)}
               </p>
             </div>
           </div>

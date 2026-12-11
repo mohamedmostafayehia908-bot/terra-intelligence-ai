@@ -8,6 +8,8 @@ import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { agricultureApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
+import { localizeBackendText } from '@/localization/backend_i18n';
+import { CROPS_CATALOG, getLocalizedCropName } from '@/data/crops_catalog';
 import { Sprout, CheckCircle2, AlertCircle, Droplets, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -136,7 +138,10 @@ export default function AgricultureModulePage() {
                       <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-dark-surface/50 transition-colors">
                         <td className="py-3 px-4">
                           <span className="font-bold text-slate-900 dark:text-white block">
-                            {crop.name}
+                            {(() => {
+                              const found = CROPS_CATALOG.find((c) => c.name === crop.name || c.scientific_name === crop.scientific_name);
+                              return found ? getLocalizedCropName(found, language) : crop.name;
+                            })()}
                           </span>
                           <span className="text-[11px] text-slate-400 italic">
                             {crop.scientific_name}
@@ -172,7 +177,7 @@ export default function AgricultureModulePage() {
                                 : 'text-red-500'
                             }
                           >
-                            {crop.suitability_level}
+                            {localizeBackendText(crop.suitability_level, language)}
                           </span>
                         </td>
                         <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
@@ -182,7 +187,7 @@ export default function AgricultureModulePage() {
                           {crop.limiting_factors.length > 0 ? (
                             <span className="text-red-600 dark:text-red-400 flex items-center gap-1 text-[11px]">
                               <AlertCircle className="w-3 h-3 flex-shrink-0" />
-                              <span className="truncate">{crop.limiting_factors[0]}</span>
+                              <span className="truncate">{localizeBackendText(crop.limiting_factors[0], language)}</span>
                             </span>
                           ) : (
                             <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1 text-[11px]">

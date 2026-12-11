@@ -8,6 +8,7 @@ import { DataQualityBadge } from '@/components/DataQualityBadge';
 import { useAppStore } from '@/stores/appStore';
 import { carbonApi } from '@/services/api';
 import { getTranslation } from '@/localization/translations';
+import { localizeBackendText } from '@/localization/backend_i18n';
 import { Flame, Leaf, Zap, CheckCircle2, TrendingDown } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -95,13 +96,13 @@ export default function CarbonModulePage() {
               {data?.reduction_opportunities?.map((opp: any, idx: number) => (
                 <div key={idx} className="p-4 rounded-xl bg-slate-50 dark:bg-dark-surface border border-slate-200 dark:border-slate-800 space-y-2">
                   <span className="font-extrabold text-xs text-emerald-600 dark:text-emerald-400 block">
-                    {opp.intervention}
+                    {localizeBackendText(opp.intervention, language)}
                   </span>
                   <span className="text-xl font-black text-slate-900 dark:text-white block font-mono" dir="ltr">
                     -{opp.annual_avoidance_tco2e} t CO2e/yr
                   </span>
                   <p className="text-xs text-slate-500 leading-relaxed">
-                    {opp.method}
+                    {localizeBackendText(opp.method, language)}
                   </p>
                 </div>
               ))}

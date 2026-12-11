@@ -6,6 +6,7 @@ import { TopBar } from '@/components/TopBar';
 import { marketApi } from '@/services/api';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
+import { localizeBackendText } from '@/localization/backend_i18n';
 import { TrendingUp, ShieldAlert, Plus, ExternalLink, DollarSign } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -93,7 +94,7 @@ export default function MarketIntelligencePage() {
             <ShieldAlert className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
             <div className="text-xs text-amber-900 dark:text-amber-200 space-y-1">
               <p className="font-bold">{em.marketIntegrity}</p>
-              <p className="leading-relaxed">{data?.explanation}</p>
+              <p className="leading-relaxed">{localizeBackendText(data?.explanation, language)}</p>
             </div>
           </div>
 
