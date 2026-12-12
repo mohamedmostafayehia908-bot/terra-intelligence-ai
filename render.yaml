@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: terra-intelligence-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: AI_PROVIDER
+        value: gateway
+      - key: TERRA_AI_GATEWAY_URL
+        value: https://green-mouse-bc94.mohamedmostafayehia908.workers.dev/
+      - key: TERRA_AI_GATEWAY_MODEL
+        value: gemini-3.5-flash-lite
+      - key: TERRA_AI_GATEWAY_TOKEN
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
