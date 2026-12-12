@@ -19,6 +19,8 @@ import {
   ShieldCheck,
   Award,
   Activity,
+  MessageSquare,
+  CheckCircle2,
 } from 'lucide-react';
 
 const EarthGlobe = dynamic(() => import('@/components/EarthGlobe'), {
@@ -311,6 +313,82 @@ export default function LandingPage() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      {/* Meet Terra AI Spotlight (inspired by clean assistant showcase) */}
+      <section className="py-10 px-6 lg:px-10 max-w-7xl mx-auto w-full">
+        <div className="bg-gradient-to-br from-[#111C2D] via-[#0F1B2E] to-[#0B131E] border border-emerald-500/30 rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              <Bot className="w-3.5 h-3.5" />
+              <span>{t.landingShowcase.meetAiBadge}</span>
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-white leading-snug">
+              {t.landingShowcase.meetAiTitle}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              {t.landingShowcase.meetAiDesc}
+            </p>
+            <Link
+              href={user ? '/modules/ai-assistant' : '/register'}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow-lg shadow-emerald-600/20 transition-all"
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>{t.landingShowcase.meetAiCta}</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </Link>
+          </div>
+
+          <div className="lg:col-span-5 space-y-2.5">
+            {t.landingShowcase.meetAiSamples.map((q, idx) => (
+              <div
+                key={idx}
+                className="p-3.5 rounded-2xl bg-[#0B131E]/90 border border-emerald-500/20 flex items-center gap-3 text-xs text-slate-200"
+              >
+                <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>{q}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4-Step Guided Experience */}
+      <section className="py-10 px-6 lg:px-10 max-w-7xl mx-auto w-full space-y-6">
+        <div className="text-center space-y-1.5">
+          <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
+            {t.landingShowcase.journeyEyebrow}
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-black text-white">
+            {t.landingShowcase.journeyTitle}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {t.landingShowcase.steps.map((st) => (
+            <div
+              key={st.num}
+              className="p-5 rounded-2xl bg-[#111C2D] border border-emerald-500/20 space-y-3"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-lg font-black font-mono text-amber-400">{st.num}</span>
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              </div>
+              <h3 className="text-sm font-extrabold text-white">{st.title}</h3>
+              <p className="text-xs text-slate-400 leading-relaxed">{st.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center pt-2">
+          <Link
+            href={user ? '/dashboard' : '/register'}
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition-transform hover:scale-[1.02]"
+          >
+            <span>{t.landingShowcase.startJourneyCta}</span>
+            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+          </Link>
         </div>
       </section>
 

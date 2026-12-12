@@ -25,6 +25,7 @@ import {
 } from './pages_translations';
 import { INNOVATIONS_TRANSLATIONS, InnovationBundle } from './bundles/innovations';
 import { AUTH_WIZARD_TRANSLATIONS, AuthWizardStrings } from './bundles/auth_wizard';
+import { LANDING_SHOWCASE_TRANSLATIONS, LandingShowcaseStrings } from './bundles/landing_showcase';
 import { EXTRA_TRANSLATIONS, ExtraTranslations } from './extra_translations';
 import {
   JUDGE_AND_AUDIT_TRANSLATIONS,
@@ -1699,7 +1700,7 @@ function deepMerge(target: Record<string, any>, source: Record<string, any>): Re
 
 export function getTranslation(
   lang: string = "en"
-): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations & ProjectBuilderTranslations & InnovationBundle & { authWizard: AuthWizardStrings } {
+): TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations & ProjectBuilderTranslations & InnovationBundle & { authWizard: AuthWizardStrings; landingShowcase: LandingShowcaseStrings } {
   const baseMod = MODULE_TRANSLATIONS.en;
   const langMod = MODULE_TRANSLATIONS[lang] || baseMod;
   const baseShell = SHELL_AND_HOME_TRANSLATIONS.en;
@@ -1724,6 +1725,8 @@ export function getTranslation(
   const langInn = INNOVATIONS_TRANSLATIONS[lang] || baseInn;
   const baseAw = AUTH_WIZARD_TRANSLATIONS.en;
   const langAw = AUTH_WIZARD_TRANSLATIONS[lang] || baseAw;
+  const baseLs = LANDING_SHOWCASE_TRANSLATIONS.en;
+  const langLs = LANDING_SHOWCASE_TRANSLATIONS[lang] || baseLs;
   const chosen = translations[lang];
   const merged = !chosen || lang === "en" ? translations.en : deepMerge(translations.en, chosen);
   return {
@@ -1773,5 +1776,6 @@ export function getTranslation(
     optimizer: langInn.optimizer || baseInn.optimizer,
     virtualSensor: langInn.virtualSensor || baseInn.virtualSensor,
     authWizard: langAw.authWizard || baseAw.authWizard,
-  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations & ProjectBuilderTranslations & InnovationBundle & { authWizard: AuthWizardStrings };
+    landingShowcase: langLs.landingShowcase || baseLs.landingShowcase,
+  } as TranslationDictionary & ExtraTranslations & JudgeAndAuditTranslations & TelemetryAndVisionTranslations & OnboardingAndBrandTranslations & SimplifiedUxTranslations & RoleWorkspacesTranslations & ProjectBuilderTranslations & InnovationBundle & { authWizard: AuthWizardStrings; landingShowcase: LandingShowcaseStrings };
 }
