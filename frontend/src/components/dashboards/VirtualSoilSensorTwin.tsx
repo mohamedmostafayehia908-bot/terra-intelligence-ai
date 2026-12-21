@@ -820,6 +820,88 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
         </div>
       </div>
 
+      {/* DIRECT IRRIGATION DECISION VERDICT BANNER (Water Now / Prepare / Wait X Days) */}
+      {(() => {
+        const daysUntilStress = Math.max(0, Math.round((model.hoursToStress / 24) * 10) / 10);
+        const isAr = language === 'ar';
+        const isCritical = model.status === 'critical';
+        const isWatch = model.status === 'watch';
+        const sysName =
+          irrigationSystem === 'drip'
+            ? isAr ? 'التنقيط' : 'Drip'
+            : irrigationSystem === 'sprinkler'
+            ? isAr ? 'الرش' : 'Sprinkler'
+            : isAr ? 'الغمر' : 'Flood';
+
+        const headline = isCritical
+          ? isAr
+            ? `🚨 نعم — التربة تحتاج للري اليوم فورًا! (${model.grossIrrigMm} مم / ${model.nextIrrigLitersHa.toLocaleString()} لتر للهكتار)`
+            : `🚨 YES — IRRIGATE TODAY! Apply ${model.grossIrrigMm} mm (${model.nextIrrigLitersHa.toLocaleString()} L/ha via ${sysName})`
+          : isWatch
+          ? isAr
+            ? `⏳ جهّز للري خلال ${daysUntilStress} يوم (${model.hoursToStress} ساعة) — ستحتاج ${model.grossIrrigMm} مم`
+            : `⏳ PLAN IRRIGATION IN ~${daysUntilStress} DAYS (${model.hoursToStress}h) — Prepare ${model.grossIrrigMm} mm (${model.nextIrrigLitersHa.toLocaleString()} L/ha)`
+          : isAr
+          ? `✅ لا تحتاج للري اليوم — رطوبة التربة كافية (${model.moisturePct}%)، الريه القادمة بعد ~${daysUntilStress} يوم`
+          : `✅ NO IRRIGATION NEEDED TODAY — Moisture is healthy (${model.moisturePct}%). Next watering in ~${daysUntilStress} days (${model.hoursToStress}h).`;
+
+        const subline = isCritical
+          ? isAr
+            ? `رطوبة الجذور (${model.moisturePct}%) وصلت لحد الإجهاد (${model.stressPct}%) لمحصول ${getLocalizedCropName(cropObj, language)}.`
+            : `Root-zone moisture (${model.moisturePct}%) is at/near stress threshold (${model.stressPct}%) for ${getLocalizedCropName(cropObj, language)}.`
+          : isWatch
+          ? isAr
+            ? `الرطوبة الحالية ${model.moisturePct}% وتفقد ${model.dailyEtc} مم/يوم — لا تنتظر حتى تهبط تحت ${model.stressPct}%.`
+            : `Current moisture is ${model.moisturePct}% losing ${model.dailyEtc} mm/day — irrigate before dropping below ${model.stressPct}%.`
+          : isAr
+          ? `استهلاك المحصول اليومي ${model.dailyEtc} مم/يوم وحد الإجهاد ${model.stressPct}% (${sysName}).`
+          : `Daily crop water use is ${model.dailyEtc} mm/day vs. ${model.stressPct}% stress threshold (${sysName}).`;
+
+        return (
+          <div
+            className={`p-4 sm:p-5 rounded-2xl border-2 space-y-3 ${
+              isCritical
+                ? 'bg-rose-500/15 border-rose-500/50 text-rose-950 dark:text-rose-100'
+                : isWatch
+                ? 'bg-amber-500/15 border-amber-500/50 text-amber-950 dark:text-amber-100'
+                : 'bg-emerald-500/15 border-emerald-500/50 text-emerald-950 dark:text-emerald-100'
+            }`}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <div className="text-sm sm:text-base font-black leading-snug">{headline}</div>
+                <div className="text-xs opacity-85">{subline}</div>
+              </div>
+              <div className="text-end shrink-0 font-mono">
+                <div className="text-2xl font-black">{model.moisturePct}%</div>
+                <div className="text-[10px] opacity-75">
+                  {isAr ? `الحد الحرج: ${model.stressPct}%` : `Stress: ${model.stressPct}%`}
+                </div>
+              </div>
+            </div>
+
+            {/* Visual Moisture Gauge Bar (Red Stress Zone -> Amber Watch -> Emerald Optimal) */}
+            <div className="space-y-1" dir="ltr">
+              <div className="relative h-3.5 rounded-full overflow-hidden bg-slate-800/40 flex">
+                <div className="bg-rose-500/80 h-full" style={{ width: `${model.stressPct}%` }} />
+                <div className="bg-amber-400/80 h-full" style={{ width: '16%' }} />
+                <div className="bg-emerald-500/80 h-full flex-1" />
+                {/* Current Soil Moisture Marker Pin */}
+                <div
+                  className="absolute top-0 bottom-0 w-1.5 bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)] rounded-full"
+                  style={{ left: `calc(${Math.min(98, Math.max(2, model.moisturePct))}% - 3px)` }}
+                />
+              </div>
+              <div className="flex justify-between text-[10px] font-mono opacity-80">
+                <span>0% ({isAr ? 'جفاف حرج' : 'Wilting'})</span>
+                <span>{model.stressPct}% ({isAr ? 'حد الري' : 'Irrigate Trigger'})</span>
+                <span>100% ({isAr ? 'سعة حقلية' : 'Field Capacity'})</span>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Clean Mode Switcher: Simple Farmer View vs. Scientific & Calibration Lab */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-[#0B131E] p-1.5 rounded-2xl border border-slate-200 dark:border-emerald-500/20">
         <div className="flex items-center gap-1.5">

@@ -89,28 +89,236 @@ async function generateSampleLeafFile(preset: SamplePresetKey): Promise<{ file: 
   return { file, dataUrl };
 }
 
+const PLAN_I18N: Record<string, Record<string, string[]>> = {
+  blight_org: {
+    en: [
+      'Prune and destroy infected lower leaves immediately to halt Alternaria spore spread.',
+      'Apply Bacillus subtilis bio-fungicide or neem oil foliar spray at dusk.',
+      'Switch strictly to drip irrigation to keep foliage dry.',
+    ],
+    ar: [
+      'قم بتقليم وإتلاف الأوراق السفلية المصابة فورًا لوقف انتشار جراثيم الفطر.',
+      'رش مبيدًا فطريًا حيويًا (Bacillus subtilis) أو زيت النيم على الأوراق عند الغروب.',
+      'اعتمد على الري بالتنقيط فقط لإبقاء الأوراق جافة ومنع انتشار العدوى.',
+    ],
+    fr: [
+      'Taillez et détruisez immédiatement les feuilles inférieures infectées pour stopper les spores.',
+      'Appliquez un biofongicide (Bacillus subtilis) ou de l’huile de neem au crépuscule.',
+      'Passez strictement au goutte-à-goutte pour garder le feuillage sec.',
+    ],
+    es: [
+      'Poda y destruye de inmediato las hojas inferiores infectadas para frenar las esporas.',
+      'Aplica biofungicida Bacillus subtilis o aceite de neem al atardecer.',
+      'Usa estrictamente riego por goteo para mantener el follaje seco.',
+    ],
+    de: [
+      'Infizierte untere Blätter sofort entfernen und vernichten, um Sporen zu stoppen.',
+      'Bacillus-subtilis-Biofungizid oder Neemöl abends auf die Blätter sprühen.',
+      'Ausschließlich Tropfbewässerung nutzen, damit das Laub trocken bleibt.',
+    ],
+    tr: [
+      'Spor yayılımını durdurmak için enfekte alt yaprakları hemen budayıp imha edin.',
+      'Gün batımında Bacillus subtilis biyofungisiti veya neem yağı uygulayın.',
+      'Yaprakları kuru tutmak için kesinlikle damlama sulamaya geçin.',
+    ],
+    pt: [
+      'Pode e destrua imediatamente as folhas inferiores infectadas para conter os esporos.',
+      'Aplique biofungicida Bacillus subtilis ou óleo de neem ao entardecer.',
+      'Use estritamente irrigação por gotejamento para manter a folhagem seca.',
+    ],
+    zh: [
+      '立即剪除并销毁受感染的下部叶片，阻止孢子扩散。',
+      '傍晚喷施枯草芽孢杆菌生物杀菌剂或印楝油。',
+      '严格改用滴灌以保持叶面干燥。',
+    ],
+    ru: [
+      'Немедленно удалите и уничтожьте поражённые нижние листья, чтобы остановить споры.',
+      'Вечером обработайте биофунгицидом Bacillus subtilis или маслом нима.',
+      'Перейдите строго на капельный полив, чтобы листья оставались сухими.',
+    ],
+  },
+  blight_chem: {
+    en: [
+      'Apply copper oxychloride or azoxystrobin protective fungicide per label rate.',
+      'Rotate FRAC groups every 10–14 days to prevent fungal resistance.',
+    ],
+    ar: [
+      'رش مبيدًا فطريًا وقائيًا (أوكسي كلوريد النحاس أو أزوكسيستروبين) وفق الجرعة الموصى بها.',
+      'بدّل المجموعات الكيميائية (FRAC) كل 10–14 يومًا لمنع اكتساب الفطر للمقاومة.',
+    ],
+    fr: [
+      'Appliquez un fongicide préventif (oxychlorure de cuivre ou azoxystrobine) selon la dose.',
+      'Alternez les groupes FRAC tous les 10 à 14 jours pour éviter la résistance.',
+    ],
+    es: [
+      'Aplica fungicida preventivo (oxicloruro de cobre o azoxistrobina) según etiqueta.',
+      'Rota grupos FRAC cada 10–14 días para evitar resistencia fúngica.',
+    ],
+    de: [
+      'Kupferoxychlorid oder Azoxystrobin gemäß Herstellerangabe vorbeugend spritzen.',
+      'FRAC-Wirkstoffgruppen alle 10–14 Tage wechseln, um Resistenzen zu vermeiden.',
+    ],
+    tr: [
+      'Etiket dozuna göre bakır oksiklorür veya azoksistrobin koruyucu fungisit uygulayın.',
+      'Direnç oluşumunu önlemek için 10–14 günde bir FRAC gruplarını değiştirin.',
+    ],
+    pt: [
+      'Aplique fungicida protetor (oxicloreto de cobre ou azoxistrobina) conforme bula.',
+      'Rotacione grupos FRAC a cada 10–14 dias para evitar resistência fúngica.',
+    ],
+    zh: [
+      '按标签剂量喷施氧氯化铜或嘧菌酯保护性杀菌剂。',
+      '每10–14天轮换不同 FRAC 作用机制药剂以防抗药性。',
+    ],
+    ru: [
+      'Примените защитный фунгицид (оксихлорид меди или азоксистробин) по инструкции.',
+      'Чередуйте группы FRAC каждые 10–14 дней во избежание резистентности.',
+    ],
+  },
+  chlorosis_org: {
+    en: [
+      'Apply foliar seaweed extract + chelated iron (Fe-EDDHA) in early morning.',
+      'Incorporate compost tea and flush root zone if soil EC exceeds 2.5 dS/m.',
+    ],
+    ar: [
+      'رش مستخلص الطحالب البحرية + الحديد المخلبي (Fe-EDDHA) في الصباح الباكر.',
+      'أضف شاي الكمبوست واغسل منطقة الجذور إذا تجاوزت ملوحة التربة 2.5 dS/m.',
+    ],
+    fr: [
+      'Appliquez un extrait d’algues + fer chélaté (Fe-EDDHA) tôt le matin.',
+      'Apportez du thé de compost et lessivez les sels si la CE dépasse 2,5 dS/m.',
+    ],
+    es: [
+      'Aplica extracto de algas + hierro quelatado (Fe-EDDHA) temprano en la mañana.',
+      'Añade té de compost y lava sales si la CE supera 2.5 dS/m.',
+    ],
+    de: [
+      'Frühmorgens Algenextrakt + Eisenchelat (Fe-EDDHA) über das Blatt ausbringen.',
+      'Komposttee einsetzen und bei EC > 2,5 dS/m den Wurzelraum spülen.',
+    ],
+    tr: [
+      'Sabah erken saatlerde deniz yosunu özü + şelatlı demir (Fe-EDDHA) uygulayın.',
+      'Kompost çayı ekleyin ve toprak EC > 2.5 dS/m ise kök bölgesini yıkayın.',
+    ],
+    pt: [
+      'Aplique extrato de algas + ferro quelatado (Fe-EDDHA) no início da manhã.',
+      'Use chá de composto e faça lavagem de sais se a CE exceder 2,5 dS/m.',
+    ],
+    zh: [
+      '清晨叶面喷施海藻提取物与螯合铁（Fe-EDDHA）。',
+      '施用堆肥茶，若土壤电导率超过 2.5 dS/m 则进行洗盐。',
+    ],
+    ru: [
+      'Утром проведите листовую подкормку экстрактом водорослей и хелатом железа (Fe-EDDHA).',
+      'Внесите компостный чай и промойте корневую зону при EC > 2.5 дСм/м.',
+    ],
+  },
+  chlorosis_chem: {
+    en: [
+      'Inject balanced NPK + soluble Urea/Ammonium Nitrate fertigation via drip line.',
+      'Adjust irrigation water pH to 6.0–6.5 with mild sulfuric/citric acid if alkaline.',
+    ],
+    ar: [
+      'احقن سماد NPK متوازن + يوريا/نترات أمونيوم ذائبة عبر شبكة الري بالتنقيط.',
+      'اضبط حموضة مياه الري (pH) إلى 6.0–6.5 باستخدام حامض خفيف إذا كانت قلوية.',
+    ],
+    fr: [
+      'Injectez un NPK équilibré + urée/nitrate d’ammonium soluble via le goutte-à-goutte.',
+      'Ajustez le pH de l’eau d’irrigation à 6,0–6,5 si elle est alcaline.',
+    ],
+    es: [
+      'Inyecta NPK balanceado + urea/nitrato de amonio soluble por fertirriego.',
+      'Ajusta el pH del agua de riego a 6.0–6.5 si es alcalina.',
+    ],
+    de: [
+      'Ausgewogenes NPK + löslichen Harnstoff/Ammoniumnitrat über Tropffertigation zuführen.',
+      'pH-Wert des Gießwassers bei Alkalität auf 6,0–6,5 absenken.',
+    ],
+    tr: [
+      'Damlama hattından dengeli NPK + çözünür üre/amonyum nitrat verin.',
+      'Sulama suyu alkali ise pH değerini 6.0–6.5 aralığına düşürün.',
+    ],
+    pt: [
+      'Injete NPK balanceado + ureia/nitrato de amônio solúvel via fertirrigação.',
+      'Ajuste o pH da água de irrigação para 6,0–6,5 se estiver alcalina.',
+    ],
+    zh: [
+      '通过滴灌系统施用平衡型 NPK 与水溶性尿素/硝酸铵。',
+      '若灌溉水偏碱，将 pH 调节至 6.0–6.5。',
+    ],
+    ru: [
+      'Внесите сбалансированный NPK и растворимый азот через капельную фертигацию.',
+      'Скорректируйте pH поливной воды до 6.0–6.5 при щелочной реакции.',
+    ],
+  },
+  healthy_org: {
+    en: [
+      'Maintain compost mulch layer and beneficial mycorrhizal root inoculants.',
+      'Continue weekly yellow sticky-trap scouting for early vector detection.',
+    ],
+    ar: [
+      'حافظ على طبقة الغطاء العضوي (المالش) والفطريات الجذرية المفيدة (الميكورهيزا).',
+      'استمر في الفحص الأسبوعي بالمصائد الصفراء اللاصقة لاكتشاف الحشرات مبكرًا.',
+    ],
+    fr: [
+      'Maintenez le paillis de compost et les mycorhizes bénéfiques.',
+      'Poursuivez le suivi hebdomadaire avec pièges jaunes collants.',
+    ],
+    es: [
+      'Mantén la capa de acolchado de compost y micorrizas benéficas.',
+      'Continúa el monitoreo semanal con trampas amarillas adhesivas.',
+    ],
+    de: [
+      'Kompostmulchschicht und nützliche Mykorrhiza-Pilze erhalten.',
+      'Wöchentliche Kontrolle mit Gelbtafeln zur Früherkennung fortsetzen.',
+    ],
+    tr: [
+      'Kompost malç tabakasını ve faydalı mikoriza kök aşılarını koruyun.',
+      'Erken tespit için haftalık sarı yapışkan tuzak takibine devam edin.',
+    ],
+    pt: [
+      'Mantenha a cobertura de composto e micorrizas benéficas nas raízes.',
+      'Continue o monitoramento semanal com armadilhas adesivas amarelas.',
+    ],
+    zh: [
+      '保持堆肥覆盖层和有益菌根菌群。',
+      '继续每周使用黄色粘虫板监测早期虫害。',
+    ],
+    ru: [
+      'Поддерживайте слой компостной мульчи и полезную микоризу корней.',
+      'Продолжайте еженедельный мониторинг с помощью жёлтых клеевых ловушек.',
+    ],
+  },
+  healthy_chem: {
+    en: ['No chemical intervention required; maintain balanced maintenance fertigation.'],
+    ar: ['لا حاجة لأي تدخل كيميائي الآن؛ استمر في برنامج التسميد والري المتوازن.'],
+    fr: ['Aucune intervention chimique requise ; maintenez une fertigation équilibrée.'],
+    es: ['No se requiere intervención química; mantén la fertirrigación equilibrada.'],
+    de: ['Kein chemischer Eingriff erforderlich; ausgewogene Fertigation fortsetzen.'],
+    tr: ['Kimyasal müdahale gerekmez; dengeli gübreleme programına devam edin.'],
+    pt: ['Nenhuma intervenção química necessária; mantenha a fertirrigação equilibrada.'],
+    zh: ['无需化学干预，保持均衡的水肥维护即可。'],
+    ru: ['Химическая обработка не требуется; продолжайте сбалансированную фертигацию.'],
+  },
+};
+
 function getDiagnosticExtras(
   result: PlantHealthResult,
-  ph: ReturnType<typeof getTranslation>['plantHealthUpgrade']
+  ph: ReturnType<typeof getTranslation>['plantHealthUpgrade'],
+  language: string
 ) {
   const necrosis = result.spectral_metrics?.necrosis_brown_pct ?? 0;
   const chlorosis = result.spectral_metrics?.chlorosis_yellow_pct ?? 0;
   const cond = (result.condition_detected || '').toLowerCase();
+  const pick = (key: string) => PLAN_I18N[key]?.[language] || PLAN_I18N[key]?.en || [];
 
-  if (necrosis > 15 || cond.includes('necrosis') || cond.includes('blight')) {
+  if (necrosis > 15 || cond.includes('necrosis') || cond.includes('blight') || cond.includes('bacterial') || cond.includes('mite')) {
     return {
       severity: necrosis > 28 ? ph.severityHigh : ph.severityModerate,
       severityTone: necrosis > 28 ? 'rose' : 'amber',
       yieldLoss: necrosis > 28 ? '28–45%' : '15–25%',
-      organicPlan: [
-        'Prune and destroy infected lower leaves immediately to halt Alternaria spore spread.',
-        'Apply Bacillus subtilis bio-fungicide or neem oil foliar spray at dusk.',
-        'Switch strictly to drip irrigation to keep foliage dry.',
-      ],
-      chemicalPlan: [
-        'Apply copper oxychloride or azoxystrobin protective fungicide per label rate.',
-        'Rotate FRAC groups every 10–14 days to prevent fungal resistance.',
-      ],
+      organicPlan: pick('blight_org'),
+      chemicalPlan: pick('blight_chem'),
     };
   }
 
@@ -119,14 +327,8 @@ function getDiagnosticExtras(
       severity: chlorosis > 30 ? ph.severityHigh : ph.severityModerate,
       severityTone: 'amber',
       yieldLoss: '12–22%',
-      organicPlan: [
-        'Apply foliar seaweed extract + chelated iron (Fe-EDDHA) in early morning.',
-        'Incorporate compost tea and flush root zone if soil EC exceeds 2.5 dS/m.',
-      ],
-      chemicalPlan: [
-        'Inject balanced NPK + soluble Urea/Ammonium Nitrate fertigation via drip line.',
-        'Adjust irrigation water pH to 6.0–6.5 with mild sulfuric/citric acid if alkaline.',
-      ],
+      organicPlan: pick('chlorosis_org'),
+      chemicalPlan: pick('chlorosis_chem'),
     };
   }
 
@@ -134,13 +336,8 @@ function getDiagnosticExtras(
     severity: ph.severityLow,
     severityTone: 'emerald',
     yieldLoss: ph.yieldLossNone,
-    organicPlan: [
-      'Maintain compost mulch layer and beneficial mycorrhizal root inoculants.',
-      'Continue weekly yellow sticky-trap scouting for early vector detection.',
-    ],
-    chemicalPlan: [
-      'No chemical intervention required; maintain balanced maintenance fertigation.',
-    ],
+    organicPlan: pick('healthy_org'),
+    chemicalPlan: pick('healthy_chem'),
   };
 }
 
@@ -233,7 +430,7 @@ export default function PlantHealthPage() {
     await runAnalysisForFile(sampleFile, preset);
   };
 
-  const extras = result ? getDiagnosticExtras(result, ph) : null;
+  const extras = result ? getDiagnosticExtras(result, ph, language) : null;
 
   return (
     <div className="flex h-screen overflow-hidden bg-slate-50 dark:bg-dark-bg">
