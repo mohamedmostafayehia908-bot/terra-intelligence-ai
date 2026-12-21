@@ -118,7 +118,7 @@ const LABELS_BY_LANG: Record<string, ExtraLabels> = {
     photoTextureHint: 'Visual Texture Hint',
     photoCracking: 'Surface Cracking',
     photoConfidence: 'Optical Confidence',
-    photoDisclaimer: 'Optical topsoil analysis only — combined at 25% weight with deep satellite root-zone moisture (75%).',
+    photoDisclaimer: 'Plot-level optical soil analysis (65% weight) fused with regional satellite/FAO-56 baseline (35%) to overcome 9km satellite grid blindness to local irrigation.',
     depthTitle: 'Live Multi-Depth Soil Moisture Profile (m³/m³)',
     recentIrrigToggle: 'I irrigated recently (satellites can miss drip irrigation under leaves)',
     irrigHoursAgo: 'Hours ago',
@@ -135,7 +135,7 @@ const LABELS_BY_LANG: Record<string, ExtraLabels> = {
     exportCsvBtn: 'Export CSV',
     transparencyTitle: 'Scientific Transparency & Source Separation',
     transparencyBody: 'All weather, ET₀, and soil moisture values come from live public scientific APIs (Open-Meteo, NASA POWER, ISRIC SoilGrids) and deterministic FAO-56 equations — zero numbers are guessed by an LLM.',
-    fusedLabel: 'Fused (75% Sat + 25% Photo)',
+    fusedLabel: 'Fused (65% Soil Photo + 35% Sat)',
     crackLow: 'Low',
     crackMed: 'Moderate',
     crackHigh: 'High (Dry Crust)',
@@ -162,7 +162,7 @@ const LABELS_BY_LANG: Record<string, ExtraLabels> = {
     photoTextureHint: 'نوع التربة المرئي',
     photoCracking: 'تشقق القشرة',
     photoConfidence: 'نسبة الثقة البصرية',
-    photoDisclaimer: 'تحليل بصري للسطح فقط — يُدمج بنسبة 25% مع رطوبة الجذور الفضائية العميقة (75%).',
+    photoDisclaimer: 'تحليل بصري لقطعة أرضك (بنسبة 65%) مدمج مع بيانات القمر الصناعي الإقليمي (35%) لتعويض عدم رؤية القمر للري المحلي.',
     depthTitle: 'توزيع رطوبة التربة الحي حسب العمق (m³/m³)',
     recentIrrigToggle: 'قمت بالري مؤخرًا (الأقمار قد تفوّت الري بالتنقيط تحت الأوراق)',
     irrigHoursAgo: 'منذ كام ساعة',
@@ -179,7 +179,7 @@ const LABELS_BY_LANG: Record<string, ExtraLabels> = {
     exportCsvBtn: 'تصدير CSV',
     transparencyTitle: 'الشفافية العلمية وفصل المصادر',
     transparencyBody: 'جميع قراءات الطقس والتبخر-نتح ET₀ ورطوبة التربة تأتي مباشرة من APIs علمية حية (Open-Meteo وNASA POWER وISRIC SoilGrids) ومعادلات FAO-56 — بدون أي أرقام مؤلفة من الذكاء الاصطناعي.',
-    fusedLabel: 'مدمج (75% قمر + 25% صورة)',
+    fusedLabel: 'مدمج (65% صورة التربة + 35% قمر)',
     crackLow: 'منخفض',
     crackMed: 'متوسط',
     crackHigh: 'مرتفع (قشرة جافة)',
@@ -656,9 +656,12 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
       adjustedPct = Math.max(satMoisturePct, Math.min(96, Math.round(satMoisturePct + addedPct - lossSinceIrrigPct)));
     }
 
-    // Fuse with Soil Photo CV estimate if user uploaded a photo (75% sat/root-zone + 25% optical topsoil)
+    // Fuse with Soil Photo CV estimate if user uploaded a photo
+    // A 9km satellite grid cell cannot see plot-level farm irrigation, so a real close-up soil photo
+    // carries 65% plot-level weight fused with 35% regional satellite/FAO-56 baseline.
+    const hasFieldSignal = Boolean(photoAnalysis || (irrigatedRecently && irrigAmountMm > 0));
     const moisturePct = photoAnalysis
-      ? Math.round(adjustedPct * 0.75 + photoAnalysis.estimatedSurfaceMoisturePct * 0.25)
+      ? Math.round(adjustedPct * 0.35 + photoAnalysis.estimatedSurfaceMoisturePct * 0.65)
       : adjustedPct;
 
     const remainingMm = (moisturePct / 100) * props.awcMm;
@@ -702,6 +705,7 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
     return {
       satMoisturePct,
       moisturePct,
+      hasFieldSignal,
       dailyEtc,
       et0Today,
       hoursToStress,
@@ -833,7 +837,12 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
             ? isAr ? 'الرش' : 'Sprinkler'
             : isAr ? 'الغمر' : 'Flood';
 
-        const headline = isCritical
+        const needsFieldInput = !model.hasFieldSignal;
+        const headline = needsFieldInput
+          ? isAr
+            ? `📸 ارفع صورة للتربة الآن (أو سجل آخر رية) لإصدار قرار الري الدقيق!`
+            : `📸 Upload a Soil Photo (or Log Last Irrigation) for an Accurate Plot-Level Verdict!`
+          : isCritical
           ? isAr
             ? `🚨 نعم — التربة تحتاج للري اليوم فورًا! (${model.grossIrrigMm} مم / ${model.nextIrrigLitersHa.toLocaleString()} لتر للهكتار)`
             : `🚨 YES — IRRIGATE TODAY! Apply ${model.grossIrrigMm} mm (${model.nextIrrigLitersHa.toLocaleString()} L/ha via ${sysName})`
@@ -845,7 +854,11 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
           ? `✅ لا تحتاج للري اليوم — رطوبة التربة كافية (${model.moisturePct}%)، الريه القادمة بعد ~${daysUntilStress} يوم`
           : `✅ NO IRRIGATION NEEDED TODAY — Moisture is healthy (${model.moisturePct}%). Next watering in ~${daysUntilStress} days (${model.hoursToStress}h).`;
 
-        const subline = isCritical
+        const subline = needsFieldInput
+          ? isAr
+            ? `القمر الصناعي (بدقة 9 كم) يقرأ مناخ المنطقة الجاف فقط (${model.satMoisturePct}%) ولا يرى إذا كنت رويت أرضك أمس أم لا. ارفع صورة لتربتك الآن لتفعيل قرار الري الدقيق لقطعة أرضك.`
+            : `Regional satellite/reanalysis grids (9 km) only see the dry regional baseline (${model.satMoisturePct}%) and cannot see local farm irrigation. Snap a quick soil photo below (or toggle recent irrigation) to unlock a verified field decision.`
+          : isCritical
           ? isAr
             ? `رطوبة الجذور (${model.moisturePct}%) وصلت لحد الإجهاد (${model.stressPct}%) لمحصول ${getLocalizedCropName(cropObj, language)}.`
             : `Root-zone moisture (${model.moisturePct}%) is at/near stress threshold (${model.stressPct}%) for ${getLocalizedCropName(cropObj, language)}.`
@@ -854,13 +867,15 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
             ? `الرطوبة الحالية ${model.moisturePct}% وتفقد ${model.dailyEtc} مم/يوم — لا تنتظر حتى تهبط تحت ${model.stressPct}%.`
             : `Current moisture is ${model.moisturePct}% losing ${model.dailyEtc} mm/day — irrigate before dropping below ${model.stressPct}%.`
           : isAr
-          ? `استهلاك المحصول اليومي ${model.dailyEtc} مم/يوم وحد الإجهاد ${model.stressPct}% (${sysName}).`
-          : `Daily crop water use is ${model.dailyEtc} mm/day vs. ${model.stressPct}% stress threshold (${sysName}).`;
+            ? `استهلاك المحصول اليومي ${model.dailyEtc} مم/يوم وحد الإجهاد ${model.stressPct}% (${sysName}).`
+            : `Daily crop water use is ${model.dailyEtc} mm/day vs. ${model.stressPct}% stress threshold (${sysName}).`;
 
         return (
           <div
             className={`p-4 sm:p-5 rounded-2xl border-2 space-y-3 ${
-              isCritical
+              needsFieldInput
+                ? 'bg-sky-500/15 border-sky-500/50 text-sky-950 dark:text-sky-100'
+                : isCritical
                 ? 'bg-rose-500/15 border-rose-500/50 text-rose-950 dark:text-rose-100'
                 : isWatch
                 ? 'bg-amber-500/15 border-amber-500/50 text-amber-950 dark:text-amber-100'
