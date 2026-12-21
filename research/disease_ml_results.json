@@ -1,0 +1,119 @@
+{
+  "dataset": {
+    "source": "PlantVillage Public Dataset (spMohanty/PlantVillage-Dataset, real labeled leaf photos)",
+    "total_images": 300,
+    "train_images": 225,
+    "test_images_unseen": 75,
+    "feature_dimensions": 68,
+    "class_counts": {
+      "Tomato Healthy": 60,
+      "Tomato Early Blight": 60,
+      "Tomato Late Blight": 60,
+      "Tomato Bacterial Spot": 60,
+      "Tomato Spider Mites": 60
+    }
+  },
+  "model_comparison": {
+    "RandomForest": {
+      "cv5_macro_f1_mean": 0.7748,
+      "cv5_macro_f1_std": 0.0627,
+      "test_accuracy": 0.8267,
+      "test_macro_f1": 0.8281,
+      "inference_ms_per_image": 0.832
+    },
+    "ExtraTrees": {
+      "cv5_macro_f1_mean": 0.7525,
+      "cv5_macro_f1_std": 0.0775,
+      "test_accuracy": 0.76,
+      "test_macro_f1": 0.7576,
+      "inference_ms_per_image": 1.604
+    },
+    "RBF_SVM": {
+      "cv5_macro_f1_mean": 0.7663,
+      "cv5_macro_f1_std": 0.0569,
+      "test_accuracy": 0.76,
+      "test_macro_f1": 0.7542,
+      "inference_ms_per_image": 0.036
+    }
+  },
+  "best_model": "RandomForest",
+  "best_model_per_class": {
+    "Tomato Healthy": {
+      "precision": 0.789,
+      "recall": 1.0,
+      "f1": 0.882,
+      "support": 15
+    },
+    "Tomato Early Blight": {
+      "precision": 0.625,
+      "recall": 0.667,
+      "f1": 0.645,
+      "support": 15
+    },
+    "Tomato Late Blight": {
+      "precision": 0.857,
+      "recall": 0.8,
+      "f1": 0.828,
+      "support": 15
+    },
+    "Tomato Bacterial Spot": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.889,
+      "support": 15
+    },
+    "Tomato Spider Mites": {
+      "precision": 0.929,
+      "recall": 0.867,
+      "f1": 0.897,
+      "support": 15
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Tomato Healthy",
+      "Tomato Early Blight",
+      "Tomato Late Blight",
+      "Tomato Bacterial Spot",
+      "Tomato Spider Mites"
+    ],
+    "matrix": [
+      [
+        15,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        10,
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        3,
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        12,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        13
+      ]
+    ]
+  },
+  "unknown_ood_check": null
+}

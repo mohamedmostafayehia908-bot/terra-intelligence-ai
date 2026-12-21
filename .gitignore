@@ -25,3 +25,6 @@ frontend/next-env.d.ts
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Cached raw PlantVillage training images (reproducible via research/ml_plant_disease_validation.py)
+research/plantvillage_sample_images/

@@ -1,0 +1,213 @@
+{
+  "dataset": {
+    "ground_truth_source": "NOAA USCRN Daily Buried Soil Probes (5cm, 10cm, 20cm, Year 2025)",
+    "virtual_source": "Open-Meteo ERA5/Land Reanalysis + FAO-56 ET0",
+    "total_paired_days": 1458,
+    "train_days_jan_aug": 970,
+    "test_days_sep_dec_unseen": 488,
+    "stations_count": 4
+  },
+  "temporal_holdout_unseen_sep_dec": {
+    "baseline_open_meteo_raw": {
+      "n": 488,
+      "mae_m3m3": 0.0395,
+      "rmse_m3m3": 0.0485,
+      "bias_m3m3": 0.0349,
+      "mae_pct_vol": 3.95,
+      "rmse_pct_vol": 4.85,
+      "r2": 0.362
+    },
+    "ml_random_forest_calibrated": {
+      "n": 488,
+      "mae_m3m3": 0.0302,
+      "rmse_m3m3": 0.0393,
+      "bias_m3m3": -0.01,
+      "mae_pct_vol": 3.02,
+      "rmse_pct_vol": 3.93,
+      "r2": 0.58
+    },
+    "ml_gradient_boosting_calibrated": {
+      "n": 488,
+      "mae_m3m3": 0.0314,
+      "rmse_m3m3": 0.0419,
+      "bias_m3m3": -0.0042,
+      "mae_pct_vol": 3.14,
+      "rmse_pct_vol": 4.19,
+      "r2": 0.522
+    },
+    "mae_improvement_rf_pct": 23.5,
+    "mae_improvement_gbr_pct": 20.5
+  },
+  "per_station_unseen_sep_dec": {
+    "AZ_Tucson": {
+      "name": "Tucson, AZ (Hot Desert BWh)",
+      "baseline": {
+        "n": 122,
+        "mae_m3m3": 0.0366,
+        "rmse_m3m3": 0.0429,
+        "bias_m3m3": 0.0346,
+        "mae_pct_vol": 3.66,
+        "rmse_pct_vol": 4.29,
+        "r2": -1.275
+      },
+      "random_forest": {
+        "n": 122,
+        "mae_m3m3": 0.0245,
+        "rmse_m3m3": 0.0282,
+        "bias_m3m3": -0.008,
+        "mae_pct_vol": 2.45,
+        "rmse_pct_vol": 2.82,
+        "r2": 0.013
+      },
+      "gradient_boosting": {
+        "n": 122,
+        "mae_m3m3": 0.0223,
+        "rmse_m3m3": 0.0276,
+        "bias_m3m3": -0.0028,
+        "mae_pct_vol": 2.23,
+        "rmse_pct_vol": 2.76,
+        "r2": 0.056
+      }
+    },
+    "AZ_Yuma": {
+      "name": "Yuma, AZ (Hyper-Arid BWh)",
+      "baseline": {
+        "n": 122,
+        "mae_m3m3": 0.0384,
+        "rmse_m3m3": 0.0493,
+        "bias_m3m3": 0.0371,
+        "mae_pct_vol": 3.84,
+        "rmse_pct_vol": 4.93,
+        "r2": -2.705
+      },
+      "random_forest": {
+        "n": 122,
+        "mae_m3m3": 0.0271,
+        "rmse_m3m3": 0.0352,
+        "bias_m3m3": -0.0067,
+        "mae_pct_vol": 2.71,
+        "rmse_pct_vol": 3.52,
+        "r2": -0.884
+      },
+      "gradient_boosting": {
+        "n": 122,
+        "mae_m3m3": 0.0265,
+        "rmse_m3m3": 0.0342,
+        "bias_m3m3": -0.0019,
+        "mae_pct_vol": 2.65,
+        "rmse_pct_vol": 3.42,
+        "r2": -0.784
+      }
+    },
+    "NM_Las_Cruces": {
+      "name": "Las Cruces, NM (Arid Ag BWk)",
+      "baseline": {
+        "n": 122,
+        "mae_m3m3": 0.0596,
+        "rmse_m3m3": 0.0627,
+        "bias_m3m3": 0.0596,
+        "mae_pct_vol": 5.96,
+        "rmse_pct_vol": 6.27,
+        "r2": -12.927
+      },
+      "random_forest": {
+        "n": 122,
+        "mae_m3m3": 0.0269,
+        "rmse_m3m3": 0.0334,
+        "bias_m3m3": 0.0163,
+        "mae_pct_vol": 2.69,
+        "rmse_pct_vol": 3.34,
+        "r2": -2.955
+      },
+      "gradient_boosting": {
+        "n": 122,
+        "mae_m3m3": 0.0323,
+        "rmse_m3m3": 0.0396,
+        "bias_m3m3": 0.0309,
+        "mae_pct_vol": 3.23,
+        "rmse_pct_vol": 3.96,
+        "r2": -4.565
+      }
+    },
+    "CA_Merced": {
+      "name": "Merced, CA (Semi-Arid Valley BSk)",
+      "baseline": {
+        "n": 122,
+        "mae_m3m3": 0.0232,
+        "rmse_m3m3": 0.0347,
+        "bias_m3m3": 0.0082,
+        "mae_pct_vol": 2.32,
+        "rmse_pct_vol": 3.47,
+        "r2": 0.651
+      },
+      "random_forest": {
+        "n": 122,
+        "mae_m3m3": 0.0423,
+        "rmse_m3m3": 0.0551,
+        "bias_m3m3": -0.0418,
+        "mae_pct_vol": 4.23,
+        "rmse_pct_vol": 5.51,
+        "r2": 0.117
+      },
+      "gradient_boosting": {
+        "n": 122,
+        "mae_m3m3": 0.0446,
+        "rmse_m3m3": 0.0594,
+        "bias_m3m3": -0.0429,
+        "mae_pct_vol": 4.46,
+        "rmse_pct_vol": 5.94,
+        "r2": -0.026
+      }
+    }
+  },
+  "feature_importances_rf": [
+    [
+      "om_sm_root",
+      0.3997
+    ],
+    [
+      "om_sm_0_7",
+      0.3475
+    ],
+    [
+      "om_sm_7_28",
+      0.0784
+    ],
+    [
+      "et0_7d_mean",
+      0.0605
+    ],
+    [
+      "doy_cos",
+      0.042
+    ],
+    [
+      "precip_7d_mm",
+      0.0315
+    ],
+    [
+      "rh_pct",
+      0.0119
+    ],
+    [
+      "et0_mm",
+      0.0106
+    ],
+    [
+      "doy_sin",
+      0.0087
+    ],
+    [
+      "temp_c",
+      0.0055
+    ],
+    [
+      "precip_3d_mm",
+      0.0031
+    ],
+    [
+      "precip_mm",
+      0.0005
+    ]
+  ]
+}
