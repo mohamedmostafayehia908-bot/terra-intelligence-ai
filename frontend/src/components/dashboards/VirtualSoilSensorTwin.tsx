@@ -553,6 +553,8 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
 
   const [selectedCropName, setSelectedCropName] = useState<string>('Wheat');
   const [soilOverride, setSoilOverride] = useState<SoilTextureKey | null>(null);
+  const [irrigationSystem, setIrrigationSystem] = useState<'drip' | 'sprinkler' | 'flood'>('drip');
+  const [viewMode, setViewMode] = useState<'simple' | 'scientific'>('simple');
 
   // Optional farm-only irrigation override (satellites can miss drip irrigation under canopy)
   const [irrigatedRecently, setIrrigatedRecently] = useState<boolean>(false);
@@ -665,7 +667,12 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
     const hoursToStress = Math.round((bufferMm / Math.max(0.4, dailyEtc)) * 24);
 
     const nextIrrigMm = Math.max(0, Math.round(props.awcMm * 0.85 - remainingMm));
-    const nextIrrigLitersHa = nextIrrigMm * 10000;
+    const effMap = { drip: 0.9, sprinkler: 0.75, flood: 0.55 };
+    const efficiency = effMap[irrigationSystem];
+    const grossIrrigMm = Math.max(0, Math.round(nextIrrigMm / efficiency));
+    const nextIrrigLitersHa = grossIrrigMm * 10000;
+    const tawMm = props.awcMm;
+    const rawMm = Math.round(props.awcMm * (1 - props.stressPct / 100));
 
     const status: 'optimal' | 'watch' | 'critical' =
       moisturePct <= props.stressPct + 4
@@ -699,12 +706,16 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
       et0Today,
       hoursToStress,
       nextIrrigMm,
+      grossIrrigMm,
+      efficiency,
+      tawMm,
+      rawMm,
       nextIrrigLitersHa,
       stressPct: props.stressPct,
       status,
       chartData,
     };
-  }, [activeTexture, cropObj, liveData, irrigatedRecently, irrigAmountMm, irrigHoursAgo, photoAnalysis, vs.dayPrefix]);
+  }, [activeTexture, cropObj, liveData, irrigatedRecently, irrigAmountMm, irrigHoursAgo, photoAnalysis, irrigationSystem, vs.dayPrefix]);
 
   const calibMetrics = useMemo(() => computeCalibrationMetrics(calibEntries), [calibEntries]);
 
@@ -809,8 +820,47 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
         </div>
       </div>
 
-      {/* Timezone & Satellite Lag Sync Bar */}
-      {liveData && (
+      {/* Clean Mode Switcher: Simple Farmer View vs. Scientific & Calibration Lab */}
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-[#0B131E] p-1.5 rounded-2xl border border-slate-200 dark:border-emerald-500/20">
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setViewMode('simple')}
+            className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+              viewMode === 'simple'
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-[#111C2D]'
+            }`}
+          >
+            {language === 'ar' ? 'العرض المبسط (للمزارع)' : 'Simple View (Easy Mode)'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('scientific')}
+            className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+              viewMode === 'scientific'
+                ? 'bg-amber-500 text-slate-950 shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-[#111C2D]'
+            }`}
+          >
+            {language === 'ar'
+              ? 'التفاصيل العلمية ومختبر المعايرة (14 يوم)'
+              : 'Scientific Details & 14-Day Calibration Lab'}
+          </button>
+        </div>
+
+        <div className="flex items-center gap-2 px-2 text-[10px] font-mono text-slate-500 dark:text-slate-400">
+          <span className="px-2 py-0.5 rounded bg-sky-500/10 text-sky-500 border border-sky-500/25 font-bold">
+            Open-Meteo: MODEL_ESTIMATE
+          </span>
+          <span>
+            TAW {model.tawMm}mm • RAW {model.rawMm}mm
+          </span>
+        </div>
+      </div>
+
+      {/* Timezone & Satellite Lag Sync Bar (Shown in Scientific Mode) */}
+      {viewMode === 'scientific' && liveData && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-[11px]">
           <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0B131E] border border-slate-200 dark:border-emerald-500/20 space-y-1.5">
             <div className="flex items-center gap-1.5 font-extrabold text-slate-700 dark:text-emerald-300">
@@ -918,11 +968,20 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
               </option>
             ))}
           </select>
+          <select
+            value={irrigationSystem}
+            onChange={(e) => setIrrigationSystem(e.target.value as 'drip' | 'sprinkler' | 'flood')}
+            className="w-full mt-1.5 px-2 py-1 rounded-lg bg-white dark:bg-[#111C2D] border border-slate-200 dark:border-sky-500/25 text-sky-600 dark:text-sky-300 font-bold text-[10px]"
+          >
+            <option value="drip">{language === 'ar' ? 'ري بالتنقيط (كفاءة 90%)' : 'Drip Irrigation (Ea 90%)'}</option>
+            <option value="sprinkler">{language === 'ar' ? 'ري بالرش (كفاءة 75%)' : 'Sprinkler (Ea 75%)'}</option>
+            <option value="flood">{language === 'ar' ? 'ري بالغمر (كفاءة 55%)' : 'Surface Flood (Ea 55%)'}</option>
+          </select>
         </div>
       </div>
 
-      {/* Live Multi-Depth Soil Moisture Profile */}
-      {liveData && (
+      {/* Live Multi-Depth Soil Moisture Profile (Scientific Mode) */}
+      {viewMode === 'scientific' && liveData && (
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0B131E] border border-slate-200 dark:border-emerald-500/15 space-y-2.5">
           <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-slate-700 dark:text-slate-200">
             <Layers className="w-3.5 h-3.5 text-emerald-400" />
@@ -1121,13 +1180,13 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0B131E] border border-slate-200 dark:border-emerald-500/20">
           <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 mb-1">
             <span className="flex items-center gap-1"><Droplets className="w-3.5 h-3.5 text-sky-500" />{vs.nextIrrigVol}</span>
-            <span className="font-bold text-sky-400">{ex.srcFao}</span>
+            <span className="font-bold text-sky-400">Ea {Math.round(model.efficiency * 100)}%</span>
           </div>
           <div className="text-xl font-black font-mono text-sky-600 dark:text-sky-400">
-            {model.nextIrrigMm} mm
+            {model.grossIrrigMm} mm <span className="text-[10px] font-normal text-slate-400">(Gross)</span>
           </div>
           <div className="text-[10px] text-slate-500 font-mono">
-            {model.nextIrrigLitersHa.toLocaleString()} L/ha
+            Net: {model.nextIrrigMm} mm • {model.nextIrrigLitersHa.toLocaleString()} L/ha
           </div>
         </div>
       </div>
@@ -1144,7 +1203,8 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
         />
       </div>
 
-      {/* Field Calibration & Ground-Truth Accuracy Lab (R², MAE, RMSE) */}
+      {/* Field Calibration & Ground-Truth Accuracy Lab (R², MAE, RMSE) — Scientific Mode */}
+      {viewMode === 'scientific' && (
       <div className="rounded-2xl bg-slate-50 dark:bg-[#0B131E] border border-slate-200 dark:border-amber-500/25 overflow-hidden">
         <button
           type="button"
@@ -1294,6 +1354,7 @@ export const VirtualSoilSensorTwin: React.FC<{ envData?: any }> = ({ envData }) 
           </div>
         )}
       </div>
+      )}
 
       {/* Scientific Transparency & Source Separation Badge */}
       <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-start gap-2.5 text-[11px] text-slate-700 dark:text-slate-200">

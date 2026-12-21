@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Sidebar } from '@/components/Sidebar';
 import { TopBar } from '@/components/TopBar';
+import { WeatherDiseaseRiskPanel } from '@/components/dashboards/WeatherDiseaseRiskPanel';
 import { plantHealthApi } from '@/services/api';
 import { useAppStore } from '@/stores/appStore';
 import { getTranslation } from '@/localization/translations';
@@ -466,6 +467,9 @@ export default function PlantHealthPage() {
               </div>
             </div>
           )}
+
+          {/* Live 72-Hour Weather-Based Crop Disease Risk Engine (Peer-Reviewed FAO / UC IPM / CABI Thresholds) */}
+          <WeatherDiseaseRiskPanel />
         </main>
       </div>
     </div>
