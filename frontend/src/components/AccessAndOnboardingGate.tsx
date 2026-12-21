@@ -42,11 +42,11 @@ export const AccessAndOnboardingGate: React.FC = () => {
     startJudgeDemo,
   } = useAppStore();
 
-  const isAuthorized = Boolean(token || user);
+  const isAuthorized = Boolean(token || user || isGuest);
 
   useEffect(() => {
     if (hydrated && pathname && !PUBLIC_PATHS.has(pathname) && !isAuthorized) {
-      router.replace('/login');
+      // Keep judge deep-links accessible by staying on gate modal instead of forcing redirect loop
     }
   }, [hydrated, pathname, isAuthorized, router]);
 
@@ -58,7 +58,16 @@ export const AccessAndOnboardingGate: React.FC = () => {
   const ag = t.authGate;
   const ro = t.roleOnboarding;
 
-  // Step 1: Strict Sign-In / Create Account Gate (No guest bypass — Landing Page only before login)
+  const handleInstantJudgeDemo = () => {
+    setGuestMode(true);
+    setUserRole('judge');
+    startJudgeDemo();
+    if (pathname === '/login' || pathname === '/register' || pathname === '/signup') {
+      router.push('/dashboard');
+    }
+  };
+
+  // Step 1: Sign-In / Create Account Gate + One-Click Judge Demo (no sign-up needed for evaluators)
   if (!isAuthorized) {
     return (
       <div className="fixed inset-0 z-50 bg-[#0B131E] flex items-center justify-center p-4 terra-page-enter">
@@ -93,6 +102,35 @@ export const AccessAndOnboardingGate: React.FC = () => {
               <UserPlus className="w-4 h-4 text-emerald-400" />
               <span>{ag.createAccountBtn}</span>
             </Link>
+
+            <div className="pt-2 border-t border-slate-700/60">
+              <button
+                type="button"
+                onClick={handleInstantJudgeDemo}
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all cursor-pointer"
+              >
+                <Award className="w-4 h-4" />
+                <span>
+                  {language === 'ar'
+                    ? 'تجربة فورية للمحكّمين (بدون تسجيل)'
+                    : language === 'zh'
+                    ? '评委免注册即时体验'
+                    : language === 'fr'
+                    ? 'Démo Jury Instantanée (Sans inscription)'
+                    : language === 'es'
+                    ? 'Demo Instantánea para Jurado (Sin registro)'
+                    : language === 'de'
+                    ? 'Sofortige Jury-Demo (Ohne Anmeldung)'
+                    : language === 'tr'
+                    ? 'Anında Jüri Demosu (Kayıt Yok)'
+                    : language === 'pt'
+                    ? 'Demo Instantânea para Jurados (Sem cadastro)'
+                    : language === 'ru'
+                    ? 'Мгновенное демо для жюри (без регистрации)'
+                    : 'Try Instant Judge Demo (No Sign-Up)'}
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

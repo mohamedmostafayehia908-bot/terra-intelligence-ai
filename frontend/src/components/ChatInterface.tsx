@@ -48,6 +48,70 @@ const formatGreeting = (template: string, locationName: string, lat: string, lon
     .replace('{lon}', lon);
 };
 
+/** Lightweight, safe Markdown renderer for AI responses (headings, bold, italic, inline code, bullets). */
+const renderInlineMd = (text: string): React.ReactNode[] => {
+  const cleaned = text.replace(/\$([^$]+)\$/g, '$1');
+  const tokens = cleaned.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return tokens.map((tok, i) => {
+    if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
+      return <strong key={i} className="font-extrabold text-slate-900 dark:text-white">{tok.slice(2, -2)}</strong>;
+    }
+    if (tok.startsWith('`') && tok.endsWith('`') && tok.length > 2) {
+      return (
+        <code key={i} className="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[11px]">
+          {tok.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={i}>{tok}</React.Fragment>;
+  });
+};
+
+const FormattedMessageContent: React.FC<{ content: string; isUser: boolean }> = ({ content, isUser }) => {
+  if (isUser) {
+    return <div className="whitespace-pre-wrap">{content}</div>;
+  }
+  const lines = content.split('\n');
+  return (
+    <div className="space-y-1.5">
+      {lines.map((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) return <div key={idx} className="h-1" />;
+        if (/^---+$/.test(line)) {
+          return <hr key={idx} className="border-slate-300 dark:border-slate-700 my-1.5" />;
+        }
+        const hMatch = line.match(/^#{1,4}\s+(.*)$/);
+        if (hMatch) {
+          return (
+            <h4 key={idx} className="font-extrabold text-[13px] text-emerald-700 dark:text-emerald-300 pt-1">
+              {renderInlineMd(hMatch[1])}
+            </h4>
+          );
+        }
+        const bMatch = line.match(/^[-*•]\s+(.*)$/);
+        if (bMatch) {
+          return (
+            <div key={idx} className="flex items-start gap-1.5 ps-1">
+              <span className="text-emerald-500 font-bold leading-relaxed">•</span>
+              <span className="flex-1">{renderInlineMd(bMatch[1])}</span>
+            </div>
+          );
+        }
+        const numMatch = line.match(/^(\d+\.)\s+(.*)$/);
+        if (numMatch) {
+          return (
+            <div key={idx} className="flex items-start gap-1.5 ps-1">
+              <span className="text-amber-500 font-bold font-mono">{numMatch[1]}</span>
+              <span className="flex-1">{renderInlineMd(numMatch[2])}</span>
+            </div>
+          );
+        }
+        return <p key={idx}>{renderInlineMd(line)}</p>;
+      })}
+    </div>
+  );
+};
+
 export const ChatInterface: React.FC<ChatInterfaceProps> = ({ compact = false, onActionClick }) => {
   const pathname = usePathname();
   const { selectedLocation, language, hydrated, sensorTelemetry } = useAppStore();
@@ -222,17 +286,24 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ compact = false, o
                 const copy = [...prev];
                 const last = copy[copy.length - 1];
                 if (last && last.role === 'assistant') {
-                  last.provider = evt.model ? `${evt.provider} (${evt.model})` : evt.provider;
-                  last.mode = evt.mode;
+                  copy[copy.length - 1] = {
+                    ...last,
+                    provider: evt.model ? `${evt.provider} (${evt.model})` : evt.provider,
+                    mode: evt.mode,
+                  };
                 }
                 return copy;
               });
             } else if (evt.type === 'chunk') {
+              const chunkText = evt.text || '';
               setMessages((prev) => {
                 const copy = [...prev];
                 const last = copy[copy.length - 1];
                 if (last && last.role === 'assistant') {
-                  last.content += evt.text || '';
+                  copy[copy.length - 1] = {
+                    ...last,
+                    content: last.content + chunkText,
+                  };
                 }
                 return copy;
               });
@@ -241,7 +312,10 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ compact = false, o
                 const copy = [...prev];
                 const last = copy[copy.length - 1];
                 if (last && last.role === 'assistant') {
-                  last.tools_called = evt.tools_called || [];
+                  copy[copy.length - 1] = {
+                    ...last,
+                    tools_called: evt.tools_called || [],
+                  };
                 }
                 return copy;
               });
@@ -367,9 +441,10 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ compact = false, o
                   : 'bg-slate-100 dark:bg-dark-surface text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800'
               }`}
             >
-              <div className="whitespace-pre-wrap">
-                {m.content || (loading && idx === messages.length - 1 ? '...' : '')}
-              </div>
+              <FormattedMessageContent
+                content={m.content || (loading && idx === messages.length - 1 ? '...' : '')}
+                isUser={m.role === 'user'}
+              />
 
               {/* Tools Called Badge */}
               {m.tools_called && m.tools_called.length > 0 && (

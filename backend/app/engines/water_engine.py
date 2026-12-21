@@ -20,9 +20,12 @@ class WaterEngine:
         annual_precip_mm = round(daily_precip * 365.0, 1)
 
         # Approximate annual potential evapotranspiration (PET) using Hargreaves-Samani method
+        # Convert NASA POWER solar GHI from kWh/m2/day to MJ/m2/day (* 3.6) and apply typical diurnal sqrt(dT)
         annual_t_mean = temp_dict.get("ANN", 20.0)
         annual_solar_ghi = solar_dict.get("ANN", 4.8)
-        annual_pet_mm = round(0.0023 * (annual_t_mean + 17.8) * (annual_solar_ghi * 365.0 * 0.408) * 1.5, 1)
+        annual_solar_mj_day = annual_solar_ghi * 3.6
+        daily_pet_mm = 0.0023 * (annual_t_mean + 17.8) * (14.0 ** 0.5) * (annual_solar_mj_day * 0.408)
+        annual_pet_mm = round(max(250.0, daily_pet_mm * 365.0), 1)
 
         # Aridity Index (AI = P / PET) - UNEP Standard Classification
         aridity_index = round(annual_precip_mm / annual_pet_mm, 2) if annual_pet_mm > 0 else 1.0

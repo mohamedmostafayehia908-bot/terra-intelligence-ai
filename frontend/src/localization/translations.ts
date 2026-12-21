@@ -277,7 +277,7 @@ export const translations: Record<string, Omit<TranslationDictionary, 'shell' | 
     },
     crops: {
       title: "Global Crop Explorer & Agronomic Database",
-      subtitle: "Inspect agronomic environmental parameters, thermal limits, and seasonal water requirements for 40+ global staple and commercial crops.",
+      subtitle: "Inspect agronomic environmental parameters, thermal limits, and seasonal water requirements for 316+ global staple and commercial crops.",
       searchPlaceholder: "Search crop or botanical name in English or Arabic (e.g. Wheat, قمح, Date Palm, نخيل)...",
       allCategory: "All Categories",
       category: "Category",

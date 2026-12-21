@@ -145,7 +145,10 @@ export const Sidebar: React.FC = () => {
           { href: '/reports', label: it.pdfReport.label, desc: it.pdfReport.desc, icon: FileText },
         ],
       },
-      allGroups[0],
+      {
+        title: allGroups[0].title,
+        items: allGroups[0].items.filter((item) => item.href !== '/studio'),
+      },
     ],
   };
 

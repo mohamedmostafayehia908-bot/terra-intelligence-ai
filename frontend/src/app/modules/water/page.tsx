@@ -69,7 +69,7 @@ export default function WaterModulePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
               label={em.annualPrecip}
-              value={data?.annual_precipitation_mm?.toFixed(0) || '380'}
+              value={data?.annual_precipitation_mm != null ? Number(data.annual_precipitation_mm).toFixed(0) : '380'}
               unit="mm/yr"
               icon={Droplet}
               color="blue"
@@ -77,7 +77,7 @@ export default function WaterModulePage() {
             />
             <StatCard
               label={em.potentialEvap}
-              value={data?.annual_potential_evapotranspiration_mm?.toFixed(0) || '1450'}
+              value={data?.annual_potential_evapotranspiration_mm != null ? Number(data.annual_potential_evapotranspiration_mm).toFixed(0) : '1450'}
               unit="mm/yr"
               icon={Waves}
               color="amber"
@@ -85,7 +85,7 @@ export default function WaterModulePage() {
             />
             <StatCard
               label={em.aridityIndex}
-              value={data?.aridity_index || '0.26'}
+              value={data?.aridity_index != null ? Number(data.aridity_index).toFixed(2) : '0.26'}
               unit="P/PET"
               icon={AlertTriangle}
               color="amber"
@@ -94,10 +94,9 @@ export default function WaterModulePage() {
             <StatCard
               label={em.waterStressLevel}
               value={localizeBackendText(data?.water_stress_level, language) || t.modulesExtra.mediumLevel}
-              unit="/ 4.0"
               icon={ShieldCheck}
               color="emerald"
-              subtext={`${data?.water_stress_index || '2.5'} / 4.0`}
+              subtext={`${data?.water_stress_index ?? '2.5'} / 4.0`}
             />
           </div>
 
@@ -113,12 +112,15 @@ export default function WaterModulePage() {
             <div className="h-64 w-full" dir="ltr">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data?.monthly_balance || []}>
-                  <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                  <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                  <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip />
-                  <Bar dataKey="precipitation_mm" name={`${em.annualPrecip} (mm)`} fill="#3b82f6" />
-                  <Bar dataKey="potential_evapotranspiration_mm" name={`${em.potentialEvap} (mm)`} fill="#f59e0b" opacity={0.6} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.2} />
+                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#94a3b8' }} />
+                  <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} />
+                  <Tooltip
+                    contentStyle={{ backgroundColor: '#0B131E', borderColor: '#334155', color: '#f8fafc', borderRadius: '12px' }}
+                    labelStyle={{ color: '#f8fafc', fontWeight: 700 }}
+                  />
+                  <Bar dataKey="precipitation_mm" name={`${em.annualPrecip} (mm)`} fill="#3b82f6" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                  <Bar dataKey="potential_evapotranspiration_mm" name={`${em.potentialEvap} (mm)`} fill="#f59e0b" radius={[4, 4, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

@@ -56,8 +56,8 @@ export const JudgeDemoBanner: React.FC = () => {
   };
 
   return (
-    <div className="bg-gradient-to-r from-amber-500/15 via-emerald-500/10 to-teal-500/15 border-b border-amber-500/30 px-6 py-3">
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+    <div className="bg-gradient-to-r from-amber-500/15 via-emerald-500/10 to-teal-500/15 border-b border-amber-500/30 px-4 sm:px-6 py-3">
+      <div className="max-w-7xl mx-auto flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-3">
         {/* Left: Badge & Sample Site */}
         <div className="flex items-center gap-2.5 flex-wrap">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 font-black text-[11px] uppercase tracking-wider shrink-0">
